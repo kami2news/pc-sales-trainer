@@ -19,7 +19,7 @@ PC の接客を練習し、接客に必要な PC の知識を覚えるための 
 
 ## 会話 DB / Conversation DB
 
-ロールプレイは自由記述で、お客様は `db/` に書いた決まった文で答える（AI は使わない）。中身と足し方は [`db/README.md`](db/README.md)。push のたびに GitHub Actions が `tools/check.py` で形と当てはめの正解率を検査する。
+ロールプレイは自由記述で、お客様は `db/` に書いた決まった文で答える（AI は使わない）。6 つの型から、来店者・予算・使い方などを少しずつ変えた 26 の場面を作っている。中身と足し方は [`db/README.md`](db/README.md)。push のたびに GitHub Actions が `tools/check.py` で形と当てはめの正解率を検査する。
 
 アプリ側（`lib/`）はまだ選択式のロールプレイのまま。次に、当てはめの処理（`tools/matcher.py`）を Dart に移し、画面を新しいデザインに合わせる。
 

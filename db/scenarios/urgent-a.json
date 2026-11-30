@@ -1,0 +1,348 @@
+{
+ "id": "urgent-a",
+ "base": "urgent",
+ "variant": "標準：明日の朝・Outlook",
+ "title": "急いでいる個人事業主",
+ "params": [
+  {
+   "param": "期限",
+   "value": "明日の朝"
+  },
+  {
+   "param": "Office",
+   "value": "Outlook と Excel"
+  },
+  {
+   "param": "データ",
+   "value": "一部が OneDrive"
+  },
+  {
+   "param": "使う場所",
+   "value": "事務所の机"
+  },
+  {
+   "param": "予算",
+   "value": "15 万円まで"
+  }
+ ],
+ "summary": "50 代の個人事業主。今朝パソコンが起動しなくなった",
+ "situation": "開店直後。少し焦った様子でカウンターに来た。",
+ "difficulty": 3,
+ "maxTurns": 5,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "50 代の個人事業主。今朝パソコンが起動しなくなった。少し焦っている。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "Outlook",
+   "Excel",
+   "OneDrive"
+  ],
+  "knows": "Outlook・Excel・会計ソフトを毎日使う",
+  "doesNotKnow": "データの取り出し方、ライセンスの移し方",
+  "honestWorry": "明日の請求書に間に合うか／会計ソフトがすぐ入るか"
+ },
+ "opening": [
+  "パソコンが壊れちゃって、すぐ使えるのがほしいんです。",
+  "急ぎでパソコンが要るんです。今朝から動かなくて。"
+ ],
+ "needs": [
+  {
+   "id": "urgent",
+   "label": "明日の朝から使う。請求書を出す",
+   "weight": 2
+  },
+  {
+   "id": "use",
+   "label": "用途：Outlook でメール、Excel で請求書、あとは会計ソフトです。",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "データの状態は不明。一部は OneDrive",
+   "weight": 2
+  },
+  {
+   "id": "setup",
+   "label": "メールや会計ソフトの設定に自信がない",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 1
+  },
+  {
+   "id": "place",
+   "label": "事務所の机で使う",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "パソコンが壊れちゃって…",
+    "急ぎでパソコンを探してます。"
+   ],
+   "reveals": []
+  },
+  "deadline": {
+   "text": [
+    "['明日の朝です。請求書を出さないといけなくて。', '明日の朝には使えないと困るんです。']"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "key",
+   "feedback": "期限が最優先の条件だと分かり、在庫の機種に絞れます。"
+  },
+  "pain": {
+   "text": [
+    "今朝から電源を入れても動かないんです。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "good"
+  },
+  "purpose": {
+   "text": [
+    "Outlook でメール、Excel で請求書、あとは会計ソフトです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key",
+   "feedback": "Office の種類と、会計ソフトの移行の確認が必要だと分かります。"
+  },
+  "software": {
+   "text": [
+    "Outlook でメール、Excel で請求書、あとは会計ソフトです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key"
+  },
+  "office": {
+   "text": [
+    "Outlook と Excel は毎日使います。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "data": {
+   "text": [
+    "わからないんです。一部は OneDrive に入ってたと思うけど…"
+   ],
+   "reveals": [
+    "data"
+   ],
+   "quality": "key",
+   "feedback": "今日戻せるデータと、別に相談すべきデータを分けて話せます。"
+  },
+  "setup": {
+   "text": [
+    "前は業者の人にやってもらったから、自信ないです。"
+   ],
+   "reveals": [
+    "setup"
+   ],
+   "quality": "key",
+   "feedback": "明日使えるかは設定次第です。設定サービスの案内につながります。"
+  },
+  "budget": {
+   "text": [
+    "なるべく抑えたいけど、仕事が止まるのが一番困る。15 万円くらいまで。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "good"
+  },
+  "carry": {
+   "text": [
+    "事務所で使うだけです。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "place": {
+   "text": [
+    "事務所で使うだけです。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "current_pc": {
+   "text": [
+    "6 年前のノートです。今朝から動かなくなって。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "good"
+  },
+  "push_product": {
+   "text": [
+    "今日は性能より、すぐ使えるかなんです。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "急いでいるお客様に、目的と関係ない機種をすすめています。"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "a",
+    "name": "15.6 型スタンダード A",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home & Business 2024付き",
+     "店頭在庫あり・今日持ち帰り可"
+    ],
+    "price": "13 万円台",
+    "fit": 2,
+    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、今日お持ち帰りできる、Office Home & Business 2024付きでOutlook のメールがすぐできる。条件をすべて満たします。"
+   },
+   {
+    "id": "b",
+    "name": "14 型モバイル B",
+    "specs": [
+     "Core Ultra 7",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.2 kg",
+     "電池 約 15 時間（動画再生時）",
+     "Office Home & Business 2024付き",
+     "取り寄せ（3 日）"
+    ],
+    "price": "16 万円台",
+    "fit": 0,
+    "feedback": "16 万円台で、ご予算の 15 万円を少し超えます。取り寄せ（3 日）になり、明日の朝に間に合いません。"
+   },
+   {
+    "id": "e",
+    "name": "13.3 型 軽量 E",
+    "specs": [
+     "Core Ultra 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "13.3 型・約 1.0 kg",
+     "電池 約 14 時間（動画再生時）",
+     "Office Home & Business 2024付き",
+     "取り寄せ（5 日）"
+    ],
+    "price": "14 万円台",
+    "fit": 0,
+    "feedback": "取り寄せ（5 日）になり、明日の朝に間に合いません。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "Thunderbolt 4 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "budget",
+    "text": "13 万円台で、ご予算の 15 万円に収まる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
+    "key": "office",
+    "text": "Office Home & Business 2024付きで、Outlook のメールがすぐ始められる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "stock",
+    "text": "店頭に在庫があり、今日お持ち帰りできる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t5",
+    "key": "mem",
+    "text": "メモリ 16 GB で、仕事で快適に使う量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "filler",
+    "text": "本体の色が 3 色から選べる",
+    "relevant": false,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "会計ソフトって、新しいパソコンにもすぐ入れられるのかな？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "会計ソフトは、ソフトごとにライセンスの移し方が違います。お手元のシリアル番号と、ソフト会社のサイトの手順を一緒に確認しましょう。",
+    "score": 2,
+    "feedback": "確かめる点（ライセンス・手順）を具体的に示し、その場で一緒に動けています。"
+   },
+   {
+    "id": "c2",
+    "text": "大丈夫です、入れ直せば使えます。",
+    "score": 0,
+    "feedback": "根拠なく言い切っています。ライセンスによっては手続きが要ります。"
+   },
+   {
+    "id": "c3",
+    "text": "会計ソフトのメーカーに問い合わせてみてください。",
+    "score": 1,
+    "feedback": "間違いではないですが、確認すべき点を添えると安心につながります。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "いつから使うかを最初に聞き、使うソフト・データの状態・設定の不安・予算を確かめる。",
+  "15.6 型スタンダード A を本命に、13.3 型 軽量 E を比べる 1 台にする。",
+  "「在庫」→「価格」→「Office」→「メモリ」の順に話す。",
+  "壊れた PC のデータは取り出せない場合もあると先に伝え、今日戻せるデータから戻す。"
+ ],
+ "remember": [
+  {
+   "key": "在庫",
+   "text": "急ぐ人には「今日持ち帰れるか」を最初に話す",
+   "knowledgeId": "flow-order"
+  },
+  {
+   "key": "Outlook",
+   "text": "Outlook が要るなら Office Home & Business",
+   "knowledgeId": "soft-office"
+  },
+  {
+   "key": "データ",
+   "text": "壊れた PC のデータは取り出せない場合もある。約束しない",
+   "knowledgeId": "after-migration"
+  }
+ ]
+}

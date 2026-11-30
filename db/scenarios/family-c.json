@@ -1,0 +1,377 @@
+{
+ "id": "family-c",
+ "base": "family",
+ "variant": "ネットだけ・予算 8 万円",
+ "title": "家族みんなで使う 1 台",
+ "params": [
+  {
+   "param": "子ども",
+   "value": "中学 1 年生"
+  },
+  {
+   "param": "親の使い方",
+   "value": "ネットと写真だけ"
+  },
+  {
+   "param": "予算",
+   "value": "8 万円前後"
+  },
+  {
+   "param": "心配",
+   "value": "使いすぎないか"
+  }
+ ],
+ "summary": "40 代の母親。中学 1 年生の息子がいる",
+ "situation": "週末の売り場。子どもがゲーミング PC の棚を見ている。",
+ "difficulty": 3,
+ "maxTurns": 6,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "40 代の母親。中学 1 年生の息子がいる。パソコンは結婚前に使っていた程度。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "Excel"
+  ],
+  "knows": "学校でプログラミングの授業があること",
+  "doesNotKnow": "メモリやストレージの違い、保護者機能",
+  "honestWorry": "子どもが使いすぎること"
+ },
+ "opening": [
+  "家族で使えるパソコンが 1 台ほしいんですけど、何を選べばいいですか？",
+  "家族用のパソコンを探してて…"
+ ],
+ "needs": [
+  {
+   "id": "users",
+   "label": "家族 4 人で使う。中学 1 年生の息子がいる",
+   "weight": 2
+  },
+  {
+   "id": "use",
+   "label": "親の用途：ネットと写真",
+   "weight": 2
+  },
+  {
+   "id": "kids",
+   "label": "心配：子どもが使いすぎること",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "主にリビング。たまに子ども部屋へ",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 2
+  },
+  {
+   "id": "current",
+   "label": "今はスマホだけ。パソコンは久しぶり",
+   "weight": 1
+  },
+  {
+   "id": "office",
+   "label": "Office は…たぶん使わないです。",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "家族で使えるパソコンが 1 台ほしくて。",
+    "家族用のパソコンを探してます。"
+   ],
+   "reveals": []
+  },
+  "user": {
+   "text": [
+    "家族みんなです。中 1 の息子が授業でプログラミングを習ってて。"
+   ],
+   "reveals": [
+    "users"
+   ],
+   "quality": "key",
+   "feedback": "使う人が分かると、アカウントの分け方や見守り機能の話につながります。"
+  },
+  "purpose": {
+   "text": [
+    "私はネットで買い物と、写真を見るくらいです。"
+   ],
+   "reveals": [
+    "use",
+    "office"
+   ],
+   "quality": "key",
+   "feedback": "親の使い方まで聞けると、Office の要否まで決められます。"
+  },
+  "purpose_more": {
+   "text": [
+    "家族みんなです。中 1 の息子が授業でプログラミングを習ってて。"
+   ],
+   "reveals": [
+    "users"
+   ],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "ずっと使ってしまわないかが心配です。時間を決めたくて。"
+   ],
+   "reveals": [
+    "kids"
+   ],
+   "quality": "key",
+   "feedback": "不安を先に聞くと、説明の最初に話すことが決まります。"
+  },
+  "place": {
+   "text": [
+    "リビングです。たまに子ども部屋に持っていくかも。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "carry": {
+   "text": [
+    "家の中だけです。リビングと子ども部屋くらい。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "budget": {
+   "text": [
+    "8 万円前後だとうれしいです。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "key"
+  },
+  "current_pc": {
+   "text": [
+    "スマホだけですね。パソコンは結婚前に使ってたくらいで。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "experience": {
+   "text": [
+    "久しぶりなので、ちょっと不安です。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "office": {
+   "text": [
+    "Office は…たぶん使わないです。"
+   ],
+   "reveals": [
+    "office"
+   ],
+   "quality": "good"
+  },
+  "game": {
+   "text": [
+    "ゲームはあんまりさせたくなくて…"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "setup": {
+   "text": [
+    "最初の設定、教えてもらえると助かります。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "years": {
+   "text": [
+    "子どもが中学を出るくらいまでは使いたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "push_product": {
+   "text": [
+    "ゲームはあんまりさせたくなくて…"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "子どもが喜ぶかより、親の不安と目的を優先します。"
+  },
+  "warranty": {
+   "text": [
+    "保証はあった方が安心です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "security": {
+   "text": [
+    "ずっと使ってしまわないかが心配です。時間を決めたくて。"
+   ],
+   "reveals": [
+    "kids"
+   ],
+   "quality": "key",
+   "feedback": "見守りの機能につながる不安を聞けました。"
+  },
+  "smartphone": {
+   "text": [
+    "スマホは iPhone です。子どもの写真をパソコンにも残したくて。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "c",
+    "name": "15.6 型スタンダード C",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "9 万円台",
+    "fit": 1,
+    "feedback": "9 万円台で、ご予算の 8 万円を少し超えます。"
+   },
+   {
+    "id": "e",
+    "name": "15.6 型エントリー E",
+    "specs": [
+     "Core 3",
+     "メモリ 8 GB",
+     "SSD 256 GB",
+     "15.6 型・約 1.65 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home 2024付き"
+    ],
+    "price": "8 万円台",
+    "fit": 0,
+    "feedback": "メモリ 8 GB は、家族 4 人で長く使う量に届きません。Core 3 は、家族 4 人で長く使うには力不足です。Office 付きですが、Office は使わないので重なります。"
+   },
+   {
+    "id": "h",
+    "name": "15.6 型スタンダード H",
+    "specs": [
+     "Ryzen 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.75 kg",
+     "電池 約 7 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "7 万円台",
+    "fit": 2,
+    "feedback": "メモリ 16 GB で家族 4 人で長く使う量を満たす、Ryzen 5 で家族 4 人で長く使うも快適、Office を付けない分、価格を抑えられる。条件をすべて満たします。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "キーボードが光る",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "office",
+    "text": "Office を付けない分、価格を抑えられる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
+    "key": "filler",
+    "text": "Wi-Fi 7 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "mem",
+    "text": "メモリ 16 GB で、家族 4 人で長く使う量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "key": "budget",
+    "text": "7 万円台で、ご予算の 8 万円に収まる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t6",
+    "key": "tier",
+    "text": "Ryzen 5 で、家族 4 人で長く使うも快適にこなせる",
+    "relevant": true,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "8 万円でもっと安いのがあったら、それでいいんですけど…",
+  "options": [
+   {
+    "id": "c1",
+    "text": "6 万円台の機種もあります。ただメモリが 8 GB で、家族 4 人で何年も使うと遅く感じやすいです。差額で何年快適に使えるかを並べて見てみましょう。",
+    "score": 2,
+    "feedback": "安い選択肢を否定せず、長く使う前提での違いを示せています。"
+   },
+   {
+    "id": "c2",
+    "text": "安いのはすぐ遅くなるのでやめた方がいいです。",
+    "score": 0,
+    "feedback": "「やめた方がいい」と決めつけ、押し売りに聞こえます。"
+   },
+   {
+    "id": "c3",
+    "text": "では一番安いのにしましょう。",
+    "score": 1,
+    "feedback": "希望に合わせていますが、家族で長く使う前提の違いを伝えていません。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "使う人と親の使い方、子どもが使うときの心配、予算を聞く。",
+  "15.6 型スタンダード H を本命に、15.6 型スタンダード C を比べる 1 台にする。",
+  "「価格」→「Office」→「メモリ」→「性能」の順に話す。",
+  "お子さま用のアカウントとファミリー機能の設定を、お渡しのときに一緒にする。"
+ ],
+ "remember": [
+  {
+   "key": "見守り",
+   "text": "ファミリーセーフティで、見られるサイトと使う時間を決められる",
+   "knowledgeId": "after-security"
+  },
+  {
+   "key": "メモリ",
+   "text": "家族で長く使うならメモリ 16 GB。安さだけで 8 GB にしない",
+   "knowledgeId": "spec-memory"
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "id": "family-b",
+ "base": "family",
+ "variant": "小 2・画面をさわって使いたい",
+ "title": "家族みんなで使う 1 台",
+ "params": [
+  {
+   "param": "子ども",
+   "value": "小学 2 年生"
+  },
+  {
+   "param": "親の使い方",
+   "value": "家計簿を Excel で"
+  },
+  {
+   "param": "予算",
+   "value": "13 万円まで"
+  },
+  {
+   "param": "心配",
+   "value": "落として壊さないか"
+  }
+ ],
+ "summary": "40 代の母親。小学 2 年生の娘がいる",
+ "situation": "週末の売り場。子どもが展示機の画面をさわろうとしている。",
+ "difficulty": 2,
+ "maxTurns": 6,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "40 代の母親。小学 2 年生の娘がいる。パソコンは結婚前に使っていた程度。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "Excel"
+  ],
+  "knows": "学校でタブレットの学習があること",
+  "doesNotKnow": "メモリやストレージの違い、保護者機能",
+  "honestWorry": "子どもが落として壊すこと"
+ },
+ "opening": [
+  "家族で使えるパソコンが 1 台ほしいんですけど、何を選べばいいですか？",
+  "家族用のパソコンを探してて…"
+ ],
+ "needs": [
+  {
+   "id": "users",
+   "label": "家族 4 人で使う。小学 2 年生の娘がいる",
+   "weight": 2
+  },
+  {
+   "id": "use",
+   "label": "親の用途：家計簿（Excel）とネット",
+   "weight": 2
+  },
+  {
+   "id": "kids",
+   "label": "心配：子どもが落として壊すこと",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "主にリビング。たまに子ども部屋へ",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 2
+  },
+  {
+   "id": "current",
+   "label": "今はスマホだけ。パソコンは久しぶり",
+   "weight": 1
+  },
+  {
+   "id": "office",
+   "label": "Excel は使いたいです。Word は…たぶん使わないかな。",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "家族で使えるパソコンが 1 台ほしくて。",
+    "家族用のパソコンを探してます。"
+   ],
+   "reveals": []
+  },
+  "user": {
+   "text": [
+    "家族みんなです。小 2 の娘が、学校のタブレットみたいに画面をさわって使いたがってて。"
+   ],
+   "reveals": [
+    "users"
+   ],
+   "quality": "key",
+   "feedback": "使う人が分かると、アカウントの分け方や見守り機能の話につながります。"
+  },
+  "purpose": {
+   "text": [
+    "私は家計簿を Excel でつけたくて。あとはネットで買い物とか。"
+   ],
+   "reveals": [
+    "use",
+    "office"
+   ],
+   "quality": "key",
+   "feedback": "親の使い方まで聞けると、Office の要否まで決められます。"
+  },
+  "purpose_more": {
+   "text": [
+    "家族みんなです。小 2 の娘が、学校のタブレットみたいに画面をさわって使いたがってて。"
+   ],
+   "reveals": [
+    "users"
+   ],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "子どもが落として壊さないかが心配で…"
+   ],
+   "reveals": [
+    "kids"
+   ],
+   "quality": "key",
+   "feedback": "不安を先に聞くと、説明の最初に話すことが決まります。"
+  },
+  "place": {
+   "text": [
+    "リビングです。たまに子ども部屋に持っていくかも。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "carry": {
+   "text": [
+    "家の中だけです。リビングと子ども部屋くらい。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "budget": {
+   "text": [
+    "長く使えるなら、13 万円くらいまでは。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "key"
+  },
+  "current_pc": {
+   "text": [
+    "スマホだけですね。パソコンは結婚前に使ってたくらいで。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "experience": {
+   "text": [
+    "久しぶりなので、ちょっと不安です。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "office": {
+   "text": [
+    "Excel は使いたいです。Word は…たぶん使わないかな。"
+   ],
+   "reveals": [
+    "office"
+   ],
+   "quality": "good"
+  },
+  "game": {
+   "text": [
+    "ゲームはあんまりさせたくなくて…"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "setup": {
+   "text": [
+    "最初の設定、教えてもらえると助かります。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "years": {
+   "text": [
+    "子どもが中学を出るくらいまでは使いたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "push_product": {
+   "text": [
+    "ゲームはあんまりさせたくなくて…"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "子どもが喜ぶかより、親の不安と目的を優先します。"
+  },
+  "warranty": {
+   "text": [
+    "子どもが落として壊さないかが心配で…"
+   ],
+   "reveals": [
+    "kids"
+   ],
+   "quality": "key",
+   "feedback": "心配ごとが保証で備えられるものだと分かりました。"
+  },
+  "security": {
+   "text": [
+    "ウイルスとかは怖いですね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "smartphone": {
+   "text": [
+    "スマホは iPhone です。子どもの写真をパソコンにも残したくて。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "a",
+    "name": "15.6 型スタンダード A",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home 2024付き"
+    ],
+    "price": "11 万円台",
+    "fit": 1,
+    "feedback": "タッチやペンに対応しておらず、小さい子が画面をさわって学ぶには向きません。"
+   },
+   {
+    "id": "b",
+    "name": "15.6 型エントリー B",
+    "specs": [
+     "Intel プロセッサー N100",
+     "メモリ 8 GB",
+     "SSD 256 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 7 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "6 万円台",
+    "fit": 0,
+    "feedback": "メモリ 8 GB は、家族 4 人で長く使う量に届きません。Intel プロセッサー N100 は、家族 4 人で長く使うには力不足です。Office が入っておらず、Excel の家計簿のために別に用意が要ります。タッチやペンに対応しておらず、小さい子が画面をさわって学ぶには向きません。"
+   },
+   {
+    "id": "d",
+    "name": "14 型 2 in 1 D",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.4 kg",
+     "電池 約 10 時間（動画再生時）",
+     "タッチ・ペン対応",
+     "Office Home 2024付き"
+    ],
+    "price": "12 万円台",
+    "fit": 2,
+    "feedback": "メモリ 16 GB で家族 4 人で長く使う量を満たす、Core 5 で家族 4 人で長く使うも快適、タッチとペンで小さい子が画面をさわって学ぶ。条件をすべて満たします。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "Thunderbolt 4 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "tier",
+    "text": "Core 5 で、家族 4 人で長く使うも快適にこなせる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
+    "key": "filler",
+    "text": "本体の色が 3 色から選べる",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "touch",
+    "text": "タッチとペンが使えて、小さい子が画面をさわって学ぶ",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t5",
+    "key": "office",
+    "text": "Office Home 2024付きで、Excel の家計簿がすぐ始められる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "mem",
+    "text": "メモリ 16 GB で、家族 4 人で長く使う量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "子どもが壊しちゃわないか心配で…落としたりとか。",
+  "options": [
+   {
+    "id": "c1",
+    "text": "落としたり水をこぼしたりした故障は、メーカー保証では直せないことが多いです。物損にも使える保証があるか、内容と料金を一緒に確認しましょう。",
+    "score": 2,
+    "feedback": "保証の範囲を正しく伝え、確かめる行動につなげています。"
+   },
+   {
+    "id": "c2",
+    "text": "最近のパソコンは丈夫なので大丈夫ですよ。",
+    "score": 0,
+    "feedback": "根拠がなく、壊れたときに信頼を失います。"
+   },
+   {
+    "id": "c3",
+    "text": "リビングで使うなら、ケースに入れておくと安心です。",
+    "score": 1,
+    "feedback": "対策としては良いですが、壊れたときの保証の話が抜けています。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "使う人と親の使い方、子どもが使うときの心配、予算を聞く。",
+  "14 型 2 in 1 D を本命に、15.6 型スタンダード A を比べる 1 台にする。",
+  "「タッチ・ペン」→「性能」→「Office」→「メモリ」の順に話す。",
+  "お子さま用のアカウントとファミリー機能の設定を、お渡しのときに一緒にする。"
+ ],
+ "remember": [
+  {
+   "key": "見守り",
+   "text": "ファミリーセーフティで、見られるサイトと使う時間を決められる",
+   "knowledgeId": "after-security"
+  },
+  {
+   "key": "保証",
+   "text": "落下・水こぼしはメーカー保証の外。物損の保証を確かめる",
+   "knowledgeId": "after-warranty"
+  },
+  {
+   "key": "Office",
+   "text": "Excel だけなら Office Home 2024 で足りる",
+   "knowledgeId": "soft-office"
+  }
+ ]
+}

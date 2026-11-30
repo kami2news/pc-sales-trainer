@@ -1,0 +1,440 @@
+{
+ "id": "senior-e",
+ "base": "senior",
+ "variant": "ESU で様子見したい",
+ "title": "Windows 10 から買い替えたい年配のお客様",
+ "params": [
+  {
+   "param": "来店者",
+   "value": "70 代の男性（1 人）"
+  },
+  {
+   "param": "画面の見やすさ",
+   "value": "特に不満なし（遅いだけ）"
+  },
+  {
+   "param": "置き場所",
+   "value": "居間の広い机"
+  },
+  {
+   "param": "プリンター",
+   "value": "古いプリンターを使う"
+  },
+  {
+   "param": "Office",
+   "value": "Word で町内会のお知らせ"
+  },
+  {
+   "param": "予算",
+   "value": "15 万円まで"
+  },
+  {
+   "param": "頼れる人",
+   "value": "近くに頼れる人がいない"
+  }
+ ],
+ "summary": "70 代の男性。10 年使ったノートの買い替え",
+ "situation": "平日の昼。新聞の切り抜きを持って、売り場の入口で立ち止まっている。",
+ "difficulty": 3,
+ "maxTurns": 6,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "70 代の男性。10 年使ったノートの買い替え。ていねいだが、カタカナ語は苦手。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "Windows"
+  ],
+  "knows": "ニュースで「Windows 10 のサポートが終わった」と聞いた",
+  "doesNotKnow": "メモリ・SSD・Copilot+ PC・ESU などの言葉",
+  "honestWorry": "新しくして使い方が分からなくなること／写真が消えること"
+ },
+ "opening": [
+  "Windows 10 がもう終わるって聞いてね。買い替えたほうがいいのかと思って。",
+  "パソコンが古くなってね。新しいのを見に来たんだよ。"
+ ],
+ "needs": [
+  {
+   "id": "reason",
+   "label": "10 年使っていて遅い。サポート終了のニュースが気になった",
+   "weight": 1
+  },
+  {
+   "id": "use",
+   "label": "用途：メール・ネット・孫の写真、町内会のお知らせを Word で",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "置き場所：居間の広い机",
+   "weight": 1
+  },
+  {
+   "id": "eyes",
+   "label": "動きが遅いのが一番の不満",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "写真とメールを必ず移したい",
+   "weight": 2
+  },
+  {
+   "id": "printer",
+   "label": "5、6 年前のプリンターをそのまま使いたい",
+   "weight": 1
+  },
+  {
+   "id": "support",
+   "label": "設定の手助け：自信ないね。息子も遠くに住んでるし。",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "パソコンを買い替えようと思ってね。",
+    "新しいパソコンを見たいんだけど。"
+   ],
+   "reveals": []
+  },
+  "current_pc": {
+   "text": [
+    "10 年くらいかな。最近は電源を入れてもなかなか動かなくてね。",
+    "もう 10 年使ってるよ。Windows 10 ってやつ。"
+   ],
+   "reveals": [
+    "reason"
+   ],
+   "quality": "good",
+   "feedback": "買い替えの理由が分かると、何を一番よくするかが決まります。"
+  },
+  "pain": {
+   "text": [
+    "['とにかく遅くてね。電源を入れてもなかなか動かない。', '動きが遅いのが一番困ってるね。']"
+   ],
+   "reveals": [
+    "eyes",
+    "reason"
+   ],
+   "quality": "key",
+   "feedback": "不満を聞くと、説明の最初に話すことが決まります。"
+  },
+  "purpose": {
+   "text": [
+    "メールとインターネット。あとは孫の写真を見たり。",
+    "メールと、孫の写真を見るのが一番だね。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key",
+   "feedback": "用途が分かると、必要以上に高い性能をすすめずに済みます。"
+  },
+  "purpose_more": {
+   "text": [
+    "Word で町内会のお知らせを作るくらいかな。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "carry": {
+   "text": [
+    "いや、居間の机に置きっぱなしだよ。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good",
+   "feedback": "置き場所が分かると、画面の大きさや一体型を選べます。"
+  },
+  "place": {
+   "text": [
+    "居間の机だね。わりと広いよ。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "screen": {
+   "text": [
+    "今くらいの大きさで十分だよ。"
+   ],
+   "reveals": [
+    "eyes"
+   ],
+   "quality": "key"
+  },
+  "data": {
+   "text": [
+    "それは絶対。写真が全部入ってるから。",
+    "写真とメールは全部残したいね。"
+   ],
+   "reveals": [
+    "data"
+   ],
+   "quality": "key",
+   "feedback": "データ移行は、このお客様にとって購入の条件です。"
+  },
+  "peripherals": {
+   "text": [
+    "プリンターがあるよ。5、6 年前に買ったやつ。そのまま使えるのかな。"
+   ],
+   "reveals": [
+    "printer"
+   ],
+   "quality": "good",
+   "feedback": "型番を聞けば、新しい Windows で使えるか確認できます。"
+  },
+  "setup": {
+   "text": [
+    "自信ないね。息子も遠くに住んでるし。"
+   ],
+   "reveals": [
+    "support"
+   ],
+   "quality": "key",
+   "feedback": "設定の不安が分かると、設定サービスの案内が「押し売り」でなく「助け」になります。"
+  },
+  "experience": {
+   "text": [
+    "メールくらいはできるけど、設定とかはさっぱりだね。"
+   ],
+   "reveals": [
+    "support"
+   ],
+   "quality": "good"
+  },
+  "budget": {
+   "text": [
+    "15 万円くらいで何とかならないかね。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "good"
+  },
+  "user": {
+   "text": [
+    "わたしと家内だね。家内はほとんど写真を見るだけ。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "office": {
+   "text": [
+    "Word で町内会のお知らせを作るくらいかな。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "新しいのにしても、使い方が変わって分からなくなったら困るんだよね。"
+   ],
+   "reveals": [
+    "support"
+   ],
+   "quality": "good"
+  },
+  "ai_interest": {
+   "text": [
+    "AI？よく分からないけど、難しいのはいいよ。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "用途に関係ない最新機能から話すと、「自分には難しい」と感じさせます。"
+  },
+  "deadline": {
+   "text": [
+    "急がないけど、年賀状の前には何とかしたいね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "years": {
+   "text": [
+    "まあ、また 10 年は使いたいね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "smartphone": {
+   "text": [
+    "らくらくスマホを使ってるよ。孫の写真はスマホにも来るんだ。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "security": {
+   "text": [
+    "最近、変なメールが来るから、それは心配だね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "warranty": {
+   "text": [
+    "長く使うから、保証はあった方がいいね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "b",
+    "name": "14 型モバイル B",
+    "specs": [
+     "Snapdragon X",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.2 kg",
+     "電池 約 20 時間（動画再生時）",
+     "Office Home & Business 2024付き",
+     "Copilot+ PC"
+    ],
+    "price": "18 万円台",
+    "fit": 0,
+    "feedback": "18 万円台で、ご予算の 15 万円を大きく超えます。Snapdragon（Arm）なので、5、6 年前のプリンターが動くか先に確かめる必要があります。"
+   },
+   {
+    "id": "d",
+    "name": "15.6 型スタンダード D",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home 2024付き"
+    ],
+    "price": "13 万円台",
+    "fit": 2,
+    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない、Office Home 2024付きで町内会のお知らせづくりがすぐできる。条件をすべて満たします。"
+   },
+   {
+    "id": "g",
+    "name": "15.6 型スタンダード G",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home & Business 2024付き"
+    ],
+    "price": "15 万円台",
+    "fit": 1,
+    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない、Office Home & Business 2024付きで町内会のお知らせづくりがすぐできる。条件は満たします。ただ、15.6 型スタンダード D の方が 2 万円ほど安く、同じ条件を満たします。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "ベンチマークのスコアが高い",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "budget",
+    "text": "13 万円台で、ご予算の 15 万円に収まる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
+    "key": "office",
+    "text": "Office Home 2024付きで、町内会のお知らせづくりがすぐ始められる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "arm",
+    "text": "Intel・AMD の機種なので、5、6 年前のプリンターが動かない心配が少ない",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "key": "mem",
+    "text": "メモリ 16 GB で、長く快適に使う目安を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "filler",
+    "text": "NPU を搭載している",
+    "relevant": false,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "ニュースで、あと 1 年くらい使えるって聞いたけど、今買わなくてもいいのかね？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "はい、今の Windows 10 も申し込めば 2027 年 10 月 12 日まで安全のための更新を受けられます。ただ動きが遅いのは変わらないので、困っていることに合わせて時期を決めましょう。",
+    "score": 2,
+    "feedback": "正しい期限を伝え、あおらずに判断の材料を出せています。"
+   },
+   {
+    "id": "c2",
+    "text": "もう危ないので、今すぐ替えた方がいいですよ。",
+    "score": 0,
+    "feedback": "不安をあおっていて、事実とも合いません。"
+   },
+   {
+    "id": "c3",
+    "text": "まだ使えるので、急がなくて大丈夫です。",
+    "score": 1,
+    "feedback": "事実ですが、遅さという今の困りごとへの答えになっていません。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "買い替えの理由と用途を聞き、画面の見やすさ・置き場所・データ・プリンター・設定の不安を確かめる。",
+  "15.6 型スタンダード D を本命に、15.6 型スタンダード G を比べる 1 台にする。",
+  "「価格」→「Office」→「ソフトの動作」→「メモリ」の順に話す。",
+  "写真とメールの移し方と、初期設定の手助けを先に約束する。"
+ ],
+ "remember": [
+  {
+   "key": "移行",
+   "text": "写真とメールは「絶対に残したい」もの。移し方を先に約束する",
+   "knowledgeId": "after-migration"
+  },
+  {
+   "key": "プリンター",
+   "text": "古いプリンターは型番で Windows 11 の対応を確かめる。Arm の機種は特に注意",
+   "knowledgeId": "ai-snapdragon"
+  },
+  {
+   "key": "ESU",
+   "text": "Windows 10 は 2027/10/12 まで ESU で更新を受けられる。あおらない",
+   "knowledgeId": "soft-win10"
+  }
+ ]
+}

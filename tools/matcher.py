@@ -68,7 +68,9 @@ def score_all(text):
         hit = max((len(k) for k in kws if k and k in n), default=0)
         # 長い（具体的な）キーワードほど強く効かせる / longer keywords count more
         kw = 0.0 if hit == 0 else min(1.0, 0.85 + 0.05 * hit)
-        out.append((w['exampleWeight'] * ex + w['keywordWeight'] * kw, iid, ex, kw))
+        # 例とキーワードの合わせ技と、例だけでの近さの高い方 / best of combined and example-only
+        s = max(w['exampleWeight'] * ex + w['keywordWeight'] * kw, w['exampleOnlyWeight'] * ex)
+        out.append((s, iid, ex, kw))
     out.sort(reverse=True)
     return n, out
 
@@ -98,13 +100,14 @@ def reply(scenario_id, text, asked=()):
     hits = match(text)
     if not hits:
         return dict(intents=[], lines=[dict(speaker=sc['persona']['defaultSpeaker'], text=COMMON['fallback'][0])], reveals=[], notes=[])
+    # 答えの言い回しが複数あるときは 1 つ目（アプリは毎回ランダムに選ぶ）/ first phrasing here; the app picks at random
     lines, reveals, notes = [], [], []
     for iid in hits:
         r = sc['responses'].get(iid)
         base = next(i for i in INTENTS if i['id'] == iid)
         if r is None:
             r = dict(text=base['genericAnswer'], speaker=sc['persona']['defaultSpeaker'], reveals=[])
-        t = r['text']
+        t = r['text'][0] if isinstance(r['text'], list) else r['text']
         if iid in asked and r.get('reveals'):
             t = COMMON['repeatPrefix'] + t
         lines.append(dict(speaker=r.get('speaker', sc['persona']['defaultSpeaker']), text=t))

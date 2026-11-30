@@ -1,0 +1,355 @@
+{
+ "id": "aipc-c",
+ "base": "aipc",
+ "variant": "よく分からない・特別なソフトなし",
+ "title": "AI パソコンが気になる会社員",
+ "params": [
+  {
+   "param": "AI への期待",
+   "value": "よく分からないが気になる"
+  },
+  {
+   "param": "使うソフト・機器",
+   "value": "特別なソフトなし"
+  },
+  {
+   "param": "持ち運び",
+   "value": "出張が多い（新幹線）"
+  },
+  {
+   "param": "予算",
+   "value": "18 万円まで"
+  }
+ ],
+ "summary": "40 代の会社員。AI で何ができるかはよく分からないが気になる",
+ "situation": "仕事帰りの夜。Copilot+ PC のポップを読んでいる。",
+ "difficulty": 2,
+ "maxTurns": 6,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "40 代の会社員。新しいもの好き。AI で何ができるかはよく分からないが気になる。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "AI",
+   "Copilot"
+  ],
+  "knows": "「AI パソコン」という言葉、「これから必要になる」という評判",
+  "doesNotKnow": "NPU・TOPS・Snapdragon と Intel の違い",
+  "honestWorry": "AI に勝手にパソコンの中を見られないか"
+ },
+ "opening": [
+  "最近よく聞く AI パソコンって、どうなんですか？",
+  "AI パソコンっていうのが気になってて…"
+ ],
+ "needs": [
+  {
+   "id": "interest",
+   "label": "AI で何ができるか分かっていない",
+   "weight": 2
+  },
+  {
+   "id": "use",
+   "label": "家で仕事の資料作りとオンライン会議",
+   "weight": 2
+  },
+  {
+   "id": "carry",
+   "label": "出張が月 2 回。新幹線で作業する",
+   "weight": 2
+  },
+  {
+   "id": "apps",
+   "label": "特別なソフトや機器はない",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 1
+  },
+  {
+   "id": "current",
+   "label": "5 年前のノートが重く、電池がすぐ切れる",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "AI パソコンが気になってて。",
+    "最近話題の AI パソコンを見に来ました。"
+   ],
+   "reveals": []
+  },
+  "ai_interest": {
+   "text": [
+    "['何ができるのかよく分からないんですけど、これから必要になるのかなと思って。', 'ニュースで見て、乗り遅れたくないなと…']"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "key",
+   "feedback": "期待を先に聞くと、できること・できないことを正しく話せます。"
+  },
+  "purpose": {
+   "text": [
+    "家で仕事の資料を作ったり、オンライン会議です。",
+    "仕事の資料作りと、オンライン会議がメインです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key"
+  },
+  "purpose_more": {
+   "text": [
+    "['何ができるのかよく分からないんですけど、これから必要になるのかなと思って。', 'ニュースで見て、乗り遅れたくないなと…']"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good"
+  },
+  "carry": {
+   "text": [
+    "出張が月に 2 回くらいあって、新幹線で作業します。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "key",
+   "feedback": "持ち運びの多さで、重さと電池の優先度が決まります。"
+  },
+  "battery": {
+   "text": [
+    "新幹線で作業することが多くて、電池は長いほうがいいです。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "key"
+  },
+  "software": {
+   "text": [
+    "ブラウザと Office くらいで、特別なものはないです。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "key",
+   "feedback": "使うソフトや機器は、Snapdragon（Arm）機を選ぶ前に必ず確かめます。"
+  },
+  "peripherals": {
+   "text": [
+    "ブラウザと Office くらいで、特別なものはないです。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "key"
+  },
+  "budget": {
+   "text": [
+    "18 万円くらいまでかな。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "good"
+  },
+  "current_pc": {
+   "text": [
+    "5 年前のノートで、重くて電池がすぐ切れるんです。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "pain": {
+   "text": [
+    "重いのと、電池がすぐ切れるのが不満ですね。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "AI の機能って、勝手にパソコンの中を見られたりしないんですか？"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "office": {
+   "text": [
+    "会社の Microsoft 365 があるので、Office は要らないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "spec_jargon": {
+   "text": [
+    "スナップ…？ちょっとそこは分からないです。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "用途も使うソフトも聞かずに型番の話をすると、家で動かないソフトが出る恐れがあります。"
+  },
+  "push_product": {
+   "text": [
+    "えっと…何が違うのか、まだよく分かってなくて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "何に AI を使いたいかを聞く前にすすめると、期待とずれます。"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "a",
+    "name": "14 型 Copilot+ PC A（Intel）",
+    "specs": [
+     "Core Ultra 7（NPU 40 TOPS 以上）",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.2 kg",
+     "電池 約 18 時間（動画再生時）",
+     "Office なし",
+     "Copilot+ PC"
+    ],
+    "price": "19 万円台",
+    "fit": 1,
+    "feedback": "19 万円台で、ご予算の 18 万円を少し超えます。"
+   },
+   {
+    "id": "c",
+    "name": "16 型スタンダード C",
+    "specs": [
+     "Core i7",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "16 型・約 1.9 kg",
+     "電池 約 9 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "15 万円台",
+    "fit": 0,
+    "feedback": "約 1.9 kg は、出張の持ち運びには重めです。電池が約 9 時間で、新幹線での作業には短めです。"
+   },
+   {
+    "id": "e",
+    "name": "13 型 Copilot+ PC E（Snapdragon）",
+    "specs": [
+     "Snapdragon X",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "13 型・約 1.2 kg",
+     "電池 約 18 時間（動画再生時）",
+     "Office なし",
+     "Copilot+ PC"
+    ],
+    "price": "13 万円台",
+    "fit": 2,
+    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Snapdragon X で仕事の資料作りと会議も快適、約 1.2 kg で出張の持ち運びにも向く。条件をすべて満たします。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "Thunderbolt 4 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "tier",
+    "text": "Snapdragon X で、仕事の資料作りと会議も快適にこなせる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
+    "key": "battery",
+    "text": "電池が動画再生で約 18 時間あり、新幹線での作業でも安心",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t4",
+    "key": "filler",
+    "text": "本体の色が 3 色から選べる",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "key": "mem",
+    "text": "メモリ 16 GB で、仕事で快適に使う量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "weight",
+    "text": "約 1.2 kg で、出張の持ち運びでも負担が少ない",
+    "relevant": true,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "今のパソコンでも Copilot って使えるんですか？わざわざ買う意味あります？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "Copilot のチャットは今のパソコンでも使えます。Copilot+ PC は、それに加えて会議の字幕や翻訳などが PC の中で動きます。何に使いたいかで、買う意味があるか一緒に考えましょう。",
+    "score": 2,
+    "feedback": "正しい事実を伝え、お客様の目的に合わせて判断できるようにしています。"
+   },
+   {
+    "id": "c2",
+    "text": "Copilot+ PC でないと Copilot は使えません。",
+    "score": 0,
+    "feedback": "誤りです。不正確な説明は信頼を落とします。"
+   },
+   {
+    "id": "c3",
+    "text": "これからは AI の時代なので、買っておいて損はないですよ。",
+    "score": 1,
+    "feedback": "あおりに近く、お客様の目的との関係を説明していません。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "AI に何を期待しているかと用途、持ち運び、使うソフトや機器、予算を聞く。",
+  "13 型 Copilot+ PC E（Snapdragon） を本命に、14 型 Copilot+ PC A（Intel） を比べる 1 台にする。",
+  "「電池」→「性能」→「メモリ」→「重さ」の順に話す。",
+  "「Copilot のチャットは今の PC でも使える」と正しく伝え、プライバシーの不安には設定を見せて答える。"
+ ],
+ "remember": [
+  {
+   "key": "Copilot",
+   "text": "Copilot のチャットは今の PC でも使える。言い間違えない",
+   "knowledgeId": "ai-copilotplus"
+  },
+  {
+   "key": "電池",
+   "text": "出張が多い人には、動画再生時の電池の値で比べて伝える",
+   "knowledgeId": "form-battery"
+  },
+  {
+   "key": "Recall",
+   "text": "画面を記録する機能は自分でオンにしない限り動かない",
+   "knowledgeId": "ai-recall"
+  }
+ ]
+}

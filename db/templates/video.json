@@ -1,0 +1,709 @@
+{
+ "id": "video",
+ "title": "動画編集を始めたい 20 代",
+ "difficulty": 2,
+ "maxTurns": 7,
+ "summary": "20 代の会社員。{goal}",
+ "situation": "休日の夕方。ゲーミングノートとモバイルノートの間を行き来している。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "GPU",
+  "メモリ",
+  "SSD",
+  "GB",
+  "TB",
+  "CPU",
+  "スペック"
+ ],
+ "knows": "{softwareName} の名前、GPU が大事らしいこと",
+ "doesNotKnow": "ノート用の GPU の型番ごとの違い",
+ "honestWorry": "{worryShort}",
+ "opening": [
+  "動画編集を始めたくて。どれくらいのパソコンが要るんですかね？",
+  "YouTube 用の動画を作りたいんですけど、どれがいいですか？"
+ ],
+ "params": {
+  "footage": {
+   "label": "素材",
+   "options": {
+    "k4": {
+     "label": "4K の素材",
+     "values": {
+      "useLine": [
+       "旅行の動画を YouTube に上げたくて。素材はスマホとアクションカメラで撮った 4K です。",
+       "4K で撮った旅行の動画を編集したいんです。"
+      ],
+      "useShort": "4K 動画の編集",
+      "goal": "4K の旅行動画を YouTube に上げたい",
+      "memReasonShort": "4K の素材を並べて編集する量",
+      "ssdReasonShort": "4K の素材",
+      "dataLine": "旅行 1 回で 100 GB くらいあるかも…"
+     },
+     "constraints": {
+      "needGpu": true,
+      "minMem": 32,
+      "minSsd": 1000
+     }
+    },
+    "fhd": {
+     "label": "フル HD の素材",
+     "values": {
+      "useLine": [
+       "スマホで撮った日常の動画を、フル HD で短く編集したいです。",
+       "Vlog みたいな短い動画を作りたいです。画質はフル HD で十分です。"
+      ],
+      "useShort": "フル HD の短い動画の編集",
+      "goal": "フル HD の Vlog を作りたい",
+      "memReasonShort": "フル HD の編集に足りる量",
+      "ssdReasonShort": "動画の素材",
+      "dataLine": "1 本で 10 GB くらいだと思います。"
+     },
+     "constraints": {
+      "minMem": 16,
+      "minSsd": 512,
+      "minTier": 3
+     }
+    }
+   }
+  },
+  "software": {
+   "label": "編集ソフト",
+   "options": {
+    "davinci": {
+     "label": "DaVinci Resolve（無料版）",
+     "values": {
+      "softwareName": "DaVinci Resolve",
+      "softwareLine": "DaVinci Resolve の無料版を使おうと思ってます。"
+     }
+    },
+    "premiere": {
+     "label": "Premiere Pro（月額）",
+     "values": {
+      "softwareName": "Premiere Pro",
+      "softwareLine": "Premiere Pro を月額で使おうと思ってます。会社の先輩が使ってて。"
+     }
+    }
+   }
+  },
+  "place": {
+   "label": "使う場所",
+   "options": {
+    "home": {
+     "label": "家の机だけ",
+     "values": {
+      "carryLine": "家だけです。机はけっこう広いです。",
+      "placeLine": "自分の部屋の机です。けっこう広いです。",
+      "placeNeed": "家の机だけで使う"
+     }
+    },
+    "cafe": {
+     "label": "カフェにも持っていく",
+     "values": {
+      "carryLine": "週末はカフェで編集したいので、持ち歩きます。",
+      "placeLine": "家とカフェですね。",
+      "placeNeed": "週末はカフェに持ち歩く",
+      "carryShort": "カフェへの持ち歩き"
+     },
+     "constraints": {
+      "maxWeight": 1.7
+     }
+    }
+   }
+  },
+  "monitor": {
+   "label": "モニター",
+   "options": {
+    "yes": {
+     "label": "27 型モニターあり",
+     "values": {
+      "monitorLine": "27 インチのモニターがあります。HDMI でつながれば。",
+      "monitorNeed": "27 型のモニターを持っている"
+     }
+    },
+    "no": {
+     "label": "モニターなし",
+     "values": {
+      "monitorLine": "モニターは持ってないです。",
+      "monitorNeed": "モニターは持っていない"
+     },
+     "constraints": {
+      "needMonitor": true
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b20": {
+     "label": "20 万円まで",
+     "values": {
+      "budgetLine": "20 万円くらいまでで考えてます。"
+     },
+     "constraints": {
+      "budget": 20
+     }
+    },
+    "b25": {
+     "label": "25 万円まで",
+     "values": {
+      "budgetLine": "25 万円くらいまでで考えてます。"
+     },
+     "constraints": {
+      "budget": 25
+     }
+    },
+    "b30": {
+     "label": "30 万円まで",
+     "values": {
+      "budgetLine": "いいものを買いたいので、30 万円までは出せます。"
+     },
+     "constraints": {
+      "budget": 30
+     }
+    }
+   }
+  },
+  "game": {
+   "label": "ゲーム",
+   "options": {
+    "yes": {
+     "label": "たまにゲーム",
+     "values": {
+      "gameLine": "たまに Steam で少し。",
+      "worryShort": "ゲーミング PC はファンがうるさいのでは"
+     }
+    },
+    "no": {
+     "label": "ゲームはしない",
+     "values": {
+      "gameLine": "ゲームはしないです。",
+      "worryShort": "ゲーミング PC はファンがうるさいのでは"
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "customer",
+   "name": "お客様",
+   "profile": "20 代の会社員。{goal}。用語は少し分かる。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "用途：{useShort}",
+   "weight": 2
+  },
+  {
+   "id": "software",
+   "label": "{softwareName} を使う予定",
+   "weight": 1
+  },
+  {
+   "id": "place",
+   "label": "{placeNeed}",
+   "weight": 1
+  },
+  {
+   "id": "monitor",
+   "label": "{monitorNeed}",
+   "weight": 1
+  },
+  {
+   "id": "storage",
+   "label": "素材の量：{dataLine}",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 2
+  },
+  {
+   "id": "office",
+   "label": "Office は要らない（仕事は会社の PC）",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": [
+   {
+    "text": [
+     "動画編集を始めたくて。",
+     "動画編集用のパソコンを見に来ました。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "{useLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "素材の画質が分かると、GPU とメモリがどれだけ要るか判断できます。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "{gameLine}",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "software": [
+   {
+    "text": "{softwareLine}",
+    "reveals": [
+     "software"
+    ],
+    "quality": "good",
+    "feedback": "ソフトが決まっていれば、その推奨環境に合わせて提案できます。"
+   }
+  ],
+  "carry": [
+   {
+    "text": "{carryLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "good",
+    "feedback": "持ち運ぶかどうかで、ゲーミングノートか軽いクリエイター向けかが変わります。"
+   }
+  ],
+  "place": [
+   {
+    "text": "{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "good"
+   }
+  ],
+  "peripherals": [
+   {
+    "text": "{monitorLine}",
+    "reveals": [
+     "monitor"
+    ],
+    "quality": "good",
+    "feedback": "モニターの有無で、デスクトップも選べるかが変わります。"
+   }
+  ],
+  "data": [
+   {
+    "text": "{dataLine}",
+    "reveals": [
+     "storage"
+    ],
+    "quality": "key",
+    "feedback": "保存容量と、外付け SSD の提案の根拠になります。"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key",
+    "feedback": "性能の上限が決まり、比べる機種を絞れます。"
+   }
+  ],
+  "game": [
+   {
+    "text": "{gameLine}",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "office": [
+   {
+    "text": "仕事は会社のパソコンなので、いらないです。",
+    "reveals": [
+     "office"
+    ],
+    "quality": "good",
+    "feedback": "Office を外して、その分を性能に回せます。"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "GPU は大事って聞きました。ほかはよく分からないです。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "このお客様は用語を少し知っています。ただ、用途から聞いた方が確実です。"
+   }
+  ],
+  "current_pc": [
+   {
+    "text": "今は会社のパソコンしかないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "worry": [
+   {
+    "text": "ゲーミング PC って、ファンの音がうるさくないですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "battery": [
+   {
+    "text": "カフェで 2〜3 時間使えれば十分です。",
+    "reveals": [
+     "place"
+    ],
+    "quality": "good",
+    "when": {
+     "place": "cafe"
+    }
+   },
+   {
+    "text": "家なので、あまり気にしないです。",
+    "reveals": [
+     "place"
+    ],
+    "quality": "good"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "軽さはあんまり…家で使うので。",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "聞く前にすすめると、用途とずれた提案になります。",
+    "when": {
+     "place": "home"
+    }
+   },
+   {
+    "text": "えっと、まず何が要るのか知りたくて…",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "聞く前にすすめると、用途とずれた提案になります。"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "name": "16 型ゲーミングノート A",
+   "cpu": "Core Ultra 7",
+   "tier": 3,
+   "mem": 32,
+   "ssd": 1000,
+   "price": 23.8,
+   "priceLabel": "23 万円台",
+   "size": 16,
+   "weight": 2.3,
+   "office": "none",
+   "battery": 6,
+   "gpuName": "GeForce RTX 5060 Laptop GPU"
+  },
+  {
+   "id": "b",
+   "name": "14 型モバイル B",
+   "cpu": "Core Ultra 7",
+   "tier": 3,
+   "mem": 16,
+   "ssd": 512,
+   "price": 20.8,
+   "priceLabel": "20 万円台",
+   "size": 14,
+   "weight": 1.1,
+   "office": "none",
+   "battery": 18
+  },
+  {
+   "id": "c",
+   "name": "タワー型デスクトップ C",
+   "cpu": "Core i7",
+   "tier": 3,
+   "mem": 32,
+   "ssd": 2000,
+   "price": 27.8,
+   "priceLabel": "27 万円台",
+   "size": 0,
+   "weight": null,
+   "office": "none",
+   "battery": null,
+   "kind": "desktop",
+   "gpuName": "GeForce RTX 5070"
+  },
+  {
+   "id": "d",
+   "name": "14 型クリエイターノート D",
+   "cpu": "Core Ultra 7",
+   "tier": 3,
+   "mem": 32,
+   "ssd": 1000,
+   "price": 25.8,
+   "priceLabel": "25 万円台",
+   "size": 14,
+   "weight": 1.6,
+   "office": "none",
+   "battery": 10,
+   "gpuName": "GeForce RTX 5050 Laptop GPU"
+  },
+  {
+   "id": "e",
+   "name": "15.6 型ゲーミングノート E",
+   "cpu": "Core Ultra 5",
+   "tier": 2,
+   "mem": 16,
+   "ssd": 512,
+   "price": 17.8,
+   "priceLabel": "17 万円台",
+   "size": 15.6,
+   "weight": 2.1,
+   "office": "none",
+   "battery": 5,
+   "gpuName": "GeForce RTX 5050 Laptop GPU"
+  },
+  {
+   "id": "f",
+   "name": "14 型スタンダード F",
+   "cpu": "Core Ultra 7",
+   "tier": 3,
+   "mem": 16,
+   "ssd": 1000,
+   "price": 16.8,
+   "priceLabel": "16 万円台",
+   "size": 14,
+   "weight": 1.4,
+   "office": "none",
+   "battery": 14
+  }
+ ],
+ "constraints": {
+  "office": "none"
+ },
+ "values": {
+  "carryShort": "持ち運び",
+  "memReasonShort": "使い方に合う量",
+  "tierReasonShort": "使い方",
+  "ssdReasonShort": "データ",
+  "officeNeedShort": "書類づくり",
+  "officeExtraShort": "仕事は会社の PC で、Office は要らない",
+  "officeNoneReason": "Office を付けない分、性能に予算を回せる",
+  "sizeReasonShort": "見やすさ",
+  "placeShort": "置き場所",
+  "deadlineShort": "必要な日",
+  "appsShort": "使うソフトや機器",
+  "batteryReasonShort": "外での作業",
+  "aiShort": "AI",
+  "touchReasonShort": "手書きの学習"
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：4K・家の机・モニターあり",
+   "difficulty": 2,
+   "params": {
+    "footage": "k4",
+    "software": "davinci",
+    "place": "home",
+    "monitor": "yes",
+    "budget": "b25",
+    "game": "yes"
+   },
+   "concern": "noise",
+   "firstKeys": [
+    "gpu"
+   ]
+  },
+  {
+   "id": "b",
+   "title": "4K・カフェにも持ち歩く",
+   "difficulty": 3,
+   "params": {
+    "footage": "k4",
+    "software": "premiere",
+    "place": "cafe",
+    "monitor": "yes",
+    "budget": "b30",
+    "game": "no"
+   },
+   "concern": "weight",
+   "firstKeys": [
+    "gpu",
+    "weight"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "フル HD の Vlog・予算 20 万円",
+   "difficulty": 2,
+   "params": {
+    "footage": "fhd",
+    "software": "davinci",
+    "place": "cafe",
+    "monitor": "no",
+    "budget": "b20",
+    "game": "no"
+   },
+   "concern": "enough",
+   "firstKeys": [
+    "tier"
+   ]
+  },
+  {
+   "id": "d",
+   "title": "4K・モニターなし・予算 30 万円",
+   "difficulty": 3,
+   "params": {
+    "footage": "k4",
+    "software": "davinci",
+    "place": "home",
+    "monitor": "no",
+    "budget": "b30",
+    "game": "yes"
+   },
+   "concern": "desktop",
+   "firstKeys": [
+    "gpu"
+   ]
+  }
+ ],
+ "concerns": {
+  "noise": {
+   "line": "ゲーミング PC って、ファンの音がうるさくないですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "編集の書き出し中はファンが回ります。静音モードで抑えられるので、展示機に負荷をかけた音を一緒に聞いてみましょう。",
+     "score": 2,
+     "feedback": "事実を伝えたうえで、その場で確かめる方法を出せています。"
+    },
+    {
+     "id": "c2",
+     "text": "全然うるさくないですよ。",
+     "score": 0,
+     "feedback": "事実と違う可能性があり、家で音に気づいたときに不満になります。"
+    },
+    {
+     "id": "c3",
+     "text": "デスクトップなら本体を机の下に置けるので、音は気になりにくいです。ただ予算を少し超えます。",
+     "score": 1,
+     "feedback": "選択肢として正しいですが、まず本命の音を確かめていません。"
+    }
+   ]
+  },
+  "weight": {
+   "line": "GPU 付きだと、やっぱり重いですよね？カフェに持っていけますかね…",
+   "options": [
+    {
+     "id": "c1",
+     "text": "この機種は GPU 付きで約 1.6 kg と、ゲーミングノートより 700 g ほど軽いです。AC アダプターも合わせて持ってみて、いつものバッグで確かめませんか？",
+     "score": 2,
+     "feedback": "数字で比べ、その場で確かめる方法も出せています。"
+    },
+    {
+     "id": "c2",
+     "text": "重いのは仕方ないです。",
+     "score": 0,
+     "feedback": "お客様の大事な条件を切り捨てています。"
+    },
+    {
+     "id": "c3",
+     "text": "カフェでは軽い作業だけにすればいいですよ。",
+     "score": 1,
+     "feedback": "使い方の提案ですが、お客様のやりたいことを狭めています。"
+    }
+   ]
+  },
+  "enough": {
+   "line": "フル HD なら、GPU なしでも本当に大丈夫なんですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "フル HD の短い動画なら、性能の高い CPU とメモリ 16 GB で編集できます。もし 4K に広げたくなったら、そのときは GPU 付きが必要になります。",
+     "score": 2,
+     "feedback": "今の用途で足りる理由と、足りなくなる条件の両方を伝えています。"
+    },
+    {
+     "id": "c2",
+     "text": "GPU があった方が絶対いいですよ。",
+     "score": 0,
+     "feedback": "用途に合わない上位機をすすめ、予算を超えさせます。"
+    },
+    {
+     "id": "c3",
+     "text": "たぶん大丈夫だと思います。",
+     "score": 1,
+     "feedback": "根拠がなく、お客様は判断できません。"
+    }
+   ]
+  },
+  "desktop": {
+   "line": "デスクトップの方が速いって聞くんですけど、ノートでいいんですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "同じ予算ならデスクトップの方が速いです。ただモニターをお持ちでないので、モニター代を足すと予算を超えます。家だけで使うなら、モニターを足したデスクトップか、今のノートかを並べて比べましょう。",
+     "score": 2,
+     "feedback": "事実を認めたうえで、モニター代を含めた総額で比べています。"
+    },
+    {
+     "id": "c2",
+     "text": "ノートの方が便利なので、ノートにしましょう。",
+     "score": 0,
+     "feedback": "お客様の疑問に答えていません。"
+    },
+    {
+     "id": "c3",
+     "text": "デスクトップの方が速いので、そちらにしますか？",
+     "score": 1,
+     "feedback": "事実ですが、モニターがないことを見落としています。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "素材の画質（{useShort}）と編集ソフト、使う場所、モニターの有無、素材の量、予算を聞く。",
+ "closing": "素材が増えたときのために、外付け SSD での保存のしかたも案内する。",
+ "remember": [
+  {
+   "key": "GPU",
+   "text": "4K 編集は専用 GPU が効く。内蔵 GPU では厳しい",
+   "knowledgeId": "spec-gpu",
+   "when": {
+    "footage": "k4"
+   }
+  },
+  {
+   "key": "フル HD",
+   "text": "フル HD の短い動画なら、GPU なしでも性能の高い CPU で編集できる",
+   "knowledgeId": "spec-cpu",
+   "when": {
+    "footage": "fhd"
+   }
+  },
+  {
+   "key": "メモリ",
+   "text": "4K の素材を並べるならメモリは 32 GB が安心",
+   "knowledgeId": "spec-memory",
+   "when": {
+    "footage": "k4"
+   }
+  },
+  {
+   "key": "モニター",
+   "text": "デスクトップはモニター代も含めて総額で比べる",
+   "knowledgeId": "form-types",
+   "when": {
+    "monitor": "no"
+   }
+  },
+  {
+   "key": "外付け",
+   "text": "素材は外付け SSD に分けると容量に困らない",
+   "knowledgeId": "spec-storage"
+  }
+ ]
+}

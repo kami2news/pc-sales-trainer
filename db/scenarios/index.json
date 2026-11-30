@@ -1,36 +1,215 @@
 {
- "version": "2026-11-30",
+ "version": "2026-12-01",
  "note": "機種はすべて練習用の架空のものです。価格は練習用の目安で、実際の販売価格ではありません。",
+ "count": 26,
  "scenarios": [
   {
-   "id": "student",
-   "title": "大学に入る前の新入生",
-   "difficulty": 1
-  },
-  {
-   "id": "senior",
-   "title": "Windows 10 から買い替えたい年配のお客様",
-   "difficulty": 2
-  },
-  {
-   "id": "video",
-   "title": "動画編集を始めたい 20 代",
-   "difficulty": 2
-  },
-  {
-   "id": "family",
-   "title": "家族みんなで使う 1 台",
-   "difficulty": 1
-  },
-  {
-   "id": "aipc",
+   "id": "aipc-a",
+   "base": "aipc",
    "title": "AI パソコンが気になる会社員",
-   "difficulty": 3
+   "variant": "標準：字幕に興味・VPN と古いスキャナー・出張",
+   "difficulty": 3,
+   "summary": "40 代の会社員。オンライン会議の字幕や翻訳に AI を使いたい"
   },
   {
-   "id": "urgent",
-   "title": "明日までに必要な個人事業主",
-   "difficulty": 3
+   "id": "aipc-b",
+   "base": "aipc",
+   "title": "AI パソコンが気になる会社員",
+   "variant": "会社が Intel 指定・在宅中心",
+   "difficulty": 2,
+   "summary": "40 代の会社員。オンライン会議の字幕や翻訳に AI を使いたい"
+  },
+  {
+   "id": "aipc-c",
+   "base": "aipc",
+   "title": "AI パソコンが気になる会社員",
+   "variant": "よく分からない・特別なソフトなし",
+   "difficulty": 2,
+   "summary": "40 代の会社員。AI で何ができるかはよく分からないが気になる"
+  },
+  {
+   "id": "aipc-d",
+   "base": "aipc",
+   "title": "AI パソコンが気になる会社員",
+   "variant": "出張・予算 25 万円・ソフトの確認が要る",
+   "difficulty": 3,
+   "summary": "40 代の会社員。AI で何ができるかはよく分からないが気になる"
+  },
+  {
+   "id": "family-a",
+   "base": "family",
+   "title": "家族みんなで使う 1 台",
+   "variant": "標準：小 5・Excel の家計簿",
+   "difficulty": 1,
+   "summary": "40 代の母親。小学 5 年生の息子がいる"
+  },
+  {
+   "id": "family-b",
+   "base": "family",
+   "title": "家族みんなで使う 1 台",
+   "variant": "小 2・画面をさわって使いたい",
+   "difficulty": 2,
+   "summary": "40 代の母親。小学 2 年生の娘がいる"
+  },
+  {
+   "id": "family-c",
+   "base": "family",
+   "title": "家族みんなで使う 1 台",
+   "variant": "ネットだけ・予算 8 万円",
+   "difficulty": 3,
+   "summary": "40 代の母親。中学 1 年生の息子がいる"
+  },
+  {
+   "id": "family-d",
+   "base": "family",
+   "title": "家族みんなで使う 1 台",
+   "variant": "中 1・使いすぎが心配",
+   "difficulty": 2,
+   "summary": "40 代の母親。中学 1 年生の息子がいる"
+  },
+  {
+   "id": "senior-a",
+   "base": "senior",
+   "title": "Windows 10 から買い替えたい年配のお客様",
+   "variant": "標準：目が疲れる・古いプリンター",
+   "difficulty": 2,
+   "summary": "70 代の男性。10 年使ったノートの買い替え"
+  },
+  {
+   "id": "senior-b",
+   "base": "senior",
+   "title": "Windows 10 から買い替えたい年配のお客様",
+   "variant": "Outlook が必須・予算 15 万円",
+   "difficulty": 2,
+   "summary": "60 代の女性。10 年使ったノートの買い替え"
+  },
+  {
+   "id": "senior-c",
+   "base": "senior",
+   "title": "Windows 10 から買い替えたい年配のお客様",
+   "variant": "夫婦で大画面・予算 25 万円",
+   "difficulty": 1,
+   "summary": "70 代の夫婦。10 年使ったノートの買い替え"
+  },
+  {
+   "id": "senior-d",
+   "base": "senior",
+   "title": "Windows 10 から買い替えたい年配のお客様",
+   "variant": "狭い机で片付ける",
+   "difficulty": 3,
+   "summary": "70 代の男性。10 年使ったノートの買い替え"
+  },
+  {
+   "id": "senior-e",
+   "base": "senior",
+   "title": "Windows 10 から買い替えたい年配のお客様",
+   "variant": "ESU で様子見したい",
+   "difficulty": 3,
+   "summary": "70 代の男性。10 年使ったノートの買い替え"
+  },
+  {
+   "id": "student-a",
+   "base": "student",
+   "title": "大学に入る前の新入生",
+   "variant": "標準：電車通学・大学の Office あり",
+   "difficulty": 1,
+   "summary": "春から大学 1 年生の女性と、その母親"
+  },
+  {
+   "id": "student-b",
+   "base": "student",
+   "title": "大学に入る前の新入生",
+   "variant": "理系・予算 20 万円",
+   "difficulty": 2,
+   "summary": "春から大学 1 年生の男性（1 人で来店）"
+  },
+  {
+   "id": "student-c",
+   "base": "student",
+   "title": "大学に入る前の新入生",
+   "variant": "Office は自分で・予算 12 万円",
+   "difficulty": 2,
+   "summary": "春から大学 1 年生の女性と、その父親"
+  },
+  {
+   "id": "student-d",
+   "base": "student",
+   "title": "大学に入る前の新入生",
+   "variant": "オンライン授業中心・家で使う",
+   "difficulty": 2,
+   "summary": "春から大学 1 年生の女性と、その母親"
+  },
+  {
+   "id": "student-e",
+   "base": "student",
+   "title": "大学に入る前の新入生",
+   "variant": "デザイン系・重さも気になる",
+   "difficulty": 3,
+   "summary": "春から大学 1 年生の男性（1 人で来店）"
+  },
+  {
+   "id": "urgent-a",
+   "base": "urgent",
+   "title": "急いでいる個人事業主",
+   "variant": "標準：明日の朝・Outlook",
+   "difficulty": 3,
+   "summary": "50 代の個人事業主。今朝パソコンが起動しなくなった"
+  },
+  {
+   "id": "urgent-b",
+   "base": "urgent",
+   "title": "急いでいる個人事業主",
+   "variant": "明日の朝・Excel だけ・予算 12 万円",
+   "difficulty": 3,
+   "summary": "50 代の個人事業主。今朝パソコンが起動しなくなった"
+  },
+  {
+   "id": "urgent-c",
+   "base": "urgent",
+   "title": "急いでいる個人事業主",
+   "variant": "来週まで・取引先に持ち歩く",
+   "difficulty": 2,
+   "summary": "50 代の個人事業主。今朝パソコンが起動しなくなった"
+  },
+  {
+   "id": "urgent-d",
+   "base": "urgent",
+   "title": "急いでいる個人事業主",
+   "variant": "明日の朝・持ち歩く・Excel",
+   "difficulty": 3,
+   "summary": "50 代の個人事業主。今朝パソコンが起動しなくなった"
+  },
+  {
+   "id": "video-a",
+   "base": "video",
+   "title": "動画編集を始めたい 20 代",
+   "variant": "標準：4K・家の机・モニターあり",
+   "difficulty": 2,
+   "summary": "20 代の会社員。4K の旅行動画を YouTube に上げたい"
+  },
+  {
+   "id": "video-b",
+   "base": "video",
+   "title": "動画編集を始めたい 20 代",
+   "variant": "4K・カフェにも持ち歩く",
+   "difficulty": 3,
+   "summary": "20 代の会社員。4K の旅行動画を YouTube に上げたい"
+  },
+  {
+   "id": "video-c",
+   "base": "video",
+   "title": "動画編集を始めたい 20 代",
+   "variant": "フル HD の Vlog・予算 20 万円",
+   "difficulty": 2,
+   "summary": "20 代の会社員。フル HD の Vlog を作りたい"
+  },
+  {
+   "id": "video-d",
+   "base": "video",
+   "title": "動画編集を始めたい 20 代",
+   "variant": "4K・モニターなし・予算 30 万円",
+   "difficulty": 3,
+   "summary": "20 代の会社員。4K の旅行動画を YouTube に上げたい"
   }
  ]
 }

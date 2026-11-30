@@ -1,0 +1,379 @@
+{
+ "id": "video-c",
+ "base": "video",
+ "variant": "フル HD の Vlog・予算 20 万円",
+ "title": "動画編集を始めたい 20 代",
+ "params": [
+  {
+   "param": "素材",
+   "value": "フル HD の素材"
+  },
+  {
+   "param": "編集ソフト",
+   "value": "DaVinci Resolve（無料版）"
+  },
+  {
+   "param": "使う場所",
+   "value": "カフェにも持っていく"
+  },
+  {
+   "param": "モニター",
+   "value": "モニターなし"
+  },
+  {
+   "param": "予算",
+   "value": "20 万円まで"
+  },
+  {
+   "param": "ゲーム",
+   "value": "ゲームはしない"
+  }
+ ],
+ "summary": "20 代の会社員。フル HD の Vlog を作りたい",
+ "situation": "休日の夕方。ゲーミングノートとモバイルノートの間を行き来している。",
+ "difficulty": 2,
+ "maxTurns": 7,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "20 代の会社員。フル HD の Vlog を作りたい。用語は少し分かる。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "GPU",
+   "メモリ",
+   "SSD",
+   "GB",
+   "TB",
+   "CPU",
+   "スペック"
+  ],
+  "knows": "DaVinci Resolve の名前、GPU が大事らしいこと",
+  "doesNotKnow": "ノート用の GPU の型番ごとの違い",
+  "honestWorry": "ゲーミング PC はファンがうるさいのでは"
+ },
+ "opening": [
+  "動画編集を始めたくて。どれくらいのパソコンが要るんですかね？",
+  "YouTube 用の動画を作りたいんですけど、どれがいいですか？"
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "用途：フル HD の短い動画の編集",
+   "weight": 2
+  },
+  {
+   "id": "software",
+   "label": "DaVinci Resolve を使う予定",
+   "weight": 1
+  },
+  {
+   "id": "place",
+   "label": "週末はカフェに持ち歩く",
+   "weight": 1
+  },
+  {
+   "id": "monitor",
+   "label": "モニターは持っていない",
+   "weight": 1
+  },
+  {
+   "id": "storage",
+   "label": "素材の量：1 本で 10 GB くらいだと思います。",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 2
+  },
+  {
+   "id": "office",
+   "label": "Office は要らない（仕事は会社の PC）",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "動画編集を始めたくて。",
+    "動画編集用のパソコンを見に来ました。"
+   ],
+   "reveals": []
+  },
+  "purpose": {
+   "text": [
+    "['スマホで撮った日常の動画を、フル HD で短く編集したいです。', 'Vlog みたいな短い動画を作りたいです。画質はフル HD で十分です。']"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key",
+   "feedback": "素材の画質が分かると、GPU とメモリがどれだけ要るか判断できます。"
+  },
+  "purpose_more": {
+   "text": [
+    "ゲームはしないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "software": {
+   "text": [
+    "DaVinci Resolve の無料版を使おうと思ってます。"
+   ],
+   "reveals": [
+    "software"
+   ],
+   "quality": "good",
+   "feedback": "ソフトが決まっていれば、その推奨環境に合わせて提案できます。"
+  },
+  "carry": {
+   "text": [
+    "週末はカフェで編集したいので、持ち歩きます。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good",
+   "feedback": "持ち運ぶかどうかで、ゲーミングノートか軽いクリエイター向けかが変わります。"
+  },
+  "place": {
+   "text": [
+    "家とカフェですね。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "peripherals": {
+   "text": [
+    "モニターは持ってないです。"
+   ],
+   "reveals": [
+    "monitor"
+   ],
+   "quality": "good",
+   "feedback": "モニターの有無で、デスクトップも選べるかが変わります。"
+  },
+  "data": {
+   "text": [
+    "1 本で 10 GB くらいだと思います。"
+   ],
+   "reveals": [
+    "storage"
+   ],
+   "quality": "key",
+   "feedback": "保存容量と、外付け SSD の提案の根拠になります。"
+  },
+  "budget": {
+   "text": [
+    "20 万円くらいまでで考えてます。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "key",
+   "feedback": "性能の上限が決まり、比べる機種を絞れます。"
+  },
+  "game": {
+   "text": [
+    "ゲームはしないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "office": {
+   "text": [
+    "仕事は会社のパソコンなので、いらないです。"
+   ],
+   "reveals": [
+    "office"
+   ],
+   "quality": "good",
+   "feedback": "Office を外して、その分を性能に回せます。"
+  },
+  "spec_jargon": {
+   "text": [
+    "GPU は大事って聞きました。ほかはよく分からないです。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "このお客様は用語を少し知っています。ただ、用途から聞いた方が確実です。"
+  },
+  "current_pc": {
+   "text": [
+    "今は会社のパソコンしかないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "ゲーミング PC って、ファンの音がうるさくないですか？"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "battery": {
+   "text": [
+    "カフェで 2〜3 時間使えれば十分です。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "push_product": {
+   "text": [
+    "えっと、まず何が要るのか知りたくて…"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "聞く前にすすめると、用途とずれた提案になります。"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "b",
+    "name": "14 型モバイル B",
+    "specs": [
+     "Core Ultra 7",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.1 kg",
+     "電池 約 18 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "20 万円台",
+    "fit": 1,
+    "feedback": "Office を付けない分、性能に予算を回せる、メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 512 GB で動画の素材も入る。条件は満たします。ただ、14 型スタンダード F の方が 4 万円ほど安く、同じ条件を満たします。"
+   },
+   {
+    "id": "c",
+    "name": "タワー型デスクトップ C",
+    "specs": [
+     "Core i7",
+     "GeForce RTX 5070",
+     "メモリ 32 GB",
+     "SSD 2 TB",
+     "本体のみ（モニター別）",
+     "Office なし"
+    ],
+    "price": "27 万円台",
+    "fit": 0,
+    "feedback": "持ち運べない形なので、カフェへの持ち歩きには向きません。27 万円台で、ご予算の 20 万円を大きく超えます。モニターを持っていないので、本体とは別にモニターが要ります。"
+   },
+   {
+    "id": "f",
+    "name": "14 型スタンダード F",
+    "specs": [
+     "Core Ultra 7",
+     "メモリ 16 GB",
+     "SSD 1 TB",
+     "14 型・約 1.4 kg",
+     "電池 約 14 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "16 万円台",
+    "fit": 2,
+    "feedback": "Office を付けない分、性能に予算を回せる、メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 1000 GB で動画の素材も入る。条件をすべて満たします。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "NPU を搭載している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "mem",
+    "text": "メモリ 16 GB で、フル HD の編集に足りる量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
+    "key": "tier",
+    "text": "Core Ultra 7 で、使い方も快適にこなせる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t4",
+    "key": "office",
+    "text": "Office を付けない分、性能に予算を回せる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "key": "filler",
+    "text": "ベンチマークのスコアが高い",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "ssd",
+    "text": "保存容量 1000 GB で、動画の素材も入る",
+    "relevant": true,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "フル HD なら、GPU なしでも本当に大丈夫なんですか？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "フル HD の短い動画なら、性能の高い CPU とメモリ 16 GB で編集できます。もし 4K に広げたくなったら、そのときは GPU 付きが必要になります。",
+    "score": 2,
+    "feedback": "今の用途で足りる理由と、足りなくなる条件の両方を伝えています。"
+   },
+   {
+    "id": "c2",
+    "text": "GPU があった方が絶対いいですよ。",
+    "score": 0,
+    "feedback": "用途に合わない上位機をすすめ、予算を超えさせます。"
+   },
+   {
+    "id": "c3",
+    "text": "たぶん大丈夫だと思います。",
+    "score": 1,
+    "feedback": "根拠がなく、お客様は判断できません。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "素材の画質（フル HD の短い動画の編集）と編集ソフト、使う場所、モニターの有無、素材の量、予算を聞く。",
+  "14 型スタンダード F を本命に、14 型モバイル B を比べる 1 台にする。",
+  "「性能」→「メモリ」→「Office」→「保存容量」の順に話す。",
+  "素材が増えたときのために、外付け SSD での保存のしかたも案内する。"
+ ],
+ "remember": [
+  {
+   "key": "フル HD",
+   "text": "フル HD の短い動画なら、GPU なしでも性能の高い CPU で編集できる",
+   "knowledgeId": "spec-cpu"
+  },
+  {
+   "key": "モニター",
+   "text": "デスクトップはモニター代も含めて総額で比べる",
+   "knowledgeId": "form-types"
+  },
+  {
+   "key": "外付け",
+   "text": "素材は外付け SSD に分けると容量に困らない",
+   "knowledgeId": "spec-storage"
+  }
+ ]
+}

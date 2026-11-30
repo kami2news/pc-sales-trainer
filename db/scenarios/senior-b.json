@@ -1,0 +1,432 @@
+{
+ "id": "senior-b",
+ "base": "senior",
+ "variant": "Outlook が必須・予算 15 万円",
+ "title": "Windows 10 から買い替えたい年配のお客様",
+ "params": [
+  {
+   "param": "来店者",
+   "value": "60 代の女性（1 人）"
+  },
+  {
+   "param": "画面の見やすさ",
+   "value": "特に不満なし（遅いだけ）"
+  },
+  {
+   "param": "置き場所",
+   "value": "居間の広い机"
+  },
+  {
+   "param": "プリンター",
+   "value": "プリンターなし"
+  },
+  {
+   "param": "Office",
+   "value": "Outlook でメール"
+  },
+  {
+   "param": "予算",
+   "value": "15 万円まで"
+  },
+  {
+   "param": "頼れる人",
+   "value": "息子が近くにいる"
+  }
+ ],
+ "summary": "60 代の女性。10 年使ったノートの買い替え",
+ "situation": "平日の昼。娘に勧められて、メモを持って来店した。",
+ "difficulty": 2,
+ "maxTurns": 6,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "60 代の女性。10 年使ったノートの買い替え。ていねいだが、カタカナ語は苦手。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "Windows"
+  ],
+  "knows": "ニュースで「Windows 10 のサポートが終わった」と聞いた",
+  "doesNotKnow": "メモリ・SSD・Copilot+ PC・ESU などの言葉",
+  "honestWorry": "新しくして使い方が分からなくなること／写真が消えること"
+ },
+ "opening": [
+  "Windows 10 がもう終わるって聞いてね。買い替えたほうがいいのかと思って。",
+  "パソコンが古くなってね。新しいのを見に来たんだよ。"
+ ],
+ "needs": [
+  {
+   "id": "reason",
+   "label": "10 年使っていて遅い。サポート終了のニュースが気になった",
+   "weight": 1
+  },
+  {
+   "id": "use",
+   "label": "用途：メール・ネット・孫の写真",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "置き場所：居間の広い机",
+   "weight": 1
+  },
+  {
+   "id": "eyes",
+   "label": "動きが遅いのが一番の不満",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "写真とメールを必ず移したい",
+   "weight": 2
+  },
+  {
+   "id": "printer",
+   "label": "プリンターは使わない",
+   "weight": 1
+  },
+  {
+   "id": "support",
+   "label": "設定の手助け：息子が近くにいるから、たぶん手伝ってくれるよ。",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "パソコンを買い替えようと思ってね。",
+    "新しいパソコンを見たいんだけど。"
+   ],
+   "reveals": []
+  },
+  "current_pc": {
+   "text": [
+    "10 年くらいかな。最近は電源を入れてもなかなか動かなくてね。",
+    "もう 10 年使ってるよ。Windows 10 ってやつ。"
+   ],
+   "reveals": [
+    "reason"
+   ],
+   "quality": "good",
+   "feedback": "買い替えの理由が分かると、何を一番よくするかが決まります。"
+  },
+  "pain": {
+   "text": [
+    "['とにかく遅くてね。電源を入れてもなかなか動かない。', '動きが遅いのが一番困ってるね。']"
+   ],
+   "reveals": [
+    "eyes",
+    "reason"
+   ],
+   "quality": "key",
+   "feedback": "不満を聞くと、説明の最初に話すことが決まります。"
+  },
+  "purpose": {
+   "text": [
+    "メールとインターネット。あとは孫の写真を見たり。",
+    "メールと、孫の写真を見るのが一番だね。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key",
+   "feedback": "用途が分かると、必要以上に高い性能をすすめずに済みます。"
+  },
+  "purpose_more": {
+   "text": [
+    "メールは Outlook ってやつで見てるよ。あれがないと困る。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "carry": {
+   "text": [
+    "いや、居間の机に置きっぱなしだよ。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good",
+   "feedback": "置き場所が分かると、画面の大きさや一体型を選べます。"
+  },
+  "place": {
+   "text": [
+    "居間の机だね。わりと広いよ。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "screen": {
+   "text": [
+    "今くらいの大きさで十分だよ。"
+   ],
+   "reveals": [
+    "eyes"
+   ],
+   "quality": "key"
+  },
+  "data": {
+   "text": [
+    "それは絶対。写真が全部入ってるから。",
+    "写真とメールは全部残したいね。"
+   ],
+   "reveals": [
+    "data"
+   ],
+   "quality": "key",
+   "feedback": "データ移行は、このお客様にとって購入の条件です。"
+  },
+  "peripherals": {
+   "text": [
+    "プリンターはないよ。年賀状はお店に頼んでる。"
+   ],
+   "reveals": [
+    "printer"
+   ],
+   "quality": "good",
+   "feedback": "型番を聞けば、新しい Windows で使えるか確認できます。"
+  },
+  "setup": {
+   "text": [
+    "息子が近くにいるから、たぶん手伝ってくれるよ。"
+   ],
+   "reveals": [
+    "support"
+   ],
+   "quality": "key",
+   "feedback": "設定の不安が分かると、設定サービスの案内が「押し売り」でなく「助け」になります。"
+  },
+  "experience": {
+   "text": [
+    "メールくらいはできるけど、設定とかはさっぱりだね。"
+   ],
+   "reveals": [
+    "support"
+   ],
+   "quality": "good"
+  },
+  "budget": {
+   "text": [
+    "15 万円くらいで何とかならないかね。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "good"
+  },
+  "user": {
+   "text": [
+    "わたし 1 人で使います。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "office": {
+   "text": [
+    "メールは Outlook ってやつで見てるよ。あれがないと困る。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "新しいのにしても、使い方が変わって分からなくなったら困るんだよね。"
+   ],
+   "reveals": [
+    "support"
+   ],
+   "quality": "good"
+  },
+  "ai_interest": {
+   "text": [
+    "AI？よく分からないけど、難しいのはいいよ。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "用途に関係ない最新機能から話すと、「自分には難しい」と感じさせます。"
+  },
+  "deadline": {
+   "text": [
+    "急がないけど、年賀状の前には何とかしたいね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "years": {
+   "text": [
+    "まあ、また 10 年は使いたいね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "smartphone": {
+   "text": [
+    "らくらくスマホを使ってるよ。孫の写真はスマホにも来るんだ。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "security": {
+   "text": [
+    "最近、変なメールが来るから、それは心配だね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "warranty": {
+   "text": [
+    "長く使うから、保証はあった方がいいね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "d",
+    "name": "15.6 型スタンダード D",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home 2024付き"
+    ],
+    "price": "13 万円台",
+    "fit": 0,
+    "feedback": "Outlook が入っておらず、いつものメールのために別に用意が要ります。"
+   },
+   {
+    "id": "f",
+    "name": "14 型スタンダード F",
+    "specs": [
+     "Core 5",
+     "メモリ 8 GB",
+     "SSD 256 GB",
+     "14 型・約 1.4 kg",
+     "電池 約 9 時間（動画再生時）",
+     "Office Home 2024付き"
+    ],
+    "price": "10 万円台",
+    "fit": 0,
+    "feedback": "メモリ 8 GB は、長く快適に使う目安に届きません。Outlook が入っておらず、いつものメールのために別に用意が要ります。"
+   },
+   {
+    "id": "g",
+    "name": "15.6 型スタンダード G",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home & Business 2024付き"
+    ],
+    "price": "15 万円台",
+    "fit": 2,
+    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、Office Home & Business 2024付きでいつものメールがすぐできる、15 万円台で予算内。条件をすべて満たします。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "ベンチマークのスコアが高い",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "office",
+    "text": "Office Home & Business 2024付きで、いつものメールがすぐ始められる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
+    "key": "filler",
+    "text": "NPU を搭載している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "mem",
+    "text": "メモリ 16 GB で、長く快適に使う目安を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "key": "budget",
+    "text": "15 万円台で、ご予算の 15 万円に収まる",
+    "relevant": true,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "今のメールって、新しいパソコンでもそのまま見られるの？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "Outlook が入った機種なので、同じように使えます。メールの設定はアカウントの情報が要るので、プロバイダの書類をお持ちいただければ、設定サービスで移せます。",
+    "score": 2,
+    "feedback": "使えることと、必要な準備（アカウント情報）を具体的に伝えています。"
+   },
+   {
+    "id": "c2",
+    "text": "メールは全部自動で移りますよ。",
+    "score": 0,
+    "feedback": "メールの種類によっては設定が要ります。言い切りは後で困らせます。"
+   },
+   {
+    "id": "c3",
+    "text": "メールのことは、プロバイダに聞いてください。",
+    "score": 1,
+    "feedback": "間違いではないですが、店でできる手助けを先に伝えると安心します。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "買い替えの理由と用途を聞き、画面の見やすさ・置き場所・データ・プリンター・設定の不安を確かめる。",
+  "15.6 型スタンダード G を本命に、15.6 型スタンダード D を比べる 1 台にする。",
+  "「Office」→「メモリ」→「価格」の順に話す。",
+  "写真とメールの移し方と、初期設定の手助けを先に約束する。"
+ ],
+ "remember": [
+  {
+   "key": "移行",
+   "text": "写真とメールは「絶対に残したい」もの。移し方を先に約束する",
+   "knowledgeId": "after-migration"
+  },
+  {
+   "key": "Outlook",
+   "text": "Outlook でメールを見ている人には Office Home & Business",
+   "knowledgeId": "soft-office"
+  },
+  {
+   "key": "ESU",
+   "text": "Windows 10 は 2027/10/12 まで ESU で更新を受けられる。あおらない",
+   "knowledgeId": "soft-win10"
+  }
+ ]
+}

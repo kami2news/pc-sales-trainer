@@ -1,5 +1,5 @@
 {
- "version": "2026-11-30",
+ "version": "2026-12-01",
  "synonyms": [
   [
    "ノートパソコン",
@@ -152,7 +152,8 @@
   "threshold": 0.42,
   "secondaryThreshold": 0.62,
   "exampleWeight": 0.55,
-  "keywordWeight": 0.45
+  "keywordWeight": 0.45,
+  "exampleOnlyWeight": 0.7
  },
  "endings": [
   "でしょうか",

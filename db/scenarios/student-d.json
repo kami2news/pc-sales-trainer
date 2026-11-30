@@ -1,0 +1,426 @@
+{
+ "id": "student-d",
+ "base": "student",
+ "variant": "オンライン授業中心・家で使う",
+ "title": "大学に入る前の新入生",
+ "params": [
+  {
+   "param": "来店者",
+   "value": "母と来店"
+  },
+  {
+   "param": "通学",
+   "value": "オンライン中心・ほぼ家"
+  },
+  {
+   "param": "Office",
+   "value": "Office は自分で用意"
+  },
+  {
+   "param": "大学の推奨メモリ",
+   "value": "8 GB 以上"
+  },
+  {
+   "param": "学部",
+   "value": "文系（レポート中心）"
+  },
+  {
+   "param": "予算",
+   "value": "15 万円まで"
+  }
+ ],
+ "summary": "春から大学 1 年生の女性と、その母親",
+ "situation": "3 月の売り場。2 人で値札を見比べている。",
+ "difficulty": 2,
+ "maxTurns": 6,
+ "persona": {
+  "people": [
+   {
+    "id": "student",
+    "name": "お客様",
+    "profile": "18 歳。春から大学 1 年生。PC は学校で触った程度で、専門用語は分からない。"
+   },
+   {
+    "id": "parent",
+    "name": "お母さま",
+    "profile": "お金を出す人。値段と「長く使えるか」を気にする。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [],
+  "knows": "大学の案内の紙（メモリ 8 GB 以上。Office は各自で用意）",
+  "doesNotKnow": "CPU・SSD・Copilot+ PC などの言葉",
+  "honestWorry": "大学の Office が本当に使えるか／重いと持ち歩けないか"
+ },
+ "opening": [
+  "大学で使うノートパソコンを探してるんですけど、種類が多くてよくわからなくて…",
+  "大学用のパソコンって、どれを選べばいいんですか？"
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "用途：レポート・オンライン授業",
+   "weight": 2
+  },
+  {
+   "id": "carry",
+   "label": "ほとんど家で使う（オンライン授業中心）",
+   "weight": 2
+  },
+  {
+   "id": "school",
+   "label": "大学の案内：メモリ 8 GB 以上。Office は各自で用意",
+   "weight": 2
+  },
+  {
+   "id": "years",
+   "label": "卒業までの 4 年間使いたい",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安を聞く",
+   "weight": 1
+  },
+  {
+   "id": "first",
+   "label": "自分のパソコンは初めて。4 月の授業までに設定を終えたい",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "大学で使うノートパソコンを探してるんですけど…",
+    "大学に入るので、パソコンを見に来ました。"
+   ],
+   "reveals": []
+  },
+  "purpose": {
+   "text": [
+    "['レポートとか、オンラインの授業とか…プレゼンの資料も作るって聞きました。', '授業のレポートと、オンライン授業ですね。ゼミで発表もあるみたいです。']"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key",
+   "feedback": "用途から聞くと、必要な性能と説明の順番が決まります。"
+  },
+  "purpose_more": {
+   "text": [
+    "サークルの写真をちょっと編集するかもしれないです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "授業以外の使い方まで聞けると、提案の幅が広がります。"
+  },
+  "carry": {
+   "text": [
+    "['授業はオンラインが多いので、ほとんど家で使います。たまに持っていくくらいです。', '家で使うことが多いと思います。持っていくのは週 1 回くらいかな。']"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "key",
+   "feedback": "持ち運ぶかどうかで、画面サイズと重さの候補が大きく変わります。"
+  },
+  "place": {
+   "text": [
+    "家の自分の部屋がほとんどです。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good"
+  },
+  "battery": {
+   "text": [
+    "家なので、あまり気にしてないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "school_info": {
+   "text": [
+    "推奨スペックの紙が来てました。メモリ 8 GB 以上って。Office は各自で用意してくださいって書いてありました。"
+   ],
+   "reveals": [
+    "school"
+   ],
+   "quality": "key",
+   "feedback": "学校の案内は最強の判断材料です。Office を付けるかどうかにも直結します。",
+   "speaker": "お母さま"
+  },
+  "office": {
+   "text": [
+    "Word と PowerPoint は使うって聞きました。自分で用意しないといけないみたいです。"
+   ],
+   "reveals": [
+    "school"
+   ],
+   "quality": "good",
+   "speaker": "お母さま"
+  },
+  "years": {
+   "text": [
+    "卒業までの 4 年間は使ってほしいです。",
+    "4 年間は使うつもりです。"
+   ],
+   "reveals": [
+    "years"
+   ],
+   "quality": "good",
+   "feedback": "長く使うなら、後から増やせないメモリを優先する理由になります。",
+   "speaker": "お母さま"
+  },
+  "budget": {
+   "text": [
+    "['15 万円くらいまでなら…', '15 万円くらいが目安です。']"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "key",
+   "feedback": "用途を聞いたあとなら、自然に聞けます。",
+   "speaker": "お母さま"
+  },
+  "current_pc": {
+   "text": [
+    "家族共用の古いのがあるだけで、自分のは初めてです。",
+    "自分のパソコンは初めてです。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good",
+   "feedback": "初めてと分かると、初期設定の案内まで含めた提案ができます。"
+  },
+  "experience": {
+   "text": [
+    "学校の授業で少し使ったくらいです。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good"
+  },
+  "deadline": {
+   "text": [
+    "4 月の授業が始まる前には使えるようにしたいです。",
+    "入学式の前には欲しいです。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good"
+  },
+  "setup": {
+   "text": [
+    "設定とか、自分でできるか不安です…"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good",
+   "feedback": "不安を聞けると、設定サービスの案内が「助け」になります。"
+  },
+  "user": {
+   "text": [
+    "この子が使います。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "speaker": "お母さま"
+  },
+  "pain": {
+   "text": [
+    "今は家族で使ってる古いのしかなくて、遅いんです。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "大学の Office が本当に使えるか／重いと持ち歩けないかが心配です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "screen": {
+   "text": [
+    "家で長く使うので、大きい方がいいかもしれないです。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good"
+  },
+  "game": {
+   "text": [
+    "ゲームはあんまりしないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "warranty": {
+   "text": [
+    "4 年間使うので、保証は長い方が安心です。"
+   ],
+   "reveals": [
+    "years"
+   ],
+   "quality": "good",
+   "speaker": "お母さま"
+  },
+  "smartphone": {
+   "text": [
+    "iPhone です。スマホの写真をパソコンでも使いたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "b",
+    "name": "15.6 型スタンダード B",
+    "specs": [
+     "Core 5",
+     "メモリ 8 GB",
+     "SSD 256 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home & Business 2024付き"
+    ],
+    "price": "12 万円台",
+    "fit": 2,
+    "feedback": "Core 5 で4 年間のレポートと授業も快適、15.6 型の画面で家での長い作業も見やすい、Office Home & Business 2024付きでレポートやプレゼンがすぐできる。条件をすべて満たします。"
+   },
+   {
+    "id": "e",
+    "name": "14 型ハイスペック E",
+    "specs": [
+     "Core Ultra 7",
+     "メモリ 32 GB",
+     "SSD 1 TB",
+     "14 型・約 1.3 kg",
+     "電池 約 15 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "19 万円台",
+    "fit": 0,
+    "feedback": "Office が入っておらず、レポートやプレゼンのために別に用意が要ります。19 万円台で、ご予算の 15 万円を大きく超えます。14 型の画面は、家での長い作業には小さめです。"
+   },
+   {
+    "id": "h",
+    "name": "14 型スタンダード H",
+    "specs": [
+     "Core 5",
+     "メモリ 8 GB",
+     "SSD 256 GB",
+     "14 型・約 1.45 kg",
+     "電池 約 10 時間（動画再生時）",
+     "Office Home 2024付き"
+    ],
+    "price": "11 万円台",
+    "fit": 1,
+    "feedback": "14 型の画面は、家での長い作業には小さめです。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "本体の色が 3 色から選べる",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "size",
+    "text": "15.6 型の大きな画面で、家での長い作業も見やすい",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
+    "key": "mem",
+    "text": "メモリ 8 GB で、大学の推奨（8 GB 以上）を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "filler",
+    "text": "Thunderbolt 4 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "key": "tier",
+    "text": "Core 5 で、4 年間のレポートと授業も快適にこなせる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "office",
+    "text": "Office Home & Business 2024付きで、レポートやプレゼンがすぐ始められる",
+    "relevant": true,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "Office って別に買うと高いんですよね？付いてる方がいいんですか？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "大学で Office が用意されない場合は、付いている機種の方が手間も少なくなります。Word と PowerPoint があれば足りるので、Outlook なしの Office Home で十分です。",
+    "score": 2,
+    "feedback": "必要な範囲（Word・PowerPoint）に合わせて、余計なものをすすめていません。"
+   },
+   {
+    "id": "c2",
+    "text": "Outlook も入っている上のものにしましょう。",
+    "score": 0,
+    "feedback": "使わない機能まですすめていて、予算を圧迫します。"
+   },
+   {
+    "id": "c3",
+    "text": "Office はなくても何とかなりますよ。",
+    "score": 1,
+    "feedback": "大学で用意されないなら、課題で困ります。必要かどうかの確認が先です。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "用途（レポート・オンライン授業）と、家での利用中心かどうか、大学の案内を聞く。",
+  "15.6 型スタンダード B を本命に、14 型スタンダード H を比べる 1 台にする。",
+  "「画面」→「メモリ」→「性能」→「Office」の順に話す。",
+  "初めての自分のパソコンなので、初期設定と Microsoft アカウントの準備を案内する。"
+ ],
+ "remember": [
+  {
+   "key": "8 GB",
+   "text": "大学の推奨メモリは最低ライン。後から増やせないので、長く使うほど余裕を持たせる",
+   "knowledgeId": "spec-memory"
+  },
+  {
+   "key": "Office",
+   "text": "大学で用意されないなら、Word と PowerPoint が入った Office Home で足りる",
+   "knowledgeId": "soft-office"
+  },
+  {
+   "key": "画面",
+   "text": "家で長く使うなら、15.6 型以上の見やすい画面を優先する",
+   "knowledgeId": "form-size"
+  }
+ ]
+}

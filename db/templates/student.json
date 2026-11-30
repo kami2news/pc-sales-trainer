@@ -1,0 +1,945 @@
+{
+ "id": "student",
+ "title": "大学に入る前の新入生",
+ "difficulty": 1,
+ "maxTurns": 6,
+ "summary": "{who_summary}",
+ "situation": "3 月の売り場。{who_scene}",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [],
+ "knows": "大学の案内の紙（{schoolKnow}）",
+ "doesNotKnow": "CPU・SSD・Copilot+ PC などの言葉",
+ "honestWorry": "{worry}",
+ "opening": [
+  "大学で使うノートパソコンを探してるんですけど、種類が多くてよくわからなくて…",
+  "大学用のパソコンって、どれを選べばいいんですか？"
+ ],
+ "params": {
+  "who": {
+   "label": "来店者",
+   "options": {
+    "mother": {
+     "label": "母と来店",
+     "values": {
+      "who_summary": "春から大学 1 年生の女性と、その母親",
+      "who_scene": "2 人で値札を見比べている。",
+      "payer": "お母さま",
+      "worry": "大学の Office が本当に使えるか／重いと持ち歩けないか"
+     }
+    },
+    "alone": {
+     "label": "1 人で来店",
+     "values": {
+      "who_summary": "春から大学 1 年生の男性（1 人で来店）",
+      "who_scene": "1 人でスマホのメモを見ながら機種を見比べている。",
+      "payer": "お客様",
+      "worry": "自分で選んで失敗しないか／4 年もつか"
+     }
+    },
+    "father": {
+     "label": "父と来店",
+     "values": {
+      "who_summary": "春から大学 1 年生の女性と、その父親",
+      "who_scene": "父親が値札を、娘がキーボードを見ている。",
+      "payer": "お父さま",
+      "worry": "高い買い物で失敗しないか／すぐ壊れないか"
+     }
+    }
+   }
+  },
+  "commute": {
+   "label": "通学",
+   "options": {
+    "train": {
+     "label": "電車で 1 時間・毎日",
+     "values": {
+      "carryLine": [
+       "電車で 1 時間くらいです。たぶん毎日持っていきます。",
+       "毎日、電車で 1 時間かけて通います。持っていくと思います。"
+      ],
+      "carryShort": "毎日の電車通学",
+      "carryNeed": "毎日、電車で 1 時間かけて持ち運ぶ"
+     },
+     "constraints": {
+      "maxWeight": 1.35
+     }
+    },
+    "bike": {
+     "label": "自転車で 10 分・毎日",
+     "values": {
+      "carryLine": [
+       "自転車で 10 分くらいです。毎日リュックに入れていきます。",
+       "近いので自転車です。毎日持っていくと思います。"
+      ],
+      "carryShort": "毎日の自転車通学",
+      "carryNeed": "毎日、自転車で持ち運ぶ（リュック）"
+     },
+     "constraints": {
+      "maxWeight": 1.5
+     }
+    },
+    "home": {
+     "label": "オンライン中心・ほぼ家",
+     "values": {
+      "carryLine": [
+       "授業はオンラインが多いので、ほとんど家で使います。たまに持っていくくらいです。",
+       "家で使うことが多いと思います。持っていくのは週 1 回くらいかな。"
+      ],
+      "carryShort": "家での利用中心",
+      "carryNeed": "ほとんど家で使う（オンライン授業中心）",
+      "sizeReasonShort": "家での長い作業"
+     },
+     "constraints": {
+      "minSize": 15
+     }
+    }
+   }
+  },
+  "office": {
+   "label": "Office",
+   "options": {
+    "m365": {
+     "label": "大学の Microsoft 365 あり",
+     "values": {
+      "officeLine": "Office は大学で使えるって書いてあった気がします。",
+      "schoolKnowOffice": "Office は大学で使える",
+      "officeExtraShort": "大学の Office が使える",
+      "officeNoneReason": "大学の Office を使えば、付けない分を性能と予算に回せる",
+      "officeAnswer": "大学で使えるって書いてあった気がするんですけど…どうなんでしょう？"
+     },
+     "constraints": {
+      "office": "none"
+     }
+    },
+    "self": {
+     "label": "Office は自分で用意",
+     "values": {
+      "officeLine": "Office は各自で用意してくださいって書いてありました。",
+      "schoolKnowOffice": "Office は各自で用意",
+      "officeNeedShort": "レポートやプレゼン",
+      "officeAnswer": "Word と PowerPoint は使うって聞きました。自分で用意しないといけないみたいです。"
+     },
+     "constraints": {
+      "office": "home"
+     }
+    }
+   }
+  },
+  "memReq": {
+   "label": "大学の推奨メモリ",
+   "options": {
+    "m16": {
+     "label": "16 GB 以上",
+     "values": {
+      "memReq": "16",
+      "memReasonShort": "大学の推奨（16 GB 以上）"
+     },
+     "constraints": {
+      "minMem": 16
+     }
+    },
+    "m8": {
+     "label": "8 GB 以上",
+     "values": {
+      "memReq": "8",
+      "memReasonShort": "大学の推奨（8 GB 以上）"
+     },
+     "constraints": {
+      "minMem": 8
+     }
+    }
+   }
+  },
+  "faculty": {
+   "label": "学部",
+   "options": {
+    "humanities": {
+     "label": "文系（レポート中心）",
+     "values": {
+      "useLine": [
+       "レポートとか、オンラインの授業とか…プレゼンの資料も作るって聞きました。",
+       "授業のレポートと、オンライン授業ですね。ゼミで発表もあるみたいです。"
+      ],
+      "useShort": "レポート・オンライン授業",
+      "moreLine": "サークルの写真をちょっと編集するかもしれないです。",
+      "tierReasonShort": "4 年間のレポートと授業"
+     }
+    },
+    "science": {
+     "label": "理系（プログラミング・データ分析）",
+     "values": {
+      "useLine": [
+       "情報系の授業でプログラミングをするのと、実験データを分析するって聞きました。",
+       "プログラミングの授業と、実験のデータ処理に使います。"
+      ],
+      "useShort": "プログラミング・データ分析",
+      "moreLine": "趣味で簡単なゲームを作ってみたいです。",
+      "tierReasonShort": "プログラミングやデータ分析"
+     },
+     "constraints": {
+      "minTier": 3
+     }
+    },
+    "design": {
+     "label": "デザイン系（画像編集）",
+     "values": {
+      "useLine": [
+       "デザイン学科なので、Photoshop や Illustrator で課題を作ります。",
+       "画像編集のソフトで課題を作るって聞きました。"
+      ],
+      "useShort": "画像編集・デザイン課題",
+      "moreLine": "イラストも描きたいので、ペンが使えるといいかも。",
+      "memReasonShort": "大きな画像を扱うデザインの課題",
+      "tierReasonShort": "画像編集ソフト"
+     },
+     "constraints": {
+      "minMem": 32,
+      "minTier": 3
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b12": {
+     "label": "12 万円まで",
+     "values": {
+      "budgetLine": [
+       "12 万円くらいまでで考えてて…",
+       "できれば 12 万円以内だと助かります。"
+      ]
+     },
+     "constraints": {
+      "budget": 12
+     }
+    },
+    "b15": {
+     "label": "15 万円まで",
+     "values": {
+      "budgetLine": [
+       "15 万円くらいまでなら…",
+       "15 万円くらいが目安です。"
+      ]
+     },
+     "constraints": {
+      "budget": 15
+     }
+    },
+    "b20": {
+     "label": "20 万円まで",
+     "values": {
+      "budgetLine": [
+       "20 万円までなら大丈夫です。",
+       "4 年使うなら、20 万円くらいまでは考えてます。"
+      ]
+     },
+     "constraints": {
+      "budget": 20
+     }
+    }
+   }
+  }
+ },
+ "values": {
+  "carryShort": "持ち運び",
+  "memReasonShort": "使い方に合う量",
+  "tierReasonShort": "使い方",
+  "ssdReasonShort": "データ",
+  "officeNeedShort": "書類づくり",
+  "officeExtraShort": "Office は要らない",
+  "officeNoneReason": "Office を付けない分、価格を抑えられる",
+  "sizeReasonShort": "見やすさ",
+  "placeShort": "置き場所",
+  "deadlineShort": "必要な日",
+  "appsShort": "使うソフトや機器",
+  "batteryReasonShort": "外での作業",
+  "aiShort": "AI",
+  "touchReasonShort": "手書きの学習",
+  "schoolKnow": "メモリ {memReq} GB 以上。{schoolKnowOffice}"
+ },
+ "people": [
+  {
+   "id": "student",
+   "name": "お客様",
+   "profile": "18 歳。春から大学 1 年生。PC は学校で触った程度で、専門用語は分からない。"
+  },
+  {
+   "id": "parent",
+   "name": "{payer}",
+   "profile": "お金を出す人。値段と「長く使えるか」を気にする。",
+   "when": {
+    "who": [
+     "mother",
+     "father"
+    ]
+   }
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "用途：{useShort}",
+   "weight": 2
+  },
+  {
+   "id": "carry",
+   "label": "{carryNeed}",
+   "weight": 2
+  },
+  {
+   "id": "school",
+   "label": "大学の案内：メモリ {memReq} GB 以上。{schoolKnowOffice}",
+   "weight": 2
+  },
+  {
+   "id": "years",
+   "label": "卒業までの 4 年間使いたい",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安を聞く",
+   "weight": 1
+  },
+  {
+   "id": "first",
+   "label": "自分のパソコンは初めて。4 月の授業までに設定を終えたい",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": [
+   {
+    "text": [
+     "大学で使うノートパソコンを探してるんですけど…",
+     "大学に入るので、パソコンを見に来ました。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "{useLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "用途から聞くと、必要な性能と説明の順番が決まります。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "{moreLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good",
+    "feedback": "授業以外の使い方まで聞けると、提案の幅が広がります。"
+   }
+  ],
+  "carry": [
+   {
+    "text": "{carryLine}",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "key",
+    "feedback": "持ち運ぶかどうかで、画面サイズと重さの候補が大きく変わります。"
+   }
+  ],
+  "place": [
+   {
+    "text": "大学と、家の自分の部屋ですね。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "good",
+    "when": {
+     "commute": [
+      "train",
+      "bike"
+     ]
+    }
+   },
+   {
+    "text": "家の自分の部屋がほとんどです。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "good"
+   }
+  ],
+  "battery": [
+   {
+    "text": "授業で一日使うので、もつと助かります。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "good",
+    "when": {
+     "commute": [
+      "train",
+      "bike"
+     ]
+    }
+   },
+   {
+    "text": "家なので、あまり気にしてないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "school_info": [
+   {
+    "text": [
+     "推奨スペックの紙が来てました。メモリ {memReq} GB 以上って。{officeLine}"
+    ],
+    "reveals": [
+     "school"
+    ],
+    "quality": "key",
+    "feedback": "学校の案内は最強の判断材料です。Office を付けるかどうかにも直結します。",
+    "speaker": "{payer}"
+   }
+  ],
+  "office": [
+   {
+    "text": "{officeAnswer}",
+    "reveals": [
+     "school"
+    ],
+    "quality": "good",
+    "speaker": "{payer}"
+   }
+  ],
+  "years": [
+   {
+    "text": [
+     "卒業までの 4 年間は使ってほしいです。",
+     "4 年間は使うつもりです。"
+    ],
+    "reveals": [
+     "years"
+    ],
+    "quality": "good",
+    "feedback": "長く使うなら、後から増やせないメモリを優先する理由になります。",
+    "speaker": "{payer}"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key",
+    "feedback": "用途を聞いたあとなら、自然に聞けます。",
+    "speaker": "{payer}"
+   }
+  ],
+  "current_pc": [
+   {
+    "text": [
+     "家族共用の古いのがあるだけで、自分のは初めてです。",
+     "自分のパソコンは初めてです。"
+    ],
+    "reveals": [
+     "first"
+    ],
+    "quality": "good",
+    "feedback": "初めてと分かると、初期設定の案内まで含めた提案ができます。"
+   }
+  ],
+  "experience": [
+   {
+    "text": "学校の授業で少し使ったくらいです。",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good"
+   }
+  ],
+  "deadline": [
+   {
+    "text": [
+     "4 月の授業が始まる前には使えるようにしたいです。",
+     "入学式の前には欲しいです。"
+    ],
+    "reveals": [
+     "first"
+    ],
+    "quality": "good"
+   }
+  ],
+  "setup": [
+   {
+    "text": "設定とか、自分でできるか不安です…",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good",
+    "feedback": "不安を聞けると、設定サービスの案内が「助け」になります。"
+   }
+  ],
+  "user": [
+   {
+    "text": "この子が使います。",
+    "reveals": [],
+    "quality": "good",
+    "speaker": "{payer}",
+    "when": {
+     "who": [
+      "mother",
+      "father"
+     ]
+    }
+   },
+   {
+    "text": "自分で使います。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "pain": [
+   {
+    "text": "今は家族で使ってる古いのしかなくて、遅いんです。",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good"
+   }
+  ],
+  "worry": [
+   {
+    "text": "{worry}が心配です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "screen": [
+   {
+    "text": "家で長く使うので、大きい方がいいかもしれないです。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "good",
+    "when": {
+     "commute": "home"
+    }
+   },
+   {
+    "text": "持ち歩くので、そんなに大きくなくていいです。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "good"
+   }
+  ],
+  "game": [
+   {
+    "text": "ゲームはあんまりしないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "warranty": [
+   {
+    "text": "4 年間使うので、保証は長い方が安心です。",
+    "reveals": [
+     "years"
+    ],
+    "quality": "good",
+    "speaker": "{payer}"
+   }
+  ],
+  "smartphone": [
+   {
+    "text": "iPhone です。スマホの写真をパソコンでも使いたいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "name": "14 型モバイル A",
+   "cpu": "Core Ultra 5",
+   "tier": 2,
+   "mem": 16,
+   "ssd": 512,
+   "price": 13.8,
+   "priceLabel": "13 万円台",
+   "size": 14,
+   "weight": 1.2,
+   "office": "none",
+   "battery": 12
+  },
+  {
+   "id": "b",
+   "name": "15.6 型スタンダード B",
+   "cpu": "Core 5",
+   "tier": 2,
+   "mem": 8,
+   "ssd": 256,
+   "price": 12.8,
+   "priceLabel": "12 万円台",
+   "size": 15.6,
+   "weight": 1.7,
+   "office": "hb",
+   "battery": 8
+  },
+  {
+   "id": "c",
+   "name": "14 型モバイル C",
+   "cpu": "Core Ultra 5",
+   "tier": 2,
+   "mem": 16,
+   "ssd": 512,
+   "price": 16.8,
+   "priceLabel": "16 万円台",
+   "size": 14,
+   "weight": 1.2,
+   "office": "hb",
+   "battery": 12
+  },
+  {
+   "id": "d",
+   "name": "13.3 型 軽量 D",
+   "cpu": "Core 5",
+   "tier": 2,
+   "mem": 16,
+   "ssd": 512,
+   "price": 14.8,
+   "priceLabel": "14 万円台",
+   "size": 13.3,
+   "weight": 0.98,
+   "office": "home",
+   "battery": 14
+  },
+  {
+   "id": "e",
+   "name": "14 型ハイスペック E",
+   "cpu": "Core Ultra 7",
+   "tier": 3,
+   "mem": 32,
+   "ssd": 1000,
+   "price": 19.8,
+   "priceLabel": "19 万円台",
+   "size": 14,
+   "weight": 1.3,
+   "office": "none",
+   "battery": 15
+  },
+  {
+   "id": "f",
+   "name": "16 型クリエイター F",
+   "cpu": "Core Ultra 7",
+   "tier": 3,
+   "mem": 32,
+   "ssd": 1000,
+   "price": 19.5,
+   "priceLabel": "19 万円台",
+   "size": 16,
+   "weight": 1.8,
+   "office": "none",
+   "battery": 10
+  },
+  {
+   "id": "g",
+   "name": "15.6 型エントリー G",
+   "cpu": "Core 3",
+   "tier": 1,
+   "mem": 8,
+   "ssd": 256,
+   "price": 8.8,
+   "priceLabel": "8 万円台",
+   "size": 15.6,
+   "weight": 1.65,
+   "office": "home",
+   "battery": 8
+  },
+  {
+   "id": "h",
+   "name": "14 型スタンダード H",
+   "cpu": "Core 5",
+   "tier": 2,
+   "mem": 8,
+   "ssd": 256,
+   "price": 11.8,
+   "priceLabel": "11 万円台",
+   "size": 14,
+   "weight": 1.45,
+   "office": "home",
+   "battery": 10
+  },
+  {
+   "id": "i",
+   "name": "15.6 型スタンダード I",
+   "cpu": "Core 5",
+   "tier": 2,
+   "mem": 16,
+   "ssd": 512,
+   "price": 13.5,
+   "priceLabel": "13 万円台",
+   "size": 15.6,
+   "weight": 1.7,
+   "office": "home",
+   "battery": 9
+  }
+ ],
+ "constraints": {
+  "minTier": 2
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：電車通学・大学の Office あり",
+   "difficulty": 1,
+   "params": {
+    "who": "mother",
+    "commute": "train",
+    "office": "m365",
+    "memReq": "m16",
+    "faculty": "humanities",
+    "budget": "b15"
+   },
+   "concern": "office",
+   "firstKeys": [
+    "weight"
+   ]
+  },
+  {
+   "id": "b",
+   "title": "理系・予算 20 万円",
+   "difficulty": 2,
+   "params": {
+    "who": "alone",
+    "commute": "bike",
+    "office": "m365",
+    "memReq": "m16",
+    "faculty": "science",
+    "budget": "b20"
+   },
+   "concern": "years",
+   "firstKeys": [
+    "tier",
+    "mem"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "Office は自分で・予算 12 万円",
+   "difficulty": 2,
+   "params": {
+    "who": "father",
+    "commute": "bike",
+    "office": "self",
+    "memReq": "m8",
+    "faculty": "humanities",
+    "budget": "b12"
+   },
+   "concern": "cheap",
+   "firstKeys": [
+    "budget",
+    "office"
+   ]
+  },
+  {
+   "id": "d",
+   "title": "オンライン授業中心・家で使う",
+   "difficulty": 2,
+   "params": {
+    "who": "mother",
+    "commute": "home",
+    "office": "self",
+    "memReq": "m8",
+    "faculty": "humanities",
+    "budget": "b15"
+   },
+   "concern": "office_self",
+   "firstKeys": [
+    "size"
+   ]
+  },
+  {
+   "id": "e",
+   "title": "デザイン系・重さも気になる",
+   "difficulty": 3,
+   "params": {
+    "who": "alone",
+    "commute": "train",
+    "office": "m365",
+    "memReq": "m16",
+    "faculty": "design",
+    "budget": "b20"
+   },
+   "concern": "heavy",
+   "firstKeys": [
+    "mem"
+   ]
+  }
+ ],
+ "concerns": {
+  "office": {
+   "line": "大学の Office って、本当に使えるんですか？あとで使えなかったら困るんですけど…",
+   "options": [
+    {
+     "id": "c1",
+     "text": "大学の案内に書いてあるなら大丈夫です！",
+     "score": 1,
+     "feedback": "安心させたい気持ちは伝わりますが、根拠が弱いです。案内の文面を一緒に確認するのが確実です。"
+    },
+    {
+     "id": "c2",
+     "text": "大学の Microsoft 365 は在学中に使えることが多いです。案内の書類か大学のサイトを一緒に確認しましょう。もし使えなくても、Office だけ後から買えます。",
+     "score": 2,
+     "feedback": "根拠・確かめ方・もしものときの手段がそろっていて、不安が残りません。"
+    },
+    {
+     "id": "c3",
+     "text": "心配でしたら、Office 付きにしておけば間違いないですよ。",
+     "score": 0,
+     "feedback": "不安に乗って予算を超える提案になり、確認を飛ばしています。"
+    }
+   ]
+  },
+  "years": {
+   "line": "4 年間、ちゃんと使えますかね？途中で遅くなったりしませんか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "プログラミングやデータ分析も見込んで、メモリと性能に余裕のある機種にしています。保証を延ばしておくと、4 年間の故障にも備えられます。",
+     "score": 2,
+     "feedback": "根拠（余裕のある性能）と備え（保証）の両方を示せています。"
+    },
+    {
+     "id": "c2",
+     "text": "最新の機種なので、ずっと速いままですよ。",
+     "score": 0,
+     "feedback": "ずっと速いとは言い切れません。根拠のない約束は後で信頼を失います。"
+    },
+    {
+     "id": "c3",
+     "text": "4 年後のことは分からないですね…",
+     "score": 1,
+     "feedback": "正直ですが、今できる備え（性能の余裕・保証）を伝えると安心につながります。"
+    }
+   ]
+  },
+  "cheap": {
+   "line": "もっと安いのもありますよね？8 万円くらいのとか…",
+   "options": [
+    {
+     "id": "c1",
+     "text": "8 万円台もあります。ただ性能が低めで、4 年間のレポートや授業だと途中で遅く感じるかもしれません。差額で何が変わるか、並べて見てみましょう。",
+     "score": 2,
+     "feedback": "安い選択肢を否定せず、違いを比べて本人に選んでもらえています。"
+    },
+    {
+     "id": "c2",
+     "text": "安いのはおすすめしません。",
+     "score": 0,
+     "feedback": "理由がなく、押し売りに聞こえます。"
+    },
+    {
+     "id": "c3",
+     "text": "安いのでも大丈夫ですよ。",
+     "score": 1,
+     "feedback": "お客様に合わせていますが、4 年使う前提での違いを伝えていません。"
+    }
+   ]
+  },
+  "office_self": {
+   "line": "Office って別に買うと高いんですよね？付いてる方がいいんですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "大学で Office が用意されない場合は、付いている機種の方が手間も少なくなります。Word と PowerPoint があれば足りるので、Outlook なしの Office Home で十分です。",
+     "score": 2,
+     "feedback": "必要な範囲（Word・PowerPoint）に合わせて、余計なものをすすめていません。"
+    },
+    {
+     "id": "c2",
+     "text": "Outlook も入っている上のものにしましょう。",
+     "score": 0,
+     "feedback": "使わない機能まですすめていて、予算を圧迫します。"
+    },
+    {
+     "id": "c3",
+     "text": "Office はなくても何とかなりますよ。",
+     "score": 1,
+     "feedback": "大学で用意されないなら、課題で困ります。必要かどうかの確認が先です。"
+    }
+   ]
+  },
+  "heavy": {
+   "line": "性能がいいのは分かったんですけど、重いのは嫌なんです…毎日持っていくので。",
+   "options": [
+    {
+     "id": "c1",
+     "text": "このクラスの性能で約 1.3 kg は軽い方です。実際に持ってみて、いつものリュックに入れたときの感じを確かめてみませんか？",
+     "score": 2,
+     "feedback": "数字だけでなく、その場で確かめる方法を出せています。"
+    },
+    {
+     "id": "c2",
+     "text": "性能を考えたら、重さは我慢するしかないですね。",
+     "score": 0,
+     "feedback": "お客様の大事な条件を切り捨てています。"
+    },
+    {
+     "id": "c3",
+     "text": "もっと軽いのもありますが、性能は落ちます。",
+     "score": 1,
+     "feedback": "事実ですが、今の候補でどれくらい軽いかを先に伝えると安心につながります。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "用途（{useShort}）と、{carryShort}かどうか、大学の案内を聞く。",
+ "closing": "初めての自分のパソコンなので、初期設定と Microsoft アカウントの準備を案内する。",
+ "remember": [
+  {
+   "key": "{memReq} GB",
+   "text": "大学の推奨メモリは最低ライン。後から増やせないので、長く使うほど余裕を持たせる",
+   "knowledgeId": "spec-memory"
+  },
+  {
+   "key": "Office",
+   "text": "大学の Microsoft 365 が使えるなら、その分を性能に回せる",
+   "knowledgeId": "soft-office",
+   "when": {
+    "office": "m365"
+   }
+  },
+  {
+   "key": "Office",
+   "text": "大学で用意されないなら、Word と PowerPoint が入った Office Home で足りる",
+   "knowledgeId": "soft-office",
+   "when": {
+    "office": "self"
+   }
+  },
+  {
+   "key": "重さ",
+   "text": "毎日持ち運ぶ人には、重さから説明を始める",
+   "knowledgeId": "form-size",
+   "when": {
+    "commute": [
+     "train",
+     "bike"
+    ]
+   }
+  },
+  {
+   "key": "画面",
+   "text": "家で長く使うなら、15.6 型以上の見やすい画面を優先する",
+   "knowledgeId": "form-size",
+   "when": {
+    "commute": "home"
+   }
+  }
+ ]
+}
