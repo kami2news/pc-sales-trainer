@@ -40,7 +40,13 @@
   ],
   "knows": "「AI パソコン」という言葉、「これから必要になる」という評判",
   "doesNotKnow": "NPU・TOPS・Snapdragon と Intel の違い",
-  "honestWorry": "AI に勝手にパソコンの中を見られないか"
+  "honestWorry": "AI に勝手にパソコンの中を見られないか",
+  "mood": {
+   "id": "normal",
+   "label": "ふつう",
+   "note": ""
+  },
+  "asides": []
  },
  "opening": [
   "最近よく聞く AI パソコンって、どうなんですか？",
@@ -88,7 +94,8 @@
   },
   "ai_interest": {
    "text": [
-    "['何ができるのかよく分からないんですけど、これから必要になるのかなと思って。', 'ニュースで見て、乗り遅れたくないなと…']"
+    "何ができるのかよく分からないんですけど、これから必要になるのかなと思って。",
+    "ニュースで見て、乗り遅れたくないなと…"
    ],
    "reveals": [
     "interest"
@@ -108,7 +115,8 @@
   },
   "purpose_more": {
    "text": [
-    "['何ができるのかよく分からないんですけど、これから必要になるのかなと思って。', 'ニュースで見て、乗り遅れたくないなと…']"
+    "何ができるのかよく分からないんですけど、これから必要になるのかなと思って。",
+    "ニュースで見て、乗り遅れたくないなと…"
    ],
    "reveals": [
     "interest"
@@ -209,8 +217,338 @@
    "reveals": [],
    "quality": "weak",
    "feedback": "何に AI を使いたいかを聞く前にすすめると、期待とずれます。"
+  },
+  "school_info": {
+   "text": [
+    "会社からは、Windows 11 で、会社のソフトが動くことって言われてます。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "key"
+  },
+  "place": {
+   "text": [
+    "出張先のホテルや新幹線でも使います。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good"
+  },
+  "screen": {
+   "text": [
+    "資料を並べて見たいので、画面は見やすい方がいいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "years": {
+   "text": [
+    "4〜5 年は使いたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "experience": {
+   "text": [
+    "仕事で毎日使ってるので、操作は慣れてます。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "data": {
+   "text": [
+    "今のパソコンのデータは、OneDrive にだいたい入ってます。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "setup": {
+   "text": [
+    "会社のソフトは自分で入れます。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "good"
+  },
+  "user": {
+   "text": [
+    "自分の仕事用です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "deadline": {
+   "text": [
+    "来月から新しいプロジェクトなので、それまでに。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "game": {
+   "text": [
+    "ゲームはしないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "preference": {
+   "text": [
+    "会議で使うので、カメラとマイクがいいものがいいです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "warranty": {
+   "text": [
+    "出張で持ち歩くので、落としたときの保証があると安心です。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good"
+  },
+  "security": {
+   "text": [
+    "仕事で使うので、顔認証とか、セキュリティは気になります。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "smartphone": {
+   "text": [
+    "Android です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "propose": {
+   "text": [
+    "これが Copilot+ PC なんですね。会社のソフトは動きますか？"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "good"
+  },
+  "summarize": {
+   "text": [
+    "そうです。あと、会社の VPN が動くかだけ気になってて。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "key",
+   "feedback": "聞いたことをまとめると、お客様が言い忘れていたことを足してくれます。"
+  },
+  "mac": {
+   "text": [
+    "会社が Windows なので、Mac は考えてないです。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "good"
+  },
+  "payment": {
+   "text": [
+    "会社の補助が出るので、領収書をお願いしたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "trade_in": {
+   "text": [
+    "今のパソコンは古いので、下取りできるなら出したいです。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "stock": {
+   "text": [
+    "急ぎではないので、取り寄せでも大丈夫です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "compare_other": {
+   "text": [
+    "ネットの記事で「AI PC」ってよく見るんですけど、どれも同じに見えて…"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good"
+  },
+  "closing": {
+   "text": [
+    "これにします。AI の機能の使い方も教えてもらえますか？"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good"
   }
  },
+ "customerAsks": [
+  {
+   "id": "copilot",
+   "line": "Copilot+ PC じゃないと、Copilot って使えないんですか？",
+   "trigger": {
+    "afterTurn": 2
+   },
+   "points": [
+    {
+     "label": "ふつうのパソコンでも使えると伝える",
+     "keywords": [
+      "使えます",
+      "どのパソコン",
+      "普通のパソコンでも",
+      "ほかのパソコンでも",
+      "今のパソコンでも"
+     ]
+    },
+    {
+     "label": "Copilot+ PC は PC の中で動く AI 機能があると伝える",
+     "keywords": [
+      "pcの中",
+      "パソコンの中",
+      "オフライン",
+      "npu",
+      "字幕",
+      "recall",
+      "リコール"
+     ]
+    },
+    {
+     "label": "機能は変わるので確かめると伝える",
+     "keywords": [
+      "最新",
+      "確認",
+      "更新"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "誤った説明",
+     "keywords": [
+      "copilotは使えません",
+      "じゃないと使えません",
+      "でないと使えません"
+     ],
+     "feedback": "「Copilot+ PC でないと Copilot が使えない」は誤りです。"
+    }
+   ],
+   "model": "Copilot のチャットは、今のパソコンでも使えます。Copilot+ PC は、それに加えてパソコンの中だけで動く AI 機能（会議の字幕の翻訳など）があります。",
+   "need": 2
+  },
+  {
+   "id": "vpn",
+   "line": "会社の VPN とか、本当に動きます？",
+   "trigger": {
+    "afterIntent": "propose"
+   },
+   "points": [
+    {
+     "label": "会社の担当に確かめる",
+     "keywords": [
+      "会社",
+      "情シス",
+      "システム担当",
+      "確認"
+     ]
+    },
+    {
+     "label": "Snapdragon（Arm）の注意にふれる",
+     "keywords": [
+      "snapdragon",
+      "arm",
+      "エミュ",
+      "対応"
+     ]
+    },
+    {
+     "label": "Intel・AMD の選択肢を出す",
+     "keywords": [
+      "intel",
+      "amd",
+      "インテル"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "確かめずに言い切る",
+     "keywords": [
+      "絶対動",
+      "必ず動",
+      "たぶん動"
+     ],
+     "feedback": "VPN は会社ごとに違います。確かめずに言い切らないようにしましょう。"
+    }
+   ],
+   "model": "会社の VPN は、Snapdragon の機種だと動かないことがあります。会社のシステム担当に対応を確かめるか、Intel や AMD の Copilot+ PC にすると安心です。",
+   "need": 2
+  },
+  {
+   "id": "win11",
+   "line": "今のパソコンも Windows 11 にできるなら、買わなくてもいいんじゃないですか？",
+   "trigger": {
+    "afterTurn": 5
+   },
+   "points": [
+    {
+     "label": "対応しているか確かめる",
+     "keywords": [
+      "要件",
+      "対応",
+      "確認",
+      "正常性",
+      "チェック"
+     ]
+    },
+    {
+     "label": "今の PC の年数や性能にふれる",
+     "keywords": [
+      "年",
+      "古",
+      "遅",
+      "性能"
+     ]
+    },
+    {
+     "label": "選択肢として示す",
+     "keywords": [
+      "アップグレード",
+      "買い替え",
+      "どちらも",
+      "選択肢"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "押し売り",
+     "keywords": [
+      "買い替えるしかない",
+      "絶対買い替え"
+     ],
+     "feedback": "今の PC で足りるなら、それも選択肢です。押し売りは信頼を落とします。"
+    }
+   ],
+   "model": "今のパソコンが Windows 11 の要件を満たしていれば、アップグレードもできます。ただ年数がたっているなら性能も比べて、どちらがいいか一緒に考えましょう。",
+   "need": 2
+  }
+ ],
  "proposal": {
   "candidates": [
    {

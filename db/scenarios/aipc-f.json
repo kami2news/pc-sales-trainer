@@ -1,0 +1,692 @@
+{
+ "id": "aipc-f",
+ "base": "aipc",
+ "variant": "会社が Intel 指定・在宅中心・時間がない",
+ "title": "AI パソコンが気になる会社員",
+ "params": [
+  {
+   "param": "AI への期待",
+   "value": "会議の文字起こし・翻訳"
+  },
+  {
+   "param": "使うソフト・機器",
+   "value": "会社が Intel 搭載を指定"
+  },
+  {
+   "param": "持ち運び",
+   "value": "在宅勤務が中心"
+  },
+  {
+   "param": "予算",
+   "value": "22 万円まで"
+  }
+ ],
+ "summary": "40 代の会社員。オンライン会議の字幕や翻訳に AI を使いたい",
+ "situation": "仕事帰りの夜。Copilot+ PC のポップを読んでいる。",
+ "difficulty": 3,
+ "maxTurns": 5,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "40 代の会社員。新しいもの好き。オンライン会議の字幕や翻訳に AI を使いたい。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "AI",
+   "Copilot"
+  ],
+  "knows": "「AI パソコン」という言葉、会議の文字起こしができるらしいこと",
+  "doesNotKnow": "NPU・TOPS・Snapdragon と Intel の違い",
+  "honestWorry": "AI に勝手にパソコンの中を見られないか",
+  "mood": {
+   "id": "hurried",
+   "label": "時間がない",
+   "note": "あまり時間がありません。大事なことから聞き、やりとりを少なくまとめましょう。"
+  },
+  "asides": []
+ },
+ "opening": [
+  "最近よく聞く AI パソコンって、どうなんですか？あの、あまり時間がないんですけど…",
+  "AI パソコンっていうのが気になってて…あの、あまり時間がないんですけど…"
+ ],
+ "needs": [
+  {
+   "id": "interest",
+   "label": "会議の字幕・翻訳に AI を使いたい",
+   "weight": 2
+  },
+  {
+   "id": "use",
+   "label": "家で仕事の資料作りとオンライン会議",
+   "weight": 2
+  },
+  {
+   "id": "carry",
+   "label": "在宅勤務が中心で、ほぼ持ち運ばない",
+   "weight": 2
+  },
+  {
+   "id": "apps",
+   "label": "会社の決まりで Intel 搭載が必要",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 1
+  },
+  {
+   "id": "current",
+   "label": "5 年前のノートが重く、電池がすぐ切れる",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "AI パソコンが気になってて。",
+    "最近話題の AI パソコンを見に来ました。"
+   ],
+   "reveals": []
+  },
+  "ai_interest": {
+   "text": [
+    "正直よくわかってなくて…会議の文字起こしとか？",
+    "海外とのオンライン会議があるので、字幕や翻訳ができたらいいなと。"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "key",
+   "feedback": "期待を先に聞くと、できること・できないことを正しく話せます。"
+  },
+  "purpose": {
+   "text": [
+    "家で仕事の資料を作ったり、オンライン会議です。",
+    "仕事の資料作りと、オンライン会議がメインです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key"
+  },
+  "purpose_more": {
+   "text": [
+    "正直よくわかってなくて…会議の文字起こしとか？",
+    "海外とのオンライン会議があるので、字幕や翻訳ができたらいいなと。"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good"
+  },
+  "carry": {
+   "text": [
+    "ほとんど在宅勤務です。家の中で移動するくらい。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "key",
+   "feedback": "持ち運びの多さで、重さと電池の優先度が決まります。"
+  },
+  "battery": {
+   "text": [
+    "家なので、電池はそんなに気にしないです。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "key"
+  },
+  "software": {
+   "text": [
+    "会社の決まりで、Intel の CPU のパソコンにしてくれって言われてます。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "key",
+   "feedback": "使うソフトや機器は、Snapdragon（Arm）機を選ぶ前に必ず確かめます。"
+  },
+  "peripherals": {
+   "text": [
+    "会社の決まりで、Intel の CPU のパソコンにしてくれって言われてます。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "key"
+  },
+  "budget": {
+   "text": [
+    "22 万円くらいまでかな。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "good"
+  },
+  "current_pc": {
+   "text": [
+    "5 年前のノートで、重くて電池がすぐ切れるんです。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "pain": {
+   "text": [
+    "重いのと、電池がすぐ切れるのが不満ですね。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "AI の機能って、勝手にパソコンの中を見られたりしないんですか？"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "office": {
+   "text": [
+    "会社の Microsoft 365 があるので、Office は要らないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "spec_jargon": {
+   "text": [
+    "スナップ…？ちょっとそこは分からないです。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "用途も使うソフトも聞かずに型番の話をすると、家で動かないソフトが出る恐れがあります。"
+  },
+  "push_product": {
+   "text": [
+    "えっと…何が違うのか、まだよく分かってなくて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "何に AI を使いたいかを聞く前にすすめると、期待とずれます。"
+  },
+  "school_info": {
+   "text": [
+    "会社からは、Windows 11 で、会社のソフトが動くことって言われてます。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "key"
+  },
+  "place": {
+   "text": [
+    "家の書斎で、テレワークに使います。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good"
+  },
+  "screen": {
+   "text": [
+    "資料を並べて見たいので、画面は見やすい方がいいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "years": {
+   "text": [
+    "4〜5 年は使いたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "experience": {
+   "text": [
+    "仕事で毎日使ってるので、操作は慣れてます。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "data": {
+   "text": [
+    "今のパソコンのデータは、OneDrive にだいたい入ってます。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "setup": {
+   "text": [
+    "会社のソフトは自分で入れます。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "good"
+  },
+  "user": {
+   "text": [
+    "自分の仕事用です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "deadline": {
+   "text": [
+    "来月から新しいプロジェクトなので、それまでに。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "game": {
+   "text": [
+    "ゲームはしないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "preference": {
+   "text": [
+    "会議で使うので、カメラとマイクがいいものがいいです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "warranty": {
+   "text": [
+    "保証はあった方がいいですね。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "security": {
+   "text": [
+    "仕事で使うので、顔認証とか、セキュリティは気になります。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "smartphone": {
+   "text": [
+    "Android です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "propose": {
+   "text": [
+    "これが Copilot+ PC なんですね。会社のソフトは動きますか？"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "good"
+  },
+  "summarize": {
+   "text": [
+    "そうです、合ってます。"
+   ],
+   "reveals": [],
+   "quality": "key"
+  },
+  "mac": {
+   "text": [
+    "会社が Windows なので、Mac は考えてないです。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "good"
+  },
+  "payment": {
+   "text": [
+    "会社の補助が出るので、領収書をお願いしたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "trade_in": {
+   "text": [
+    "今のパソコンは古いので、下取りできるなら出したいです。"
+   ],
+   "reveals": [
+    "current"
+   ],
+   "quality": "good"
+  },
+  "stock": {
+   "text": [
+    "急ぎではないので、取り寄せでも大丈夫です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "compare_other": {
+   "text": [
+    "ネットの記事で「AI PC」ってよく見るんですけど、どれも同じに見えて…"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good"
+  },
+  "closing": {
+   "text": [
+    "これにします。AI の機能の使い方も教えてもらえますか？"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good"
+  }
+ },
+ "customerAsks": [
+  {
+   "id": "copilot",
+   "line": "Copilot+ PC じゃないと、Copilot って使えないんですか？",
+   "trigger": {
+    "afterTurn": 2
+   },
+   "points": [
+    {
+     "label": "ふつうのパソコンでも使えると伝える",
+     "keywords": [
+      "使えます",
+      "どのパソコン",
+      "普通のパソコンでも",
+      "ほかのパソコンでも",
+      "今のパソコンでも"
+     ]
+    },
+    {
+     "label": "Copilot+ PC は PC の中で動く AI 機能があると伝える",
+     "keywords": [
+      "pcの中",
+      "パソコンの中",
+      "オフライン",
+      "npu",
+      "字幕",
+      "recall",
+      "リコール"
+     ]
+    },
+    {
+     "label": "機能は変わるので確かめると伝える",
+     "keywords": [
+      "最新",
+      "確認",
+      "更新"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "誤った説明",
+     "keywords": [
+      "copilotは使えません",
+      "じゃないと使えません",
+      "でないと使えません"
+     ],
+     "feedback": "「Copilot+ PC でないと Copilot が使えない」は誤りです。"
+    }
+   ],
+   "model": "Copilot のチャットは、今のパソコンでも使えます。Copilot+ PC は、それに加えてパソコンの中だけで動く AI 機能（会議の字幕の翻訳など）があります。",
+   "need": 2
+  },
+  {
+   "id": "features",
+   "line": "AI の機能って、実際どれくらい使えるんですか？",
+   "trigger": {
+    "afterIntent": "propose"
+   },
+   "points": [
+    {
+     "label": "具体的な機能を言う",
+     "keywords": [
+      "字幕",
+      "翻訳",
+      "背景",
+      "ぼかし",
+      "検索",
+      "リコール",
+      "recall"
+     ]
+    },
+    {
+     "label": "お客様の仕事に結びつける",
+     "keywords": [
+      "会議",
+      "オンライン",
+      "お仕事",
+      "資料"
+     ]
+    },
+    {
+     "label": "機能は増えたり変わったりする",
+     "keywords": [
+      "更新",
+      "増え",
+      "確認"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "大げさに言う",
+     "keywords": [
+      "何でもできる",
+      "仕事が全部",
+      "自動で全部"
+     ],
+     "feedback": "できることを大きく言いすぎると、期待外れになります。"
+    }
+   ],
+   "model": "オンライン会議の字幕と翻訳、カメラの背景ぼかしなどが PC の中で動きます。機能は Windows の更新で増えるので、使い方もご案内します。",
+   "need": 2
+  },
+  {
+   "id": "win11",
+   "line": "今のパソコンも Windows 11 にできるなら、買わなくてもいいんじゃないですか？",
+   "trigger": {
+    "afterTurn": 5
+   },
+   "points": [
+    {
+     "label": "対応しているか確かめる",
+     "keywords": [
+      "要件",
+      "対応",
+      "確認",
+      "正常性",
+      "チェック"
+     ]
+    },
+    {
+     "label": "今の PC の年数や性能にふれる",
+     "keywords": [
+      "年",
+      "古",
+      "遅",
+      "性能"
+     ]
+    },
+    {
+     "label": "選択肢として示す",
+     "keywords": [
+      "アップグレード",
+      "買い替え",
+      "どちらも",
+      "選択肢"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "押し売り",
+     "keywords": [
+      "買い替えるしかない",
+      "絶対買い替え"
+     ],
+     "feedback": "今の PC で足りるなら、それも選択肢です。押し売りは信頼を落とします。"
+    }
+   ],
+   "model": "今のパソコンが Windows 11 の要件を満たしていれば、アップグレードもできます。ただ年数がたっているなら性能も比べて、どちらがいいか一緒に考えましょう。",
+   "need": 2
+  }
+ ],
+ "proposal": {
+  "candidates": [
+   {
+    "id": "b",
+    "name": "14 型 Copilot+ PC B（Snapdragon）",
+    "specs": [
+     "Snapdragon X2 Elite（NPU 80 TOPS）",
+     "メモリ 16 GB",
+     "SSD 1 TB",
+     "14 型・約 1.2 kg",
+     "電池 約 22 時間（動画再生時）",
+     "Office なし",
+     "Copilot+ PC"
+    ],
+    "price": "26 万円台",
+    "fit": 0,
+    "feedback": "26 万円台で、ご予算の 22 万円を大きく超えます。会社の決まりの条件（Intel 搭載）に合いません。"
+   },
+   {
+    "id": "d",
+    "name": "14 型 Copilot+ PC D（AMD）",
+    "specs": [
+     "Ryzen AI 7 445（NPU 最大 60 TOPS 級）",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.3 kg",
+     "電池 約 16 時間（動画再生時）",
+     "Office なし",
+     "Copilot+ PC"
+    ],
+    "price": "22 万円台",
+    "fit": 0,
+    "feedback": "会社の決まりの条件（Intel 搭載）に合いません。"
+   },
+   {
+    "id": "f",
+    "name": "14 型 Copilot+ PC F（Intel）",
+    "specs": [
+     "Core Ultra 5 325（シリーズ3）",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.25 kg",
+     "電池 約 17 時間（動画再生時）",
+     "Office なし",
+     "Copilot+ PC"
+    ],
+    "price": "21 万円台",
+    "fit": 2,
+    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適、Copilot+ PC で会議の字幕や翻訳の機能が使える。条件をすべて満たします。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "本体の色が 3 色から選べる",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "arm",
+    "text": "Intel・AMD の機種なので、会社の決まりが動かない心配が少ない",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
+    "key": "copilot",
+    "text": "Copilot+ PC なので、会議の字幕や翻訳の機能が PC の中で動く",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t4",
+    "key": "tier",
+    "text": "Core Ultra 5 325（シリーズ3） で、仕事の資料作りと会議も快適にこなせる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "key": "mem",
+    "text": "メモリ 16 GB で、仕事で快適に使う量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "filler",
+    "text": "Thunderbolt 4 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "今のパソコンでも Copilot って使えるんですか？わざわざ買う意味あります？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "Copilot のチャットは今のパソコンでも使えます。Copilot+ PC は、それに加えて会議の字幕や翻訳などが PC の中で動きます。何に使いたいかで、買う意味があるか一緒に考えましょう。",
+    "score": 2,
+    "feedback": "正しい事実を伝え、お客様の目的に合わせて判断できるようにしています。"
+   },
+   {
+    "id": "c2",
+    "text": "Copilot+ PC でないと Copilot は使えません。",
+    "score": 0,
+    "feedback": "誤りです。不正確な説明は信頼を落とします。"
+   },
+   {
+    "id": "c3",
+    "text": "これからは AI の時代なので、買っておいて損はないですよ。",
+    "score": 1,
+    "feedback": "あおりに近く、お客様の目的との関係を説明していません。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "AI に何を期待しているかと用途、持ち運び、使うソフトや機器、予算を聞く。",
+  "14 型 Copilot+ PC F（Intel） を本命に、14 型 Copilot+ PC D（AMD） を比べる 1 台にする。",
+  "「ソフトの動作」→「AI 機能」→「性能」→「メモリ」の順に話す。",
+  "「Copilot のチャットは今の PC でも使える」と正しく伝え、プライバシーの不安には設定を見せて答える。"
+ ],
+ "remember": [
+  {
+   "key": "Copilot",
+   "text": "Copilot のチャットは今の PC でも使える。言い間違えない",
+   "knowledgeId": "ai-copilotplus"
+  },
+  {
+   "key": "Arm",
+   "text": "Snapdragon 機は、使うソフトと古い機器が動くか先に確かめる",
+   "knowledgeId": "ai-snapdragon"
+  },
+  {
+   "key": "Recall",
+   "text": "画面を記録する機能は自分でオンにしない限り動かない",
+   "knowledgeId": "ai-recall"
+  }
+ ]
+}

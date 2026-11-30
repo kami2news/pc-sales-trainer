@@ -1,0 +1,736 @@
+{
+ "id": "student-g",
+ "base": "student",
+ "variant": "理系・予算 25 万円・下調べ済み",
+ "title": "大学に入る前の新入生",
+ "params": [
+  {
+   "param": "来店者",
+   "value": "1 人で来店"
+  },
+  {
+   "param": "通学",
+   "value": "自転車で 10 分・毎日"
+  },
+  {
+   "param": "Office",
+   "value": "大学の Microsoft 365 あり"
+  },
+  {
+   "param": "大学の推奨メモリ",
+   "value": "16 GB 以上"
+  },
+  {
+   "param": "学部",
+   "value": "理系（プログラミング・データ分析）"
+  },
+  {
+   "param": "予算",
+   "value": "25 万円まで"
+  }
+ ],
+ "summary": "春から大学 1 年生の男性（1 人で来店）",
+ "situation": "3 月の売り場。1 人でスマホのメモを見ながら機種を見比べている。",
+ "difficulty": 3,
+ "maxTurns": 6,
+ "persona": {
+  "people": [
+   {
+    "id": "student",
+    "name": "お客様",
+    "profile": "18 歳。春から大学 1 年生。PC は学校で触った程度で、専門用語は分からない。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "CPU",
+   "Core Ultra",
+   "Core i",
+   "GB",
+   "GPU",
+   "HDD",
+   "NPU",
+   "Ryzen",
+   "SSD",
+   "Snapdragon",
+   "TB",
+   "TOPS",
+   "Thunderbolt",
+   "USB-C",
+   "クロック",
+   "コア",
+   "ストレージ",
+   "スペック",
+   "メモリ",
+   "リフレッシュレート",
+   "解像度"
+  ],
+  "knows": "大学の案内の紙（メモリ 16 GB 以上。Office は大学で使える）",
+  "doesNotKnow": "用語は少し知っているが、自分の使い方に何が合うかは分からない",
+  "honestWorry": "自分で選んで失敗しないか／4 年もつか",
+  "mood": {
+   "id": "researched",
+   "label": "下調べ済み",
+   "note": "ネットなどで調べてきています。数字や用語の話に付き合いつつ、使い方も確かめましょう。"
+  },
+  "asides": []
+ },
+ "opening": [
+  "大学で使うノートパソコンを探してるんですけど、種類が多くてよくわからなくて…",
+  "大学用のパソコンって、どれを選べばいいんですか？"
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "用途：プログラミング・データ分析",
+   "weight": 2
+  },
+  {
+   "id": "carry",
+   "label": "毎日、自転車で持ち運ぶ（リュック）",
+   "weight": 2
+  },
+  {
+   "id": "school",
+   "label": "大学の案内：メモリ 16 GB 以上。Office は大学で使える",
+   "weight": 2
+  },
+  {
+   "id": "years",
+   "label": "卒業までの 4 年間使いたい",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安を聞く",
+   "weight": 1
+  },
+  {
+   "id": "first",
+   "label": "自分のパソコンは初めて。4 月の授業までに設定を終えたい",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "大学で使うノートパソコンを探してるんですけど…",
+    "大学に入るので、パソコンを見に来ました。"
+   ],
+   "reveals": []
+  },
+  "purpose": {
+   "text": [
+    "情報系の授業でプログラミングをするのと、実験データを分析するって聞きました。",
+    "プログラミングの授業と、実験のデータ処理に使います。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key",
+   "feedback": "用途から聞くと、必要な性能と説明の順番が決まります。"
+  },
+  "purpose_more": {
+   "text": [
+    "趣味で簡単なゲームを作ってみたいです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "授業以外の使い方まで聞けると、提案の幅が広がります。"
+  },
+  "carry": {
+   "text": [
+    "自転車で 10 分くらいです。毎日リュックに入れていきます。",
+    "近いので自転車です。毎日持っていくと思います。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "key",
+   "feedback": "持ち運ぶかどうかで、画面サイズと重さの候補が大きく変わります。"
+  },
+  "place": {
+   "text": [
+    "大学と、家の自分の部屋ですね。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good"
+  },
+  "battery": {
+   "text": [
+    "授業で一日使うので、もつと助かります。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good"
+  },
+  "school_info": {
+   "text": [
+    "推奨スペックの紙が来てました。メモリ 16 GB 以上って。Office は大学で使えるって書いてあった気がします。"
+   ],
+   "reveals": [
+    "school"
+   ],
+   "quality": "key",
+   "feedback": "学校の案内は最強の判断材料です。Office を付けるかどうかにも直結します。",
+   "speaker": "お客様"
+  },
+  "office": {
+   "text": [
+    "大学で使えるって書いてあった気がするんですけど…どうなんでしょう？"
+   ],
+   "reveals": [
+    "school"
+   ],
+   "quality": "good",
+   "speaker": "お客様"
+  },
+  "years": {
+   "text": [
+    "卒業までの 4 年間は使ってほしいです。",
+    "4 年間は使うつもりです。"
+   ],
+   "reveals": [
+    "years"
+   ],
+   "quality": "good",
+   "feedback": "長く使うなら、後から増やせないメモリを優先する理由になります。",
+   "speaker": "お客様"
+  },
+  "budget": {
+   "text": [
+    "25 万円までなら大丈夫です。",
+    "4 年使うなら、25 万円くらいまでは考えてます。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "key",
+   "feedback": "用途を聞いたあとなら、自然に聞けます。",
+   "speaker": "お客様"
+  },
+  "current_pc": {
+   "text": [
+    "家族共用の古いのがあるだけで、自分のは初めてです。",
+    "自分のパソコンは初めてです。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good",
+   "feedback": "初めてと分かると、初期設定の案内まで含めた提案ができます。"
+  },
+  "experience": {
+   "text": [
+    "学校の授業で少し使ったくらいです。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good"
+  },
+  "deadline": {
+   "text": [
+    "4 月の授業が始まる前には使えるようにしたいです。",
+    "入学式の前には欲しいです。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good"
+  },
+  "setup": {
+   "text": [
+    "設定とか、自分でできるか不安です…"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good",
+   "feedback": "不安を聞けると、設定サービスの案内が「助け」になります。"
+  },
+  "user": {
+   "text": [
+    "自分で使います。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "pain": {
+   "text": [
+    "今は家族で使ってる古いのしかなくて、遅いんです。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "自分で選んで失敗しないか／4 年もつかが心配です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "screen": {
+   "text": [
+    "持ち歩くので、そんなに大きくなくていいです。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good"
+  },
+  "game": {
+   "text": [
+    "ゲームはあんまりしないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "warranty": {
+   "text": [
+    "4 年間使うので、保証は長い方が安心です。"
+   ],
+   "reveals": [
+    "years"
+   ],
+   "quality": "good",
+   "speaker": "お客様"
+  },
+  "smartphone": {
+   "text": [
+    "iPhone です。スマホの写真をパソコンでも使いたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "data": {
+   "text": [
+    "写真はスマホにあるくらいで、移すものは特にないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "software": {
+   "text": [
+    "プログラミングの授業で Python を使うって聞きました。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "peripherals": {
+   "text": [
+    "プリンターは家のを使うかも。マウスはあった方がいいですか？"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "preference": {
+   "text": [
+    "色はシルバーか白がいいです。",
+    "見た目はシンプルなのが好きです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "ai_interest": {
+   "text": [
+    "レポートで AI を使うのって、大丈夫なんですかね…？"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "AI の使い方は大学のルールに従うよう伝え、機能の説明は短くします。"
+  },
+  "spec_jargon": {
+   "text": [
+    "大学の推奨がメモリ 16 GB なので、それ以上で、SSD は 512 GB あるといいかなと思ってます。"
+   ],
+   "reveals": [
+    "school"
+   ],
+   "quality": "good",
+   "feedback": "このお客様は下調べ済みです。数字の話に付き合いつつ、用途も確かめましょう。"
+  },
+  "push_product": {
+   "text": [
+    "えっと…まだ何も言ってないんですけど…"
+   ],
+   "reveals": [],
+   "quality": "weak"
+  },
+  "security": {
+   "text": [
+    "ウイルス対策って要るんですか？"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "propose": {
+   "text": [
+    "軽いですね。これなら毎日持っていけそうです。大学の推奨も大丈夫ですか？"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "summarize": {
+   "text": [
+    "はい、そうです。あと、4 年間ちゃんと使えるかが心配で…"
+   ],
+   "reveals": [
+    "years"
+   ],
+   "quality": "key",
+   "feedback": "聞いたことをまとめると、お客様が言い忘れていたことを足してくれます。",
+   "speaker": "お客様"
+  },
+  "mac": {
+   "text": [
+    "友だちは MacBook の人もいるんですけど、大学の案内は Windows 前提っぽくて…"
+   ],
+   "reveals": [
+    "school"
+   ],
+   "quality": "good",
+   "feedback": "大学の案内を一緒に確かめると、迷いが減ります。"
+  },
+  "payment": {
+   "text": [
+    "分割にできるなら、少し上の機種も考えられるかも。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "speaker": "お客様"
+  },
+  "trade_in": {
+   "text": [
+    "家の古いのは家族で使ってるので、そのままで大丈夫です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "stock": {
+   "text": [
+    "4 月の授業までに使えれば大丈夫です。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good"
+  },
+  "compare_other": {
+   "text": [
+    "ネットの「大学生におすすめ」を見たんですけど、数が多すぎて…"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "closing": {
+   "text": [
+    "これなら大学でも使えそうです。設定ってお願いできるんですか？"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good"
+  }
+ },
+ "customerAsks": [
+  {
+   "id": "mac",
+   "line": "あの、そもそも MacBook と Windows って、どっちがいいんですか？",
+   "trigger": {
+    "afterTurn": 3
+   },
+   "points": [
+    {
+     "label": "大学の案内や授業で使うソフトで決める",
+     "keywords": [
+      "案内",
+      "推奨",
+      "ソフト",
+      "授業",
+      "大学"
+     ]
+    },
+    {
+     "label": "スマホ（iPhone）との相性にふれる",
+     "keywords": [
+      "iphone",
+      "スマホ",
+      "連携"
+     ]
+    },
+    {
+     "label": "どちらにも良さがあると伝える",
+     "keywords": [
+      "どちらも",
+      "両方",
+      "慣れ",
+      "操作",
+      "それぞれ"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "どちらかを決めつける",
+     "keywords": [
+      "macはだめ",
+      "macはやめ",
+      "windowsしかない",
+      "macはおすすめしません"
+     ],
+     "feedback": "どちらかを決めつけると信頼を落とします。使い方で比べましょう。"
+    }
+   ],
+   "model": "大学の案内や授業で使うソフトによります。指定がなければ、iPhone をお使いなら Mac も便利です。案内を一緒に確認しましょう。",
+   "need": 2
+  },
+  {
+   "id": "years",
+   "line": "これ、4 年間ちゃんと使えますか？",
+   "trigger": {
+    "afterIntent": "propose"
+   },
+   "points": [
+    {
+     "label": "メモリや性能の余裕を根拠にする",
+     "keywords": [
+      "メモリ",
+      "16",
+      "余裕",
+      "性能"
+     ]
+    },
+    {
+     "label": "保証で備えられると伝える",
+     "keywords": [
+      "保証",
+      "修理"
+     ]
+    },
+    {
+     "label": "言い切らずに目安で話す",
+     "keywords": [
+      "目安",
+      "ことが多",
+      "十分",
+      "安心"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "「絶対」と言い切る",
+     "keywords": [
+      "絶対",
+      "必ず",
+      "壊れません",
+      "ずっと速い"
+     ],
+     "feedback": "「絶対」と言い切ると、あとで信頼を失います。根拠と備えで話しましょう。"
+    }
+   ],
+   "model": "大学の推奨より余裕のあるメモリなので、4 年間のレポートや授業なら十分なことが多いです。故障には延長保証で備えられます。",
+   "need": 2,
+   "speaker": "お客様"
+  },
+  {
+   "id": "memory",
+   "line": "メモリって、16 GB と 8 GB で何が違うんですか？",
+   "trigger": {
+    "afterTurn": 6
+   },
+   "points": [
+    {
+     "label": "身近なものに例える",
+     "keywords": [
+      "机",
+      "広さ",
+      "作業台",
+      "たとえ",
+      "ような"
+     ]
+    },
+    {
+     "label": "同時にたくさん開けると伝える",
+     "keywords": [
+      "同時",
+      "たくさん",
+      "タブ",
+      "複数"
+     ]
+    },
+    {
+     "label": "後から増やせないと伝える",
+     "keywords": [
+      "増やせ",
+      "後から",
+      "あとから"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "専門用語のまま答える",
+     "keywords": [
+      "帯域",
+      "デュアルチャネル",
+      "lpddr",
+      "クロック"
+     ],
+     "feedback": "専門用語で返すと伝わりません。身近なものに例えましょう。"
+    }
+   ],
+   "model": "メモリは作業机の広さのようなものです。16 GB だと資料とオンライン授業を同時に開いても遅くなりにくく、薄いノートは後から増やせません。",
+   "need": 2
+  }
+ ],
+ "proposal": {
+  "candidates": [
+   {
+    "id": "b",
+    "name": "15.6 型スタンダード B",
+    "specs": [
+     "Core 5 320（シリーズ3）",
+     "メモリ 8 GB",
+     "SSD 256 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home & Business 2024付き"
+    ],
+    "price": "13 万円台",
+    "fit": 0,
+    "feedback": "約 1.7 kg は、毎日の自転車通学には重めです。メモリ 8 GB は、大学の推奨（16 GB 以上）に届きません。Core 5 320（シリーズ3） は、プログラミングやデータ分析には力不足です。Office 付きですが、大学の Office が使えるので重なります。"
+   },
+   {
+    "id": "e",
+    "name": "14 型ハイスペック E",
+    "specs": [
+     "Core Ultra 7 355（シリーズ3）",
+     "メモリ 32 GB",
+     "SSD 1 TB",
+     "14 型・約 1.3 kg",
+     "電池 約 15 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "25 万円台",
+    "fit": 2,
+    "feedback": "Core Ultra 7 355（シリーズ3） でプログラミングやデータ分析も快適、約 1.3 kg で毎日の自転車通学にも向く、大学の Office を使えば、付けない分を性能と予算に回せる。条件をすべて満たします。"
+   },
+   {
+    "id": "f",
+    "name": "16 型クリエイター F",
+    "specs": [
+     "Core Ultra 7 355（シリーズ3）",
+     "メモリ 32 GB",
+     "SSD 1 TB",
+     "16 型・約 1.8 kg",
+     "電池 約 10 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "24 万円台",
+    "fit": 1,
+    "feedback": "約 1.8 kg は、毎日の自転車通学には重めです。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "Thunderbolt 4 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "mem",
+    "text": "メモリ 32 GB で、大学の推奨（16 GB 以上）を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
+    "key": "office",
+    "text": "大学の Office を使えば、付けない分を性能と予算に回せる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "weight",
+    "text": "約 1.3 kg で、毎日の自転車通学でも負担が少ない",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "key": "tier",
+    "text": "Core Ultra 7 355（シリーズ3） で、プログラミングやデータ分析も快適にこなせる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t6",
+    "key": "filler",
+    "text": "本体の色が 3 色から選べる",
+    "relevant": false,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "4 年間、ちゃんと使えますかね？途中で遅くなったりしませんか？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "プログラミングやデータ分析も見込んで、メモリと性能に余裕のある機種にしています。保証を延ばしておくと、4 年間の故障にも備えられます。",
+    "score": 2,
+    "feedback": "根拠（余裕のある性能）と備え（保証）の両方を示せています。"
+   },
+   {
+    "id": "c2",
+    "text": "最新の機種なので、ずっと速いままですよ。",
+    "score": 0,
+    "feedback": "ずっと速いとは言い切れません。根拠のない約束は後で信頼を失います。"
+   },
+   {
+    "id": "c3",
+    "text": "4 年後のことは分からないですね…",
+    "score": 1,
+    "feedback": "正直ですが、今できる備え（性能の余裕・保証）を伝えると安心につながります。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "用途（プログラミング・データ分析）と、毎日の自転車通学かどうか、大学の案内を聞く。",
+  "14 型ハイスペック E を本命に、16 型クリエイター F を比べる 1 台にする。",
+  "「メモリ」→「性能」→「Office」→「重さ」の順に話す。",
+  "初めての自分のパソコンなので、初期設定と Microsoft アカウントの準備を案内する。"
+ ],
+ "remember": [
+  {
+   "key": "16 GB",
+   "text": "大学の推奨メモリは最低ライン。後から増やせないので、長く使うほど余裕を持たせる",
+   "knowledgeId": "spec-memory"
+  },
+  {
+   "key": "Office",
+   "text": "大学の Microsoft 365 が使えるなら、その分を性能に回せる",
+   "knowledgeId": "soft-office"
+  },
+  {
+   "key": "重さ",
+   "text": "毎日持ち運ぶ人には、重さから説明を始める",
+   "knowledgeId": "form-size"
+  }
+ ]
+}

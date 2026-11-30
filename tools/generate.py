@@ -12,6 +12,13 @@ from pathlib import Path
 DB = Path(__file__).resolve().parent.parent / 'db'
 TEMPLATES = DB / 'templates'
 OUT = DB / 'scenarios'
+COMMON = json.loads((DB / 'common' / 'dictionary.json').read_text(encoding='utf-8'))
+
+
+def first_sentence(text):
+    """口数少なめのお客様用：最初の 1 文だけにする。"""
+    m = re.search(r'^.*?[。？！?!…]+', text)
+    return m.group(0) if m else text
 
 
 class Ctx(dict):
@@ -19,11 +26,34 @@ class Ctx(dict):
         raise KeyError(f'差し込む値「{k}」がない')
 
 
-def render(v, ctx):
+_SLOT = re.compile(r'\{(\w+)\}')
+
+
+def _expand(s, ctx):
+    """差し込む値が言い回しの並び（リスト）なら、組み合わせごとの文の並びにする。"""
+    outs = ['']
+    pos = 0
+    for m in _SLOT.finditer(s):
+        lit = s[pos:m.start()]
+        val = ctx[m.group(1)]
+        opts = val if isinstance(val, list) else [val]
+        outs = [o + lit + str(x) for o in outs for x in opts]
+        pos = m.end()
+    outs = [o + s[pos:] for o in outs]
+    return list(dict.fromkeys(outs))
+
+
+def render(v, ctx, multi=False):
+    """文に値を差し込む。リストの中の文は言い回しごとに広げ、1 つの文の欄には最初の言い回しを使う。"""
     if isinstance(v, str):
-        return v.format_map(ctx)
+        outs = _expand(v, ctx)
+        return outs if multi else outs[0]
     if isinstance(v, list):
-        return [render(x, ctx) for x in v]
+        res = []
+        for x in v:
+            r = render(x, ctx, multi=True) if isinstance(x, str) else render(x, ctx)
+            res.extend(r if isinstance(x, str) else [r])
+        return res
     if isinstance(v, dict):
         return {k: render(x, ctx) for k, x in v.items()}
     return v
@@ -211,7 +241,7 @@ def build(t, var):
     ctx.update(var.get('values', {}))
     k.update(var.get('constraints', {}))
     ctx.update({kk: vv for kk, vv in k.items() if kk == 'budget'})
-    ctx = Ctx({kk: (render(vv, ctx) if isinstance(vv, str) else vv) for kk, vv in ctx.items()})
+    ctx = Ctx({kk: (render(vv, ctx) if isinstance(vv, (str, list)) else vv) for kk, vv in ctx.items()})
 
     people = [render(p, ctx) for p in t['people'] if when_ok(p, chosen)]
     for p in people:
@@ -225,9 +255,10 @@ def build(t, var):
     for iid, rules in t['responses'].items():
         for rule in rules:
             if when_ok(rule, chosen):
-                d = render({x: y for x, y in rule.items() if x != 'when'}, ctx)
-                if isinstance(d['text'], str):
-                    d['text'] = [d['text']]
+                r2 = {x: y for x, y in rule.items() if x != 'when'}
+                if isinstance(r2['text'], str):
+                    r2['text'] = [r2['text']]
+                d = render(r2, ctx)
                 d.setdefault('reveals', [])
                 responses[iid] = d
                 break
@@ -273,15 +304,44 @@ def build(t, var):
             render(t['closing'], ctx)]
     remember = [render({x: y for x, y in r.items() if x != 'when'}, ctx) for r in t['remember'] if when_ok(r, chosen)][:3]
 
+    # お客様の性格 / customer mood
+    mood_id = var.get('mood', 'normal')
+    mood = COMMON['moods'][mood_id]
+    known = list(t.get('knownTerms', []))
+    opening = render(t['opening'], ctx) if isinstance(t['opening'], list) else [render(t['opening'], ctx)]
+    max_turns = var.get('maxTurns', t.get('maxTurns', 6)) + mood.get('turnDelta', 0)
+    if mood_id == 'quiet':
+        for d in responses.values():
+            d['text'] = list(dict.fromkeys(first_sentence(x) for x in d['text']))
+        opening = list(dict.fromkeys(first_sentence(x) for x in opening))
+    if mood.get('openingSuffix'):
+        opening = [o + mood['openingSuffix'] for o in opening]
+    if mood_id == 'researched':
+        known = sorted(set(known) | set(COMMON['jargon']))
+        if t.get('researched'):
+            r2 = dict(t['researched'])
+            if isinstance(r2['text'], str):
+                r2['text'] = [r2['text']]
+            responses['spec_jargon'] = render(r2, ctx)
+    asides = render(t.get('asides', []), ctx) if mood_id == 'chatty' else []
+
+    # お客様からの逆質問 / questions the customer asks
+    asks = []
+    for a in t.get('customerAsks', []):
+        if when_ok(a, chosen):
+            asks.append(render({x: y for x, y in a.items() if x != 'when'}, ctx))
+
     sid = f"{t['id']}-{var['id']}"
     return dict(
         id=sid, base=t['id'], variant=var['title'], title=t['title'], params=labels,
         summary=render(t['summary'], ctx), situation=render(t['situation'], ctx),
-        difficulty=var.get('difficulty', t.get('difficulty', 1)), maxTurns=var.get('maxTurns', t.get('maxTurns', 6)),
-        persona=dict(people=people, defaultSpeaker=render(t.get('defaultSpeaker', 'お客様'), ctx), knownTerms=t.get('knownTerms', []),
-                     knows=render(t['knows'], ctx), doesNotKnow=t['doesNotKnow'], honestWorry=render(t['honestWorry'], ctx)),
-        opening=render(t['opening'], ctx) if isinstance(t['opening'], list) else [render(t['opening'], ctx)],
-        needs=needs, responses=responses,
+        difficulty=var.get('difficulty', t.get('difficulty', 1)), maxTurns=max_turns,
+        persona=dict(people=people, defaultSpeaker=render(t.get('defaultSpeaker', 'お客様'), ctx), knownTerms=known,
+                     knows=render(t['knows'], ctx), doesNotKnow=t['doesNotKnow'] if mood_id != 'researched' else '用語は少し知っているが、自分の使い方に何が合うかは分からない',
+                     honestWorry=render(t['honestWorry'], ctx),
+                     mood=dict(id=mood_id, label=mood['label'], note=mood['note']), asides=asides),
+        opening=opening,
+        needs=needs, responses=responses, customerAsks=asks,
         proposal=dict(candidates=candidates, talkPoints=talk),
         concern=concern, modelFlow=flow, remember=remember,
     )

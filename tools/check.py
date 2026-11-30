@@ -11,6 +11,17 @@ import matcher as m
 import generate
 
 MIN_ACCURACY = 0.85
+SLOT = __import__('re').compile(r'\{\w+\}')
+
+
+def strings(v):
+    """場面の中の文をすべて取り出す。"""
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, list):
+        for x in v: yield from strings(x)
+    elif isinstance(v, dict):
+        for x in v.values(): yield from strings(x)
 ROOT = m.ROOT
 errors = []
 try:
@@ -19,11 +30,18 @@ except SystemExit as e:
     errors.append(str(e))
 
 intent_ids = {i['id'] for i in m.INTENTS}
+answer_keys = intent_ids | {i['afterHearing']['answerKey'] for i in m.INTENTS if i.get('afterHearing')}
+REQUIRED = ['propose', 'summarize', 'closing', 'mac', 'payment', 'trade_in', 'stock', 'compare_other']
+generic_total = 0
+ask_total = 0
 for it in m.INTENTS:
     for k in ('id', 'label', 'defaultQuality', 'model', 'examples', 'keywords', 'genericAnswer'):
         if k not in it: errors.append(f'intents/{it.get("id")}: {k} がない')
     if it.get('defaultQuality') not in ('key', 'good', 'weak'): errors.append(f'intents/{it["id"]}: defaultQuality が不正')
     if len(it.get('examples', [])) < 5: errors.append(f'intents/{it["id"]}: 言い方の例が 5 個未満')
+    if not it['model'].startswith('（'):
+        h = m.match(it['model'])
+        if not h or h[0] != it['id']: errors.append(f'intents/{it["id"]}: 手本の言い方が自分に当たらない（{h}）')
 
 index = m.load_json(ROOT / 'scenarios' / 'index.json')
 for e in index['scenarios']:
@@ -31,18 +49,36 @@ for e in index['scenarios']:
     need_ids = {n['id'] for n in sc['needs']}
     revealed = set()
     for iid, r in sc['responses'].items():
-        if iid not in intent_ids: errors.append(f'{e["id"]}: 聞きたいこと「{iid}」が intents.json にない')
+        if iid not in answer_keys: errors.append(f'{e["id"]}: 聞きたいこと「{iid}」が intents.json にない')
         for nid in r.get('reveals', []):
             if nid not in need_ids: errors.append(f'{e["id"]}/{iid}: 要望「{nid}」が needs にない')
             revealed.add(nid)
         if not r.get('text') or not all(r['text']): errors.append(f'{e["id"]}/{iid}: 答えが空')
     for nid in need_ids - revealed:
         errors.append(f'{e["id"]}: 要望「{nid}」を聞き出せる聞きたいことがない')
+    for txt in strings(sc):
+        if "['" in txt or '["' in txt: errors.append(f'{e["id"]}: 文の中にリストの書き方が混ざっている：{txt[:30]}')
+        if SLOT.search(txt): errors.append(f'{e["id"]}: 差し込まれていない値がある：{txt[:30]}')
+    for key in REQUIRED:
+        if key not in sc['responses']: errors.append(f'{e["id"]}: 「{key}」への答えがない')
+    generic_total += sum(1 for i in m.INTENTS if i.get('kind', 'ask') == 'ask' and i['id'] not in sc['responses'])
+    asks = sc.get('customerAsks', [])
+    if len(asks) < 2: errors.append(f'{e["id"]}: 逆質問が 2 問未満')
+    for a in asks:
+        ask_total += 1
+        if len(a['points']) < 2: errors.append(f'{e["id"]}/{a["id"]}: 逆質問の points が 2 つ未満')
+        j = m.judge_ask(a, a['model'])
+        if j['score'] != 2: errors.append(f'{e["id"]}/{a["id"]}: 手本の答えが 2 点にならない（当たり {j["covered"]}）')
+        if not ('afterTurn' in a['trigger'] or a['trigger'].get('afterIntent') in answer_keys): errors.append(f'{e["id"]}/{a["id"]}: きっかけが不正')
+    if sc['persona']['mood']['id'] not in m.COMMON['moods']: errors.append(f'{e["id"]}: 性格が不正')
     if sum(c['fit'] == 2 for c in sc['proposal']['candidates']) != 1: errors.append(f'{e["id"]}: 本命（fit 2）の機種がちょうど 1 台でない')
     if not any(p['bestFirst'] for p in sc['proposal']['talkPoints']): errors.append(f'{e["id"]}: 最初に話すべき材料がない')
     if not any(o['score'] == 2 for o in sc['concern']['options']): errors.append(f'{e["id"]}: 不安への最良の返し方（score 2）がない')
 
 cases = m.load_json(ROOT / 'tests' / 'match_cases.json')['cases']
+_ex = {m.normalize(e) for i in m.INTENTS for e in i['examples']}
+for text, _ in cases:
+    if m.normalize(text) in _ex: errors.append(f'検査の文「{text}」が言い方の例と同じ（言い方の例に入れたら、検査の文は別の言い方に替える）')
 ok, misses = 0, []
 for text, expect in cases:
     hits = m.match(text)
@@ -53,6 +89,7 @@ acc = ok / len(cases)
 
 bases = sorted({e['base'] for e in index['scenarios']})
 print(f'聞きたいこと {len(intent_ids)} 件、言い方の例 {sum(len(i["examples"]) for i in m.INTENTS)} 件、型 {len(bases)} 件、場面 {len(index["scenarios"])} 件')
+print(f'逆質問 {ask_total} 問、場面ごとの答えがなく共通の答えになる聞きたいこと 平均 {generic_total / len(index["scenarios"]):.1f} 件')
 print(f'当てはめの正解率 {acc:.1%}（{ok} / {len(cases)}）')
 for x in misses: print(x)
 if acc < MIN_ACCURACY: errors.append(f'当てはめの正解率が {MIN_ACCURACY:.0%} を下回った')

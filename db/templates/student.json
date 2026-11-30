@@ -559,6 +559,191 @@
     "reveals": [],
     "quality": "good"
    }
+  ],
+  "data": [
+   {
+    "text": "写真はスマホにあるくらいで、移すものは特にないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "software": [
+   {
+    "text": "プログラミングの授業で Python を使うって聞きました。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good",
+    "when": {
+     "faculty": "science"
+    }
+   },
+   {
+    "text": "Photoshop と Illustrator を使います。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good",
+    "when": {
+     "faculty": "design"
+    }
+   },
+   {
+    "text": "Word と PowerPoint くらいだと思います。",
+    "reveals": [
+     "school"
+    ],
+    "quality": "good"
+   }
+  ],
+  "peripherals": [
+   {
+    "text": "プリンターは家のを使うかも。マウスはあった方がいいですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "preference": [
+   {
+    "text": [
+     "色はシルバーか白がいいです。",
+     "見た目はシンプルなのが好きです。"
+    ],
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "ai_interest": [
+   {
+    "text": "レポートで AI を使うのって、大丈夫なんですかね…？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "AI の使い方は大学のルールに従うよう伝え、機能の説明は短くします。"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "え、メモリ…？大学の紙に書いてあった数字なら分かります。",
+    "reveals": [
+     "school"
+    ],
+    "quality": "weak",
+    "feedback": "専門用語で聞くより、大学の案内を見せてもらう方が早くて確実です。"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "えっと…まだ何も言ってないんですけど…",
+    "reveals": [],
+    "quality": "weak"
+   }
+  ],
+  "security": [
+   {
+    "text": "ウイルス対策って、別に買わないといけないんですか？",
+    "reveals": [],
+    "quality": "good",
+    "speaker": "{payer}",
+    "when": {
+     "who": [
+      "mother",
+      "father"
+     ]
+    }
+   },
+   {
+    "text": "ウイルス対策って要るんですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "propose": [
+   {
+    "text": "軽いですね。これなら毎日持っていけそうです。大学の推奨も大丈夫ですか？",
+    "reveals": [],
+    "quality": "good",
+    "when": {
+     "commute": [
+      "train",
+      "bike"
+     ]
+    }
+   },
+   {
+    "text": "画面が見やすいですね。大学の推奨は満たしてますか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "はい、そうです。あと、4 年間ちゃんと使えるかが心配で…",
+    "reveals": [
+     "years"
+    ],
+    "quality": "key",
+    "feedback": "聞いたことをまとめると、お客様が言い忘れていたことを足してくれます。",
+    "speaker": "{payer}"
+   }
+  ],
+  "mac": [
+   {
+    "text": "デザインの先輩は Mac が多いって聞きました。Windows でも大丈夫ですか？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "使うソフトはどちらでも動くことが多いです。大学の案内と、スマホとの連携で比べましょう。",
+    "when": {
+     "faculty": "design"
+    }
+   },
+   {
+    "text": "友だちは MacBook の人もいるんですけど、大学の案内は Windows 前提っぽくて…",
+    "reveals": [
+     "school"
+    ],
+    "quality": "good",
+    "feedback": "大学の案内を一緒に確かめると、迷いが減ります。"
+   }
+  ],
+  "payment": [
+   {
+    "text": "分割にできるなら、少し上の機種も考えられるかも。",
+    "reveals": [],
+    "quality": "good",
+    "speaker": "{payer}"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "家の古いのは家族で使ってるので、そのままで大丈夫です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "stock": [
+   {
+    "text": "4 月の授業までに使えれば大丈夫です。",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "ネットの「大学生におすすめ」を見たんですけど、数が多すぎて…",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "closing": [
+   {
+    "text": "これなら大学でも使えそうです。設定ってお願いできるんですか？",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good"
+   }
   ]
  },
  "candidates": [
@@ -779,6 +964,62 @@
    "firstKeys": [
     "mem"
    ]
+  },
+  {
+   "id": "f",
+   "title": "電車通学・大学の Office あり・口数少なめ",
+   "difficulty": 2,
+   "params": {
+    "who": "mother",
+    "commute": "train",
+    "office": "m365",
+    "memReq": "m16",
+    "faculty": "humanities",
+    "budget": "b18"
+   },
+   "concern": "office",
+   "firstKeys": [
+    "weight"
+   ],
+   "mood": "quiet"
+  },
+  {
+   "id": "g",
+   "title": "理系・予算 25 万円・下調べ済み",
+   "difficulty": 3,
+   "params": {
+    "who": "alone",
+    "commute": "bike",
+    "office": "m365",
+    "memReq": "m16",
+    "faculty": "science",
+    "budget": "b25"
+   },
+   "concern": "years",
+   "firstKeys": [
+    "tier",
+    "mem"
+   ],
+   "mood": "researched"
+  },
+  {
+   "id": "h",
+   "title": "Office は自分で・予算 14 万円・話好き",
+   "difficulty": 3,
+   "params": {
+    "who": "father",
+    "commute": "bike",
+    "office": "self",
+    "memReq": "m8",
+    "faculty": "humanities",
+    "budget": "b14"
+   },
+   "concern": "cheap",
+   "firstKeys": [
+    "budget",
+    "office"
+   ],
+   "mood": "chatty"
   }
  ],
  "concerns": {
@@ -941,5 +1182,170 @@
     "commute": "home"
    }
   }
- ]
+ ],
+ "customerAsks": [
+  {
+   "id": "mac",
+   "line": "あの、そもそも MacBook と Windows って、どっちがいいんですか？",
+   "trigger": {
+    "afterTurn": 3
+   },
+   "points": [
+    {
+     "label": "大学の案内や授業で使うソフトで決める",
+     "keywords": [
+      "案内",
+      "推奨",
+      "ソフト",
+      "授業",
+      "大学"
+     ]
+    },
+    {
+     "label": "スマホ（iPhone）との相性にふれる",
+     "keywords": [
+      "iphone",
+      "スマホ",
+      "連携"
+     ]
+    },
+    {
+     "label": "どちらにも良さがあると伝える",
+     "keywords": [
+      "どちらも",
+      "両方",
+      "慣れ",
+      "操作",
+      "それぞれ"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "どちらかを決めつける",
+     "keywords": [
+      "macはだめ",
+      "macはやめ",
+      "windowsしかない",
+      "macはおすすめしません"
+     ],
+     "feedback": "どちらかを決めつけると信頼を落とします。使い方で比べましょう。"
+    }
+   ],
+   "model": "大学の案内や授業で使うソフトによります。指定がなければ、iPhone をお使いなら Mac も便利です。案内を一緒に確認しましょう。",
+   "need": 2
+  },
+  {
+   "id": "years",
+   "line": "これ、4 年間ちゃんと使えますか？",
+   "trigger": {
+    "afterIntent": "propose"
+   },
+   "points": [
+    {
+     "label": "メモリや性能の余裕を根拠にする",
+     "keywords": [
+      "メモリ",
+      "16",
+      "余裕",
+      "性能"
+     ]
+    },
+    {
+     "label": "保証で備えられると伝える",
+     "keywords": [
+      "保証",
+      "修理"
+     ]
+    },
+    {
+     "label": "言い切らずに目安で話す",
+     "keywords": [
+      "目安",
+      "ことが多",
+      "十分",
+      "安心"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "「絶対」と言い切る",
+     "keywords": [
+      "絶対",
+      "必ず",
+      "壊れません",
+      "ずっと速い"
+     ],
+     "feedback": "「絶対」と言い切ると、あとで信頼を失います。根拠と備えで話しましょう。"
+    }
+   ],
+   "model": "大学の推奨より余裕のあるメモリなので、4 年間のレポートや授業なら十分なことが多いです。故障には延長保証で備えられます。",
+   "need": 2,
+   "speaker": "{payer}"
+  },
+  {
+   "id": "memory",
+   "line": "メモリって、16 GB と 8 GB で何が違うんですか？",
+   "trigger": {
+    "afterTurn": 6
+   },
+   "points": [
+    {
+     "label": "身近なものに例える",
+     "keywords": [
+      "机",
+      "広さ",
+      "作業台",
+      "たとえ",
+      "ような"
+     ]
+    },
+    {
+     "label": "同時にたくさん開けると伝える",
+     "keywords": [
+      "同時",
+      "たくさん",
+      "タブ",
+      "複数"
+     ]
+    },
+    {
+     "label": "後から増やせないと伝える",
+     "keywords": [
+      "増やせ",
+      "後から",
+      "あとから"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "専門用語のまま答える",
+     "keywords": [
+      "帯域",
+      "デュアルチャネル",
+      "lpddr",
+      "クロック"
+     ],
+     "feedback": "専門用語で返すと伝わりません。身近なものに例えましょう。"
+    }
+   ],
+   "model": "メモリは作業机の広さのようなものです。16 GB だと資料とオンライン授業を同時に開いても遅くなりにくく、薄いノートは後から増やせません。",
+   "need": 2
+  }
+ ],
+ "asides": [
+  "そういえば、入学式のスーツもまだ買ってなくて…",
+  "サークル、何に入ろうか迷ってるんです。",
+  "大学、家からけっこう遠いんですよね。"
+ ],
+ "researched": {
+  "text": "大学の推奨がメモリ 16 GB なので、それ以上で、SSD は 512 GB あるといいかなと思ってます。",
+  "reveals": [
+   "school"
+  ],
+  "quality": "good",
+  "feedback": "このお客様は下調べ済みです。数字の話に付き合いつつ、用途も確かめましょう。"
+ }
 }

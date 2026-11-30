@@ -1,0 +1,701 @@
+{
+ "id": "urgent-f",
+ "base": "urgent",
+ "variant": "明日の朝・Excel だけ・予算 15 万円・口数少なめ",
+ "title": "急いでいる個人事業主",
+ "params": [
+  {
+   "param": "期限",
+   "value": "明日の朝"
+  },
+  {
+   "param": "Office",
+   "value": "Excel だけ（メールは Gmail）"
+  },
+  {
+   "param": "データ",
+   "value": "外付けにバックアップあり"
+  },
+  {
+   "param": "使う場所",
+   "value": "事務所の机"
+  },
+  {
+   "param": "予算",
+   "value": "15 万円まで"
+  }
+ ],
+ "summary": "50 代の個人事業主。今朝パソコンが起動しなくなった",
+ "situation": "開店直後。少し焦った様子でカウンターに来た。",
+ "difficulty": 3,
+ "maxTurns": 5,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "50 代の個人事業主。今朝パソコンが起動しなくなった。少し焦っている。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "Outlook",
+   "Excel",
+   "OneDrive"
+  ],
+  "knows": "Excel と Gmail・会計ソフトを毎日使う",
+  "doesNotKnow": "データの取り出し方、ライセンスの移し方",
+  "honestWorry": "明日の請求書に間に合うか／会計ソフトがすぐ入るか",
+  "mood": {
+   "id": "quiet",
+   "label": "口数少なめ",
+   "note": "聞かれたことに短く答えます。「A と B ならどちらが近いですか」のように、選びやすい聞き方をすると話が進みます。"
+  },
+  "asides": []
+ },
+ "opening": [
+  "パソコンが壊れちゃって、すぐ使えるのがほしいんです。",
+  "急ぎでパソコンが要るんです。"
+ ],
+ "needs": [
+  {
+   "id": "urgent",
+   "label": "明日の朝から使う。請求書を出す",
+   "weight": 2
+  },
+  {
+   "id": "use",
+   "label": "用途：Excel で請求書、メールは Gmail です。あとは会計ソフト。",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "先月の外付けバックアップがある",
+   "weight": 2
+  },
+  {
+   "id": "setup",
+   "label": "メールや会計ソフトの設定に自信がない",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 1
+  },
+  {
+   "id": "place",
+   "label": "事務所の机で使う",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "パソコンが壊れちゃって…",
+    "急ぎでパソコンを探してます。"
+   ],
+   "reveals": []
+  },
+  "deadline": {
+   "text": [
+    "明日の朝です。",
+    "明日の朝には使えないと困るんです。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "key",
+   "feedback": "期限が最優先の条件だと分かり、在庫の機種に絞れます。"
+  },
+  "pain": {
+   "text": [
+    "今朝から電源を入れても動かないんです。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "good"
+  },
+  "purpose": {
+   "text": [
+    "Excel で請求書、メールは Gmail です。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key",
+   "feedback": "Office の種類と、会計ソフトの移行の確認が必要だと分かります。"
+  },
+  "software": {
+   "text": [
+    "Excel で請求書、メールは Gmail です。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key"
+  },
+  "office": {
+   "text": [
+    "Excel は使います。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "data": {
+   "text": [
+    "先月、外付けのハードディスクにバックアップを取りました。"
+   ],
+   "reveals": [
+    "data"
+   ],
+   "quality": "key",
+   "feedback": "今日戻せるデータと、別に相談すべきデータを分けて話せます。"
+  },
+  "setup": {
+   "text": [
+    "前は業者の人にやってもらったから、自信ないです。"
+   ],
+   "reveals": [
+    "setup"
+   ],
+   "quality": "key",
+   "feedback": "明日使えるかは設定次第です。設定サービスの案内につながります。"
+  },
+  "budget": {
+   "text": [
+    "なるべく抑えたいです。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "good"
+  },
+  "carry": {
+   "text": [
+    "事務所で使うだけです。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "place": {
+   "text": [
+    "事務所で使うだけです。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "current_pc": {
+   "text": [
+    "6 年前のノートです。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "good"
+  },
+  "push_product": {
+   "text": [
+    "今日は性能より、すぐ使えるかなんです。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "急いでいるお客様に、目的と関係ない機種をすすめています。"
+  },
+  "school_info": {
+   "text": [
+    "取引先から指定は特にないです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "purpose_more": {
+   "text": [
+    "あとは見積書を作ったり、取引先とオンラインで打ち合わせするくらいです。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "experience": {
+   "text": [
+    "仕事で毎日使ってるので、操作は大丈夫です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "years": {
+   "text": [
+    "壊れるまで使うつもりです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "screen": {
+   "text": [
+    "画面の大きさは、今のと同じくらいで。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "battery": {
+   "text": [
+    "事務所で使うので、電池はあまり気にしないです。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
+  },
+  "game": {
+   "text": [
+    "ゲームはしないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "user": {
+   "text": [
+    "自分だけで使います。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "明日の朝までに、メールとデータが使える状態になるかが一番心配です。"
+   ],
+   "reveals": [
+    "urgent",
+    "data"
+   ],
+   "quality": "key"
+  },
+  "warranty": {
+   "text": [
+    "今回壊れて困ったので、保証はちゃんと付けたいです。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "壊れて困った経験のあるお客様には、保証の説明が響きます。"
+  },
+  "security": {
+   "text": [
+    "仕事のデータがあるので、ウイルス対策はしっかりしたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "smartphone": {
+   "text": [
+    "iPhone です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "peripherals": {
+   "text": [
+    "事務所のプリンターにつなぎます。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "preference": {
+   "text": [
+    "メーカーはどこでもいいです。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "good"
+  },
+  "spec_jargon": {
+   "text": [
+    "すみません、細かいことはいいので、すぐ使えるのを…"
+   ],
+   "reveals": [],
+   "quality": "weak"
+  },
+  "ai_interest": {
+   "text": [
+    "今はそれどころじゃなくて…"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "急いでいるお客様に、今必要のない話をするといら立たせます。"
+  },
+  "propose": {
+   "text": [
+    "これ、今日持って帰れますか？"
+   ],
+   "reveals": [
+    "setup"
+   ],
+   "quality": "good"
+  },
+  "summarize": {
+   "text": [
+    "そうです、その通りです。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "key"
+  },
+  "mac": {
+   "text": [
+    "Mac は使ったことがないので、今と同じ Windows で。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "payment": {
+   "text": [
+    "経費にするので、領収書をお願いします。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "個人事業主のお客様には、領収書の宛名や但し書きも確かめましょう。"
+  },
+  "trade_in": {
+   "text": [
+    "壊れたのは、中のデータが取り出せないか見てほしいんですけど…"
+   ],
+   "reveals": [
+    "data"
+   ],
+   "quality": "key"
+  },
+  "stock": {
+   "text": [
+    "在庫があるのが一番ありがたいです。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "key"
+  },
+  "compare_other": {
+   "text": [
+    "ネットで買うと届くのが遅いので、お店に来ました。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "good"
+  },
+  "closing": {
+   "text": [
+    "これでお願いします。"
+   ],
+   "reveals": [
+    "setup"
+   ],
+   "quality": "good"
+  }
+ },
+ "customerAsks": [
+  {
+   "id": "intime",
+   "line": "結局、明日の朝から使えるようになります？",
+   "trigger": {
+    "afterTurn": 2
+   },
+   "points": [
+    {
+     "label": "在庫と持ち帰り",
+     "keywords": [
+      "在庫",
+      "今日",
+      "お持ち帰り"
+     ]
+    },
+    {
+     "label": "設定とデータの段取り",
+     "keywords": [
+      "設定",
+      "メール",
+      "データ",
+      "onedrive",
+      "移行"
+     ]
+    },
+    {
+     "label": "かかる時間の目安",
+     "keywords": [
+      "時間",
+      "分",
+      "夕方",
+      "まで"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "根拠なく約束する",
+     "keywords": [
+      "絶対",
+      "必ず間に合"
+     ],
+     "feedback": "間に合うかは在庫と作業時間で決まります。確かめてから答えましょう。"
+    }
+   ],
+   "model": "店頭に在庫があるので今日お持ち帰りいただけます。メールの設定とデータの移行はお店で 1 時間ほどなので、夕方までにお渡しできます。",
+   "need": 2
+  },
+  {
+   "id": "cheaper",
+   "line": "こっちの安い方じゃだめなんですか？",
+   "trigger": {
+    "afterIntent": "propose"
+   },
+   "points": [
+    {
+     "label": "違いを具体的に言う",
+     "keywords": [
+      "違い",
+      "outlook",
+      "メモリ",
+      "重さ",
+      "在庫",
+      "電池"
+     ]
+    },
+    {
+     "label": "お客様の条件に結びつける",
+     "keywords": [
+      "お仕事",
+      "明日",
+      "メール",
+      "取引先",
+      "打ち合わせ"
+     ]
+    },
+    {
+     "label": "選ぶのはお客様だと示す",
+     "keywords": [
+      "お選び",
+      "どちらでも",
+      "ご判断",
+      "お決め"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "安い方を否定する",
+     "keywords": [
+      "だめです",
+      "おすすめしません",
+      "安いのは"
+     ],
+     "feedback": "安い方を否定せず、違いを示して選んでもらいましょう。"
+    }
+   ],
+   "model": "安い方でも動きますが、Outlook が入っていないので、明日の朝のメールのために別に用意が要ります。それでよければ、安い方でも大丈夫です。",
+   "need": 2
+  },
+  {
+   "id": "rescue",
+   "line": "壊れたパソコンのデータ、取り出せます？",
+   "trigger": {
+    "afterTurn": 5
+   },
+   "points": [
+    {
+     "label": "取り出せない場合もあると伝える",
+     "keywords": [
+      "できない場合",
+      "場合によって",
+      "状態",
+      "取り出せないこと",
+      "保証できない"
+     ]
+    },
+    {
+     "label": "相談先やサービスを案内する",
+     "keywords": [
+      "サービス",
+      "修理",
+      "復旧",
+      "業者",
+      "お預かり",
+      "預かり"
+     ]
+    },
+    {
+     "label": "OneDrive やバックアップを確かめる",
+     "keywords": [
+      "onedrive",
+      "バックアップ",
+      "クラウド"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "取り出せると約束する",
+     "keywords": [
+      "必ず",
+      "絶対"
+     ],
+     "feedback": "取り出せると約束すると、だめだったときに大きな不満になります。"
+    }
+   ],
+   "model": "壊れ方によっては取り出せないこともあります。まず OneDrive やバックアップに残っていないか確かめて、なければ取り出しのサービスをご案内します。",
+   "need": 2
+  }
+ ],
+ "proposal": {
+  "candidates": [
+   {
+    "id": "b",
+    "name": "14 型モバイル B",
+    "specs": [
+     "Core Ultra 7 355（シリーズ3）",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.2 kg",
+     "電池 約 15 時間（動画再生時）",
+     "Office Home & Business 2024付き",
+     "取り寄せ（3 日）"
+    ],
+    "price": "21 万円台",
+    "fit": 0,
+    "feedback": "21 万円台で、ご予算の 15 万円を大きく超えます。取り寄せ（3 日）になり、明日の朝に間に合いません。"
+   },
+   {
+    "id": "d",
+    "name": "14 型モバイル D",
+    "specs": [
+     "Core 5 330（シリーズ3）",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.3 kg",
+     "電池 約 12 時間（動画再生時）",
+     "Office Home 2024付き",
+     "店頭在庫あり・今日持ち帰り可"
+    ],
+    "price": "16 万円台",
+    "fit": 1,
+    "feedback": "16 万円台で、ご予算の 15 万円を少し超えます。"
+   },
+   {
+    "id": "f",
+    "name": "15.6 型スタンダード F",
+    "specs": [
+     "Core 5 320（シリーズ3）",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home 2024付き",
+     "店頭在庫あり・今日持ち帰り可"
+    ],
+    "price": "15 万円台",
+    "fit": 2,
+    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、今日お持ち帰りできる、Office Home 2024付きでExcel の請求書がすぐできる。条件をすべて満たします。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "ベンチマークのスコアが高い",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "office",
+    "text": "Office Home 2024付きで、Excel の請求書がすぐ始められる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
+    "key": "filler",
+    "text": "NPU を搭載している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "mem",
+    "text": "メモリ 16 GB で、仕事で快適に使う量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "key": "budget",
+    "text": "15 万円台で、ご予算の 15 万円に収まる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "stock",
+    "text": "店頭に在庫があり、今日お持ち帰りできる",
+    "relevant": true,
+    "bestFirst": true
+   }
+  ]
+ },
+ "concern": {
+  "line": "壊れたパソコンのデータって、取り出せるんですか？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "取り出せる場合もありますが、壊れ方によっては取り出せないこともあります。まずバックアップや OneDrive から戻せるものを今日戻し、残りは別に相談・見積もりにしましょう。",
+    "score": 2,
+    "feedback": "できないこともあると正直に伝え、今日できることと分けています。"
+   },
+   {
+    "id": "c2",
+    "text": "大丈夫です、全部取り出せますよ。",
+    "score": 0,
+    "feedback": "約束できないことを約束しています。取り出せなかったときに大きな不満になります。"
+   },
+   {
+    "id": "c3",
+    "text": "データのことは修理の窓口で聞いてください。",
+    "score": 1,
+    "feedback": "間違いではないですが、今日戻せるデータの話が抜けています。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "いつから使うかを最初に聞き、使うソフト・データの状態・設定の不安・予算を確かめる。",
+  "15.6 型スタンダード F を本命に、14 型モバイル D を比べる 1 台にする。",
+  "「在庫」→「Office」→「メモリ」→「価格」の順に話す。",
+  "壊れた PC のデータは取り出せない場合もあると先に伝え、今日戻せるデータから戻す。"
+ ],
+ "remember": [
+  {
+   "key": "在庫",
+   "text": "急ぐ人には「今日持ち帰れるか」を最初に話す",
+   "knowledgeId": "flow-order"
+  },
+  {
+   "key": "Office",
+   "text": "Excel だけでメールが Gmail なら、Office Home で足りる",
+   "knowledgeId": "soft-office"
+  },
+  {
+   "key": "データ",
+   "text": "壊れた PC のデータは取り出せない場合もある。約束しない",
+   "knowledgeId": "after-migration"
+  }
+ ]
+}

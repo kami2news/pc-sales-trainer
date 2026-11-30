@@ -53,7 +53,13 @@
   ],
   "knows": "Premiere Pro の名前、GPU が大事らしいこと",
   "doesNotKnow": "ノート用の GPU の型番ごとの違い",
-  "honestWorry": "ゲーミング PC はファンがうるさいのでは"
+  "honestWorry": "ゲーミング PC はファンがうるさいのでは",
+  "mood": {
+   "id": "normal",
+   "label": "ふつう",
+   "note": ""
+  },
+  "asides": []
  },
  "opening": [
   "動画編集を始めたくて。どれくらいのパソコンが要るんですかね？",
@@ -106,7 +112,8 @@
   },
   "purpose": {
    "text": [
-    "['旅行の動画を YouTube に上げたくて。素材はスマホとアクションカメラで撮った 4K です。', '4K で撮った旅行の動画を編集したいんです。']"
+    "旅行の動画を YouTube に上げたくて。素材はスマホとアクションカメラで撮った 4K です。",
+    "4K で撮った旅行の動画を編集したいんです。"
    ],
    "reveals": [
     "use"
@@ -235,8 +242,308 @@
    "reveals": [],
    "quality": "weak",
    "feedback": "聞く前にすすめると、用途とずれた提案になります。"
+  },
+  "school_info": {
+   "text": [
+    "編集ソフトの推奨スペックは、まだ見てないです…見た方がいいですか？"
+   ],
+   "reveals": [
+    "software"
+   ],
+   "quality": "good"
+  },
+  "experience": {
+   "text": [
+    "パソコンはそこそこ使えます。動画編集は初めてです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "years": {
+   "text": [
+    "3〜4 年は使いたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "screen": {
+   "text": [
+    "色がきれいな画面だといいって聞きました。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "setup": {
+   "text": [
+    "設定は自分でできると思います。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "user": {
+   "text": [
+    "自分だけです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "pain": {
+   "text": [
+    "会社のパソコンには編集ソフトを入れられないので、自分用が欲しくて。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key"
+  },
+  "deadline": {
+   "text": [
+    "夏の旅行の動画を、来月までに上げたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "preference": {
+   "text": [
+    "黒っぽくて、光りすぎないのがいいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "ai_interest": {
+   "text": [
+    "AI で字幕を付けたり、ノイズを消したりできるなら興味あります。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "warranty": {
+   "text": [
+    "長く使うので、保証はあると安心です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "security": {
+   "text": [
+    "ウイルス対策は、標準のでいいかなと思ってます。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "smartphone": {
+   "text": [
+    "iPhone で撮ってます。データを移すのが面倒で…"
+   ],
+   "reveals": [
+    "storage"
+   ],
+   "quality": "good"
+  },
+  "propose": {
+   "text": [
+    "これで 4K がカクカクしないなら、いいですね。重さはどれくらいですか？"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "summarize": {
+   "text": [
+    "はい、そうです。あ、あと素材が多いので、保存場所が足りるかも心配です。"
+   ],
+   "reveals": [
+    "storage"
+   ],
+   "quality": "key",
+   "feedback": "聞いたことをまとめると、お客様が言い忘れていたことを足してくれます。"
+  },
+  "mac": {
+   "text": [
+    "YouTuber は Mac の人が多いですよね。Mac の方がいいんですか？"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "使う編集ソフトと予算で比べると、お客様が判断しやすくなります。"
+  },
+  "payment": {
+   "text": [
+    "分割手数料が無料なら、少し上のも考えたいです。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "good"
+  },
+  "trade_in": {
+   "text": [
+    "今は自分のパソコンがないので、下取りに出すものはないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "stock": {
+   "text": [
+    "すぐ使いたいので、在庫があるとうれしいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "compare_other": {
+   "text": [
+    "YouTube のレビューで見た機種が気になってるんですけど、ここにありますか？"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "closing": {
+   "text": [
+    "これにします。素材を移すのに、外付けの SSD もあった方がいいですか？"
+   ],
+   "reveals": [
+    "storage"
+   ],
+   "quality": "good"
   }
  },
+ "customerAsks": [
+  {
+   "id": "gpu",
+   "line": "GPU って、本当に要るんですか？",
+   "trigger": {
+    "afterTurn": 3
+   },
+   "points": [
+    {
+     "label": "お客様の用途に結びつける",
+     "keywords": [
+      "4k",
+      "編集",
+      "書き出",
+      "プレビュー",
+      "動画"
+     ]
+    },
+    {
+     "label": "役割を例えて言う",
+     "keywords": [
+      "担当",
+      "専門",
+      "ような"
+     ]
+    },
+    {
+     "label": "要らない場合もあると伝える",
+     "keywords": [
+      "フルhd",
+      "軽い編集",
+      "内蔵",
+      "場合によって"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "用語だけで答える",
+     "keywords": [
+      "vram",
+      "cuda",
+      "tflops"
+     ],
+     "feedback": "専門用語だけでは伝わりません。お客様の動画で何が変わるかを話しましょう。"
+    }
+   ],
+   "model": "GPU は映像の処理の担当です。4K の編集だとプレビューや書き出しが速くなります。フル HD の軽い編集なら、内蔵でも足りる場合があります。",
+   "need": 2
+  },
+  {
+   "id": "mac",
+   "line": "Mac の方が動画編集にいいって聞いたんですけど…",
+   "trigger": {
+    "afterIntent": "propose"
+   },
+   "points": [
+    {
+     "label": "使う編集ソフトで比べる",
+     "keywords": [
+      "ソフト",
+      "davinci",
+      "premiere",
+      "final",
+      "どちらでも"
+     ]
+    },
+    {
+     "label": "予算や価格にふれる",
+     "keywords": [
+      "予算",
+      "価格",
+      "値段"
+     ]
+    },
+    {
+     "label": "使い方で比べる",
+     "keywords": [
+      "比べ",
+      "お使い",
+      "慣れ",
+      "スマホ",
+      "iphone"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "決めつける",
+     "keywords": [
+      "macはだめ",
+      "macはやめ",
+      "windowsの方が絶対"
+     ],
+     "feedback": "どちらかを決めつけず、使うソフトと予算で比べましょう。"
+    }
+   ],
+   "model": "DaVinci Resolve はどちらでも動きます。同じ予算だと Windows の方が GPU の付いた機種を選びやすいです。iPhone の素材の扱いやすさも含めて比べましょう。",
+   "need": 2
+  },
+  {
+   "id": "storage",
+   "line": "素材がいっぱいになったら、どうしたらいいですか？",
+   "trigger": {
+    "afterTurn": 6
+   },
+   "points": [
+    {
+     "label": "外付けの SSD や HDD",
+     "keywords": [
+      "外付け",
+      "ssd",
+      "hdd",
+      "ハードディスク"
+     ]
+    },
+    {
+     "label": "クラウド",
+     "keywords": [
+      "クラウド",
+      "onedrive",
+      "google"
+     ]
+    },
+    {
+     "label": "整理の仕方",
+     "keywords": [
+      "整理",
+      "移す",
+      "終わった",
+      "書き出したら"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "書き出しが終わった素材は外付けの SSD に移すと、本体を空けておけます。大事なものはクラウドにも残すと安心です。",
+   "need": 2
+  }
+ ],
  "proposal": {
   "candidates": [
    {
