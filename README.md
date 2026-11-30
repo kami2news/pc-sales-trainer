@@ -47,7 +47,7 @@ Flutter 3.32 以降（Dart 3.8 以降）。エラーが出たら、まず `flutt
 
 足したら `flutter test` を流す。`test/content_test.dart` が、参照の食い違いと「模範どおりに進めると 100 点になるか」を確かめる。
 
-時期で変わる情報（Windows 10 の ESU、Office の種類、Copilot+ PC の要件、価格の傾向）は 2026/11 時点。`version` の日付と各カードの `sources` を更新する。シナリオの機種と価格は練習用の架空のもの。
+時期で変わる情報（Windows 10 の ESU、Office の種類、Copilot+ PC の要件、2026 年の CPU・価格・メモリ 8 GB の動き、MacBook Neo、Windows 11 のバージョン）は 2026/12 時点。`version` の日付と各カードの `sources` を更新する。シナリオの機種と価格は練習用の架空のもの。
 
 ## 構成 / Structure
 

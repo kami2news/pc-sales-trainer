@@ -117,31 +117,31 @@
   "budget": {
    "label": "予算",
    "options": {
-    "b18": {
-     "label": "18 万円まで",
+    "b22": {
+     "label": "22 万円まで",
      "values": {
-      "budgetLine": "18 万円くらいまでかな。"
+      "budgetLine": "22 万円くらいまでかな。"
      },
      "constraints": {
-      "budget": 18
-     }
-    },
-    "b20": {
-     "label": "20 万円まで",
-     "values": {
-      "budgetLine": "20 万円くらいまでかな。"
-     },
-     "constraints": {
-      "budget": 20
+      "budget": 22
      }
     },
     "b25": {
      "label": "25 万円まで",
      "values": {
-      "budgetLine": "仕事で毎日使うので、25 万円くらいまでなら。"
+      "budgetLine": "25 万円くらいまでかな。"
      },
      "constraints": {
       "budget": 25
+     }
+    },
+    "b30": {
+     "label": "30 万円まで",
+     "values": {
+      "budgetLine": "仕事で毎日使うので、30 万円くらいまでなら。"
+     },
+     "constraints": {
+      "budget": 30
      }
     }
    }
@@ -327,12 +327,12 @@
   {
    "id": "a",
    "name": "14 型 Copilot+ PC A（Intel）",
-   "cpu": "Core Ultra 7（NPU 40 TOPS 以上）",
+   "cpu": "Core Ultra 7 355（NPU 約 50 TOPS）",
    "tier": 3,
    "mem": 16,
    "ssd": 512,
-   "price": 19.8,
-   "priceLabel": "19 万円台",
+   "price": 25.8,
+   "priceLabel": "25 万円台",
    "size": 14,
    "weight": 1.2,
    "office": "none",
@@ -343,12 +343,12 @@
   {
    "id": "b",
    "name": "14 型 Copilot+ PC B（Snapdragon）",
-   "cpu": "Snapdragon X Elite",
+   "cpu": "Snapdragon X2 Elite（NPU 80 TOPS）",
    "tier": 3,
    "mem": 16,
    "ssd": 1000,
-   "price": 19.8,
-   "priceLabel": "19 万円台",
+   "price": 26.8,
+   "priceLabel": "26 万円台",
    "size": 14,
    "weight": 1.2,
    "office": "none",
@@ -360,12 +360,12 @@
   {
    "id": "c",
    "name": "16 型スタンダード C",
-   "cpu": "Core i7",
+   "cpu": "Core i7-1355U（第 13 世代・NPU なし）",
    "tier": 3,
    "mem": 16,
    "ssd": 512,
-   "price": 15.8,
-   "priceLabel": "15 万円台",
+   "price": 17.8,
+   "priceLabel": "17 万円台",
    "size": 16,
    "weight": 1.9,
    "office": "none",
@@ -375,12 +375,12 @@
   {
    "id": "d",
    "name": "14 型 Copilot+ PC D（AMD）",
-   "cpu": "Ryzen AI 7",
+   "cpu": "Ryzen AI 7 445（NPU 最大 60 TOPS 級）",
    "tier": 3,
    "mem": 16,
    "ssd": 512,
-   "price": 17.8,
-   "priceLabel": "17 万円台",
+   "price": 22.8,
+   "priceLabel": "22 万円台",
    "size": 14,
    "weight": 1.3,
    "office": "none",
@@ -391,12 +391,12 @@
   {
    "id": "e",
    "name": "13 型 Copilot+ PC E（Snapdragon）",
-   "cpu": "Snapdragon X",
+   "cpu": "Snapdragon X2 Plus",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 13.8,
-   "priceLabel": "13 万円台",
+   "price": 18.8,
+   "priceLabel": "18 万円台",
    "size": 13,
    "weight": 1.2,
    "office": "none",
@@ -408,12 +408,12 @@
   {
    "id": "f",
    "name": "14 型 Copilot+ PC F（Intel）",
-   "cpu": "Core Ultra 5（NPU 40 TOPS 以上）",
+   "cpu": "Core Ultra 5 325（シリーズ3）",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 16.8,
-   "priceLabel": "16 万円台",
+   "price": 21.8,
+   "priceLabel": "21 万円台",
    "size": 14,
    "weight": 1.25,
    "office": "none",
@@ -451,7 +451,7 @@
     "interest": "caption",
     "apps": "vpn",
     "carry": "trip",
-    "budget": "b20"
+    "budget": "b25"
    },
    "concern": "privacy",
    "firstKeys": [
@@ -467,7 +467,7 @@
     "interest": "caption",
     "apps": "intel",
     "carry": "home",
-    "budget": "b18"
+    "budget": "b22"
    },
    "concern": "copilot",
    "firstKeys": [
@@ -483,7 +483,7 @@
     "interest": "unsure",
     "apps": "none",
     "carry": "trip",
-    "budget": "b18"
+    "budget": "b22"
    },
    "concern": "copilot",
    "firstKeys": [
@@ -492,13 +492,13 @@
   },
   {
    "id": "d",
-   "title": "出張・予算 25 万円・ソフトの確認が要る",
+   "title": "出張・予算 30 万円・ソフトの確認が要る",
    "difficulty": 3,
    "params": {
     "interest": "unsure",
     "apps": "vpn",
     "carry": "trip",
-    "budget": "b25"
+    "budget": "b30"
    },
    "concern": "privacy",
    "firstKeys": [

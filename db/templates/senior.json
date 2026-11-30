@@ -154,19 +154,10 @@
   "budget": {
    "label": "予算",
    "options": {
-    "b15": {
-     "label": "15 万円まで",
-     "values": {
-      "budgetLine": "15 万円くらいで何とかならないかね。"
-     },
-     "constraints": {
-      "budget": 15
-     }
-    },
     "b20": {
      "label": "20 万円まで",
      "values": {
-      "budgetLine": "20 万円くらいまでなら考えるよ。"
+      "budgetLine": "20 万円くらいで何とかならないかね。"
      },
      "constraints": {
       "budget": 20
@@ -175,10 +166,19 @@
     "b25": {
      "label": "25 万円まで",
      "values": {
-      "budgetLine": "長く使うから、25 万円くらいまでなら出すよ。"
+      "budgetLine": "25 万円くらいまでなら考えるよ。"
      },
      "constraints": {
       "budget": 25
+     }
+    },
+    "b30": {
+     "label": "30 万円まで",
+     "values": {
+      "budgetLine": "長く使うから、30 万円くらいまでなら出すよ。"
+     },
+     "constraints": {
+      "budget": 30
      }
     }
    }
@@ -462,12 +462,12 @@
   {
    "id": "a",
    "name": "16 型スタンダード A",
-   "cpu": "Core Ultra 5",
+   "cpu": "Core Ultra 5 325（シリーズ3）",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 17.8,
-   "priceLabel": "17 万円台",
+   "price": 21.8,
+   "priceLabel": "21 万円台",
    "size": 16,
    "weight": 1.8,
    "office": "hb",
@@ -476,12 +476,12 @@
   {
    "id": "b",
    "name": "14 型モバイル B",
-   "cpu": "Snapdragon X",
+   "cpu": "Snapdragon X2 Plus",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 18.8,
-   "priceLabel": "18 万円台",
+   "price": 23.8,
+   "priceLabel": "23 万円台",
    "size": 14,
    "weight": 1.2,
    "office": "hb",
@@ -492,12 +492,12 @@
   {
    "id": "c",
    "name": "23.8 型一体型 C",
-   "cpu": "Core 5",
+   "cpu": "Core 5 330（シリーズ3）",
    "tier": 2,
    "mem": 16,
    "ssd": 1000,
-   "price": 19.8,
-   "priceLabel": "19 万円台",
+   "price": 24.8,
+   "priceLabel": "24 万円台",
    "size": 23.8,
    "weight": null,
    "office": "hb",
@@ -507,12 +507,12 @@
   {
    "id": "d",
    "name": "15.6 型スタンダード D",
-   "cpu": "Core 5",
+   "cpu": "Core 5 320（シリーズ3）",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 13.8,
-   "priceLabel": "13 万円台",
+   "price": 17.8,
+   "priceLabel": "17 万円台",
    "size": 15.6,
    "weight": 1.7,
    "office": "home",
@@ -521,12 +521,12 @@
   {
    "id": "e",
    "name": "27 型一体型 E",
-   "cpu": "Core Ultra 7",
+   "cpu": "Core Ultra 7 355（シリーズ3）",
    "tier": 3,
    "mem": 32,
    "ssd": 1000,
-   "price": 24.8,
-   "priceLabel": "24 万円台",
+   "price": 31.8,
+   "priceLabel": "31 万円台",
    "size": 27,
    "weight": null,
    "office": "hb",
@@ -536,12 +536,12 @@
   {
    "id": "f",
    "name": "14 型スタンダード F",
-   "cpu": "Core 5",
+   "cpu": "Core 5 320（シリーズ3）",
    "tier": 2,
    "mem": 8,
    "ssd": 256,
-   "price": 10.8,
-   "priceLabel": "10 万円台",
+   "price": 13.8,
+   "priceLabel": "13 万円台",
    "size": 14,
    "weight": 1.4,
    "office": "home",
@@ -550,12 +550,12 @@
   {
    "id": "g",
    "name": "15.6 型スタンダード G",
-   "cpu": "Core 5",
+   "cpu": "Core 5 320（シリーズ3）",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 15.6,
-   "priceLabel": "15 万円台",
+   "price": 19.8,
+   "priceLabel": "19 万円台",
    "size": 15.6,
    "weight": 1.7,
    "office": "hb",
@@ -592,7 +592,7 @@
     "place": "wide",
     "printer": "old",
     "office": "word",
-    "budget": "b20",
+    "budget": "b25",
     "help": "none"
    },
    "concern": "change",
@@ -602,7 +602,7 @@
   },
   {
    "id": "b",
-   "title": "Outlook が必須・予算 15 万円",
+   "title": "Outlook が必須・予算 20 万円",
    "difficulty": 2,
    "params": {
     "who": "woman",
@@ -610,7 +610,7 @@
     "place": "wide",
     "printer": "none",
     "office": "mail",
-    "budget": "b15",
+    "budget": "b20",
     "help": "son"
    },
    "concern": "mail",
@@ -620,7 +620,7 @@
   },
   {
    "id": "c",
-   "title": "夫婦で大画面・予算 25 万円",
+   "title": "夫婦で大画面・予算 30 万円",
    "difficulty": 1,
    "params": {
     "who": "couple",
@@ -628,7 +628,7 @@
     "place": "wide",
     "printer": "none",
     "office": "mail",
-    "budget": "b25",
+    "budget": "b30",
     "help": "none"
    },
    "concern": "big",
@@ -647,7 +647,7 @@
     "place": "narrow",
     "printer": "old",
     "office": "word",
-    "budget": "b15",
+    "budget": "b20",
     "help": "son"
    },
    "concern": "change",
@@ -666,7 +666,7 @@
     "place": "wide",
     "printer": "old",
     "office": "word",
-    "budget": "b15",
+    "budget": "b20",
     "help": "none"
    },
    "concern": "esu",

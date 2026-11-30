@@ -18,7 +18,7 @@
   },
   {
    "param": "予算",
-   "value": "18 万円まで"
+   "value": "22 万円まで"
   }
  ],
  "summary": "40 代の会社員。AI で何ができるかはよく分からないが気になる",
@@ -155,7 +155,7 @@
   },
   "budget": {
    "text": [
-    "18 万円くらいまでかな。"
+    "22 万円くらいまでかな。"
    ],
    "reveals": [
     "budget"
@@ -214,33 +214,17 @@
  "proposal": {
   "candidates": [
    {
-    "id": "a",
-    "name": "14 型 Copilot+ PC A（Intel）",
-    "specs": [
-     "Core Ultra 7（NPU 40 TOPS 以上）",
-     "メモリ 16 GB",
-     "SSD 512 GB",
-     "14 型・約 1.2 kg",
-     "電池 約 18 時間（動画再生時）",
-     "Office なし",
-     "Copilot+ PC"
-    ],
-    "price": "19 万円台",
-    "fit": 1,
-    "feedback": "19 万円台で、ご予算の 18 万円を少し超えます。"
-   },
-   {
     "id": "c",
     "name": "16 型スタンダード C",
     "specs": [
-     "Core i7",
+     "Core i7-1355U（第 13 世代・NPU なし）",
      "メモリ 16 GB",
      "SSD 512 GB",
      "16 型・約 1.9 kg",
      "電池 約 9 時間（動画再生時）",
      "Office なし"
     ],
-    "price": "15 万円台",
+    "price": "17 万円台",
     "fit": 0,
     "feedback": "約 1.9 kg は、出張の持ち運びには重めです。電池が約 9 時間で、新幹線での作業には短めです。"
    },
@@ -248,7 +232,7 @@
     "id": "e",
     "name": "13 型 Copilot+ PC E（Snapdragon）",
     "specs": [
-     "Snapdragon X",
+     "Snapdragon X2 Plus",
      "メモリ 16 GB",
      "SSD 512 GB",
      "13 型・約 1.2 kg",
@@ -256,9 +240,25 @@
      "Office なし",
      "Copilot+ PC"
     ],
-    "price": "13 万円台",
+    "price": "18 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Snapdragon X で仕事の資料作りと会議も快適、約 1.2 kg で出張の持ち運びにも向く。条件をすべて満たします。"
+    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Snapdragon X2 Plus で仕事の資料作りと会議も快適、約 1.2 kg で出張の持ち運びにも向く。条件をすべて満たします。"
+   },
+   {
+    "id": "f",
+    "name": "14 型 Copilot+ PC F（Intel）",
+    "specs": [
+     "Core Ultra 5 325（シリーズ3）",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.25 kg",
+     "電池 約 17 時間（動画再生時）",
+     "Office なし",
+     "Copilot+ PC"
+    ],
+    "price": "21 万円台",
+    "fit": 1,
+    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適、約 1.25 kg で出張の持ち運びにも向く。条件は満たします。ただ、13 型 Copilot+ PC E（Snapdragon） の方が 3 万円ほど安く、同じ条件を満たします。"
    }
   ],
   "talkPoints": [
@@ -272,7 +272,7 @@
    {
     "id": "t2",
     "key": "tier",
-    "text": "Snapdragon X で、仕事の資料作りと会議も快適にこなせる",
+    "text": "Snapdragon X2 Plus で、仕事の資料作りと会議も快適にこなせる",
     "relevant": true,
     "bestFirst": false
    },
@@ -331,7 +331,7 @@
  },
  "modelFlow": [
   "AI に何を期待しているかと用途、持ち運び、使うソフトや機器、予算を聞く。",
-  "13 型 Copilot+ PC E（Snapdragon） を本命に、14 型 Copilot+ PC A（Intel） を比べる 1 台にする。",
+  "13 型 Copilot+ PC E（Snapdragon） を本命に、14 型 Copilot+ PC F（Intel） を比べる 1 台にする。",
   "「電池」→「性能」→「メモリ」→「重さ」の順に話す。",
   "「Copilot のチャットは今の PC でも使える」と正しく伝え、プライバシーの不安には設定を見せて答える。"
  ],

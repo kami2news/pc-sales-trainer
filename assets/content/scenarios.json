@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-30",
+  "version": "2026-12-01",
   "note": "機種はすべて練習用の架空のものです。価格は練習用の目安で、実際の販売価格ではありません。",
   "scenarios": [
     {
@@ -15,7 +15,7 @@
         {"id": "carry", "label": "毎日、電車で 1 時間かけて持ち運ぶ", "weight": 2},
         {"id": "school", "label": "大学の案内：メモリ 16 GB 以上、Office は大学で使える", "weight": 2},
         {"id": "years", "label": "卒業までの 4 年間使いたい", "weight": 1},
-        {"id": "budget", "label": "予算は 15 万円くらいまで", "weight": 1},
+        {"id": "budget", "label": "予算は 18 万円くらいまで", "weight": 1},
         {"id": "first", "label": "自分のパソコンは初めて。4 月の授業までに設定を終えたい", "weight": 1}
       ],
       "questions": [
@@ -23,15 +23,15 @@
         {"id": "q2", "text": "大学には毎日持っていきますか？通学はどれくらいですか？", "answer": "電車で 1 時間くらいです。たぶん毎日持っていきます。", "reveals": ["carry"], "quality": "key", "feedback": "持ち運ぶかどうかで、画面サイズと重さの候補が大きく変わります。"},
         {"id": "q3", "text": "大学から、パソコンについての案内は来ていますか？", "answer": "（母）推奨スペックの紙が来てました。メモリ 16 GB 以上って。Office は大学で使えるって書いてあった気がします。", "reveals": ["school"], "quality": "key", "feedback": "学校の案内は最強の判断材料です。Office を付けるかどうかにも直結します。"},
         {"id": "q4", "text": "何年くらいお使いになる予定ですか？", "answer": "（母）卒業までの 4 年間は使ってほしいです。", "reveals": ["years"], "quality": "good", "feedback": "長く使うなら、後から増やせないメモリを優先する理由になります。"},
-        {"id": "q5", "text": "ご予算の目安はありますか？", "answer": "（母）15 万円くらいまでなら…", "reveals": ["budget"], "quality": "good", "feedback": "用途を聞いたあとなので、自然に聞けています。"},
+        {"id": "q5", "text": "ご予算の目安はありますか？", "answer": "（母）18 万円くらいまでなら…", "reveals": ["budget"], "quality": "good", "feedback": "用途を聞いたあとなので、自然に聞けています。"},
         {"id": "q6", "text": "今、パソコンはお持ちですか？", "answer": "家族共用の古いのがあるだけで、自分のは初めてです。4 月までに使えるようにしたいです。", "reveals": ["first"], "quality": "good", "feedback": "初めてと分かると、初期設定の案内まで含めた提案ができます。"},
         {"id": "q7", "text": "CPU は何がいいとか、ご希望はありますか？", "answer": "え、CPU…？よくわからないです。", "reveals": [], "quality": "weak", "feedback": "専門用語で聞くと、お客様は答えられません。用途を聞いて、店員が判断します。"},
         {"id": "q8", "text": "こちらのゲーミングPCはいかがですか？今いちばん売れてるんです。", "answer": "ゲームはあんまりしないです…", "reveals": [], "quality": "weak", "feedback": "聞く前にすすめると、お客様は「合わせてもらえない」と感じます。"}
       ],
       "candidates": [
-        {"id": "a", "name": "14 型モバイルノート A", "specs": ["Core Ultra 5", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "電池 約 12 時間（動画再生時）", "Office なし"], "price": "13 万円台", "fit": 2, "feedback": "大学の推奨を満たし、毎日持ち運べて、予算内です。Office は大学のものを使えます。"},
-        {"id": "b", "name": "15.6 型スタンダード B", "specs": ["Core i5", "メモリ 8 GB", "SSD 256 GB", "約 1.7 kg", "Office Home & Business 2024 付き"], "price": "12 万円台", "fit": 0, "feedback": "メモリ 8 GB は大学の推奨に届かず、毎日の通学には重めです。"},
-        {"id": "c", "name": "14 型モバイルノート C", "specs": ["Core Ultra 5", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "Office Home & Business 2024 付き"], "price": "16 万円台", "fit": 1, "feedback": "条件は満たしますが予算を超えます。大学の Office が使えるなら、Office 付きにする理由が弱いです。"}
+        {"id": "a", "name": "14 型モバイルノート A", "specs": ["Core Ultra 5 325（シリーズ3）", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "電池 約 12 時間（動画再生時）", "Office なし"], "price": "17 万円台", "fit": 2, "feedback": "大学の推奨を満たし、毎日持ち運べて、予算内です。Office は大学のものを使えます。"},
+        {"id": "b", "name": "15.6 型スタンダード B", "specs": ["Core 5 320（シリーズ3）", "メモリ 8 GB", "SSD 256 GB", "約 1.7 kg", "Office Home & Business 2024 付き"], "price": "13 万円台", "fit": 0, "feedback": "メモリ 8 GB は大学の推奨に届かず、毎日の通学には重めです。"},
+        {"id": "c", "name": "14 型モバイルノート C", "specs": ["Core Ultra 5 325（シリーズ3）", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "Office Home & Business 2024 付き"], "price": "20 万円台", "fit": 1, "feedback": "条件は満たしますが予算を超えます。大学の Office が使えるなら、Office 付きにする理由が弱いです。"}
       ],
       "talkPoints": [
         {"id": "t1", "text": "約 1.2 kg で、毎日の通学でも負担が少ない", "relevant": true, "bestFirst": true},
@@ -52,7 +52,7 @@
       "modelFlow": [
         "用途（レポート・オンライン授業）と、毎日持ち運ぶことを聞く。",
         "大学の案内を確認し、「メモリ 16 GB 以上・Office は大学で使える」を押さえる。",
-        "予算 15 万円を聞き、A を本命、C を比べる 1 台にする。",
+        "予算 18 万円を聞き、A を本命、C を比べる 1 台にする。",
         "重さ → メモリ（4 年間）→ Office を付けない理由、の順に話す。",
         "初めての PC なので、初期設定と Microsoft アカウントの準備を案内する。"
       ]
@@ -86,9 +86,9 @@
         {"id": "q9", "text": "Copilot+ PC の AI 機能はご存じですか？", "answer": "AI？よくわからないけど、難しいのはいいよ。", "reveals": [], "quality": "weak", "feedback": "用途に関係ない最新機能から話すと、「自分には難しい」と感じさせます。"}
       ],
       "candidates": [
-        {"id": "a", "name": "16 型スタンダード A", "specs": ["Core Ultra 5", "メモリ 16 GB", "SSD 512 GB", "16 型 1920×1200 非光沢", "テンキー付き", "Office Home & Business 2024 付き"], "price": "17 万円台", "fit": 2, "feedback": "大きく映り込みの少ない画面で、居間に置いて使う用途に合います。"},
-        {"id": "b", "name": "14 型モバイル B", "specs": ["Snapdragon X", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "Office Home & Business 2024 付き"], "price": "18 万円台", "fit": 0, "feedback": "持ち運ばないので軽さが活きず、画面が小さめです。古いプリンターのドライバの確認も必要になります。"},
-        {"id": "c", "name": "23.8 型一体型 C", "specs": ["Core i5", "メモリ 16 GB", "SSD 1 TB", "23.8 型 フル HD", "Office Home & Business 2024 付き"], "price": "19 万円台", "fit": 1, "feedback": "画面はいちばん見やすいです。ただ、居間の机に置けるかと予算を聞いてからでないと本命にできません。"}
+        {"id": "a", "name": "16 型スタンダード A", "specs": ["Core Ultra 5 325（シリーズ3）", "メモリ 16 GB", "SSD 512 GB", "16 型 1920×1200 非光沢", "テンキー付き", "Office Home & Business 2024 付き"], "price": "21 万円台", "fit": 2, "feedback": "大きく映り込みの少ない画面で、居間に置いて使う用途に合います。"},
+        {"id": "b", "name": "14 型モバイル B", "specs": ["Snapdragon X2 Plus", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "Office Home & Business 2024 付き"], "price": "23 万円台", "fit": 0, "feedback": "持ち運ばないので軽さが活きず、画面が小さめです。古いプリンターのドライバの確認も必要になります。"},
+        {"id": "c", "name": "23.8 型一体型 C", "specs": ["Core 5 330（シリーズ3）", "メモリ 16 GB", "SSD 1 TB", "23.8 型 フル HD", "Office Home & Business 2024 付き"], "price": "24 万円台", "fit": 1, "feedback": "画面はいちばん見やすいです。ただ、居間の机に置けるかと予算を聞いてからでないと本命にできません。"}
       ],
       "talkPoints": [
         {"id": "t1", "text": "16 型の大きな画面で、文字を大きくしても見やすい", "relevant": true, "bestFirst": true},
@@ -129,7 +129,7 @@
         {"id": "place", "label": "家だけで使う。机は広い", "weight": 1},
         {"id": "monitor", "label": "27 インチのモニターを持っている（HDMI）", "weight": 1},
         {"id": "storage", "label": "旅行 1 回で素材が 100 GB ほど", "weight": 2},
-        {"id": "budget", "label": "予算は 25 万円くらいまで", "weight": 2},
+        {"id": "budget", "label": "予算は 30 万円くらいまで", "weight": 2},
         {"id": "game", "label": "たまに Steam でゲームをする", "weight": 1},
         {"id": "office", "label": "Office は要らない（仕事は会社の PC）", "weight": 1}
       ],
@@ -139,15 +139,15 @@
         {"id": "q3", "text": "パソコンは持ち運びますか？", "answer": "家だけです。机はけっこう広いです。", "reveals": ["place"], "quality": "good", "feedback": "持ち運ばないなら、重さより性能と冷却を優先できます。"},
         {"id": "q4", "text": "モニターなど、今お持ちの機器はありますか？", "answer": "27 インチのモニターがあります。HDMI でつながれば。", "reveals": ["monitor"], "quality": "good", "feedback": "2 画面で編集できると伝えられます。端子の確認にもつながります。"},
         {"id": "q5", "text": "撮った動画は、どれくらいの量になりそうですか？", "answer": "旅行 1 回で 100 GB くらいあるかも…", "reveals": ["storage"], "quality": "key", "feedback": "保存容量と、外付け SSD の提案の根拠になります。"},
-        {"id": "q6", "text": "ご予算は決めていますか？", "answer": "25 万円くらいまでで考えてます。", "reveals": ["budget"], "quality": "key", "feedback": "性能の上限が決まり、比べる機種を絞れます。"},
+        {"id": "q6", "text": "ご予算は決めていますか？", "answer": "30 万円くらいまでで考えてます。", "reveals": ["budget"], "quality": "key", "feedback": "性能の上限が決まり、比べる機種を絞れます。"},
         {"id": "q7", "text": "ゲームはされますか？", "answer": "たまに Steam で少し。", "reveals": ["game"], "quality": "good", "feedback": "専用 GPU が編集にもゲームにも役立つと伝えられます。"},
         {"id": "q8", "text": "Office はお使いになりますか？", "answer": "仕事は会社のパソコンなので、いらないです。", "reveals": ["office"], "quality": "good", "feedback": "Office を外して、その分を性能に回せます。"},
         {"id": "q9", "text": "おすすめはこちらの薄いノートです。軽いですよ。", "answer": "軽さはあんまり…家で使うので。", "reveals": [], "quality": "weak", "feedback": "聞く前にすすめると、用途とずれた提案になります。"}
       ],
       "candidates": [
-        {"id": "a", "name": "16 型ゲーミングノート A", "specs": ["Core Ultra 7", "GeForce RTX 5060 Laptop GPU", "メモリ 32 GB", "SSD 1 TB", "約 2.3 kg", "HDMI 端子", "Office なし"], "price": "23 万円台", "fit": 2, "feedback": "4K 編集に足りる GPU とメモリがあり、予算内で、手持ちのモニターにもつなげます。"},
-        {"id": "b", "name": "14 型モバイル B", "specs": ["Core Ultra 7", "内蔵 GPU", "メモリ 16 GB", "SSD 512 GB", "約 1.1 kg"], "price": "20 万円台", "fit": 0, "feedback": "4K 編集には GPU とメモリが足りず、素材の容量も不足します。軽さは活きません。"},
-        {"id": "c", "name": "タワー型デスクトップ C", "specs": ["Core i7", "GeForce RTX 5070", "メモリ 32 GB", "SSD 2 TB", "本体のみ"], "price": "27 万円台", "fit": 1, "feedback": "性能は最も高く、モニターも持っています。ただ予算を超えるので、比べる 1 台向きです。"}
+        {"id": "a", "name": "16 型ゲーミングノート A", "specs": ["Core Ultra 7 255HX", "GeForce RTX 5060 Laptop GPU", "メモリ 32 GB", "SSD 1 TB", "約 2.3 kg", "HDMI 端子", "Office なし"], "price": "29 万円台", "fit": 2, "feedback": "4K 編集に足りる GPU とメモリがあり、予算内で、手持ちのモニターにもつなげます。"},
+        {"id": "b", "name": "14 型モバイル B", "specs": ["Core Ultra 7 355（シリーズ3）", "内蔵 GPU", "メモリ 16 GB", "SSD 512 GB", "約 1.1 kg"], "price": "25 万円台", "fit": 0, "feedback": "4K 編集には GPU とメモリが足りず、素材の容量も不足します。軽さは活きません。"},
+        {"id": "c", "name": "タワー型デスクトップ C", "specs": ["Core Ultra 7 265（デスクトップ）", "GeForce RTX 5070", "メモリ 32 GB", "SSD 2 TB", "本体のみ"], "price": "34 万円台", "fit": 1, "feedback": "性能は最も高く、モニターも持っています。ただ予算を超えるので、比べる 1 台向きです。"}
       ],
       "talkPoints": [
         {"id": "t1", "text": "専用 GPU（RTX 5060）で、4K 動画のプレビューと書き出しがなめらか", "relevant": true, "bestFirst": true},
@@ -186,7 +186,7 @@
         {"id": "use", "label": "親は家計簿（Excel）とネットショッピング", "weight": 2},
         {"id": "kids", "label": "子どもが変なサイトを見ないか心配", "weight": 2},
         {"id": "place", "label": "主にリビング。たまに子ども部屋に持っていく", "weight": 1},
-        {"id": "budget", "label": "予算は 10 万円前後", "weight": 2},
+        {"id": "budget", "label": "予算は 13 万円前後", "weight": 2},
         {"id": "current", "label": "今はスマホだけ。パソコンは久しぶり", "weight": 1},
         {"id": "office", "label": "Excel は必要。Outlook は使わない", "weight": 1}
       ],
@@ -195,16 +195,16 @@
         {"id": "q2", "text": "お子さま以外は、どんなことに使いますか？", "answer": "私は家計簿を Excel でつけたくて。あとはネットで買い物とか。", "reveals": ["use", "office"], "quality": "key", "feedback": "Excel が要ると分かり、Office の種類まで決められます。"},
         {"id": "q3", "text": "お子さまが使うときに、気になることはありますか？", "answer": "変なサイトを見ちゃわないかが心配です。", "reveals": ["kids"], "quality": "key", "feedback": "不安を先に聞くと、説明の最初に話すことが決まります。"},
         {"id": "q4", "text": "どこで使うことが多くなりそうですか？", "answer": "リビングです。たまに子ども部屋に持っていくかも。", "reveals": ["place"], "quality": "good", "feedback": "家の中で動かす程度なら、15.6 型でも困りません。"},
-        {"id": "q5", "text": "ご予算の目安はありますか？", "answer": "10 万円前後だとうれしいです。", "reveals": ["budget"], "quality": "key", "feedback": "候補を予算の中で比べられます。"},
+        {"id": "q5", "text": "ご予算の目安はありますか？", "answer": "13 万円前後だとうれしいです。", "reveals": ["budget"], "quality": "key", "feedback": "候補を予算の中で比べられます。"},
         {"id": "q6", "text": "今はどんな機器をお使いですか？", "answer": "スマホだけですね。パソコンは結婚前に使ってたくらいで。", "reveals": ["current"], "quality": "good", "feedback": "久しぶりと分かると、設定や使い始めの案内が必要だと判断できます。"},
         {"id": "q7", "text": "Office は必要ですか？", "answer": "Excel は使いたいです。Word は…たぶん使わないかな。", "reveals": ["office"], "quality": "good", "feedback": "必要なアプリを具体的に聞けています。"},
         {"id": "q8", "text": "ゲーミングPCなら、お子さんも喜びますよ。", "answer": "ゲームはあんまりさせたくなくて…", "reveals": [], "quality": "weak", "feedback": "子どもが喜ぶかより、親の不安と目的を優先します。"},
         {"id": "q9", "text": "メモリは 16 GB と 8 GB、どちらにしますか？", "answer": "違いがよくわからなくて…", "reveals": [], "quality": "weak", "feedback": "選ばせる前に、使い方を聞いて店員が判断します。"}
       ],
       "candidates": [
-        {"id": "a", "name": "15.6 型スタンダード A", "specs": ["Core 5", "メモリ 16 GB", "SSD 512 GB", "約 1.7 kg", "テンキー付き", "Office Home 2024 付き"], "price": "11 万円台", "fit": 2, "feedback": "家族 4 人で長く使える性能で、Excel もすぐ使え、予算にほぼ収まります。"},
-        {"id": "b", "name": "15.6 型エントリー B", "specs": ["Intel プロセッサー N100", "メモリ 8 GB", "SSD 256 GB", "Office なし"], "price": "6 万円台", "fit": 0, "feedback": "安いですが、家族 4 人で長く使うには力不足で、Excel も別に用意が要ります。"},
-        {"id": "c", "name": "15.6 型スタンダード C", "specs": ["Core 5", "メモリ 16 GB", "SSD 512 GB", "約 1.7 kg", "テンキー付き", "Office なし"], "price": "9 万円台", "fit": 1, "feedback": "予算内ですが、Excel が要るので Microsoft 365 などを別に用意する説明が必要です。"}
+        {"id": "a", "name": "15.6 型スタンダード A", "specs": ["Core 5 320（シリーズ3）", "メモリ 16 GB", "SSD 512 GB", "約 1.7 kg", "テンキー付き", "Office Home 2024 付き"], "price": "14 万円台", "fit": 2, "feedback": "家族 4 人で長く使える性能で、Excel もすぐ使え、予算にほぼ収まります。"},
+        {"id": "b", "name": "15.6 型エントリー B", "specs": ["Intel プロセッサー N150", "メモリ 8 GB", "SSD 256 GB", "Office なし"], "price": "8 万円台", "fit": 0, "feedback": "安いですが、家族 4 人で長く使うには力不足で、Excel も別に用意が要ります。"},
+        {"id": "c", "name": "15.6 型スタンダード C", "specs": ["Core 5 320（シリーズ3）", "メモリ 16 GB", "SSD 512 GB", "約 1.7 kg", "テンキー付き", "Office なし"], "price": "12 万円台", "fit": 1, "feedback": "予算内ですが、Excel が要るので Microsoft 365 などを別に用意する説明が必要です。"}
       ],
       "talkPoints": [
         {"id": "t1", "text": "ファミリーセーフティで、お子さまが見られるサイト（Microsoft Edge）や使う時間を決められる", "relevant": true, "bestFirst": true},
@@ -244,7 +244,7 @@
         {"id": "carry", "label": "出張に持っていく", "weight": 1},
         {"id": "battery", "label": "新幹線で作業するので、電池の持ちが大事", "weight": 2},
         {"id": "apps", "label": "会社の VPN ソフトと、家の古いスキャナーを使う", "weight": 2},
-        {"id": "budget", "label": "予算は 20 万円くらいまで", "weight": 1},
+        {"id": "budget", "label": "予算は 25 万円くらいまで", "weight": 1},
         {"id": "current", "label": "5 年前のノートが重く、電池がすぐ切れる", "weight": 1}
       ],
       "questions": [
@@ -252,15 +252,15 @@
         {"id": "q2", "text": "パソコンは主にどんなことにお使いですか？", "answer": "家で仕事の資料を作ったり、オンライン会議です。出張にも持っていきます。", "reveals": ["use", "carry"], "quality": "key", "feedback": "用途と持ち運びが一度に分かりました。"},
         {"id": "q3", "text": "出張のときは、充電できないことも多いですか？", "answer": "新幹線で作業することが多くて、電池は長いほうがいいです。", "reveals": ["battery"], "quality": "key", "feedback": "電池が最優先と分かり、候補の比べ方が決まります。"},
         {"id": "q4", "text": "仕事で使う決まったソフトや、つなぐ機器はありますか？", "answer": "会社の VPN ソフトと、家にある古いスキャナーを使ってます。", "reveals": ["apps"], "quality": "key", "feedback": "Snapdragon（Arm）機を選ぶ前に必ず聞きたい質問です。"},
-        {"id": "q5", "text": "ご予算はどのくらいでお考えですか？", "answer": "20 万円くらいまでかな。", "reveals": ["budget"], "quality": "good", "feedback": "上位機種の中で比べられます。"},
+        {"id": "q5", "text": "ご予算はどのくらいでお考えですか？", "answer": "25 万円くらいまでかな。", "reveals": ["budget"], "quality": "good", "feedback": "上位機種の中で比べられます。"},
         {"id": "q6", "text": "今お使いのパソコンは、どんな感じですか？", "answer": "5 年前のノートで、重くて電池がすぐ切れるんです。", "reveals": ["current", "battery"], "quality": "good", "feedback": "今の不満が分かり、電池の重要さも確かめられました。"},
         {"id": "q7", "text": "Copilot はご存じですか？Copilot+ PC なら使えますよ。", "answer": "あ、そうなんですね。", "reveals": [], "quality": "weak", "feedback": "誤りです。Copilot（チャット）は Copilot+ PC 以外でも使えます。不正確な説明は信頼を落とします。"},
         {"id": "q8", "text": "Snapdragon がいいですよ、最新なので。", "answer": "スナップ…？", "reveals": [], "quality": "weak", "feedback": "用途も使うソフトも聞かずにすすめると、家で動かないソフトが出る恐れがあります。"}
       ],
       "candidates": [
-        {"id": "a", "name": "14 型 Copilot+ PC A（Intel）", "specs": ["Core Ultra 7（NPU 40 TOPS 以上）", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "電池 約 18 時間（動画再生時）"], "price": "19 万円台", "fit": 2, "feedback": "AI 機能・電池・持ち運びを満たし、会社のソフトや古い機器が動かない心配が少ないです。"},
-        {"id": "b", "name": "14 型 Copilot+ PC B（Snapdragon）", "specs": ["Snapdragon X Elite", "メモリ 16 GB", "SSD 1 TB", "約 1.2 kg", "電池 約 22 時間（動画再生時）"], "price": "19 万円台", "fit": 1, "feedback": "電池は最も長いですが、VPN ソフトと古いスキャナーが Arm 版 Windows で動くか確認が先です。"},
-        {"id": "c", "name": "16 型スタンダード C", "specs": ["Core i7", "メモリ 16 GB", "SSD 512 GB", "約 1.9 kg", "Copilot+ PC ではない"], "price": "15 万円台", "fit": 0, "feedback": "出張に持ち運ぶには重く、AI 機能への関心にも応えられません。"}
+        {"id": "a", "name": "14 型 Copilot+ PC A（Intel）", "specs": ["Core Ultra 7 355（NPU 約 50 TOPS）", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "電池 約 18 時間（動画再生時）"], "price": "25 万円台", "fit": 2, "feedback": "AI 機能・電池・持ち運びを満たし、会社のソフトや古い機器が動かない心配が少ないです。"},
+        {"id": "b", "name": "14 型 Copilot+ PC B（Snapdragon）", "specs": ["Snapdragon X2 Elite（NPU 80 TOPS）", "メモリ 16 GB", "SSD 1 TB", "約 1.2 kg", "電池 約 22 時間（動画再生時）"], "price": "26 万円台", "fit": 1, "feedback": "電池は最も長いですが、VPN ソフトと古いスキャナーが Arm 版 Windows で動くか確認が先です。"},
+        {"id": "c", "name": "16 型スタンダード C", "specs": ["Core i7-1355U（第 13 世代・NPU なし）", "メモリ 16 GB", "SSD 512 GB", "約 1.9 kg", "Copilot+ PC ではない"], "price": "17 万円台", "fit": 0, "feedback": "出張に持ち運ぶには重く、AI 機能への関心にも応えられません。"}
       ],
       "talkPoints": [
         {"id": "t1", "text": "電池が動画再生で約 18 時間あり、新幹線の作業でも安心", "relevant": true, "bestFirst": true},
@@ -314,9 +314,9 @@
         {"id": "q8", "text": "最新のハイエンドモデルはいかがですか？", "answer": "今日は性能より、すぐ使えるかなんです。", "reveals": [], "quality": "weak", "feedback": "急いでいるお客様に、目的と関係ない上位機をすすめています。"}
       ],
       "candidates": [
-        {"id": "a", "name": "15.6 型スタンダード A（在庫あり）", "specs": ["Core 5", "メモリ 16 GB", "SSD 512 GB", "Office Home & Business 2024 付き", "今日お持ち帰り可"], "price": "13 万円台", "fit": 2, "feedback": "今日持ち帰れて、Outlook もすぐ使えます。"},
-        {"id": "b", "name": "14 型モバイル B（取り寄せ 3 日）", "specs": ["Core Ultra 7", "メモリ 16 GB", "SSD 512 GB", "Office Home & Business 2024 付き"], "price": "16 万円台", "fit": 0, "feedback": "明日に間に合いません。"},
-        {"id": "c", "name": "15.6 型スタンダード C（在庫あり）", "specs": ["Core 5", "メモリ 16 GB", "SSD 512 GB", "Office なし", "今日お持ち帰り可"], "price": "10 万円台", "fit": 1, "feedback": "安く今日持ち帰れますが、Outlook のために Microsoft 365 などを用意する説明が必要です。"}
+        {"id": "a", "name": "15.6 型スタンダード A（在庫あり）", "specs": ["Core 5 320（シリーズ3）", "メモリ 16 GB", "SSD 512 GB", "Office Home & Business 2024 付き", "今日お持ち帰り可"], "price": "17 万円台", "fit": 2, "feedback": "今日持ち帰れて、Outlook もすぐ使えます。"},
+        {"id": "b", "name": "14 型モバイル B（取り寄せ 3 日）", "specs": ["Core Ultra 7 355（シリーズ3）", "メモリ 16 GB", "SSD 512 GB", "Office Home & Business 2024 付き"], "price": "21 万円台", "fit": 0, "feedback": "明日に間に合いません。"},
+        {"id": "c", "name": "15.6 型スタンダード C（在庫あり）", "specs": ["Core 5 320（シリーズ3）", "メモリ 16 GB", "SSD 512 GB", "Office なし", "今日お持ち帰り可"], "price": "13 万円台", "fit": 1, "feedback": "安く今日持ち帰れますが、Outlook のために Microsoft 365 などを用意する説明が必要です。"}
       ],
       "talkPoints": [
         {"id": "t1", "text": "店頭に在庫があり、今日お持ち帰りできる", "relevant": true, "bestFirst": true},

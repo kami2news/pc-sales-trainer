@@ -31,7 +31,7 @@
    "id": "aipc-d",
    "base": "aipc",
    "title": "AI パソコンが気になる会社員",
-   "variant": "出張・予算 25 万円・ソフトの確認が要る",
+   "variant": "出張・予算 30 万円・ソフトの確認が要る",
    "difficulty": 3,
    "summary": "40 代の会社員。AI で何ができるかはよく分からないが気になる"
   },
@@ -55,7 +55,7 @@
    "id": "family-c",
    "base": "family",
    "title": "家族みんなで使う 1 台",
-   "variant": "ネットだけ・予算 8 万円",
+   "variant": "ネットだけ・予算 10 万円",
    "difficulty": 3,
    "summary": "40 代の母親。中学 1 年生の息子がいる"
   },
@@ -79,7 +79,7 @@
    "id": "senior-b",
    "base": "senior",
    "title": "Windows 10 から買い替えたい年配のお客様",
-   "variant": "Outlook が必須・予算 15 万円",
+   "variant": "Outlook が必須・予算 20 万円",
    "difficulty": 2,
    "summary": "60 代の女性。10 年使ったノートの買い替え"
   },
@@ -87,7 +87,7 @@
    "id": "senior-c",
    "base": "senior",
    "title": "Windows 10 から買い替えたい年配のお客様",
-   "variant": "夫婦で大画面・予算 25 万円",
+   "variant": "夫婦で大画面・予算 30 万円",
    "difficulty": 1,
    "summary": "70 代の夫婦。10 年使ったノートの買い替え"
   },
@@ -119,7 +119,7 @@
    "id": "student-b",
    "base": "student",
    "title": "大学に入る前の新入生",
-   "variant": "理系・予算 20 万円",
+   "variant": "理系・予算 25 万円",
    "difficulty": 2,
    "summary": "春から大学 1 年生の男性（1 人で来店）"
   },
@@ -127,7 +127,7 @@
    "id": "student-c",
    "base": "student",
    "title": "大学に入る前の新入生",
-   "variant": "Office は自分で・予算 12 万円",
+   "variant": "Office は自分で・予算 14 万円",
    "difficulty": 2,
    "summary": "春から大学 1 年生の女性と、その父親"
   },
@@ -159,7 +159,7 @@
    "id": "urgent-b",
    "base": "urgent",
    "title": "急いでいる個人事業主",
-   "variant": "明日の朝・Excel だけ・予算 12 万円",
+   "variant": "明日の朝・Excel だけ・予算 15 万円",
    "difficulty": 3,
    "summary": "50 代の個人事業主。今朝パソコンが起動しなくなった"
   },
@@ -199,7 +199,7 @@
    "id": "video-c",
    "base": "video",
    "title": "動画編集を始めたい 20 代",
-   "variant": "フル HD の Vlog・予算 20 万円",
+   "variant": "フル HD の Vlog・予算 25 万円",
    "difficulty": 2,
    "summary": "20 代の会社員。フル HD の Vlog を作りたい"
   },
@@ -207,7 +207,7 @@
    "id": "video-d",
    "base": "video",
    "title": "動画編集を始めたい 20 代",
-   "variant": "4K・モニターなし・予算 30 万円",
+   "variant": "4K・モニターなし・予算 35 万円",
    "difficulty": 3,
    "summary": "20 代の会社員。4K の旅行動画を YouTube に上げたい"
   }

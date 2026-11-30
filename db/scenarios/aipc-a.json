@@ -18,7 +18,7 @@
   },
   {
    "param": "予算",
-   "value": "20 万円まで"
+   "value": "25 万円まで"
   }
  ],
  "summary": "40 代の会社員。オンライン会議の字幕や翻訳に AI を使いたい",
@@ -155,7 +155,7 @@
   },
   "budget": {
    "text": [
-    "20 万円くらいまでかな。"
+    "25 万円くらいまでかな。"
    ],
    "reveals": [
     "budget"
@@ -214,41 +214,41 @@
  "proposal": {
   "candidates": [
    {
-    "id": "b",
-    "name": "14 型 Copilot+ PC B（Snapdragon）",
-    "specs": [
-     "Snapdragon X Elite",
-     "メモリ 16 GB",
-     "SSD 1 TB",
-     "14 型・約 1.2 kg",
-     "電池 約 22 時間（動画再生時）",
-     "Office なし",
-     "Copilot+ PC"
-    ],
-    "price": "19 万円台",
-    "fit": 1,
-    "feedback": "Snapdragon（Arm）なので、会社の VPN ソフトと古いスキャナーが動くか先に確かめる必要があります。"
-   },
-   {
     "id": "c",
     "name": "16 型スタンダード C",
     "specs": [
-     "Core i7",
+     "Core i7-1355U（第 13 世代・NPU なし）",
      "メモリ 16 GB",
      "SSD 512 GB",
      "16 型・約 1.9 kg",
      "電池 約 9 時間（動画再生時）",
      "Office なし"
     ],
-    "price": "15 万円台",
+    "price": "17 万円台",
     "fit": 0,
     "feedback": "約 1.9 kg は、出張の持ち運びには重めです。電池が約 9 時間で、新幹線での作業には短めです。Copilot+ PC ではないので、会議の字幕や翻訳の機能が使えません。"
+   },
+   {
+    "id": "e",
+    "name": "13 型 Copilot+ PC E（Snapdragon）",
+    "specs": [
+     "Snapdragon X2 Plus",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "13 型・約 1.2 kg",
+     "電池 約 18 時間（動画再生時）",
+     "Office なし",
+     "Copilot+ PC"
+    ],
+    "price": "18 万円台",
+    "fit": 1,
+    "feedback": "Snapdragon（Arm）なので、会社の VPN ソフトと古いスキャナーが動くか先に確かめる必要があります。"
    },
    {
     "id": "f",
     "name": "14 型 Copilot+ PC F（Intel）",
     "specs": [
-     "Core Ultra 5（NPU 40 TOPS 以上）",
+     "Core Ultra 5 325（シリーズ3）",
      "メモリ 16 GB",
      "SSD 512 GB",
      "14 型・約 1.25 kg",
@@ -256,9 +256,9 @@
      "Office なし",
      "Copilot+ PC"
     ],
-    "price": "16 万円台",
+    "price": "21 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Core Ultra 5（NPU 40 TOPS 以上） で仕事の資料作りと会議も快適、Copilot+ PC で会議の字幕や翻訳の機能が使える。条件をすべて満たします。"
+    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適、Copilot+ PC で会議の字幕や翻訳の機能が使える。条件をすべて満たします。"
    }
   ],
   "talkPoints": [
@@ -300,7 +300,7 @@
    {
     "id": "t6",
     "key": "tier",
-    "text": "Core Ultra 5（NPU 40 TOPS 以上） で、仕事の資料作りと会議も快適にこなせる",
+    "text": "Core Ultra 5 325（シリーズ3） で、仕事の資料作りと会議も快適にこなせる",
     "relevant": true,
     "bestFirst": false
    }
@@ -331,7 +331,7 @@
  },
  "modelFlow": [
   "AI に何を期待しているかと用途、持ち運び、使うソフトや機器、予算を聞く。",
-  "14 型 Copilot+ PC F（Intel） を本命に、14 型 Copilot+ PC B（Snapdragon） を比べる 1 台にする。",
+  "14 型 Copilot+ PC F（Intel） を本命に、13 型 Copilot+ PC E（Snapdragon） を比べる 1 台にする。",
   "「ソフトの動作」→「AI 機能」→「メモリ」→「性能」の順に話す。",
   "「Copilot のチャットは今の PC でも使える」と正しく伝え、プライバシーの不安には設定を見せて答える。"
  ],

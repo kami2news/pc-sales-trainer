@@ -86,15 +86,6 @@
   "budget": {
    "label": "予算",
    "options": {
-    "b8": {
-     "label": "8 万円前後",
-     "values": {
-      "budgetLine": "8 万円前後だとうれしいです。"
-     },
-     "constraints": {
-      "budget": 8
-     }
-    },
     "b10": {
      "label": "10 万円前後",
      "values": {
@@ -105,12 +96,21 @@
      }
     },
     "b13": {
-     "label": "13 万円まで",
+     "label": "13 万円前後",
      "values": {
-      "budgetLine": "長く使えるなら、13 万円くらいまでは。"
+      "budgetLine": "13 万円前後だとうれしいです。"
      },
      "constraints": {
       "budget": 13
+     }
+    },
+    "b16": {
+     "label": "16 万円まで",
+     "values": {
+      "budgetLine": "長く使えるなら、16 万円くらいまでは。"
+     },
+     "constraints": {
+      "budget": 16
      }
     }
    }
@@ -372,12 +372,12 @@
   {
    "id": "a",
    "name": "15.6 型スタンダード A",
-   "cpu": "Core 5",
+   "cpu": "Core 5 320（シリーズ3）",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 11.8,
-   "priceLabel": "11 万円台",
+   "price": 14.8,
+   "priceLabel": "14 万円台",
    "size": 15.6,
    "weight": 1.7,
    "office": "home",
@@ -386,12 +386,12 @@
   {
    "id": "b",
    "name": "15.6 型エントリー B",
-   "cpu": "Intel プロセッサー N100",
+   "cpu": "Intel プロセッサー N150",
    "tier": 1,
    "mem": 8,
    "ssd": 256,
-   "price": 6.8,
-   "priceLabel": "6 万円台",
+   "price": 8.8,
+   "priceLabel": "8 万円台",
    "size": 15.6,
    "weight": 1.7,
    "office": "none",
@@ -400,12 +400,12 @@
   {
    "id": "c",
    "name": "15.6 型スタンダード C",
-   "cpu": "Core 5",
+   "cpu": "Core 5 320（シリーズ3）",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 9.8,
-   "priceLabel": "9 万円台",
+   "price": 12.8,
+   "priceLabel": "12 万円台",
    "size": 15.6,
    "weight": 1.7,
    "office": "none",
@@ -414,12 +414,12 @@
   {
    "id": "d",
    "name": "14 型 2 in 1 D",
-   "cpu": "Core 5",
+   "cpu": "Core 5 320（シリーズ3）",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 12.8,
-   "priceLabel": "12 万円台",
+   "price": 16.8,
+   "priceLabel": "16 万円台",
    "size": 14,
    "weight": 1.4,
    "office": "home",
@@ -429,12 +429,12 @@
   {
    "id": "e",
    "name": "15.6 型エントリー E",
-   "cpu": "Core 3",
+   "cpu": "Core 3 100U（前の世代）",
    "tier": 1,
    "mem": 8,
    "ssd": 256,
-   "price": 8.8,
-   "priceLabel": "8 万円台",
+   "price": 11.8,
+   "priceLabel": "11 万円台",
    "size": 15.6,
    "weight": 1.65,
    "office": "home",
@@ -443,12 +443,12 @@
   {
    "id": "f",
    "name": "14 型 2 in 1 F",
-   "cpu": "Core 3",
+   "cpu": "Core 3 100U（前の世代）",
    "tier": 1,
    "mem": 8,
    "ssd": 256,
-   "price": 8.5,
-   "priceLabel": "8 万円台",
+   "price": 10.8,
+   "priceLabel": "10 万円台",
    "size": 14,
    "weight": 1.35,
    "office": "none",
@@ -458,12 +458,12 @@
   {
    "id": "g",
    "name": "15.6 型スタンダード G",
-   "cpu": "Core 5",
+   "cpu": "Core 5 320（シリーズ3）",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 10.8,
-   "priceLabel": "10 万円台",
+   "price": 13.8,
+   "priceLabel": "13 万円台",
    "size": 15.6,
    "weight": 1.7,
    "office": "home",
@@ -472,12 +472,12 @@
   {
    "id": "h",
    "name": "15.6 型スタンダード H",
-   "cpu": "Ryzen 5",
+   "cpu": "Ryzen 5 7535HS（前の世代）",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 7.8,
-   "priceLabel": "7 万円台",
+   "price": 9.8,
+   "priceLabel": "9 万円台",
    "size": 15.6,
    "weight": 1.75,
    "office": "none",
@@ -512,7 +512,7 @@
    "params": {
     "kid": "g5",
     "parent": "excel",
-    "budget": "b10",
+    "budget": "b13",
     "worry": "web"
    },
    "concern": "break",
@@ -528,7 +528,7 @@
    "params": {
     "kid": "g2",
     "parent": "excel",
-    "budget": "b13",
+    "budget": "b16",
     "worry": "break_"
    },
    "concern": "break",
@@ -538,12 +538,12 @@
   },
   {
    "id": "c",
-   "title": "ネットだけ・予算 8 万円",
+   "title": "ネットだけ・予算 10 万円",
    "difficulty": 3,
    "params": {
     "kid": "j1",
     "parent": "web",
-    "budget": "b8",
+    "budget": "b10",
     "worry": "time"
    },
    "concern": "cheap",
@@ -558,7 +558,7 @@
    "params": {
     "kid": "j1",
     "parent": "web",
-    "budget": "b10",
+    "budget": "b13",
     "worry": "time"
    },
    "concern": "time",
@@ -570,11 +570,11 @@
  ],
  "concerns": {
   "cheap": {
-   "line": "8 万円でもっと安いのがあったら、それでいいんですけど…",
+   "line": "10 万円を切るのがあったら、それでいいんですけど…",
    "options": [
     {
      "id": "c1",
-     "text": "6 万円台の機種もあります。ただメモリが 8 GB で、家族 4 人で何年も使うと遅く感じやすいです。差額で何年快適に使えるかを並べて見てみましょう。",
+     "text": "8 万円台の機種もあります。ただメモリが 8 GB で、家族 4 人で何年も使うと遅く感じやすいです。差額で何年快適に使えるかを並べて見てみましょう。",
      "score": 2,
      "feedback": "安い選択肢を否定せず、長く使う前提での違いを示せています。"
     },

@@ -135,15 +135,6 @@
   "budget": {
    "label": "予算",
    "options": {
-    "b20": {
-     "label": "20 万円まで",
-     "values": {
-      "budgetLine": "20 万円くらいまでで考えてます。"
-     },
-     "constraints": {
-      "budget": 20
-     }
-    },
     "b25": {
      "label": "25 万円まで",
      "values": {
@@ -156,10 +147,19 @@
     "b30": {
      "label": "30 万円まで",
      "values": {
-      "budgetLine": "いいものを買いたいので、30 万円までは出せます。"
+      "budgetLine": "30 万円くらいまでで考えてます。"
      },
      "constraints": {
       "budget": 30
+     }
+    },
+    "b35": {
+     "label": "35 万円まで",
+     "values": {
+      "budgetLine": "いいものを買いたいので、35 万円までは出せます。"
+     },
+     "constraints": {
+      "budget": 35
      }
     }
    }
@@ -394,12 +394,12 @@
   {
    "id": "a",
    "name": "16 型ゲーミングノート A",
-   "cpu": "Core Ultra 7",
+   "cpu": "Core Ultra 7 255HX",
    "tier": 3,
    "mem": 32,
    "ssd": 1000,
-   "price": 23.8,
-   "priceLabel": "23 万円台",
+   "price": 29.8,
+   "priceLabel": "29 万円台",
    "size": 16,
    "weight": 2.3,
    "office": "none",
@@ -409,12 +409,12 @@
   {
    "id": "b",
    "name": "14 型モバイル B",
-   "cpu": "Core Ultra 7",
+   "cpu": "Core Ultra 7 355（シリーズ3）",
    "tier": 3,
    "mem": 16,
    "ssd": 512,
-   "price": 20.8,
-   "priceLabel": "20 万円台",
+   "price": 25.8,
+   "priceLabel": "25 万円台",
    "size": 14,
    "weight": 1.1,
    "office": "none",
@@ -423,12 +423,12 @@
   {
    "id": "c",
    "name": "タワー型デスクトップ C",
-   "cpu": "Core i7",
+   "cpu": "Core Ultra 7 265（デスクトップ）",
    "tier": 3,
    "mem": 32,
    "ssd": 2000,
-   "price": 27.8,
-   "priceLabel": "27 万円台",
+   "price": 34.8,
+   "priceLabel": "34 万円台",
    "size": 0,
    "weight": null,
    "office": "none",
@@ -439,12 +439,12 @@
   {
    "id": "d",
    "name": "14 型クリエイターノート D",
-   "cpu": "Core Ultra 7",
+   "cpu": "Core Ultra 7 355（シリーズ3）",
    "tier": 3,
    "mem": 32,
    "ssd": 1000,
-   "price": 25.8,
-   "priceLabel": "25 万円台",
+   "price": 32.8,
+   "priceLabel": "32 万円台",
    "size": 14,
    "weight": 1.6,
    "office": "none",
@@ -454,12 +454,12 @@
   {
    "id": "e",
    "name": "15.6 型ゲーミングノート E",
-   "cpu": "Core Ultra 5",
+   "cpu": "Core 7 240H",
    "tier": 2,
    "mem": 16,
    "ssd": 512,
-   "price": 17.8,
-   "priceLabel": "17 万円台",
+   "price": 22.8,
+   "priceLabel": "22 万円台",
    "size": 15.6,
    "weight": 2.1,
    "office": "none",
@@ -469,12 +469,12 @@
   {
    "id": "f",
    "name": "14 型スタンダード F",
-   "cpu": "Core Ultra 7",
+   "cpu": "Core Ultra 7 355（シリーズ3）",
    "tier": 3,
    "mem": 16,
    "ssd": 1000,
-   "price": 16.8,
-   "priceLabel": "16 万円台",
+   "price": 20.8,
+   "priceLabel": "20 万円台",
    "size": 14,
    "weight": 1.4,
    "office": "none",
@@ -510,7 +510,7 @@
     "software": "davinci",
     "place": "home",
     "monitor": "yes",
-    "budget": "b25",
+    "budget": "b30",
     "game": "yes"
    },
    "concern": "noise",
@@ -527,7 +527,7 @@
     "software": "premiere",
     "place": "cafe",
     "monitor": "yes",
-    "budget": "b30",
+    "budget": "b35",
     "game": "no"
    },
    "concern": "weight",
@@ -538,14 +538,14 @@
   },
   {
    "id": "c",
-   "title": "フル HD の Vlog・予算 20 万円",
+   "title": "フル HD の Vlog・予算 25 万円",
    "difficulty": 2,
    "params": {
     "footage": "fhd",
     "software": "davinci",
     "place": "cafe",
     "monitor": "no",
-    "budget": "b20",
+    "budget": "b25",
     "game": "no"
    },
    "concern": "enough",
@@ -555,14 +555,14 @@
   },
   {
    "id": "d",
-   "title": "4K・モニターなし・予算 30 万円",
+   "title": "4K・モニターなし・予算 35 万円",
    "difficulty": 3,
    "params": {
     "footage": "k4",
     "software": "davinci",
     "place": "home",
     "monitor": "no",
-    "budget": "b30",
+    "budget": "b35",
     "game": "yes"
    },
    "concern": "desktop",

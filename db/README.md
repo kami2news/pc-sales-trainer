@@ -97,4 +97,4 @@ GitHub に push すると、Actions の「会話 DB の検査」が `tools/check
 
 GitHub の画面だけで型を直したときは、Actions が「作り直し忘れ」で失敗する。そのときは手元か XPZY で `python3 tools/generate.py` を流して push する。
 
-場面に出てくる機種と価格は練習用の架空のもの。
+場面に出てくる機種と価格は練習用の架空のもの。ただし CPU の名前（Core Ultra シリーズ3・Core シリーズ3・Snapdragon X2・Ryzen AI 400 など）と価格の水準は 2026 年 12 月の相場に合わせている。予算もそれに合わせて上げた。相場が動いたら `templates/` の `candidates` と予算の `params` を直して `python3 tools/generate.py` を流す。
