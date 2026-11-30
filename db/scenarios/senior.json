@@ -1,0 +1,317 @@
+{
+ "id": "senior",
+ "title": "Windows 10 から買い替えたい年配のお客様",
+ "summary": "70 代の男性。10 年使ったノートパソコンの買い替え",
+ "situation": "平日の昼。新聞の切り抜きを持って、売り場の入口で立ち止まっている。",
+ "difficulty": 2,
+ "maxTurns": 6,
+ "persona": {
+  "people": [
+   {
+    "id": "man",
+    "name": "お客様",
+    "profile": "70 代の男性。10 年使った Windows 10 のノートを使っている。ていねいだが、カタカナ語は苦手。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "Windows"
+  ],
+  "knows": "ニュースで「Windows 10 のサポートが終わった」と聞いた",
+  "doesNotKnow": "メモリ・SSD・Copilot+ PC・ESU などの言葉",
+  "honestWorry": "新しくして使い方が分からなくなること／写真が消えること",
+  "budgetNote": "20 万円くらいまでなら出せるが、聞かれるまで言わない"
+ },
+ "needs": [
+  {
+   "id": "reason",
+   "label": "10 年使っていて遅い。サポート終了のニュースが気になった",
+   "weight": 1
+  },
+  {
+   "id": "use",
+   "label": "メールとネット、孫の写真を見る、年賀状の印刷",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "居間の机に置いたまま。持ち運ばない",
+   "weight": 1
+  },
+  {
+   "id": "eyes",
+   "label": "画面の文字が小さくて目が疲れる",
+   "weight": 2
+  },
+  {
+   "id": "data",
+   "label": "写真とメールを必ず移したい",
+   "weight": 2
+  },
+  {
+   "id": "printer",
+   "label": "5、6 年前のプリンターをそのまま使いたい",
+   "weight": 1
+  },
+  {
+   "id": "support",
+   "label": "設定に自信がなく、頼れる家族が近くにいない",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算は 20 万円くらいまで",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": "Windows 10 がもう終わるって聞いてね。買い替えたほうがいいのかと思って。",
+   "reveals": []
+  },
+  "current_pc": {
+   "text": "10 年くらいかな。最近は電源を入れてもなかなか動かなくてね。",
+   "reveals": [
+    "reason"
+   ],
+   "quality": "good"
+  },
+  "pain": {
+   "text": "字が小さくてね、目が疲れるんだ。あと、とにかく遅い。",
+   "reveals": [
+    "eyes",
+    "reason"
+   ],
+   "quality": "key",
+   "feedback": "不満を聞くと、説明の最初に話すことが決まります。"
+  },
+  "purpose": {
+   "text": "メールとインターネット。あとは孫の写真を見たり、年賀状を印刷したり。",
+   "reveals": [
+    "use"
+   ],
+   "feedback": "用途が分かると、必要以上に高い性能をすすめずに済みます。"
+  },
+  "carry": {
+   "text": "いや、居間の机に置きっぱなしだよ。",
+   "reveals": [
+    "place"
+   ],
+   "quality": "good",
+   "feedback": "持ち運ばないなら、大きい画面の機種を選べます。"
+  },
+  "place": {
+   "text": "居間の机だね。わりと広いよ。",
+   "reveals": [
+    "place"
+   ]
+  },
+  "screen": {
+   "text": "大きい方がいいね。今のは字が小さくて目が疲れるんだ。",
+   "reveals": [
+    "eyes"
+   ],
+   "quality": "key"
+  },
+  "data": {
+   "text": "それは絶対。写真が全部入ってるから。",
+   "reveals": [
+    "data"
+   ],
+   "quality": "key",
+   "feedback": "データ移行は、このお客様にとって購入の条件です。"
+  },
+  "peripherals": {
+   "text": "プリンターがあるよ。5、6 年前に買ったやつ。そのまま使えるのかな。",
+   "reveals": [
+    "printer"
+   ],
+   "feedback": "型番を聞けば、新しい Windows で使えるか確認できます。"
+  },
+  "setup": {
+   "text": "自信ないね。息子も遠くに住んでるし。",
+   "reveals": [
+    "support"
+   ],
+   "quality": "key",
+   "feedback": "設定の不安が分かると、設定サービスの案内が「押し売り」でなく「助け」になります。"
+  },
+  "experience": {
+   "text": "メールくらいはできるけど、設定とかはさっぱりだね。",
+   "reveals": [
+    "support"
+   ]
+  },
+  "budget": {
+   "text": "20 万円くらいまでなら考えるよ。",
+   "reveals": [
+    "budget"
+   ],
+   "quality": "good"
+  },
+  "user": {
+   "text": "わたしと家内だね。家内はほとんど写真を見るだけ。",
+   "reveals": []
+  },
+  "office": {
+   "text": "Word で町内会のお知らせを作るくらいかな。",
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "worry": {
+   "text": "新しいのにしても、使い方が変わって分からなくなったら困るんだよね。",
+   "reveals": [
+    "support"
+   ]
+  },
+  "ai_interest": {
+   "text": "AI？よく分からないけど、難しいのはいいよ。",
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "用途に関係ない最新機能から話すと、「自分には難しい」と感じさせます。"
+  },
+  "deadline": {
+   "text": "急がないけど、年賀状の前には何とかしたいね。",
+   "reveals": []
+  },
+  "years": {
+   "text": "まあ、また 10 年は使いたいね。",
+   "reveals": []
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "a",
+    "name": "16 型スタンダード A",
+    "specs": [
+     "Core Ultra 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "16 型 1920×1200 非光沢",
+     "テンキー付き",
+     "Office Home & Business 2024 付き"
+    ],
+    "price": "17 万円台",
+    "fit": 2,
+    "feedback": "大きく映り込みの少ない画面で、居間に置いて使う用途に合います。"
+   },
+   {
+    "id": "b",
+    "name": "14 型モバイル B",
+    "specs": [
+     "Snapdragon X",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "約 1.2 kg",
+     "Office Home & Business 2024 付き"
+    ],
+    "price": "18 万円台",
+    "fit": 0,
+    "feedback": "持ち運ばないので軽さが活きず、画面が小さめです。古いプリンターのドライバの確認も必要になります。"
+   },
+   {
+    "id": "c",
+    "name": "23.8 型一体型 C",
+    "specs": [
+     "Core i5",
+     "メモリ 16 GB",
+     "SSD 1 TB",
+     "23.8 型 フル HD",
+     "Office Home & Business 2024 付き"
+    ],
+    "price": "19 万円台",
+    "fit": 1,
+    "feedback": "画面はいちばん見やすいです。ただ、居間の机に置けるかと予算を聞いてからでないと本命にできません。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "text": "16 型の大きな画面で、文字を大きくしても見やすい",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t2",
+    "text": "写真とメールは移行サービスで移せる（内容と料金は店舗の案内で確認）",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
+    "text": "今のプリンターが使えるか、型番でメーカーの対応表を確認できる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "text": "初期設定サービスで、メールの設定まで済ませてお渡しできる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "text": "NPU 搭載で AI の処理が速い",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "text": "Thunderbolt 4 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "新しいのにしても、使い方が変わって分からなくなったら困るんだよね。",
+  "options": [
+   {
+    "id": "c1",
+    "text": "Windows 11 は 10 とほとんど同じなので、すぐ慣れますよ。",
+    "score": 1,
+    "feedback": "安心させたいのは良いですが、変わる点を言わないと家で戸惑います。"
+   },
+   {
+    "id": "c2",
+    "text": "スタートボタンが真ん中に移るなど、少し変わるところがあります。よく使うメールと写真の開き方を、お渡しのときに一緒に確認しましょう。",
+    "score": 2,
+    "feedback": "変わる点を正直に伝え、使い始めの手助けまで約束できています。"
+   },
+   {
+    "id": "c3",
+    "text": "慣れるまでは大変かもしれませんね…",
+    "score": 0,
+    "feedback": "共感だけで、不安を減らす手段がありません。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "買い替えの理由（遅い・サポート終了）と用途を聞く。",
+  "持ち運ばないこと、字が小さくて目が疲れることを聞く。",
+  "写真とメールの移行、プリンター、設定の不安を聞く。",
+  "画面の大きい A を本命に、置き場所が合えば一体型 C も比べる。",
+  "画面の見やすさ → データ移行 → プリンター → 設定サービスの順に話す。",
+  "Windows 10 は 2027/10/12 まで ESU で更新を受けられることも、正しく伝える。"
+ ],
+ "remember": [
+  {
+   "key": "画面",
+   "text": "目が疲れる人には、大きく映り込みの少ない画面から話す",
+   "knowledgeId": "form-size"
+  },
+  {
+   "key": "移行",
+   "text": "写真とメールは「絶対に残したい」もの。移し方を先に約束する",
+   "knowledgeId": "after-migration"
+  },
+  {
+   "key": "ESU",
+   "text": "Windows 10 は 2027/10/12 まで ESU で更新を受けられる。あおらない",
+   "knowledgeId": "soft-win10"
+  }
+ ]
+}

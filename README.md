@@ -1,0 +1,72 @@
+# PC接客トレーナー / PC sales trainer
+
+PC の接客を練習し、接客に必要な PC の知識を覚えるための Flutter アプリ。見た目と言葉は KM1 デザイン標準に従う。
+
+*A Flutter app for practicing PC sales conversations and learning the product knowledge behind them. Built on the KM1 design system.*
+
+## できること / What it does
+
+| タブ | 中身 |
+|---|---|
+| ホーム | 次に練習する場面のおすすめ、回数・平均点・クイズ正答率、最近の記録 |
+| 知識 | 7 分類 25 枚の知識カード。要点・お客様への言い方・気をつけること・出典。検索と分類で絞り込み |
+| ロールプレイ | 6 つの場面。ヒアリング（回数に上限あり）→ 機種の提案 → 説明の順番 → 不安への対応 → 100 点満点の採点と模範の流れ |
+| クイズ | 27 問の 4 択。分類と問題数を選ぶ。間違えた問題だけ解き直せ、知識カードに飛べる |
+
+採点（ロールプレイ）: ヒアリング 40 点（上限の回数で聞き出せる最大を満点とする）、機種の提案 25 点、説明の順番 20 点（用途に合う材料 1 つ 5 点、最初に話すべき材料から始めると 5 点）、不安への対応 15 点。
+
+記録は端末の中（shared_preferences）だけに保存する。
+
+## 会話 DB / Conversation DB
+
+ロールプレイは自由記述で、お客様は `db/` に書いた決まった文で答える（AI は使わない）。中身と足し方は [`db/README.md`](db/README.md)。push のたびに GitHub Actions が `tools/check.py` で形と当てはめの正解率を検査する。
+
+アプリ側（`lib/`）はまだ選択式のロールプレイのまま。次に、当てはめの処理（`tools/matcher.py`）を Dart に移し、画面を新しいデザインに合わせる。
+
+## はじめ方 / Setup（Windows・PowerShell）
+
+```powershell
+cd pc_sales_trainer
+# プラットフォームのフォルダ（android・ios・web・windows）を作る。既存のファイルは上書きされない
+flutter create . --project-name pc_sales_trainer --platforms=android,ios,web,windows
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter test
+flutter run -d chrome
+```
+
+Flutter 3.32 以降（Dart 3.8 以降）。エラーが出たら、まず `flutter doctor` と PATH を確認する。
+
+## 内容を足す / Adding content
+
+内容はすべて `assets/content/` の JSON にある。コードを直さずに増やせる。
+
+- `knowledge.json` — 知識カード。`category` は `categories` の `id` のどれか。
+- `scenarios.json` — ロールプレイの場面。`questions[].reveals` は `needs[].id` を指す。`quality` は `key` / `good` / `weak`。`candidates[].fit` は 2（本命）/ 1（比べる候補）/ 0（合わない）。`talkPoints` は `relevant`（用途に合う）と `bestFirst`（最初に話すべき）を付ける。`concern.options[].score` は 0〜2。
+- `quiz.json` — 4 択の問題。`answer` は `choices` の何番目が正解か（0 から）。表示のときに並べ替える。
+
+足したら `flutter test` を流す。`test/content_test.dart` が、参照の食い違いと「模範どおりに進めると 100 点になるか」を確かめる。
+
+時期で変わる情報（Windows 10 の ESU、Office の種類、Copilot+ PC の要件、価格の傾向）は 2026/11 時点。`version` の日付と各カードの `sources` を更新する。シナリオの機種と価格は練習用の架空のもの。
+
+## 構成 / Structure
+
+```
+lib/
+  main.dart / app.dart        起動、テーマ、ルーター（go_router）、タブ
+  km1/                        KM1 のテーマ・部品・アイコン（km1-design-system c80b479 の写し）
+  models/                     freezed のモデル（知識・シナリオ・クイズ・記録）
+  data/                       JSON の読み込み、記録の保存（Riverpod）
+  features/home|knowledge|roleplay|quiz/
+  widgets/common.dart         Card・Badge・上部バー・点数の棒・吹き出し
+assets/content/               内容の JSON
+assets/fonts/KM1Icons.ttf     KM1 のアイコンの字形
+```
+
+状態管理は Riverpod（Notifier）、画面の移動は go_router、モデルは freezed + json_serializable。
+
+## ライセンス / License
+
+アプリのコードは MIT。`lib/km1/` は KM1（MIT、`lib/km1/LICENSE-KM1`）で、アイコンはもとにした絵のライセンス `lib/km1/LICENSE-Fluent.txt` に従う。
+
+designed by KM1

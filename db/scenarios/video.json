@@ -1,0 +1,302 @@
+{
+ "id": "video",
+ "title": "動画編集を始めたい 20 代",
+ "summary": "20 代の会社員。旅行の動画を YouTube に上げたい",
+ "situation": "休日の夕方。ゲーミングノートとモバイルノートの間を行き来している。",
+ "difficulty": 2,
+ "maxTurns": 7,
+ "persona": {
+  "people": [
+   {
+    "id": "man",
+    "name": "お客様",
+    "profile": "20 代の会社員。旅行の動画を YouTube に上げたい。用語は少し分かる。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "GPU",
+   "メモリ",
+   "SSD",
+   "GB",
+   "TB",
+   "CPU",
+   "スペック"
+  ],
+  "knows": "DaVinci Resolve の名前、GPU が大事らしいこと",
+  "doesNotKnow": "ノート用の GPU の型番ごとの違い",
+  "honestWorry": "ゲーミング PC はファンがうるさいのでは",
+  "budgetNote": "25 万円まで"
+ },
+ "needs": [
+  {
+   "id": "use",
+   "label": "スマホとアクションカメラの 4K 動画を編集する",
+   "weight": 2
+  },
+  {
+   "id": "software",
+   "label": "DaVinci Resolve の無料版を使う予定",
+   "weight": 1
+  },
+  {
+   "id": "place",
+   "label": "家だけで使う。机は広い",
+   "weight": 1
+  },
+  {
+   "id": "monitor",
+   "label": "27 インチのモニターを持っている（HDMI）",
+   "weight": 1
+  },
+  {
+   "id": "storage",
+   "label": "旅行 1 回で素材が 100 GB ほど",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算は 25 万円くらいまで",
+   "weight": 2
+  },
+  {
+   "id": "game",
+   "label": "たまに Steam でゲームをする",
+   "weight": 1
+  },
+  {
+   "id": "office",
+   "label": "Office は要らない（仕事は会社の PC）",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": "動画編集を始めたくて。どれくらいのパソコンが要るんですかね？",
+   "reveals": []
+  },
+  "purpose": {
+   "text": "旅行の動画を YouTube に上げたくて。素材はスマホとアクションカメラで撮った 4K です。",
+   "reveals": [
+    "use"
+   ],
+   "quality": "key",
+   "feedback": "「4K」が分かると、専用 GPU とメモリが必要だと判断できます。"
+  },
+  "purpose_more": {
+   "text": "たまに Steam でゲームもします。",
+   "reveals": [
+    "game"
+   ],
+   "quality": "good"
+  },
+  "software": {
+   "text": "DaVinci Resolve の無料版を使おうと思ってます。",
+   "reveals": [
+    "software"
+   ],
+   "feedback": "ソフトが決まっていれば、その推奨環境に合わせて提案できます。"
+  },
+  "carry": {
+   "text": "家だけです。机はけっこう広いです。",
+   "reveals": [
+    "place"
+   ],
+   "feedback": "持ち運ばないなら、重さより性能と冷却を優先できます。"
+  },
+  "place": {
+   "text": "自分の部屋の机です。けっこう広いです。",
+   "reveals": [
+    "place"
+   ]
+  },
+  "peripherals": {
+   "text": "27 インチのモニターがあります。HDMI でつながれば。",
+   "reveals": [
+    "monitor"
+   ],
+   "feedback": "2 画面で編集できると伝えられます。端子の確認にもつながります。"
+  },
+  "data": {
+   "text": "旅行 1 回で 100 GB くらいあるかも…",
+   "reveals": [
+    "storage"
+   ],
+   "quality": "key"
+  },
+  "budget": {
+   "text": "25 万円くらいまでで考えてます。",
+   "reveals": [
+    "budget"
+   ],
+   "quality": "key",
+   "feedback": "性能の上限が決まり、比べる機種を絞れます。"
+  },
+  "game": {
+   "text": "たまに Steam で少し。",
+   "reveals": [
+    "game"
+   ]
+  },
+  "office": {
+   "text": "仕事は会社のパソコンなので、いらないです。",
+   "reveals": [
+    "office"
+   ],
+   "feedback": "Office を外して、その分を性能に回せます。"
+  },
+  "spec_jargon": {
+   "text": "GPU は大事って聞きました。ほかはよく分からないです。",
+   "reveals": [],
+   "quality": "good",
+   "feedback": "このお客様は用語を少し知っています。ただ、用途から聞いた方が確実です。"
+  },
+  "current_pc": {
+   "text": "今は会社のパソコンしかないです。",
+   "reveals": []
+  },
+  "worry": {
+   "text": "ゲーミング PC って、ファンの音がうるさくないですか？",
+   "reveals": []
+  },
+  "push_product": {
+   "text": "軽さはあんまり…家で使うので。",
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "聞く前にすすめると、用途とずれた提案になります。"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "a",
+    "name": "16 型ゲーミングノート A",
+    "specs": [
+     "Core Ultra 7",
+     "GeForce RTX 5060 Laptop GPU",
+     "メモリ 32 GB",
+     "SSD 1 TB",
+     "約 2.3 kg",
+     "HDMI 端子",
+     "Office なし"
+    ],
+    "price": "23 万円台",
+    "fit": 2,
+    "feedback": "4K 編集に足りる GPU とメモリがあり、予算内で、手持ちのモニターにもつなげます。"
+   },
+   {
+    "id": "b",
+    "name": "14 型モバイル B",
+    "specs": [
+     "Core Ultra 7",
+     "内蔵 GPU",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "約 1.1 kg"
+    ],
+    "price": "20 万円台",
+    "fit": 0,
+    "feedback": "4K 編集には GPU とメモリが足りず、素材の容量も不足します。軽さは活きません。"
+   },
+   {
+    "id": "c",
+    "name": "タワー型デスクトップ C",
+    "specs": [
+     "Core i7",
+     "GeForce RTX 5070",
+     "メモリ 32 GB",
+     "SSD 2 TB",
+     "本体のみ"
+    ],
+    "price": "27 万円台",
+    "fit": 1,
+    "feedback": "性能は最も高く、モニターも持っています。ただ予算を超えるので、比べる 1 台向きです。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "text": "専用 GPU（RTX 5060）で、4K 動画のプレビューと書き出しがなめらか",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t2",
+    "text": "メモリ 32 GB で、4K の素材を並べても重くなりにくい",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
+    "text": "SSD 1 TB に加え、素材は外付け SSD に分けると運用しやすい",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "text": "HDMI で 27 インチにつないで、2 画面で編集できる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "text": "重さは約 2.3 kg",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "text": "Office Home & Business 2024 を追加できる",
+    "relevant": false,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "ゲーミング PC って、ファンの音がうるさくないですか？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "編集の書き出し中はファンが回ります。静音モードで抑えられるので、展示機に負荷をかけた音を一緒に聞いてみましょう。",
+    "score": 2,
+    "feedback": "事実を伝えたうえで、その場で確かめる方法を出せています。"
+   },
+   {
+    "id": "c2",
+    "text": "全然うるさくないですよ。",
+    "score": 0,
+    "feedback": "事実と違う可能性があり、家で音に気づいたときに不満になります。"
+   },
+   {
+    "id": "c3",
+    "text": "デスクトップなら本体を机の下に置けるので、音は気になりにくいです。ただ予算を少し超えます。",
+    "score": 1,
+    "feedback": "選択肢として正しいですが、まず本命の音を確かめていません。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "どんな動画か（4K）と、編集ソフトを聞く。",
+  "素材の量と予算を聞き、Office が要らないことを確認する。",
+  "持ち運ばないこととモニターがあることを聞く。",
+  "A を本命に、予算に余裕があればデスクトップ C を比べる。",
+  "GPU → メモリ → 保存容量と外付け SSD → 2 画面の順に話す。"
+ ],
+ "remember": [
+  {
+   "key": "GPU",
+   "text": "4K 編集は専用 GPU が効く。内蔵 GPU では厳しい",
+   "knowledgeId": "spec-gpu"
+  },
+  {
+   "key": "32 GB",
+   "text": "4K の素材を並べるならメモリは 32 GB が安心",
+   "knowledgeId": "spec-memory"
+  },
+  {
+   "key": "外付け",
+   "text": "素材は外付け SSD に分けると容量に困らない",
+   "knowledgeId": "spec-storage"
+  }
+ ]
+}

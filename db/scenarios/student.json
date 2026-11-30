@@ -1,0 +1,308 @@
+{
+ "id": "student",
+ "title": "大学に入る前の新入生",
+ "summary": "春から大学 1 年生の女性と、その母親",
+ "situation": "3 月の売り場。ノートパソコンのコーナーで、2 人で値札を見比べている。",
+ "difficulty": 1,
+ "maxTurns": 6,
+ "persona": {
+  "people": [
+   {
+    "id": "daughter",
+    "name": "娘",
+    "profile": "18 歳。春から大学 1 年生。PC は学校で触った程度で、専門用語は分からない。口数は少なめ。"
+   },
+   {
+    "id": "mother",
+    "name": "お母さま",
+    "profile": "支払う人。値段と「長く使えるか」を気にする。娘より先に答えがち。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [],
+  "knows": "大学の案内の紙（メモリ 16 GB 以上、Office は大学で使える、と書いてあった気がする）",
+  "doesNotKnow": "CPU・SSD・Copilot+ PC などの言葉",
+  "honestWorry": "大学の Office が本当に使えるか／重いと持ち歩けないか",
+  "budgetNote": "15 万円まで。理由に納得すれば 16 万円台も考える（決めるのは母）"
+ },
+ "needs": [
+  {
+   "id": "use",
+   "label": "用途：レポート、オンライン授業、プレゼン資料",
+   "weight": 2
+  },
+  {
+   "id": "carry",
+   "label": "毎日、電車で 1 時間かけて持ち運ぶ",
+   "weight": 2
+  },
+  {
+   "id": "school",
+   "label": "大学の案内：メモリ 16 GB 以上、Office は大学で使える",
+   "weight": 2
+  },
+  {
+   "id": "years",
+   "label": "卒業までの 4 年間使いたい",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "予算は 15 万円くらいまで",
+   "weight": 1
+  },
+  {
+   "id": "first",
+   "label": "自分のパソコンは初めて。4 月の授業までに設定を終えたい",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": "大学で使うノートパソコンを探してるんですけど、種類が多くてよくわからなくて…",
+   "reveals": []
+  },
+  "purpose": {
+   "text": "レポートとか、オンラインの授業とか…プレゼンの資料も作るって聞きました。",
+   "reveals": [
+    "use"
+   ],
+   "feedback": "用途から聞くと、必要な性能と説明の順番が決まります。"
+  },
+  "purpose_more": {
+   "text": "サークルの写真をちょっと編集するかもしれないです。",
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "授業以外の使い方まで聞けると、提案の幅が広がります。"
+  },
+  "carry": {
+   "text": "電車で 1 時間くらいです。たぶん毎日持っていきます。",
+   "reveals": [
+    "carry"
+   ],
+   "feedback": "持ち運ぶかどうかで、画面サイズと重さの候補が大きく変わります。"
+  },
+  "place": {
+   "text": "大学と、家の自分の部屋ですね。",
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good"
+  },
+  "school_info": {
+   "text": "推奨スペックの紙が来てました。メモリ 16 GB 以上って。Office は大学で使えるって書いてあった気がします。",
+   "reveals": [
+    "school"
+   ],
+   "speaker": "お母さま",
+   "quality": "key",
+   "feedback": "学校の案内は最強の判断材料です。Office を付けるかどうかにも直結します。"
+  },
+  "years": {
+   "text": "卒業までの 4 年間は使ってほしいです。",
+   "reveals": [
+    "years"
+   ],
+   "speaker": "お母さま",
+   "feedback": "長く使うなら、後から増やせないメモリを優先する理由になります。"
+  },
+  "budget": {
+   "text": "15 万円くらいまでなら…",
+   "reveals": [
+    "budget"
+   ],
+   "speaker": "お母さま",
+   "quality": "key",
+   "feedback": "用途を聞いたあとなら、自然に聞けます。"
+  },
+  "current_pc": {
+   "text": "家族共用の古いのがあるだけで、自分のは初めてです。",
+   "reveals": [
+    "first"
+   ],
+   "feedback": "初めてと分かると、初期設定の案内まで含めた提案ができます。"
+  },
+  "experience": {
+   "text": "学校の授業で少し使ったくらいです。",
+   "reveals": [
+    "first"
+   ]
+  },
+  "deadline": {
+   "text": "4 月の授業が始まる前には使えるようにしたいです。",
+   "reveals": [
+    "first"
+   ]
+  },
+  "setup": {
+   "text": "設定とか、自分でできるか不安です…",
+   "reveals": [
+    "first"
+   ],
+   "feedback": "不安を聞けると、設定サービスの案内が「助け」になります。"
+  },
+  "office": {
+   "text": "大学で使えるって書いてあった気がするんですけど…どうなんでしょう？",
+   "reveals": [
+    "school"
+   ],
+   "speaker": "お母さま",
+   "quality": "good"
+  },
+  "user": {
+   "text": "この子が使います。",
+   "reveals": [],
+   "speaker": "お母さま"
+  },
+  "pain": {
+   "text": "今のは家族で使ってる古いので、遅くて…",
+   "reveals": [
+    "first"
+   ]
+  },
+  "worry": {
+   "text": "重いと毎日持ち歩くのが大変かなって。",
+   "reveals": [
+    "carry"
+   ]
+  },
+  "game": {
+   "text": "ゲームはあんまりしないです。",
+   "reveals": []
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "a",
+    "name": "14 型モバイルノート A",
+    "specs": [
+     "Core Ultra 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "約 1.2 kg",
+     "電池 約 12 時間（動画再生時）",
+     "Office なし"
+    ],
+    "price": "13 万円台",
+    "fit": 2,
+    "feedback": "大学の推奨を満たし、毎日持ち運べて、予算内です。Office は大学のものを使えます。"
+   },
+   {
+    "id": "b",
+    "name": "15.6 型スタンダード B",
+    "specs": [
+     "Core i5",
+     "メモリ 8 GB",
+     "SSD 256 GB",
+     "約 1.7 kg",
+     "Office Home & Business 2024 付き"
+    ],
+    "price": "12 万円台",
+    "fit": 0,
+    "feedback": "メモリ 8 GB は大学の推奨に届かず、毎日の通学には重めです。"
+   },
+   {
+    "id": "c",
+    "name": "14 型モバイルノート C",
+    "specs": [
+     "Core Ultra 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "約 1.2 kg",
+     "Office Home & Business 2024 付き"
+    ],
+    "price": "16 万円台",
+    "fit": 1,
+    "feedback": "条件は満たしますが予算を超えます。大学の Office が使えるなら、Office 付きにする理由が弱いです。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "text": "約 1.2 kg で、毎日の通学でも負担が少ない",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t2",
+    "text": "メモリ 16 GB で大学の推奨を満たし、4 年間使える",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
+    "text": "大学の Office を使えば、Office 付きにしない分を性能と予算に回せる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "text": "電池が動画再生で約 12 時間もつ",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "text": "Core Ultra 5 のベンチマークのスコア",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "text": "Wi-Fi 7 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "大学の Office って、本当に使えるんですか？あとで使えなかったら困るんですけど…",
+  "options": [
+   {
+    "id": "c1",
+    "text": "大学の案内に書いてあるなら大丈夫です！",
+    "score": 1,
+    "feedback": "安心させたい気持ちは伝わりますが、根拠が弱いです。案内の文面を一緒に確認するのが確実です。"
+   },
+   {
+    "id": "c2",
+    "text": "大学の Microsoft 365 は在学中に使えることが多いです。案内の書類か大学のサイトを一緒に確認しましょう。もし使えなくても、Office だけ後から買えます。",
+    "score": 2,
+    "feedback": "根拠・確かめ方・もしものときの手段がそろっていて、不安が残りません。"
+   },
+   {
+    "id": "c3",
+    "text": "心配でしたら、Office 付きにしておけば間違いないですよ。",
+    "score": 0,
+    "feedback": "不安に乗って予算を超える提案になり、確認を飛ばしています。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "用途（レポート・オンライン授業）と、毎日持ち運ぶことを聞く。",
+  "大学の案内を確認し、「メモリ 16 GB 以上・Office は大学で使える」を押さえる。",
+  "予算 15 万円を聞き、A を本命、C を比べる 1 台にする。",
+  "重さ → メモリ（4 年間）→ Office を付けない理由、の順に話す。",
+  "初めての PC なので、初期設定と Microsoft アカウントの準備を案内する。"
+ ],
+ "remember": [
+  {
+   "key": "16 GB",
+   "text": "後から増やせないメモリは、長く使う人ほど優先する",
+   "knowledgeId": "spec-memory"
+  },
+  {
+   "key": "Office",
+   "text": "大学の Microsoft 365 が使えるなら、その分を性能に回せる",
+   "knowledgeId": "soft-office"
+  },
+  {
+   "key": "1.2 kg",
+   "text": "毎日持ち運ぶ人には、重さから説明を始める",
+   "knowledgeId": "form-size"
+  }
+ ]
+}

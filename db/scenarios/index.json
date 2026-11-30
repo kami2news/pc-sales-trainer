@@ -1,0 +1,36 @@
+{
+ "version": "2026-11-30",
+ "note": "機種はすべて練習用の架空のものです。価格は練習用の目安で、実際の販売価格ではありません。",
+ "scenarios": [
+  {
+   "id": "student",
+   "title": "大学に入る前の新入生",
+   "difficulty": 1
+  },
+  {
+   "id": "senior",
+   "title": "Windows 10 から買い替えたい年配のお客様",
+   "difficulty": 2
+  },
+  {
+   "id": "video",
+   "title": "動画編集を始めたい 20 代",
+   "difficulty": 2
+  },
+  {
+   "id": "family",
+   "title": "家族みんなで使う 1 台",
+   "difficulty": 1
+  },
+  {
+   "id": "aipc",
+   "title": "AI パソコンが気になる会社員",
+   "difficulty": 3
+  },
+  {
+   "id": "urgent",
+   "title": "明日までに必要な個人事業主",
+   "difficulty": 3
+  }
+ ]
+}

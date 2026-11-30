@@ -1,0 +1,284 @@
+{
+ "id": "urgent",
+ "title": "明日までに必要な個人事業主",
+ "summary": "50 代の個人事業主。今朝パソコンが起動しなくなった",
+ "situation": "開店直後。少し焦った様子でカウンターに来た。",
+ "difficulty": 3,
+ "maxTurns": 5,
+ "persona": {
+  "people": [
+   {
+    "id": "man",
+    "name": "お客様",
+    "profile": "50 代の個人事業主。今朝パソコンが起動しなくなった。少し焦っている。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "Outlook",
+   "Excel",
+   "OneDrive"
+  ],
+  "knows": "Outlook・Excel・会計ソフトを毎日使う",
+  "doesNotKnow": "データの取り出し方、ライセンスの移し方",
+  "honestWorry": "明日の請求書に間に合うか／会計ソフトがすぐ入るか",
+  "budgetNote": "なるべく抑えたいが、仕事が止まる方が困る"
+ },
+ "needs": [
+  {
+   "id": "urgent",
+   "label": "明日の朝から使う。請求書を出す必要がある",
+   "weight": 2
+  },
+  {
+   "id": "use",
+   "label": "メールは Outlook、請求書は Excel、会計ソフトも使う",
+   "weight": 2
+  },
+  {
+   "id": "office",
+   "label": "Outlook が必要（Office Home & Business）",
+   "weight": 1
+  },
+  {
+   "id": "data",
+   "label": "壊れた PC のデータは不明。一部は OneDrive にある",
+   "weight": 2
+  },
+  {
+   "id": "setup",
+   "label": "メールの設定は以前業者に頼んだので自信がない",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "なるべく抑えたいが、仕事が止まるのが一番困る",
+   "weight": 1
+  },
+  {
+   "id": "place",
+   "label": "事務所で使うだけ",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": "パソコンが壊れちゃって、すぐ使えるのがほしいんです。",
+   "reveals": []
+  },
+  "deadline": {
+   "text": "明日の朝です。請求書を出さないといけなくて。",
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "key",
+   "feedback": "期限が最優先の条件だと分かり、在庫の機種に絞れます。"
+  },
+  "pain": {
+   "text": "今朝から電源を入れても動かないんです。明日までに何とかしないと。",
+   "reveals": [
+    "urgent"
+   ]
+  },
+  "purpose": {
+   "text": "Outlook でメール、Excel で請求書、あとは会計ソフトです。",
+   "reveals": [
+    "use",
+    "office"
+   ],
+   "quality": "key",
+   "feedback": "Office の種類と、会計ソフトの移行の確認が必要だと分かりました。"
+  },
+  "software": {
+   "text": "会計ソフトを使ってます。あとは Outlook と Excel ですね。",
+   "reveals": [
+    "use",
+    "office"
+   ],
+   "quality": "key"
+  },
+  "office": {
+   "text": "Outlook と Excel は毎日使います。",
+   "reveals": [
+    "office"
+   ]
+  },
+  "data": {
+   "text": "わからないんです。一部は OneDrive に入ってたと思うけど…",
+   "reveals": [
+    "data"
+   ],
+   "quality": "key",
+   "feedback": "今日戻せるデータと、別に相談すべきデータを分けて話せます。"
+  },
+  "setup": {
+   "text": "前は業者の人にやってもらったから、自信ないです。",
+   "reveals": [
+    "setup"
+   ],
+   "quality": "key",
+   "feedback": "明日使えるかは設定次第です。設定サービスの案内につながります。"
+  },
+  "budget": {
+   "text": "なるべく抑えたいけど、仕事が止まるのが一番困る。",
+   "reveals": [
+    "budget"
+   ]
+  },
+  "carry": {
+   "text": "事務所で使うだけです。",
+   "reveals": [
+    "place"
+   ]
+  },
+  "place": {
+   "text": "事務所の机です。",
+   "reveals": [
+    "place"
+   ]
+  },
+  "current_pc": {
+   "text": "6 年前のノートです。今朝から動かなくなって。",
+   "reveals": [
+    "urgent"
+   ]
+  },
+  "push_product": {
+   "text": "今日は性能より、すぐ使えるかなんです。",
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "急いでいるお客様に、目的と関係ない機種をすすめています。"
+  }
+ },
+ "proposal": {
+  "candidates": [
+   {
+    "id": "a",
+    "name": "15.6 型スタンダード A（在庫あり）",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "Office Home & Business 2024 付き",
+     "今日お持ち帰り可"
+    ],
+    "price": "13 万円台",
+    "fit": 2,
+    "feedback": "今日持ち帰れて、Outlook もすぐ使えます。"
+   },
+   {
+    "id": "b",
+    "name": "14 型モバイル B（取り寄せ 3 日）",
+    "specs": [
+     "Core Ultra 7",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "Office Home & Business 2024 付き"
+    ],
+    "price": "16 万円台",
+    "fit": 0,
+    "feedback": "明日に間に合いません。"
+   },
+   {
+    "id": "c",
+    "name": "15.6 型スタンダード C（在庫あり）",
+    "specs": [
+     "Core 5",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "Office なし",
+     "今日お持ち帰り可"
+    ],
+    "price": "10 万円台",
+    "fit": 1,
+    "feedback": "安く今日持ち帰れますが、Outlook のために Microsoft 365 などを用意する説明が必要です。"
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "text": "店頭に在庫があり、今日お持ち帰りできる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t2",
+    "text": "Office Home & Business 2024 付きで、Outlook のメールもすぐ使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
+    "text": "OneDrive にサインインすれば、保存されていたファイルはすぐ戻せる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "text": "壊れた PC のデータの取り出しは別に相談・見積もりになる（取り出せない場合もある）",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t5",
+    "text": "Wi-Fi 7 でネットが速い",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "text": "電池が動画再生で約 10 時間もつ",
+    "relevant": false,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "会計ソフトって、新しいパソコンにもすぐ入れられるのかな？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "会計ソフトは、ソフトごとにライセンスの移し方が違います。お手元のシリアル番号と、ソフト会社のサイトの手順を一緒に確認しましょう。",
+    "score": 2,
+    "feedback": "確かめる点（ライセンス・手順）を具体的に示し、その場で一緒に動けています。"
+   },
+   {
+    "id": "c2",
+    "text": "大丈夫です、入れ直せば使えます。",
+    "score": 0,
+    "feedback": "根拠なく言い切っています。ライセンスによっては手続きが要ります。"
+   },
+   {
+    "id": "c3",
+    "text": "会計ソフトのメーカーに問い合わせてみてください。",
+    "score": 1,
+    "feedback": "間違いではないですが、確認すべき点を添えると安心につながります。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "いつから使うか（明日の朝）を最初に聞く。",
+  "使うソフト（Outlook・Excel・会計ソフト）を聞き、Office の種類を決める。",
+  "データの状況とメール設定の不安を聞く。",
+  "在庫のある A を本命に、安い C を比べる 1 台にする。",
+  "今日持ち帰れること → Outlook がすぐ使えること → データの戻し方の順に話す。",
+  "壊れた PC のデータ取り出しは、取り出せない場合もあると先に伝える。"
+ ],
+ "remember": [
+  {
+   "key": "在庫",
+   "text": "急ぐ人には「今日持ち帰れるか」を最初に話す",
+   "knowledgeId": "flow-order"
+  },
+  {
+   "key": "Outlook",
+   "text": "Outlook が要るなら Office Home & Business",
+   "knowledgeId": "soft-office"
+  },
+  {
+   "key": "データ",
+   "text": "壊れた PC のデータは取り出せない場合もある。約束しない",
+   "knowledgeId": "after-migration"
+  }
+ ]
+}

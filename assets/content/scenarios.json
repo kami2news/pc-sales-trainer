@@ -1,0 +1,347 @@
+{
+  "version": "2026-11-30",
+  "note": "機種はすべて練習用の架空のものです。価格は練習用の目安で、実際の販売価格ではありません。",
+  "scenarios": [
+    {
+      "id": "student",
+      "title": "大学に入る前の新入生",
+      "persona": "春から大学 1 年生の女性と、その母親",
+      "situation": "3 月の売り場。ノートパソコンのコーナーで、2 人で値札を見比べている。",
+      "difficulty": 1,
+      "opening": "大学で使うノートパソコンを探してるんですけど、種類が多くてよくわからなくて…",
+      "maxQuestions": 6,
+      "needs": [
+        {"id": "use", "label": "用途：レポート、オンライン授業、プレゼン資料", "weight": 2},
+        {"id": "carry", "label": "毎日、電車で 1 時間かけて持ち運ぶ", "weight": 2},
+        {"id": "school", "label": "大学の案内：メモリ 16 GB 以上、Office は大学で使える", "weight": 2},
+        {"id": "years", "label": "卒業までの 4 年間使いたい", "weight": 1},
+        {"id": "budget", "label": "予算は 15 万円くらいまで", "weight": 1},
+        {"id": "first", "label": "自分のパソコンは初めて。4 月の授業までに設定を終えたい", "weight": 1}
+      ],
+      "questions": [
+        {"id": "q1", "text": "大学では、どんなことにお使いの予定ですか？", "answer": "レポートとか、オンラインの授業とか…プレゼンの資料も作るって聞きました。", "reveals": ["use"], "quality": "key", "feedback": "用途から聞くと、必要な性能と説明の順番が決まります。"},
+        {"id": "q2", "text": "大学には毎日持っていきますか？通学はどれくらいですか？", "answer": "電車で 1 時間くらいです。たぶん毎日持っていきます。", "reveals": ["carry"], "quality": "key", "feedback": "持ち運ぶかどうかで、画面サイズと重さの候補が大きく変わります。"},
+        {"id": "q3", "text": "大学から、パソコンについての案内は来ていますか？", "answer": "（母）推奨スペックの紙が来てました。メモリ 16 GB 以上って。Office は大学で使えるって書いてあった気がします。", "reveals": ["school"], "quality": "key", "feedback": "学校の案内は最強の判断材料です。Office を付けるかどうかにも直結します。"},
+        {"id": "q4", "text": "何年くらいお使いになる予定ですか？", "answer": "（母）卒業までの 4 年間は使ってほしいです。", "reveals": ["years"], "quality": "good", "feedback": "長く使うなら、後から増やせないメモリを優先する理由になります。"},
+        {"id": "q5", "text": "ご予算の目安はありますか？", "answer": "（母）15 万円くらいまでなら…", "reveals": ["budget"], "quality": "good", "feedback": "用途を聞いたあとなので、自然に聞けています。"},
+        {"id": "q6", "text": "今、パソコンはお持ちですか？", "answer": "家族共用の古いのがあるだけで、自分のは初めてです。4 月までに使えるようにしたいです。", "reveals": ["first"], "quality": "good", "feedback": "初めてと分かると、初期設定の案内まで含めた提案ができます。"},
+        {"id": "q7", "text": "CPU は何がいいとか、ご希望はありますか？", "answer": "え、CPU…？よくわからないです。", "reveals": [], "quality": "weak", "feedback": "専門用語で聞くと、お客様は答えられません。用途を聞いて、店員が判断します。"},
+        {"id": "q8", "text": "こちらのゲーミングPCはいかがですか？今いちばん売れてるんです。", "answer": "ゲームはあんまりしないです…", "reveals": [], "quality": "weak", "feedback": "聞く前にすすめると、お客様は「合わせてもらえない」と感じます。"}
+      ],
+      "candidates": [
+        {"id": "a", "name": "14 型モバイルノート A", "specs": ["Core Ultra 5", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "電池 約 12 時間（動画再生時）", "Office なし"], "price": "13 万円台", "fit": 2, "feedback": "大学の推奨を満たし、毎日持ち運べて、予算内です。Office は大学のものを使えます。"},
+        {"id": "b", "name": "15.6 型スタンダード B", "specs": ["Core i5", "メモリ 8 GB", "SSD 256 GB", "約 1.7 kg", "Office Home & Business 2024 付き"], "price": "12 万円台", "fit": 0, "feedback": "メモリ 8 GB は大学の推奨に届かず、毎日の通学には重めです。"},
+        {"id": "c", "name": "14 型モバイルノート C", "specs": ["Core Ultra 5", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "Office Home & Business 2024 付き"], "price": "16 万円台", "fit": 1, "feedback": "条件は満たしますが予算を超えます。大学の Office が使えるなら、Office 付きにする理由が弱いです。"}
+      ],
+      "talkPoints": [
+        {"id": "t1", "text": "約 1.2 kg で、毎日の通学でも負担が少ない", "relevant": true, "bestFirst": true},
+        {"id": "t2", "text": "メモリ 16 GB で大学の推奨を満たし、4 年間使える", "relevant": true, "bestFirst": true},
+        {"id": "t3", "text": "大学の Office を使えば、Office 付きにしない分を性能と予算に回せる", "relevant": true, "bestFirst": false},
+        {"id": "t4", "text": "電池が動画再生で約 12 時間もつ", "relevant": true, "bestFirst": false},
+        {"id": "t5", "text": "Core Ultra 5 のベンチマークのスコア", "relevant": false, "bestFirst": false},
+        {"id": "t6", "text": "Wi-Fi 7 に対応している", "relevant": false, "bestFirst": false}
+      ],
+      "concern": {
+        "line": "大学の Office って、本当に使えるんですか？あとで使えなかったら困るんですけど…",
+        "options": [
+          {"id": "c1", "text": "大学の案内に書いてあるなら大丈夫です！", "score": 1, "feedback": "安心させたい気持ちは伝わりますが、根拠が弱いです。案内の文面を一緒に確認するのが確実です。"},
+          {"id": "c2", "text": "大学の Microsoft 365 は在学中に使えることが多いです。案内の書類か大学のサイトを一緒に確認しましょう。もし使えなくても、Office だけ後から買えます。", "score": 2, "feedback": "根拠・確かめ方・もしものときの手段がそろっていて、不安が残りません。"},
+          {"id": "c3", "text": "心配でしたら、Office 付きにしておけば間違いないですよ。", "score": 0, "feedback": "不安に乗って予算を超える提案になり、確認を飛ばしています。"}
+        ]
+      },
+      "modelFlow": [
+        "用途（レポート・オンライン授業）と、毎日持ち運ぶことを聞く。",
+        "大学の案内を確認し、「メモリ 16 GB 以上・Office は大学で使える」を押さえる。",
+        "予算 15 万円を聞き、A を本命、C を比べる 1 台にする。",
+        "重さ → メモリ（4 年間）→ Office を付けない理由、の順に話す。",
+        "初めての PC なので、初期設定と Microsoft アカウントの準備を案内する。"
+      ]
+    },
+    {
+      "id": "senior",
+      "title": "Windows 10 から買い替えたい年配のお客様",
+      "persona": "70 代の男性。10 年使ったノートパソコンの買い替え",
+      "situation": "平日の昼。新聞の切り抜きを持って、売り場の入口で立ち止まっている。",
+      "difficulty": 2,
+      "opening": "Windows 10 がもう終わるって聞いてね。買い替えたほうがいいのかと思って。",
+      "maxQuestions": 6,
+      "needs": [
+        {"id": "reason", "label": "10 年使っていて遅い。サポート終了のニュースが気になった", "weight": 1},
+        {"id": "use", "label": "メールとネット、孫の写真を見る、年賀状の印刷", "weight": 2},
+        {"id": "place", "label": "居間の机に置いたまま。持ち運ばない", "weight": 1},
+        {"id": "eyes", "label": "画面の文字が小さくて目が疲れる", "weight": 2},
+        {"id": "data", "label": "写真とメールを必ず移したい", "weight": 2},
+        {"id": "printer", "label": "5、6 年前のプリンターをそのまま使いたい", "weight": 1},
+        {"id": "support", "label": "設定に自信がなく、頼れる家族が近くにいない", "weight": 2}
+      ],
+      "questions": [
+        {"id": "q1", "text": "今のパソコンは、何年くらいお使いですか？", "answer": "10 年くらいかな。最近は電源を入れてもなかなか動かなくてね。", "reveals": ["reason"], "quality": "good", "feedback": "買い替えの理由が「遅さ」にもあると分かりました。"},
+        {"id": "q2", "text": "パソコンでは、普段どんなことをされますか？", "answer": "メールとインターネット。あとは孫の写真を見たり、年賀状を印刷したり。", "reveals": ["use"], "quality": "key", "feedback": "用途が分かると、必要以上に高い性能をすすめずに済みます。"},
+        {"id": "q3", "text": "パソコンは持ち歩かれますか？", "answer": "いや、居間の机に置きっぱなしだよ。", "reveals": ["place"], "quality": "good", "feedback": "持ち運ばないなら、大きい画面の機種を選べます。"},
+        {"id": "q4", "text": "今のパソコンで、使いにくいところはありますか？", "answer": "字が小さくてね、目が疲れるんだ。", "reveals": ["eyes"], "quality": "key", "feedback": "不満を聞くと、説明の最初に話すことが決まります。"},
+        {"id": "q5", "text": "今のパソコンの写真やメールは、新しいほうにも移したいですか？", "answer": "それは絶対。写真が全部入ってるから。", "reveals": ["data"], "quality": "key", "feedback": "データ移行は、このお客様にとって購入の条件です。"},
+        {"id": "q6", "text": "プリンターはお使いですか？", "answer": "あるよ。5、6 年前に買ったやつ。そのまま使えるのかな。", "reveals": ["printer"], "quality": "good", "feedback": "型番を聞けば、新しい Windows で使えるか確認できます。"},
+        {"id": "q7", "text": "最初の設定は、ご自分でされますか？", "answer": "自信ないね。息子も遠くに住んでるし。", "reveals": ["support"], "quality": "key", "feedback": "設定の不安が分かると、設定サービスの案内が「押し売り」でなく「助け」になります。"},
+        {"id": "q8", "text": "メモリは何 GB がご希望ですか？", "answer": "メモリ…？", "reveals": [], "quality": "weak", "feedback": "専門用語で聞くと、答えられないことが不安につながります。"},
+        {"id": "q9", "text": "Copilot+ PC の AI 機能はご存じですか？", "answer": "AI？よくわからないけど、難しいのはいいよ。", "reveals": [], "quality": "weak", "feedback": "用途に関係ない最新機能から話すと、「自分には難しい」と感じさせます。"}
+      ],
+      "candidates": [
+        {"id": "a", "name": "16 型スタンダード A", "specs": ["Core Ultra 5", "メモリ 16 GB", "SSD 512 GB", "16 型 1920×1200 非光沢", "テンキー付き", "Office Home & Business 2024 付き"], "price": "17 万円台", "fit": 2, "feedback": "大きく映り込みの少ない画面で、居間に置いて使う用途に合います。"},
+        {"id": "b", "name": "14 型モバイル B", "specs": ["Snapdragon X", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "Office Home & Business 2024 付き"], "price": "18 万円台", "fit": 0, "feedback": "持ち運ばないので軽さが活きず、画面が小さめです。古いプリンターのドライバの確認も必要になります。"},
+        {"id": "c", "name": "23.8 型一体型 C", "specs": ["Core i5", "メモリ 16 GB", "SSD 1 TB", "23.8 型 フル HD", "Office Home & Business 2024 付き"], "price": "19 万円台", "fit": 1, "feedback": "画面はいちばん見やすいです。ただ、居間の机に置けるかと予算を聞いてからでないと本命にできません。"}
+      ],
+      "talkPoints": [
+        {"id": "t1", "text": "16 型の大きな画面で、文字を大きくしても見やすい", "relevant": true, "bestFirst": true},
+        {"id": "t2", "text": "写真とメールは移行サービスで移せる（内容と料金は店舗の案内で確認）", "relevant": true, "bestFirst": true},
+        {"id": "t3", "text": "今のプリンターが使えるか、型番でメーカーの対応表を確認できる", "relevant": true, "bestFirst": false},
+        {"id": "t4", "text": "初期設定サービスで、メールの設定まで済ませてお渡しできる", "relevant": true, "bestFirst": false},
+        {"id": "t5", "text": "NPU 搭載で AI の処理が速い", "relevant": false, "bestFirst": false},
+        {"id": "t6", "text": "Thunderbolt 4 に対応している", "relevant": false, "bestFirst": false}
+      ],
+      "concern": {
+        "line": "新しいのにしても、使い方が変わって分からなくなったら困るんだよね。",
+        "options": [
+          {"id": "c1", "text": "Windows 11 は 10 とほとんど同じなので、すぐ慣れますよ。", "score": 1, "feedback": "安心させたいのは良いですが、変わる点を言わないと家で戸惑います。"},
+          {"id": "c2", "text": "スタートボタンが真ん中に移るなど、少し変わるところがあります。よく使うメールと写真の開き方を、お渡しのときに一緒に確認しましょう。", "score": 2, "feedback": "変わる点を正直に伝え、使い始めの手助けまで約束できています。"},
+          {"id": "c3", "text": "慣れるまでは大変かもしれませんね…", "score": 0, "feedback": "共感だけで、不安を減らす手段がありません。"}
+        ]
+      },
+      "modelFlow": [
+        "買い替えの理由（遅い・サポート終了）と用途を聞く。",
+        "持ち運ばないこと、字が小さくて目が疲れることを聞く。",
+        "写真とメールの移行、プリンター、設定の不安を聞く。",
+        "画面の大きい A を本命に、置き場所が合えば一体型 C も比べる。",
+        "画面の見やすさ → データ移行 → プリンター → 設定サービスの順に話す。",
+        "Windows 10 は 2027/10/12 まで ESU で更新を受けられることも、正しく伝える。"
+      ]
+    },
+    {
+      "id": "video",
+      "title": "動画編集を始めたい 20 代",
+      "persona": "20 代の会社員。旅行の動画を YouTube に上げたい",
+      "situation": "休日の夕方。ゲーミングノートとモバイルノートの間を行き来している。",
+      "difficulty": 2,
+      "opening": "動画編集を始めたくて。どれくらいのパソコンが要るんですかね？",
+      "maxQuestions": 7,
+      "needs": [
+        {"id": "use", "label": "スマホとアクションカメラの 4K 動画を編集する", "weight": 2},
+        {"id": "software", "label": "DaVinci Resolve の無料版を使う予定", "weight": 1},
+        {"id": "place", "label": "家だけで使う。机は広い", "weight": 1},
+        {"id": "monitor", "label": "27 インチのモニターを持っている（HDMI）", "weight": 1},
+        {"id": "storage", "label": "旅行 1 回で素材が 100 GB ほど", "weight": 2},
+        {"id": "budget", "label": "予算は 25 万円くらいまで", "weight": 2},
+        {"id": "game", "label": "たまに Steam でゲームをする", "weight": 1},
+        {"id": "office", "label": "Office は要らない（仕事は会社の PC）", "weight": 1}
+      ],
+      "questions": [
+        {"id": "q1", "text": "どんな動画を作る予定ですか？", "answer": "旅行の動画を YouTube に上げたくて。スマホとアクションカメラで撮った 4K です。", "reveals": ["use"], "quality": "key", "feedback": "「4K」が分かると、専用 GPU とメモリが必要だと判断できます。"},
+        {"id": "q2", "text": "編集のソフトは決めていますか？", "answer": "DaVinci Resolve の無料版を使おうと思ってます。", "reveals": ["software"], "quality": "good", "feedback": "ソフトが決まっていれば、その推奨環境に合わせて提案できます。"},
+        {"id": "q3", "text": "パソコンは持ち運びますか？", "answer": "家だけです。机はけっこう広いです。", "reveals": ["place"], "quality": "good", "feedback": "持ち運ばないなら、重さより性能と冷却を優先できます。"},
+        {"id": "q4", "text": "モニターなど、今お持ちの機器はありますか？", "answer": "27 インチのモニターがあります。HDMI でつながれば。", "reveals": ["monitor"], "quality": "good", "feedback": "2 画面で編集できると伝えられます。端子の確認にもつながります。"},
+        {"id": "q5", "text": "撮った動画は、どれくらいの量になりそうですか？", "answer": "旅行 1 回で 100 GB くらいあるかも…", "reveals": ["storage"], "quality": "key", "feedback": "保存容量と、外付け SSD の提案の根拠になります。"},
+        {"id": "q6", "text": "ご予算は決めていますか？", "answer": "25 万円くらいまでで考えてます。", "reveals": ["budget"], "quality": "key", "feedback": "性能の上限が決まり、比べる機種を絞れます。"},
+        {"id": "q7", "text": "ゲームはされますか？", "answer": "たまに Steam で少し。", "reveals": ["game"], "quality": "good", "feedback": "専用 GPU が編集にもゲームにも役立つと伝えられます。"},
+        {"id": "q8", "text": "Office はお使いになりますか？", "answer": "仕事は会社のパソコンなので、いらないです。", "reveals": ["office"], "quality": "good", "feedback": "Office を外して、その分を性能に回せます。"},
+        {"id": "q9", "text": "おすすめはこちらの薄いノートです。軽いですよ。", "answer": "軽さはあんまり…家で使うので。", "reveals": [], "quality": "weak", "feedback": "聞く前にすすめると、用途とずれた提案になります。"}
+      ],
+      "candidates": [
+        {"id": "a", "name": "16 型ゲーミングノート A", "specs": ["Core Ultra 7", "GeForce RTX 5060 Laptop GPU", "メモリ 32 GB", "SSD 1 TB", "約 2.3 kg", "HDMI 端子", "Office なし"], "price": "23 万円台", "fit": 2, "feedback": "4K 編集に足りる GPU とメモリがあり、予算内で、手持ちのモニターにもつなげます。"},
+        {"id": "b", "name": "14 型モバイル B", "specs": ["Core Ultra 7", "内蔵 GPU", "メモリ 16 GB", "SSD 512 GB", "約 1.1 kg"], "price": "20 万円台", "fit": 0, "feedback": "4K 編集には GPU とメモリが足りず、素材の容量も不足します。軽さは活きません。"},
+        {"id": "c", "name": "タワー型デスクトップ C", "specs": ["Core i7", "GeForce RTX 5070", "メモリ 32 GB", "SSD 2 TB", "本体のみ"], "price": "27 万円台", "fit": 1, "feedback": "性能は最も高く、モニターも持っています。ただ予算を超えるので、比べる 1 台向きです。"}
+      ],
+      "talkPoints": [
+        {"id": "t1", "text": "専用 GPU（RTX 5060）で、4K 動画のプレビューと書き出しがなめらか", "relevant": true, "bestFirst": true},
+        {"id": "t2", "text": "メモリ 32 GB で、4K の素材を並べても重くなりにくい", "relevant": true, "bestFirst": false},
+        {"id": "t3", "text": "SSD 1 TB に加え、素材は外付け SSD に分けると運用しやすい", "relevant": true, "bestFirst": false},
+        {"id": "t4", "text": "HDMI で 27 インチにつないで、2 画面で編集できる", "relevant": true, "bestFirst": false},
+        {"id": "t5", "text": "重さは約 2.3 kg", "relevant": false, "bestFirst": false},
+        {"id": "t6", "text": "Office Home & Business 2024 を追加できる", "relevant": false, "bestFirst": false}
+      ],
+      "concern": {
+        "line": "ゲーミング PC って、ファンの音がうるさくないですか？",
+        "options": [
+          {"id": "c1", "text": "編集の書き出し中はファンが回ります。静音モードで抑えられるので、展示機に負荷をかけた音を一緒に聞いてみましょう。", "score": 2, "feedback": "事実を伝えたうえで、その場で確かめる方法を出せています。"},
+          {"id": "c2", "text": "全然うるさくないですよ。", "score": 0, "feedback": "事実と違う可能性があり、家で音に気づいたときに不満になります。"},
+          {"id": "c3", "text": "デスクトップなら本体を机の下に置けるので、音は気になりにくいです。ただ予算を少し超えます。", "score": 1, "feedback": "選択肢として正しいですが、まず本命の音を確かめていません。"}
+        ]
+      },
+      "modelFlow": [
+        "どんな動画か（4K）と、編集ソフトを聞く。",
+        "素材の量と予算を聞き、Office が要らないことを確認する。",
+        "持ち運ばないこととモニターがあることを聞く。",
+        "A を本命に、予算に余裕があればデスクトップ C を比べる。",
+        "GPU → メモリ → 保存容量と外付け SSD → 2 画面の順に話す。"
+      ]
+    },
+    {
+      "id": "family",
+      "title": "家族みんなで使う 1 台",
+      "persona": "40 代の母親。小学 5 年生の息子がいる",
+      "situation": "週末の売り場。子どもが展示機でタイピングを試している。",
+      "difficulty": 1,
+      "opening": "家族で使えるパソコンが 1 台ほしいんですけど、何を選べばいいですか？",
+      "maxQuestions": 6,
+      "needs": [
+        {"id": "users", "label": "家族 4 人で使う。小 5 の息子がタイピングを練習したい", "weight": 2},
+        {"id": "use", "label": "親は家計簿（Excel）とネットショッピング", "weight": 2},
+        {"id": "kids", "label": "子どもが変なサイトを見ないか心配", "weight": 2},
+        {"id": "place", "label": "主にリビング。たまに子ども部屋に持っていく", "weight": 1},
+        {"id": "budget", "label": "予算は 10 万円前後", "weight": 2},
+        {"id": "current", "label": "今はスマホだけ。パソコンは久しぶり", "weight": 1},
+        {"id": "office", "label": "Excel は必要。Outlook は使わない", "weight": 1}
+      ],
+      "questions": [
+        {"id": "q1", "text": "どなたがお使いになりますか？", "answer": "家族みんなです。小 5 の息子が学校でタイピングをやってて、家でも練習したいって。", "reveals": ["users"], "quality": "key", "feedback": "使う人が分かると、アカウントの分け方や見守り機能の話につながります。"},
+        {"id": "q2", "text": "お子さま以外は、どんなことに使いますか？", "answer": "私は家計簿を Excel でつけたくて。あとはネットで買い物とか。", "reveals": ["use", "office"], "quality": "key", "feedback": "Excel が要ると分かり、Office の種類まで決められます。"},
+        {"id": "q3", "text": "お子さまが使うときに、気になることはありますか？", "answer": "変なサイトを見ちゃわないかが心配です。", "reveals": ["kids"], "quality": "key", "feedback": "不安を先に聞くと、説明の最初に話すことが決まります。"},
+        {"id": "q4", "text": "どこで使うことが多くなりそうですか？", "answer": "リビングです。たまに子ども部屋に持っていくかも。", "reveals": ["place"], "quality": "good", "feedback": "家の中で動かす程度なら、15.6 型でも困りません。"},
+        {"id": "q5", "text": "ご予算の目安はありますか？", "answer": "10 万円前後だとうれしいです。", "reveals": ["budget"], "quality": "key", "feedback": "候補を予算の中で比べられます。"},
+        {"id": "q6", "text": "今はどんな機器をお使いですか？", "answer": "スマホだけですね。パソコンは結婚前に使ってたくらいで。", "reveals": ["current"], "quality": "good", "feedback": "久しぶりと分かると、設定や使い始めの案内が必要だと判断できます。"},
+        {"id": "q7", "text": "Office は必要ですか？", "answer": "Excel は使いたいです。Word は…たぶん使わないかな。", "reveals": ["office"], "quality": "good", "feedback": "必要なアプリを具体的に聞けています。"},
+        {"id": "q8", "text": "ゲーミングPCなら、お子さんも喜びますよ。", "answer": "ゲームはあんまりさせたくなくて…", "reveals": [], "quality": "weak", "feedback": "子どもが喜ぶかより、親の不安と目的を優先します。"},
+        {"id": "q9", "text": "メモリは 16 GB と 8 GB、どちらにしますか？", "answer": "違いがよくわからなくて…", "reveals": [], "quality": "weak", "feedback": "選ばせる前に、使い方を聞いて店員が判断します。"}
+      ],
+      "candidates": [
+        {"id": "a", "name": "15.6 型スタンダード A", "specs": ["Core 5", "メモリ 16 GB", "SSD 512 GB", "約 1.7 kg", "テンキー付き", "Office Home 2024 付き"], "price": "11 万円台", "fit": 2, "feedback": "家族 4 人で長く使える性能で、Excel もすぐ使え、予算にほぼ収まります。"},
+        {"id": "b", "name": "15.6 型エントリー B", "specs": ["Intel プロセッサー N100", "メモリ 8 GB", "SSD 256 GB", "Office なし"], "price": "6 万円台", "fit": 0, "feedback": "安いですが、家族 4 人で長く使うには力不足で、Excel も別に用意が要ります。"},
+        {"id": "c", "name": "15.6 型スタンダード C", "specs": ["Core 5", "メモリ 16 GB", "SSD 512 GB", "約 1.7 kg", "テンキー付き", "Office なし"], "price": "9 万円台", "fit": 1, "feedback": "予算内ですが、Excel が要るので Microsoft 365 などを別に用意する説明が必要です。"}
+      ],
+      "talkPoints": [
+        {"id": "t1", "text": "ファミリーセーフティで、お子さまが見られるサイト（Microsoft Edge）や使う時間を決められる", "relevant": true, "bestFirst": true},
+        {"id": "t2", "text": "家族ごとにアカウントを分けられ、家計簿のファイルを触られない", "relevant": true, "bestFirst": true},
+        {"id": "t3", "text": "Office Home 2024 付きで、Excel の家計簿がすぐ始められる", "relevant": true, "bestFirst": false},
+        {"id": "t4", "text": "テンキー付きで、家計簿の数字が入れやすい", "relevant": true, "bestFirst": false},
+        {"id": "t5", "text": "グラフィック性能が高い", "relevant": false, "bestFirst": false},
+        {"id": "t6", "text": "Wi-Fi 7 に対応している", "relevant": false, "bestFirst": false}
+      ],
+      "concern": {
+        "line": "子どもが壊しちゃわないか心配で…落としたりとか。",
+        "options": [
+          {"id": "c1", "text": "落としたり水をこぼしたりした故障は、メーカー保証では直せないことが多いです。物損にも使える保証があるか、内容と料金を一緒に確認しましょう。", "score": 2, "feedback": "保証の範囲を正しく伝え、確かめる行動につなげています。"},
+          {"id": "c2", "text": "最近のパソコンは丈夫なので大丈夫ですよ。", "score": 0, "feedback": "根拠がなく、壊れたときに信頼を失います。"},
+          {"id": "c3", "text": "リビングで使うなら、ケースに入れておくと安心です。", "score": 1, "feedback": "対策としては良いですが、壊れたときの保証の話が抜けています。"}
+        ]
+      },
+      "modelFlow": [
+        "使う人（家族 4 人、小 5 の息子）と、親の用途（Excel の家計簿）を聞く。",
+        "子どもが使うときの不安と、予算を聞く。",
+        "A を本命、Office なしの C を比べる 1 台にする。",
+        "見守り機能とアカウントの分け方 → Excel → テンキーの順に話す。",
+        "物損にも使える保証があるかを、店舗の案内で一緒に確認する。"
+      ]
+    },
+    {
+      "id": "aipc",
+      "title": "AI パソコンが気になる会社員",
+      "persona": "40 代の会社員。ニュースで見た AI パソコンが気になって来店",
+      "situation": "仕事帰りの夜。Copilot+ PC のポップを読んでいる。",
+      "difficulty": 3,
+      "opening": "最近よく聞く AI パソコンって、どうなんですか？",
+      "maxQuestions": 6,
+      "needs": [
+        {"id": "interest", "label": "AI で何ができるかはよく知らない。会議の文字起こしなどに興味", "weight": 2},
+        {"id": "use", "label": "家で仕事の資料作りとオンライン会議", "weight": 2},
+        {"id": "carry", "label": "出張に持っていく", "weight": 1},
+        {"id": "battery", "label": "新幹線で作業するので、電池の持ちが大事", "weight": 2},
+        {"id": "apps", "label": "会社の VPN ソフトと、家の古いスキャナーを使う", "weight": 2},
+        {"id": "budget", "label": "予算は 20 万円くらいまで", "weight": 1},
+        {"id": "current", "label": "5 年前のノートが重く、電池がすぐ切れる", "weight": 1}
+      ],
+      "questions": [
+        {"id": "q1", "text": "AI パソコンで、どんなことができたらいいと思いますか？", "answer": "正直よくわかってなくて…会議の文字起こしとか？", "reveals": ["interest"], "quality": "key", "feedback": "期待を先に聞くと、できること・できないことを正しく話せます。"},
+        {"id": "q2", "text": "パソコンは主にどんなことにお使いですか？", "answer": "家で仕事の資料を作ったり、オンライン会議です。出張にも持っていきます。", "reveals": ["use", "carry"], "quality": "key", "feedback": "用途と持ち運びが一度に分かりました。"},
+        {"id": "q3", "text": "出張のときは、充電できないことも多いですか？", "answer": "新幹線で作業することが多くて、電池は長いほうがいいです。", "reveals": ["battery"], "quality": "key", "feedback": "電池が最優先と分かり、候補の比べ方が決まります。"},
+        {"id": "q4", "text": "仕事で使う決まったソフトや、つなぐ機器はありますか？", "answer": "会社の VPN ソフトと、家にある古いスキャナーを使ってます。", "reveals": ["apps"], "quality": "key", "feedback": "Snapdragon（Arm）機を選ぶ前に必ず聞きたい質問です。"},
+        {"id": "q5", "text": "ご予算はどのくらいでお考えですか？", "answer": "20 万円くらいまでかな。", "reveals": ["budget"], "quality": "good", "feedback": "上位機種の中で比べられます。"},
+        {"id": "q6", "text": "今お使いのパソコンは、どんな感じですか？", "answer": "5 年前のノートで、重くて電池がすぐ切れるんです。", "reveals": ["current", "battery"], "quality": "good", "feedback": "今の不満が分かり、電池の重要さも確かめられました。"},
+        {"id": "q7", "text": "Copilot はご存じですか？Copilot+ PC なら使えますよ。", "answer": "あ、そうなんですね。", "reveals": [], "quality": "weak", "feedback": "誤りです。Copilot（チャット）は Copilot+ PC 以外でも使えます。不正確な説明は信頼を落とします。"},
+        {"id": "q8", "text": "Snapdragon がいいですよ、最新なので。", "answer": "スナップ…？", "reveals": [], "quality": "weak", "feedback": "用途も使うソフトも聞かずにすすめると、家で動かないソフトが出る恐れがあります。"}
+      ],
+      "candidates": [
+        {"id": "a", "name": "14 型 Copilot+ PC A（Intel）", "specs": ["Core Ultra 7（NPU 40 TOPS 以上）", "メモリ 16 GB", "SSD 512 GB", "約 1.2 kg", "電池 約 18 時間（動画再生時）"], "price": "19 万円台", "fit": 2, "feedback": "AI 機能・電池・持ち運びを満たし、会社のソフトや古い機器が動かない心配が少ないです。"},
+        {"id": "b", "name": "14 型 Copilot+ PC B（Snapdragon）", "specs": ["Snapdragon X Elite", "メモリ 16 GB", "SSD 1 TB", "約 1.2 kg", "電池 約 22 時間（動画再生時）"], "price": "19 万円台", "fit": 1, "feedback": "電池は最も長いですが、VPN ソフトと古いスキャナーが Arm 版 Windows で動くか確認が先です。"},
+        {"id": "c", "name": "16 型スタンダード C", "specs": ["Core i7", "メモリ 16 GB", "SSD 512 GB", "約 1.9 kg", "Copilot+ PC ではない"], "price": "15 万円台", "fit": 0, "feedback": "出張に持ち運ぶには重く、AI 機能への関心にも応えられません。"}
+      ],
+      "talkPoints": [
+        {"id": "t1", "text": "電池が動画再生で約 18 時間あり、新幹線の作業でも安心", "relevant": true, "bestFirst": true},
+        {"id": "t2", "text": "Intel 搭載なので、会社の VPN ソフトや古いスキャナーが動かない心配が少ない", "relevant": true, "bestFirst": true},
+        {"id": "t3", "text": "会議のライブキャプションの翻訳字幕や、カメラの背景ぼかしが PC の中で動く", "relevant": true, "bestFirst": false},
+        {"id": "t4", "text": "Copilot のチャットは今の PC でも使える。Copilot+ PC ならではの機能は別にある", "relevant": true, "bestFirst": false},
+        {"id": "t5", "text": "NPU の性能は 48 TOPS", "relevant": false, "bestFirst": false},
+        {"id": "t6", "text": "Wi-Fi 7 に対応している", "relevant": false, "bestFirst": false}
+      ],
+      "concern": {
+        "line": "AI の機能って、勝手にパソコンの中を見られたりしないんですか？",
+        "options": [
+          {"id": "c1", "text": "画面を記録して探す Recall は、ご自分でオンにしない限り動きません。止めたり記録を消したりもできるので、設定画面を一緒に見てみましょう。", "score": 2, "feedback": "何がどう動くかを具体的に伝え、その場で確かめられます。"},
+          {"id": "c2", "text": "マイクロソフトの製品なので大丈夫です。", "score": 0, "feedback": "根拠になっていません。"},
+          {"id": "c3", "text": "心配でしたら、AI の機能は使わなければいいだけです。", "score": 1, "feedback": "選べることは伝わりますが、どう守られているかの説明がありません。"}
+        ]
+      },
+      "modelFlow": [
+        "AI に何を期待しているかと、主な用途を聞く。",
+        "出張で電池が大事なこと、会社の VPN と古いスキャナーを使うことを聞く。",
+        "A（Intel）を本命、電池がいちばん長い B（Snapdragon）を比べる 1 台にする。",
+        "電池 → ソフトと機器が動くこと → AI 機能（できること）の順に話す。",
+        "「Copilot は今の PC でも使える」と正しく伝え、プライバシーの不安には設定を見せて答える。"
+      ]
+    },
+    {
+      "id": "urgent",
+      "title": "明日までに必要な個人事業主",
+      "persona": "50 代の個人事業主。今朝パソコンが起動しなくなった",
+      "situation": "開店直後。少し焦った様子でカウンターに来た。",
+      "difficulty": 3,
+      "opening": "パソコンが壊れちゃって、すぐ使えるのがほしいんです。",
+      "maxQuestions": 5,
+      "needs": [
+        {"id": "urgent", "label": "明日の朝から使う。請求書を出す必要がある", "weight": 2},
+        {"id": "use", "label": "メールは Outlook、請求書は Excel、会計ソフトも使う", "weight": 2},
+        {"id": "office", "label": "Outlook が必要（Office Home & Business）", "weight": 1},
+        {"id": "data", "label": "壊れた PC のデータは不明。一部は OneDrive にある", "weight": 2},
+        {"id": "setup", "label": "メールの設定は以前業者に頼んだので自信がない", "weight": 2},
+        {"id": "budget", "label": "なるべく抑えたいが、仕事が止まるのが一番困る", "weight": 1},
+        {"id": "place", "label": "事務所で使うだけ", "weight": 1}
+      ],
+      "questions": [
+        {"id": "q1", "text": "いつから使う必要がありますか？", "answer": "明日の朝です。請求書を出さないといけなくて。", "reveals": ["urgent"], "quality": "key", "feedback": "期限が最優先の条件だと分かり、在庫の機種に絞れます。"},
+        {"id": "q2", "text": "お仕事では、どんなソフトをお使いですか？", "answer": "Outlook でメール、Excel で請求書、あとは会計ソフトです。", "reveals": ["use", "office"], "quality": "key", "feedback": "Office の種類と、会計ソフトの移行の確認が必要だと分かりました。"},
+        {"id": "q3", "text": "壊れたパソコンのデータは、どうなっていますか？", "answer": "わからないんです。一部は OneDrive に入ってたと思うけど…", "reveals": ["data"], "quality": "key", "feedback": "今日戻せるデータと、別に相談すべきデータを分けて話せます。"},
+        {"id": "q4", "text": "メールの設定は、ご自分でできそうですか？", "answer": "前は業者の人にやってもらったから、自信ないです。", "reveals": ["setup"], "quality": "key", "feedback": "明日使えるかは設定次第です。設定サービスの案内につながります。"},
+        {"id": "q5", "text": "ご予算はいかがですか？", "answer": "なるべく抑えたいけど、仕事が止まるのが一番困る。", "reveals": ["budget"], "quality": "good", "feedback": "安さより、すぐ使えることを優先する方だと分かりました。"},
+        {"id": "q6", "text": "まずは修理もご検討されますか？", "answer": "修理だと何日かかかるでしょ？それだと間に合わない。", "reveals": ["urgent"], "quality": "good", "feedback": "選択肢を示す良い質問ですが、期限はほかの質問でも分かります。"},
+        {"id": "q7", "text": "どれくらい持ち運びますか？", "answer": "事務所で使うだけです。", "reveals": ["place"], "quality": "good", "feedback": "据え置きと分かりましたが、急ぎのお客様には優先度は低めです。"},
+        {"id": "q8", "text": "最新のハイエンドモデルはいかがですか？", "answer": "今日は性能より、すぐ使えるかなんです。", "reveals": [], "quality": "weak", "feedback": "急いでいるお客様に、目的と関係ない上位機をすすめています。"}
+      ],
+      "candidates": [
+        {"id": "a", "name": "15.6 型スタンダード A（在庫あり）", "specs": ["Core 5", "メモリ 16 GB", "SSD 512 GB", "Office Home & Business 2024 付き", "今日お持ち帰り可"], "price": "13 万円台", "fit": 2, "feedback": "今日持ち帰れて、Outlook もすぐ使えます。"},
+        {"id": "b", "name": "14 型モバイル B（取り寄せ 3 日）", "specs": ["Core Ultra 7", "メモリ 16 GB", "SSD 512 GB", "Office Home & Business 2024 付き"], "price": "16 万円台", "fit": 0, "feedback": "明日に間に合いません。"},
+        {"id": "c", "name": "15.6 型スタンダード C（在庫あり）", "specs": ["Core 5", "メモリ 16 GB", "SSD 512 GB", "Office なし", "今日お持ち帰り可"], "price": "10 万円台", "fit": 1, "feedback": "安く今日持ち帰れますが、Outlook のために Microsoft 365 などを用意する説明が必要です。"}
+      ],
+      "talkPoints": [
+        {"id": "t1", "text": "店頭に在庫があり、今日お持ち帰りできる", "relevant": true, "bestFirst": true},
+        {"id": "t2", "text": "Office Home & Business 2024 付きで、Outlook のメールもすぐ使える", "relevant": true, "bestFirst": false},
+        {"id": "t3", "text": "OneDrive にサインインすれば、保存されていたファイルはすぐ戻せる", "relevant": true, "bestFirst": false},
+        {"id": "t4", "text": "壊れた PC のデータの取り出しは別に相談・見積もりになる（取り出せない場合もある）", "relevant": true, "bestFirst": false},
+        {"id": "t5", "text": "Wi-Fi 7 でネットが速い", "relevant": false, "bestFirst": false},
+        {"id": "t6", "text": "電池が動画再生で約 10 時間もつ", "relevant": false, "bestFirst": false}
+      ],
+      "concern": {
+        "line": "会計ソフトって、新しいパソコンにもすぐ入れられるのかな？",
+        "options": [
+          {"id": "c1", "text": "会計ソフトは、ソフトごとにライセンスの移し方が違います。お手元のシリアル番号と、ソフト会社のサイトの手順を一緒に確認しましょう。", "score": 2, "feedback": "確かめる点（ライセンス・手順）を具体的に示し、その場で一緒に動けています。"},
+          {"id": "c2", "text": "大丈夫です、入れ直せば使えます。", "score": 0, "feedback": "根拠なく言い切っています。ライセンスによっては手続きが要ります。"},
+          {"id": "c3", "text": "会計ソフトのメーカーに問い合わせてみてください。", "score": 1, "feedback": "間違いではないですが、確認すべき点を添えると安心につながります。"}
+        ]
+      },
+      "modelFlow": [
+        "いつから使うか（明日の朝）を最初に聞く。",
+        "使うソフト（Outlook・Excel・会計ソフト）を聞き、Office の種類を決める。",
+        "データの状況とメール設定の不安を聞く。",
+        "在庫のある A を本命に、安い C を比べる 1 台にする。",
+        "今日持ち帰れること → Outlook がすぐ使えること → データの戻し方の順に話す。",
+        "壊れた PC のデータ取り出しは、取り出せない場合もあると先に伝える。"
+      ]
+    }
+  ]
+}
