@@ -40,12 +40,6 @@
    "opticalDrive": null,
    "office": "Office H&B",
    "copilotPlus": true,
-   "price": {
-    "yen": 164780,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026",
-    "source": "https://www.biccamera.com/bc/item/15031538/"
-   },
    "notes": [
     "メモリは 16 GB まで"
    ],
@@ -75,12 +69,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 225280,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-07",
-    "source": "https://www.yodobashi.com/community/product/100000001009933721/index.html"
-   },
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/community/product/100000001009933721/index.html"
@@ -107,12 +95,6 @@
    "opticalDrive": null,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 230780,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-07",
-    "source": "https://www.yodobashi.com/product/100000001009838723/"
-   },
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009838723/"
@@ -139,12 +121,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "price": {
-    "yen": 200288,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-09",
-    "source": "https://nttxstore.jp/shop/g/gLV223625/"
-   },
    "notes": [
     "メモリ 24 GB と多めだが、Copilot+ PC ではない"
    ],

@@ -2,7 +2,7 @@
 Build the web prototype: data.json from db/ and assets/content/, index.html from web/src/.
 
 使い方 / Usage: python3 tools/build_web.py
-機種の価格は画面に出さないので、data.json には入れない。 / Product prices are not shown, so they are left out.
+機種 DB には価格を入れない。念のため data.json からも外す。 / The product DB has no prices; they are also dropped here just in case.
 """
 import json
 from pathlib import Path

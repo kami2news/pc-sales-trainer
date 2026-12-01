@@ -68,13 +68,6 @@
    "opticalDrive": false,
    "office": null,
    "copilotPlus": true,
-   "price": {
-    "yen": 418000,
-    "kind": "市場想定（税込）",
-    "asOf": "2026-10-27",
-    "source": "https://dempa-digital.com/?p=728925",
-    "text": "41 万 8,000 円前後"
-   },
    "notes": [
     "99.9 Wh の電池。30 分の充電で約 8 時間",
     "MIL 規格準拠の試験をクリア"
@@ -110,11 +103,9 @@
    "opticalDrive": false,
    "office": null,
    "copilotPlus": true,
-   "price": null,
    "notes": [
     "構成によって Core Ultra 5 322 もある",
-    "端子は USB-C 3 つと音声だけ。HDMI と microSD はない",
-    "店頭モデルの型番と価格は要確認"
+    "端子は USB-C 3 つと音声だけ。HDMI と microSD はない"
    ],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/446/4446002/",
@@ -152,11 +143,9 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "price": null,
    "notes": [
     "NPU は 16 TOPS で Copilot+ PC ではない",
-    "HDMI・USB-A・microSD あり",
-    "店頭モデルの型番と価格は要確認"
+    "HDMI・USB-A・microSD あり"
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2151445.html",
@@ -196,13 +185,6 @@
    "opticalDrive": null,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 253000,
-    "kind": "実売予想",
-    "asOf": "2026-11-17",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2156906.html",
-    "text": "25 万 3,000 円前後"
-   },
    "notes": [
     "N1570/NAS との違いは Office だけ"
    ],
@@ -236,16 +218,7 @@
    "opticalDrive": null,
    "office": "なし（Microsoft 365 の 5 日間試用）",
    "copilotPlus": true,
-   "price": {
-    "yen": 231000,
-    "kind": "実売予想",
-    "asOf": "2026-11-17",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2156906.html",
-    "text": "23 万 1,000 円前後"
-   },
-   "notes": [
-    "Office が要らない人向け。N1575/NAS より約 2 万 2,000 円安い"
-   ],
+   "notes": [],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2156906.html"
    ],
@@ -276,13 +249,6 @@
    "opticalDrive": null,
    "office": null,
    "copilotPlus": true,
-   "price": {
-    "yen": 313000,
-    "kind": "店頭予想",
-    "asOf": "2026-08-26",
-    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "text": "31 万 3,000 円前後"
-   },
    "notes": [
     "メモリと SSD に空きスロットがある",
     "CPU と型番の対応は記事から推定（要確認）"
@@ -312,13 +278,6 @@
    "opticalDrive": null,
    "office": null,
    "copilotPlus": null,
-   "price": {
-    "yen": 291000,
-    "kind": "店頭予想",
-    "asOf": "2026-08-26",
-    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "text": "29 万 1,000 円前後"
-   },
    "notes": [
     "CPU・SSD と型番の対応は記事から推定（要確認）"
    ],
@@ -347,13 +306,6 @@
    "opticalDrive": null,
    "office": null,
    "copilotPlus": false,
-   "price": {
-    "yen": 275000,
-    "kind": "店頭予想",
-    "asOf": "2026-08-26",
-    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "text": "27 万 5,000 円前後"
-   },
    "notes": [
     "CPU・SSD と型番の対応は記事から推定（要確認）"
    ],
@@ -382,13 +334,6 @@
    "opticalDrive": null,
    "office": null,
    "copilotPlus": false,
-   "price": {
-    "yen": 346000,
-    "kind": "店頭予想",
-    "asOf": "2026-08-26",
-    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "text": "34 万 6,000 円前後"
-   },
    "notes": [],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/"
@@ -415,13 +360,6 @@
    "opticalDrive": null,
    "office": null,
    "copilotPlus": false,
-   "price": {
-    "yen": 330000,
-    "kind": "店頭予想",
-    "asOf": "2026-08-26",
-    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "text": "33 万円前後"
-   },
    "notes": [],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/"
@@ -448,13 +386,6 @@
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "price": {
-    "yen": 242000,
-    "kind": "店頭予想",
-    "asOf": "2026-02-03",
-    "source": "https://news.mynavi.jp/article/20260203-4074596/",
-    "text": "24 万 2,000 円前後"
-   },
    "notes": [
     "光学ドライブとテンキー付き",
     "SSD 容量は 512 GB 以上（要確認）"

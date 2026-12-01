@@ -47,14 +47,7 @@
    "opticalDrive": false,
    "office": null,
    "copilotPlus": false,
-   "price": {
-    "yen": 349800,
-    "kind": "指定価格（税込）",
-    "asOf": "2026-11-17",
-    "source": "https://getnavi.jp/gadgets/1121461/"
-   },
    "notes": [
-    "量販店でも価格は同じ（指定価格）",
     "落下・画面割れ・水濡れも 1 年間無償修理のメーカー保証"
    ],
    "sources": [
@@ -85,13 +78,6 @@
    "opticalDrive": null,
    "office": null,
    "copilotPlus": false,
-   "price": {
-    "yen": 338800,
-    "kind": "指定価格（税込）",
-    "asOf": "2026-11-17",
-    "source": "https://getnavi.jp/gadgets/1121461/",
-    "text": "338,800 円から"
-   },
    "notes": [
     "落下・画面割れ・水濡れも 1 年間無償修理のメーカー保証",
     "USB4 と Wi-Fi 7"
@@ -129,10 +115,7 @@
    "opticalDrive": null,
    "office": null,
    "copilotPlus": false,
-   "price": null,
-   "notes": [
-    "店頭価格は要確認"
-   ],
+   "notes": [],
    "sources": [
     "https://getnavi.jp/gadgets/1121461/",
     "https://kunkoku.jp/?p=185093"
@@ -165,13 +148,6 @@
    "opticalDrive": false,
    "office": null,
    "copilotPlus": true,
-   "price": {
-    "yen": 327800,
-    "kind": "想定価格",
-    "asOf": "2026-04-23",
-    "source": "https://www.bcnretail.com/news/detail/20260430_623216.html",
-    "text": "32 万 7,800 円〜38 万 2,800 円"
-   },
    "notes": [
     "1 kg を切る",
     "標準仕様モデルの CPU・メモリの内訳は要確認"

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent / 'db' / 'products'
 SEASON = re.compile(r'^20\d\d (春|夏|秋|秋冬|冬)$')
 DATE = re.compile(r'^20\d\d-\d\d(-\d\d)?$')
 MEMORY = {4, 8, 12, 16, 24, 32, 48, 64, 96, 128}
-FIELDS = ['partNumber', 'released', 'memoryGB', 'storageGB', 'weightKg', 'batteryVideoHours', 'opticalDrive', 'office', 'copilotPlus', 'price']
+FIELDS = ['partNumber', 'released', 'memoryGB', 'storageGB', 'weightKg', 'batteryVideoHours', 'opticalDrive', 'office', 'copilotPlus']
 
 
 def load(path):
@@ -69,12 +69,9 @@ def check():
                 errors.append(f'{where}: Copilot+ PC なのに CPU が要件を満たさない')
             if cp is True and mem is not None and mem < 16:
                 errors.append(f'{where}: Copilot+ PC なのにメモリが 16 GB 未満')
-            p = m.get('price')
-            if p:
-                if not isinstance(p.get('yen'), int) or not 30000 <= p['yen'] <= 1500000:
-                    errors.append(f'{where}: 価格が不自然')
-                if not p.get('kind') or not p.get('asOf') or not str(p.get('source', '')).startswith('https://'):
-                    errors.append(f'{where}: 価格に種類・時点・出典がない')
+            # 価格は載せない / prices are never stored
+            if 'price' in m:
+                errors.append(f'{where}: 価格は入れない（price の欄を消す）')
             pr = m.get('ports') or {}
             for k in ('usbC', 'usbA'):
                 if k in pr and pr[k] is not None and not (isinstance(pr[k], int) and 0 <= pr[k] <= 6):

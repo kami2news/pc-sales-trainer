@@ -54,13 +54,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 310000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "31 万円強"
-   },
    "notes": [
     "14 型で約 634 g（メーカー調べで世界最軽量）",
     "軽さと引き換えに電池は約 7.5 時間"
@@ -91,13 +84,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 298000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "30 万円弱"
-   },
    "notes": [
     "重さは黒が約 869 g、白が約 879 g"
    ],
@@ -126,13 +112,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 278000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "28 万円弱"
-   },
    "notes": [
     "タッチ対応",
     "交換式バッテリー"
@@ -163,13 +142,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 262000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "26 万円強"
-   },
    "notes": [],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html"
@@ -196,13 +168,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 268000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "27 万円弱"
-   },
    "notes": [
     "電池は約 26 時間と長い",
     "Arm なので、使うソフトや周辺機器の対応を確かめる"
@@ -232,13 +197,6 @@
    "opticalDrive": false,
    "office": null,
    "copilotPlus": null,
-   "price": {
-    "yen": 278000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "28 万円弱"
-   },
    "notes": [
     "Office と Copilot+ PC かどうかは記事に記載なし（要確認）"
    ],
@@ -267,13 +225,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "price": {
-    "yen": 228000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "23 万円弱"
-   },
    "notes": [
     "Copilot+ PC ではない（CPU の NPU が要件に届かない）"
    ],
@@ -302,13 +253,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 308000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "31 万円弱"
-   },
    "notes": [
     "Note A の中で光学ドライブがない機種"
    ],
@@ -337,13 +281,6 @@
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 282000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "28 万円強"
-   },
    "notes": [
     "DVD スーパーマルチ付き"
    ],
@@ -373,13 +310,6 @@
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 262000,
-    "kind": "店頭予想",
-    "asOf": "2026-10-22",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "text": "26 万円強"
-   },
    "notes": [
     "DVD スーパーマルチ付き"
    ],
@@ -408,7 +338,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": null,
    "notes": [
     "FMV で初めての Snapdragon 搭載機"
    ],
@@ -437,7 +366,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": null,
    "notes": [
     "メモリ容量は記事に記載なし（要確認）"
    ],

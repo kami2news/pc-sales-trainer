@@ -61,12 +61,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 428780,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-08",
-    "source": "https://kakaku.com/item/K0001796673/"
-   },
    "notes": [
     "セルフ交換バッテリー（別売の電池が要る）",
     "メモリは増やせない"
@@ -103,12 +97,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 324280,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-08",
-    "source": "https://kakaku.com/item/K0001796674/"
-   },
    "notes": [],
    "sources": [
     "https://kakaku.com/item/K0001796674/",
@@ -140,12 +128,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 395780,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-08",
-    "source": "https://kakaku.com/item/J0000051097/"
-   },
    "notes": [
     "セルフ交換バッテリー"
    ],
@@ -176,12 +158,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 340780,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-08",
-    "source": "https://kakaku.com/item/J0000051098/"
-   },
    "notes": [],
    "sources": [
     "https://kakaku.com/item/J0000051098/",
@@ -210,12 +186,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "price": {
-    "yen": 362780,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-08",
-    "source": "https://kakaku.com/item/J0000051099/"
-   },
    "notes": [],
    "sources": [
     "https://kakaku.com/item/J0000051099/",
@@ -243,12 +213,6 @@
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "price": {
-    "yen": 307780,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-08",
-    "source": "https://kakaku.com/item/J0000051100/spec/"
-   },
    "notes": [
     "メーカー 2 年保証（T9・T7）",
     "メモリは空きスロットに増設できる（最大 32 GB）"
@@ -281,12 +245,6 @@
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "price": {
-    "yen": 291280,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-08",
-    "source": "https://kakaku.com/item/J0000051101/spec/"
-   },
    "notes": [
     "T7 との違い（保証など）は要確認"
    ],
@@ -332,12 +290,6 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "price": {
-    "yen": 291280,
-    "kind": "量販店通販（税込）",
-    "asOf": "2026-08",
-    "source": "https://www.biccamera.com/bc/item/15388590/"
-   },
    "notes": [
     "セルフ交換バッテリー"
    ],
@@ -371,13 +323,6 @@
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "price": {
-    "yen": 290000,
-    "kind": "実売予想",
-    "asOf": "2026-02-18",
-    "source": "https://pc.watch.impress.co.jp/docs/news/2086260.html",
-    "text": "29 万円台前半"
-   },
    "notes": [],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2086260.html"
