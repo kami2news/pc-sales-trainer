@@ -1,0 +1,155 @@
+{
+ "maker": "lenovo",
+ "makerName": "Lenovo（レノボ・ジャパン）",
+ "updated": "2026-12-01",
+ "series": [
+  {
+   "id": "ideapad-slim3",
+   "name": "IdeaPad Slim 3",
+   "kind": "standard",
+   "summary": "手ごろな定番。14 型と 16 型",
+   "salesPoint": "価格を抑えて新しい CPU を選びたい人に"
+  },
+  {
+   "id": "ideapad-slim5",
+   "name": "IdeaPad Slim 5",
+   "kind": "standard",
+   "summary": "IdeaPad の上位。有機 EL の機種もある",
+   "salesPoint": "画面の見やすさと性能のバランスを取りたい人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "len-83hx00cvjp",
+   "series": "ideapad-slim5",
+   "name": "IdeaPad Slim 5 Gen 10 83HX00CVJP",
+   "partNumber": "83HX00CVJP",
+   "season": "2026 春",
+   "released": "2026-04-21",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "Office H&B",
+   "copilotPlus": true,
+   "price": {
+    "yen": 164780,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026",
+    "source": "https://www.biccamera.com/bc/item/15031538/"
+   },
+   "notes": [
+    "メモリは 16 GB まで"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15031538/"
+   ]
+  },
+  {
+   "id": "len-83uq003mjp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83UQ003MJP",
+   "partNumber": "83UQ003MJP",
+   "season": "2026 夏",
+   "released": "2026-06-12",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 225280,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-07",
+    "source": "https://www.yodobashi.com/community/product/100000001009933721/index.html"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/community/product/100000001009933721/index.html"
+   ]
+  },
+  {
+   "id": "len-83us0007jp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83US0007JP",
+   "partNumber": "83US0007JP",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 230780,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-07",
+    "source": "https://www.yodobashi.com/product/100000001009838723/"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009838723/"
+   ]
+  },
+  {
+   "id": "len-83nc002yjp",
+   "series": "ideapad-slim5",
+   "name": "IdeaPad Slim 5i Gen 10 83NC002YJP",
+   "partNumber": "83NC002YJP",
+   "season": "2026 秋",
+   "released": "2026-09-04",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225H",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "price": {
+    "yen": 200288,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-09",
+    "source": "https://nttxstore.jp/shop/g/gLV223625/"
+   },
+   "notes": [
+    "メモリ 24 GB と多めだが、Copilot+ PC ではない"
+   ],
+   "sources": [
+    "https://nttxstore.jp/shop/g/gLV223625/"
+   ]
+  }
+ ]
+}

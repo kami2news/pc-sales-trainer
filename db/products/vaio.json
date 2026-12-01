@@ -1,0 +1,168 @@
+{
+ "maker": "vaio",
+ "makerName": "VAIO",
+ "updated": "2026-12-01",
+ "series": [
+  {
+   "id": "s13",
+   "name": "VAIO S13",
+   "kind": "mobile",
+   "summary": "13.3 型・約 976 g から。片手で開ける",
+   "salesPoint": "軽さと丈夫さを求める仕事の人に"
+  },
+  {
+   "id": "f16",
+   "name": "VAIO F16",
+   "kind": "standard",
+   "summary": "16 型の定番。USB4・Wi-Fi 7",
+   "salesPoint": "大きな画面で、ときどき持ち出す人に"
+  },
+  {
+   "id": "sx14r",
+   "name": "VAIO SX14-R",
+   "kind": "mobile",
+   "summary": "VAIO の最上位。14 型・1 kg 切り、VAIO 初の Copilot+ PC",
+   "salesPoint": "性能・軽さ・電池のすべてを求める人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "vaio-s13-2026",
+   "series": "s13",
+   "name": "VAIO S13（2026 年 11 月）",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-11-27",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.976,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "price": {
+    "yen": 349800,
+    "kind": "指定価格（税込）",
+    "asOf": "2026-11-17",
+    "source": "https://getnavi.jp/gadgets/1121461/"
+   },
+   "notes": [
+    "量販店でも価格は同じ（指定価格）",
+    "落下・画面割れ・水濡れも 1 年間無償修理のメーカー保証"
+   ],
+   "sources": [
+    "https://getnavi.jp/gadgets/1121461/",
+    "https://weekly.ascii.jp/elem/000/004/451/4451516/"
+   ]
+  },
+  {
+   "id": "vaio-f16-2026-c5",
+   "series": "f16",
+   "name": "VAIO F16（2026 年 11 月・Core 5）",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-11-27",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.57,
+   "batteryVideoHours": 9.5,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "price": {
+    "yen": 338800,
+    "kind": "指定価格（税込）",
+    "asOf": "2026-11-17",
+    "source": "https://getnavi.jp/gadgets/1121461/",
+    "text": "338,800 円から"
+   },
+   "notes": [
+    "落下・画面割れ・水濡れも 1 年間無償修理のメーカー保証",
+    "USB4 と Wi-Fi 7"
+   ],
+   "sources": [
+    "https://getnavi.jp/gadgets/1121461/",
+    "https://pc.watch.impress.co.jp/docs/news/2156893.html"
+   ]
+  },
+  {
+   "id": "vaio-f16-2026-c7",
+   "series": "f16",
+   "name": "VAIO F16（2026 年 11 月・Core 7）",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-11-27",
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.57,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "price": null,
+   "notes": [
+    "店頭価格は要確認"
+   ],
+   "sources": [
+    "https://getnavi.jp/gadgets/1121461/"
+   ]
+  },
+  {
+   "id": "vaio-sx14r-2026",
+   "series": "sx14r",
+   "name": "VAIO SX14-R（2026 年 5 月・標準仕様）",
+   "partNumber": null,
+   "season": "2026 夏",
+   "released": "2026-05-22",
+   "channel": "店頭",
+   "cpu": "Core Ultra（シリーズ3）",
+   "memoryGB": null,
+   "storageGB": null,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": 20.5,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": true,
+   "price": {
+    "yen": 327800,
+    "kind": "想定価格",
+    "asOf": "2026-04-23",
+    "source": "https://www.bcnretail.com/news/detail/20260430_623216.html",
+    "text": "32 万 7,800 円〜38 万 2,800 円"
+   },
+   "notes": [
+    "1 kg を切る",
+    "標準仕様モデルの CPU・メモリの内訳は要確認"
+   ],
+   "sources": [
+    "https://www.bcnretail.com/news/detail/20260430_623216.html"
+   ]
+  }
+ ]
+}

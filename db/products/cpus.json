@@ -1,0 +1,208 @@
+{
+ "updated": "2026-12-01",
+ "note": "CPU の一覧。tier は 1 入門・2 標準・3 上位。npuTops と copilotCapable は出典で確かめたもの、分からないものは null",
+ "cpus": [
+  {
+   "name": "Core Ultra 7 355",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ3",
+   "codename": "Panther Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 49,
+   "copilotCapable": true
+  },
+  {
+   "name": "Core Ultra 5 322",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ3",
+   "codename": "Panther Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 46,
+   "copilotCapable": true
+  },
+  {
+   "name": "Core Ultra（シリーズ3）",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ3",
+   "codename": "Panther Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": true,
+   "note": "型番が分からない構成用。型番が分かったら置き換える"
+  },
+  {
+   "name": "Core Ultra 5 226V",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ2",
+   "codename": "Lunar Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 40,
+   "copilotCapable": true,
+   "note": "メモリは CPU と一体で増やせない"
+  },
+  {
+   "name": "Core Ultra 5 225H",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ2",
+   "codename": "Arrow Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 13,
+   "copilotCapable": false,
+   "note": "NPU が要件に届かず Copilot+ PC ではない"
+  },
+  {
+   "name": "Core 7 350",
+   "vendor": "Intel",
+   "family": "Core シリーズ3",
+   "codename": "Wildcat Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 17,
+   "copilotCapable": false
+  },
+  {
+   "name": "Core 5 320",
+   "vendor": "Intel",
+   "family": "Core シリーズ3",
+   "codename": "Wildcat Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 16,
+   "copilotCapable": false
+  },
+  {
+   "name": "Core 5 315",
+   "vendor": "Intel",
+   "family": "Core シリーズ3",
+   "codename": "Wildcat Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "世代と NPU は要確認"
+  },
+  {
+   "name": "Core 3 304",
+   "vendor": "Intel",
+   "family": "Core シリーズ3",
+   "codename": "Wildcat Lake",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "NPU は要確認"
+  },
+  {
+   "name": "Core（シリーズ3）",
+   "vendor": "Intel",
+   "family": "Core シリーズ3",
+   "codename": "Wildcat Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "型番が分からない構成用"
+  },
+  {
+   "name": "Core 7 150U",
+   "vendor": "Intel",
+   "family": "Core シリーズ1",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "前の世代の設計。NPU なし"
+  },
+  {
+   "name": "Core 3 100U",
+   "vendor": "Intel",
+   "family": "Core シリーズ1",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "前の世代の設計。NPU なし"
+  },
+  {
+   "name": "Core i5-1335U",
+   "vendor": "Intel",
+   "family": "第 13 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "NPU なし"
+  },
+  {
+   "name": "Ryzen AI 7 445",
+   "vendor": "AMD",
+   "family": "Ryzen AI 400 シリーズ",
+   "codename": "Gorgon Point",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": true
+  },
+  {
+   "name": "Ryzen AI 5 430",
+   "vendor": "AMD",
+   "family": "Ryzen AI 400 シリーズ",
+   "codename": "Gorgon Point",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": null,
+   "copilotCapable": true
+  },
+  {
+   "name": "Ryzen AI 5 330",
+   "vendor": "AMD",
+   "family": "Ryzen AI 300 シリーズ",
+   "codename": "Krackan Point",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": null,
+   "copilotCapable": true
+  },
+  {
+   "name": "Ryzen 5 230",
+   "vendor": "AMD",
+   "family": "Ryzen 200 シリーズ",
+   "codename": "Hawk Point",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+  },
+  {
+   "name": "Ryzen 7 7735U",
+   "vendor": "AMD",
+   "family": "Ryzen 7035 シリーズ",
+   "codename": "Rembrandt-R",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "前の世代の設計。NPU なし"
+  },
+  {
+   "name": "Snapdragon X X1-26-100",
+   "vendor": "Qualcomm",
+   "family": "Snapdragon X",
+   "codename": "Snapdragon X",
+   "arch": "Arm",
+   "tier": 2,
+   "npuTops": 45,
+   "copilotCapable": true,
+   "note": "Arm。古いドライバや一部のソフトは動作確認が要る"
+  }
+ ]
+}

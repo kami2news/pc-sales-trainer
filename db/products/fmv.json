@@ -1,0 +1,448 @@
+{
+ "maker": "fmv",
+ "makerName": "FMV（富士通クライアントコンピューティング）",
+ "updated": "2026-12-01",
+ "series": [
+  {
+   "id": "note-u",
+   "name": "FMV Note U",
+   "kind": "mobile",
+   "summary": "14 型の軽いモバイル。634 g の機種もある。Intel・AMD・Qualcomm の 3 種類",
+   "salesPoint": "軽さと 14 型の見やすさを両方ほしい人に"
+  },
+  {
+   "id": "note-c",
+   "name": "FMV Note C",
+   "kind": "mobile",
+   "summary": "13.3 型。金属の本体と、天板を飾れるクリアカバー",
+   "salesPoint": "見た目にこだわる学生や若い人に"
+  },
+  {
+   "id": "note-m",
+   "name": "FMV Note M",
+   "kind": "mobile",
+   "summary": "14 型の手ごろなモバイル",
+   "salesPoint": "価格を抑えて持ち運びたい人に"
+  },
+  {
+   "id": "note-a",
+   "name": "FMV Note A",
+   "kind": "standard",
+   "summary": "16 型のオールインワン。DVD ドライブ付きの機種がある",
+   "salesPoint": "家で大きな画面で使い、CD や DVD も使う人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "fmv-ux-l3",
+   "series": "note-u",
+   "name": "FMV Note U UX-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.634,
+   "batteryVideoHours": 7.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 310000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "31 万円強"
+   },
+   "notes": [
+    "14 型で約 634 g（メーカー調べで世界最軽量）",
+    "軽さと引き換えに電池は約 7.5 時間"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://www.bcnretail.com/news/detail/20261031_672946.html"
+   ]
+  },
+  {
+   "id": "fmv-u77-l3",
+   "series": "note-u",
+   "name": "FMV Note U U77-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.869,
+   "batteryVideoHours": 17.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 298000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "30 万円弱"
+   },
+   "notes": [
+    "重さは黒が約 869 g、白が約 879 g"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ]
+  },
+  {
+   "id": "fmv-u59-l3",
+   "series": "note-u",
+   "name": "FMV Note U U59-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.932,
+   "batteryVideoHours": 16.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 278000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "28 万円弱"
+   },
+   "notes": [
+    "タッチ対応",
+    "交換式バッテリー"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ]
+  },
+  {
+   "id": "fmv-u55-l3",
+   "series": "note-u",
+   "name": "FMV Note U U55-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.876,
+   "batteryVideoHours": 17.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 262000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "26 万円強"
+   },
+   "notes": [],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ]
+  },
+  {
+   "id": "fmv-uq-l3",
+   "series": "note-u",
+   "name": "FMV Note U UQ-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.876,
+   "batteryVideoHours": 26.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 268000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "27 万円弱"
+   },
+   "notes": [
+    "電池は約 26 時間と長い",
+    "Arm なので、使うソフトや周辺機器の対応を確かめる"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ]
+  },
+  {
+   "id": "fmv-c77-l3",
+   "series": "note-c",
+   "name": "FMV Note C C77-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.111,
+   "batteryVideoHours": 18.6,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": null,
+   "price": {
+    "yen": 278000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "28 万円弱"
+   },
+   "notes": [
+    "Office と Copilot+ PC かどうかは記事に記載なし（要確認）"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ]
+  },
+  {
+   "id": "fmv-m55-l3",
+   "series": "note-m",
+   "name": "FMV Note M M55-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.39,
+   "batteryVideoHours": 14.8,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "price": {
+    "yen": 228000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "23 万円弱"
+   },
+   "notes": [
+    "Copilot+ PC ではない（CPU の NPU が要件に届かない）"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ]
+  },
+  {
+   "id": "fmv-a79-l3",
+   "series": "note-a",
+   "name": "FMV Note A A79-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.89,
+   "batteryVideoHours": 15.2,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 308000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "31 万円弱"
+   },
+   "notes": [
+    "Note A の中で光学ドライブがない機種"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ]
+  },
+  {
+   "id": "fmv-a77-l3",
+   "series": "note-a",
+   "name": "FMV Note A A77-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 282000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "28 万円強"
+   },
+   "notes": [
+    "DVD スーパーマルチ付き"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://www.bcnretail.com/news/detail/20261031_672946.html"
+   ]
+  },
+  {
+   "id": "fmv-a55-l3",
+   "series": "note-a",
+   "name": "FMV Note A A55-L3",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 262000,
+    "kind": "店頭予想",
+    "asOf": "2026-10-22",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "text": "26 万円強"
+   },
+   "notes": [
+    "DVD スーパーマルチ付き"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ]
+  },
+  {
+   "id": "fmv-uq-l1",
+   "series": "note-u",
+   "name": "FMV Note U UQ-L1",
+   "partNumber": null,
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.876,
+   "batteryVideoHours": 26.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": null,
+   "notes": [
+    "FMV で初めての Snapdragon 搭載機"
+   ],
+   "sources": [
+    "https://news.mynavi.jp/article/20260115-3972111/"
+   ]
+  },
+  {
+   "id": "fmv-u59-l1",
+   "series": "note-u",
+   "name": "FMV Note U U59-L1",
+   "partNumber": null,
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": null,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.908,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": null,
+   "notes": [
+    "メモリ容量は記事に記載なし（要確認）"
+   ],
+   "sources": [
+    "https://news.mynavi.jp/article/20260115-3972111/"
+   ]
+  }
+ ]
+}

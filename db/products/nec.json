@@ -1,0 +1,432 @@
+{
+ "maker": "nec",
+ "makerName": "NEC（NEC パーソナルコンピュータ）",
+ "updated": "2026-12-01",
+ "series": [
+  {
+   "id": "x14",
+   "name": "LAVIE X14",
+   "kind": "mobile",
+   "summary": "14 型・約 1 kg で、動画再生 30 時間の電池",
+   "salesPoint": "外回りが多く、電池を最優先する仕事の人に"
+  },
+  {
+   "id": "s13",
+   "name": "LAVIE S13",
+   "kind": "mobile",
+   "summary": "13.3 型・約 1.09 kg の薄型。LAVIE SOL の後継で学生向け",
+   "salesPoint": "毎日持ち歩く大学生に。端子は USB-C だけなので注意"
+  },
+  {
+   "id": "n13",
+   "name": "LAVIE N13",
+   "kind": "mobile",
+   "summary": "13.3 型のタッチ付きモバイル。スマホの次の 1 台",
+   "salesPoint": "初めての自分のパソコンに。HDMI や microSD もある"
+  },
+  {
+   "id": "n15",
+   "name": "LAVIE N15",
+   "kind": "standard",
+   "summary": "15.3 型の大画面。2026 秋冬は Snapdragon 搭載",
+   "salesPoint": "大きい画面で電池も長くしたい人に"
+  },
+  {
+   "id": "n16",
+   "name": "LAVIE N16",
+   "kind": "standard",
+   "summary": "16 型のオールインワン。2026 夏にフルモデルチェンジ",
+   "salesPoint": "家で大きな画面を使う家族に"
+  },
+  {
+   "id": "a-series",
+   "name": "LAVIE A23 / A27",
+   "kind": "desktop",
+   "summary": "画面一体型デスクトップ（23.8 型・27 型）",
+   "salesPoint": "置き場所が決まっていて、大きな画面で使う人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "nec-x14",
+   "series": "x14",
+   "name": "LAVIE X14",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.021,
+   "batteryVideoHours": 30.1,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": true,
+   "price": {
+    "yen": 418000,
+    "kind": "市場想定（税込）",
+    "asOf": "2026-10-27",
+    "source": "https://dempa-digital.com/?p=728925",
+    "text": "41 万 8,000 円前後"
+   },
+   "notes": [
+    "99.9 Wh の電池。30 分の充電で約 8 時間",
+    "MIL 規格準拠の試験をクリア"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2151445.html",
+    "https://dempa-digital.com/?p=728925",
+    "https://weekly.ascii.jp/elem/000/004/446/4446002/"
+   ]
+  },
+  {
+   "id": "nec-s13",
+   "series": "s13",
+   "name": "LAVIE S13",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.088,
+   "batteryVideoHours": 22.9,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": true,
+   "price": null,
+   "notes": [
+    "構成によって Core Ultra 5 322 もある",
+    "端子は USB-C 3 つと音声だけ。HDMI と microSD はない",
+    "店頭モデルの型番と価格は要確認"
+   ],
+   "sources": [
+    "https://weekly.ascii.jp/elem/000/004/446/4446002/",
+    "https://gaming-st.com/news/nec-lavie-s13-n13-panther-lake-wildcat-lake/"
+   ]
+  },
+  {
+   "id": "nec-n13",
+   "series": "n13",
+   "name": "LAVIE N13",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.177,
+   "batteryVideoHours": 15.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "price": null,
+   "notes": [
+    "NPU は 16 TOPS で Copilot+ PC ではない",
+    "HDMI・USB-A・microSD あり",
+    "店頭モデルの型番と価格は要確認"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2151445.html",
+    "https://gaming-st.com/news/nec-lavie-s13-n13-panther-lake-wildcat-lake/"
+   ],
+   "memoryNote": "シングルチャネル"
+  },
+  {
+   "id": "nec-n1575-nas",
+   "series": "n15",
+   "name": "LAVIE N15 N1575/NAS",
+   "partNumber": "N1575/NAS",
+   "season": "2026 秋冬",
+   "released": "2026-11-19",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.6,
+   "batteryVideoHours": 11.8,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 253000,
+    "kind": "実売予想",
+    "asOf": "2026-11-17",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2156906.html",
+    "text": "25 万 3,000 円前後"
+   },
+   "notes": [
+    "N1570/NAS との違いは Office だけ"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2156906.html"
+   ]
+  },
+  {
+   "id": "nec-n1570-nas",
+   "series": "n15",
+   "name": "LAVIE N15 N1570/NAS",
+   "partNumber": "N1570/NAS",
+   "season": "2026 秋冬",
+   "released": "2026-11-19",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.6,
+   "batteryVideoHours": 11.8,
+   "opticalDrive": null,
+   "office": "なし（Microsoft 365 の 5 日間試用）",
+   "copilotPlus": true,
+   "price": {
+    "yen": 231000,
+    "kind": "実売予想",
+    "asOf": "2026-11-17",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2156906.html",
+    "text": "23 万 1,000 円前後"
+   },
+   "notes": [
+    "Office が要らない人向け。N1575/NAS より約 2 万 2,000 円安い"
+   ],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2156906.html"
+   ]
+  },
+  {
+   "id": "nec-n1675",
+   "series": "n16",
+   "name": "LAVIE N16 N1675",
+   "partNumber": "N1675",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": true,
+   "price": {
+    "yen": 313000,
+    "kind": "店頭予想",
+    "asOf": "2026-08-26",
+    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "text": "31 万 3,000 円前後"
+   },
+   "notes": [
+    "メモリと SSD に空きスロットがある",
+    "CPU と型番の対応は記事から推定（要確認）"
+   ],
+   "sources": [
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
+   ]
+  },
+  {
+   "id": "nec-n1665",
+   "series": "n16",
+   "name": "LAVIE N16 N1665",
+   "partNumber": "N1665",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": null,
+   "price": {
+    "yen": 291000,
+    "kind": "店頭予想",
+    "asOf": "2026-08-26",
+    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "text": "29 万 1,000 円前後"
+   },
+   "notes": [
+    "CPU・SSD と型番の対応は記事から推定（要確認）"
+   ],
+   "sources": [
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
+   ]
+  },
+  {
+   "id": "nec-n1655",
+   "series": "n16",
+   "name": "LAVIE N16 N1655",
+   "partNumber": "N1655",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 230",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "price": {
+    "yen": 275000,
+    "kind": "店頭予想",
+    "asOf": "2026-08-26",
+    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "text": "27 万 5,000 円前後"
+   },
+   "notes": [
+    "CPU・SSD と型番の対応は記事から推定（要確認）"
+   ],
+   "sources": [
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
+   ]
+  },
+  {
+   "id": "nec-a27",
+   "series": "a-series",
+   "name": "LAVIE A27",
+   "partNumber": null,
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 27.0,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "price": {
+    "yen": 346000,
+    "kind": "店頭予想",
+    "asOf": "2026-08-26",
+    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "text": "34 万 6,000 円前後"
+   },
+   "notes": [],
+   "sources": [
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
+   ]
+  },
+  {
+   "id": "nec-a23",
+   "series": "a-series",
+   "name": "LAVIE A23",
+   "partNumber": null,
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "price": {
+    "yen": 330000,
+    "kind": "店頭予想",
+    "asOf": "2026-08-26",
+    "source": "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "text": "33 万円前後"
+   },
+   "notes": [],
+   "sources": [
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
+   ]
+  },
+  {
+   "id": "nec-n1685-l",
+   "series": "n16",
+   "name": "LAVIE N16 N1685/L",
+   "partNumber": "N1685/L",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": null,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "price": {
+    "yen": 242000,
+    "kind": "店頭予想",
+    "asOf": "2026-02-03",
+    "source": "https://news.mynavi.jp/article/20260203-4074596/",
+    "text": "24 万 2,000 円前後"
+   },
+   "notes": [
+    "光学ドライブとテンキー付き",
+    "SSD 容量は 512 GB 以上（要確認）"
+   ],
+   "sources": [
+    "https://news.mynavi.jp/article/20260203-4074596/"
+   ]
+  }
+ ]
+}

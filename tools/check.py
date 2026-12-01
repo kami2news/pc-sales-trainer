@@ -93,6 +93,12 @@ print(f'逆質問 {ask_total} 問、場面ごとの答えがなく共通の答�
 print(f'当てはめの正解率 {acc:.1%}（{ok} / {len(cases)}）')
 for x in misses: print(x)
 if acc < MIN_ACCURACY: errors.append(f'当てはめの正解率が {MIN_ACCURACY:.0%} を下回った')
+# 機種 DB / product DB
+import check_products  # noqa: E402
+_pe, _pr = check_products.check()
+print('\n'.join(_pr))
+errors += _pe
+
 if errors:
     print('\n'.join(['', '問題:'] + ['  ' + x for x in errors]))
     sys.exit(1)

@@ -11,6 +11,7 @@
 | 場所 | 中身 | 手で直す？ |
 |---|---|---|
 | `common/intents.json` | 聞きたいこと（店員の質問）と話しかけ（相づち・まとめ・説明など）。言い方の例・キーワード・手本・どの場面でも使う答え。**全場面で共有** | 直す |
+| `products/` | 機種 DB（量販店の実在の機種）。くわしくは [`products/README.md`](products/README.md) | 直す |
 | `common/dictionary.json` | 同義語、専門用語、くだけた語尾、聞き返し、当てはめの重みとしきい値、お客様の性格（moods） | 直す |
 | `templates/<型>.json` | 場面の型。人物・変える値（params）・パターン（variants）・答え・機種の候補・不安の場面 | 直す |
 | `scenarios/<型>-<パターン>.json` | 型から作った場面。アプリが読む | **直さない**（`tools/generate.py` が作る） |

@@ -1,0 +1,352 @@
+{
+ "maker": "dynabook",
+ "makerName": "dynabook（Dynabook）",
+ "updated": "2026-12-01",
+ "series": [
+  {
+   "id": "xp",
+   "name": "dynabook XP",
+   "kind": "mobile",
+   "summary": "14 型・約 999 g。自分で電池を替えられる",
+   "salesPoint": "14 型で軽く、長く使いたい人に"
+  },
+  {
+   "id": "x",
+   "name": "dynabook X",
+   "kind": "mobile",
+   "summary": "13.3 型・約 948 g。自分で電池を替えられる",
+   "salesPoint": "小さく軽く、長く使いたい人に"
+  },
+  {
+   "id": "g",
+   "name": "dynabook G",
+   "kind": "mobile",
+   "summary": "13.3 型・約 899 g の軽いモバイル",
+   "salesPoint": "とにかく軽さを優先する人に"
+  },
+  {
+   "id": "t",
+   "name": "dynabook T",
+   "kind": "standard",
+   "summary": "16 型のオールインワン。光学ドライブ付き",
+   "salesPoint": "家で使い、DVD も見る家族に"
+  },
+  {
+   "id": "c",
+   "name": "dynabook C",
+   "kind": "standard",
+   "summary": "16 型のスタンダード。光学ドライブなし",
+   "salesPoint": "大きな画面で、DVD は使わない人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "dyn-xp9",
+   "series": "xp",
+   "name": "dynabook XP9 P1P9ARBL",
+   "partNumber": "P1P9ARBL",
+   "season": "2026 秋冬",
+   "released": "2026-08-07",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.999,
+   "batteryVideoHours": 15.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 428780,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-08",
+    "source": "https://kakaku.com/item/K0001796673/"
+   },
+   "notes": [
+    "セルフ交換バッテリー（別売の電池が要る）",
+    "メモリは増やせない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001796673/",
+    "https://dynabook.com/press-release/20260805.html"
+   ]
+  },
+  {
+   "id": "dyn-xp7",
+   "series": "xp",
+   "name": "dynabook XP7 P1P7ARBL",
+   "partNumber": "P1P7ARBL",
+   "season": "2026 秋冬",
+   "released": "2026-08-07",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.999,
+   "batteryVideoHours": 15.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 324280,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-08",
+    "source": "https://kakaku.com/item/K0001796674/"
+   },
+   "notes": [],
+   "sources": [
+    "https://kakaku.com/item/K0001796674/",
+    "https://dynabook.com/press-release/20260805.html"
+   ]
+  },
+  {
+   "id": "dyn-x9",
+   "series": "x",
+   "name": "dynabook X9",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-08-07",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.948,
+   "batteryVideoHours": 17.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 395780,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-08",
+    "source": "https://kakaku.com/item/J0000051097/"
+   },
+   "notes": [
+    "セルフ交換バッテリー"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000051097/",
+    "https://dynabook.com/press-release/20260805.html"
+   ]
+  },
+  {
+   "id": "dyn-x7",
+   "series": "x",
+   "name": "dynabook X7",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-08-07",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.948,
+   "batteryVideoHours": 17.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 340780,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-08",
+    "source": "https://kakaku.com/item/J0000051098/"
+   },
+   "notes": [],
+   "sources": [
+    "https://kakaku.com/item/J0000051098/",
+    "https://dynabook.com/press-release/20260805.html"
+   ]
+  },
+  {
+   "id": "dyn-g9",
+   "series": "g",
+   "name": "dynabook G9",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-08-07",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.899,
+   "batteryVideoHours": 17.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "price": {
+    "yen": 362780,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-08",
+    "source": "https://kakaku.com/item/J0000051099/"
+   },
+   "notes": [],
+   "sources": [
+    "https://kakaku.com/item/J0000051099/",
+    "https://dynabook.com/press-release/20260805.html"
+   ]
+  },
+  {
+   "id": "dyn-t7",
+   "series": "t",
+   "name": "dynabook T7",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-08-07",
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.99,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "price": {
+    "yen": 307780,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-08",
+    "source": "https://kakaku.com/item/J0000051100/spec/"
+   },
+   "notes": [
+    "メーカー 2 年保証（T9・T7）",
+    "メモリは空きスロットに増設できる（最大 32 GB）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000051100/spec/",
+    "https://dynabook.com/press-release/20260805.html"
+   ]
+  },
+  {
+   "id": "dyn-t6",
+   "series": "t",
+   "name": "dynabook T6",
+   "partNumber": null,
+   "season": "2026 秋冬",
+   "released": "2026-08-07",
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.99,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "price": {
+    "yen": 291280,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-08",
+    "source": "https://kakaku.com/item/J0000051101/spec/"
+   },
+   "notes": [
+    "T7 との違い（保証など）は要確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000051101/spec/"
+   ]
+  },
+  {
+   "id": "dyn-c7",
+   "series": "c",
+   "name": "dynabook C7 P1C7A3PL",
+   "partNumber": "P1C7A3PL",
+   "season": "2026 秋冬",
+   "released": "2026-08-07",
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.85,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "price": {
+    "yen": 291280,
+    "kind": "量販店通販（税込）",
+    "asOf": "2026-08",
+    "source": "https://www.biccamera.com/bc/item/15388590/"
+   },
+   "notes": [
+    "セルフ交換バッテリー"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15388590/",
+    "https://dynabook.com/press-release/20260805.html"
+   ]
+  },
+  {
+   "id": "dyn-t9-spring",
+   "series": "t",
+   "name": "dynabook T9（2026 春）",
+   "partNumber": "P2T9APB",
+   "season": "2026 春",
+   "released": "2026-02-20",
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "price": {
+    "yen": 290000,
+    "kind": "実売予想",
+    "asOf": "2026-02-18",
+    "source": "https://pc.watch.impress.co.jp/docs/news/2086260.html",
+    "text": "29 万円台前半"
+   },
+   "notes": [],
+   "sources": [
+    "https://pc.watch.impress.co.jp/docs/news/2086260.html"
+   ]
+  }
+ ]
+}

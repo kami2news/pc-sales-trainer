@@ -1,0 +1,94 @@
+"""機種 DB（db/products）の検査。tools/check.py から呼ばれる。単体でも動く。
+
+Checks the product DB: references, value ranges, Copilot+ PC consistency, and sources.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent / 'db' / 'products'
+SEASON = re.compile(r'^20\d\d (春|夏|秋|秋冬|冬)$')
+DATE = re.compile(r'^20\d\d-\d\d(-\d\d)?$')
+MEMORY = {4, 8, 12, 16, 24, 32, 48, 64, 96, 128}
+FIELDS = ['partNumber', 'released', 'memoryGB', 'storageGB', 'weightKg', 'batteryVideoHours', 'opticalDrive', 'office', 'copilotPlus', 'price']
+
+
+def load(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def check():
+    errors, report = [], []
+    cpus = {c['name']: c for c in load(ROOT / 'cpus.json')['cpus']}
+    ids = set()
+    unknown = {f: 0 for f in FIELDS}
+    total = 0
+    for path in sorted(ROOT.glob('*.json')):
+        if path.name == 'cpus.json':
+            continue
+        d = load(path)
+        tag = d.get('maker', path.stem)
+        if d.get('maker') != path.stem:
+            errors.append(f'{path.name}: maker が名前と違う')
+        series = {s['id'] for s in d.get('series', [])}
+        for m in d.get('models', []):
+            total += 1
+            mid = m.get('id', '?')
+            where = f'{tag}/{mid}'
+            if mid in ids:
+                errors.append(f'{where}: id が重複')
+            ids.add(mid)
+            if m.get('series') not in series:
+                errors.append(f'{where}: series「{m.get("series")}」がない')
+            if not SEASON.match(m.get('season', '')):
+                errors.append(f'{where}: season の書き方が違う（例：2026 秋冬）')
+            if m.get('released') and not DATE.match(m['released']):
+                errors.append(f'{where}: released は YYYY-MM-DD')
+            c = cpus.get(m.get('cpu'))
+            if not c:
+                errors.append(f'{where}: CPU「{m.get("cpu")}」が cpus.json にない')
+            mem = m.get('memoryGB')
+            if mem is not None and mem not in MEMORY:
+                errors.append(f'{where}: メモリ {mem} GB が不自然')
+            ssd = m.get('storageGB')
+            if ssd is not None and not 64 <= ssd <= 8192:
+                errors.append(f'{where}: SSD {ssd} GB が不自然')
+            inch = (m.get('display') or {}).get('inch')
+            if not inch or not 10 <= inch <= 34:
+                errors.append(f'{where}: 画面サイズが不自然')
+            w = m.get('weightKg')
+            if w is not None and not 0.3 <= w <= 15:
+                errors.append(f'{where}: 重さ {w} kg が不自然')
+            b = m.get('batteryVideoHours')
+            if b is not None and not 1 <= b <= 40:
+                errors.append(f'{where}: 電池 {b} 時間が不自然')
+            # Copilot+ PC の食い違い / Copilot+ PC consistency
+            cp = m.get('copilotPlus')
+            if cp is True and c and c.get('copilotCapable') is False:
+                errors.append(f'{where}: Copilot+ PC なのに CPU が要件を満たさない')
+            if cp is True and mem is not None and mem < 16:
+                errors.append(f'{where}: Copilot+ PC なのにメモリが 16 GB 未満')
+            p = m.get('price')
+            if p:
+                if not isinstance(p.get('yen'), int) or not 30000 <= p['yen'] <= 1500000:
+                    errors.append(f'{where}: 価格が不自然')
+                if not p.get('kind') or not p.get('asOf') or not str(p.get('source', '')).startswith('https://'):
+                    errors.append(f'{where}: 価格に種類・時点・出典がない')
+            if not m.get('sources') or not all(str(s).startswith('https://') for s in m['sources']):
+                errors.append(f'{where}: 出典（https）がない')
+            for f in FIELDS:
+                if m.get(f) is None:
+                    unknown[f] += 1
+    report.append(f'機種 {total} 件（CPU {len(cpus)} 種）。未確認の項目：' +
+                  '、'.join(f'{k} {v}' for k, v in unknown.items() if v))
+    return errors, report
+
+
+if __name__ == '__main__':
+    errs, rep = check()
+    print('\n'.join(rep))
+    if errs:
+        print('問題:\n  ' + '\n  '.join(errs))
+        sys.exit(1)
+    print('機種 DB の検査に合格しました。')
