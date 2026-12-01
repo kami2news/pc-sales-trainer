@@ -21,6 +21,8 @@ PC の接客を練習し、接客に必要な PC の知識を覚えるための 
 
 ロールプレイは自由記述で、お客様は `db/` に書いた決まった文で答える（AI は使わない）。6 つの型から、来店者・予算・使い方・お客様の性格などを少しずつ変えた 39 の場面を作っている。店員の相づちやまとめ、説明にも反応し、お客様から逆質問もしてくる（答えは自由記述で採点）。中身と足し方は [`db/README.md`](db/README.md)。push のたびに GitHub Actions が `tools/check.py` で形と当てはめの正解率を検査する。
 
+画面の流れを確かめる Web 試作は `web/`（[`web/README.md`](web/README.md)）。`python3 tools/build_web.py` で作り、ブラウザで開ける。
+
 量販店の 2026 年以降の機種は `db/products/`（機種 DB）に、メーカーごとに少しずつ入れている。いまは FMV・NEC・dynabook・Lenovo・VAIO の 40 機種。中身は [`db/products/README.md`](db/products/README.md)。
 
 アプリ側（`lib/`）はまだ選択式のロールプレイのまま。次に、当てはめの処理（`tools/matcher.py`）を Dart に移し、画面を新しいデザインに合わせる。

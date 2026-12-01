@@ -1,0 +1,380 @@
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,f)=>`<svg class="i km1-icon--b" aria-hidden="true"><use href="#km1-${n}-${f?'filled':'regular'}"/></svg>`;
+const pick=a=>Array.isArray(a)?a[Math.floor(Math.random()*a.length)]:a;
+let D=null,P=null;
+
+/* ===== 当てはめ（tools/matcher.py と同じ手順） ===== */
+const PUNCT=/[\s、。,.!！?？「」『』（）()・…〜~ー\-]+/g;
+const k2h=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function norm(t,strip=true){let s=t.normalize('NFKC');
+ for(const [a,b] of D.dict.synonyms)s=s.replace(new RegExp(reEsc(a.normalize('NFKC')),'gi'),()=>b);
+ s=k2h(s.toLowerCase()).replace(PUNCT,'');
+ if(strip)for(const e of D.dict.endings){const e2=k2h(e);if(s.length>e2.length+2&&s.endsWith(e2)){s=s.slice(0,-e2.length);break}}
+ return s}
+const bi=s=>{if(s.length<2)return new Set([s]);const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o};
+const dice=(a,b)=>{const A=bi(a),B=bi(b);let n=0;for(const x of A)if(B.has(x))n++;return 2*n/(A.size+B.size)};
+function scoreAll(t){const n=norm(t),full=norm(t,false),w=D.dict.match,out=[];
+ for(const it of P){let ex=0;for(const e of it.ex)ex=Math.max(ex,dice(n,e));let hit=0;for(const k of it.kw)if(k&&(n.includes(k)||full.includes(k)))hit=Math.max(hit,k.length);
+  const kw=hit?Math.min(1,.85+.05*hit):0;let s=Math.max(w.exampleWeight*ex+w.keywordWeight*kw,w.exampleOnlyWeight*ex);if(ex===1)s=1;out.push({s,id:it.id,ex,kw})}
+ out.sort((a,b)=>(b.s-a.s)||(a.id<b.id?1:a.id>b.id?-1:0)||(b.ex-a.ex)||(b.kw-a.kw));return out}
+function match(t){const w=D.dict.match;let sc=scoreAll(t);const hits=[];const prio=new Set(D.intents.filter(i=>i.priority).map(i=>i.id));
+ const k=sc.findIndex(r=>prio.has(r.id)&&r.kw>0&&r.s>=w.threshold);if(k>0)sc=[sc[k],...sc.slice(0,k),...sc.slice(k+1)];
+ if(sc.length&&sc[0].s>=w.threshold){hits.push(sc[0].id);for(const r of sc.slice(1,3))if(r.s>=w.secondaryThreshold&&r.kw)hits.push(r.id)}return hits}
+const casual=t=>{const s=t.normalize('NFKC').replace(PUNCT,'');return D.dict.casualEndings.some(e=>s.endsWith(e))};
+const jargon=t=>{const s=t.normalize('NFKC').toLowerCase();return D.dict.jargon.filter(j=>s.includes(j.toLowerCase()))};
+const coverage=(sc,rev)=>{const tot=sc.needs.reduce((a,n)=>a+n.weight,0)||1;return sc.needs.filter(n=>rev.has(n.id)).reduce((a,n)=>a+n.weight,0)/tot};
+function reply(sc,text,asked,rev,turn){const who=sc.persona.defaultSpeaker;let hits=match(text);
+ if(!hits.length)return{intents:[],lines:[{speaker:who,text:pick(D.dict.fallback)}],reveals:[],notes:[{quality:'miss',feedback:'聞きたいことが伝わりませんでした。短く、ひとつずつ聞いてみましょう。'}]};
+ if(hits.length>1&&asked.has(hits[0])&&!asked.has(hits[1]))hits=[hits[1],hits[0]];
+ const lines=[],reveals=[],notes=[];
+ [...hits].forEach((iid,n)=>{if(n>0&&asked.has(iid)){hits=hits.filter(h=>h!==iid);return}
+  const base=D.intents.find(i=>i.id===iid);let r=sc.responses[iid],q=null,fb=null;const af=base.afterHearing;
+  if(af&&coverage(sc,rev)>=af.minCoverage){r=sc.responses[af.answerKey]||{text:[af.genericAnswer],reveals:[]};q=af.quality;fb=r.feedback||af.feedback;hits=hits.map(h=>h===iid?af.answerKey:h)}
+  if(!r)r={text:[base.genericAnswer],reveals:[]};let t=pick(r.text);if(asked.has(iid)&&(r.reveals||[]).length)t=D.dict.repeatPrefix+t;
+  lines.push({speaker:r.speaker||who,text:t});reveals.push(...(r.reveals||[]));notes.push({intent:iid,quality:q||r.quality||base.defaultQuality,feedback:fb||r.feedback||base.feedback||''})});
+ const as=sc.persona.asides||[];if(as.length&&turn%2===0)lines.push({speaker:who,text:as[(Math.floor(turn/2)-1)%as.length]});
+ if(casual(text))notes.push({quality:'tip',feedback:D.dict.casualTip});
+ const j=jargon(text).filter(x=>!(sc.persona.knownTerms||[]).includes(x));
+ if(j.length&&!hits.includes('spec_jargon'))notes.push({quality:'tip',feedback:`「${j[0]}」はお客様の言葉に言い換えると伝わります。`});
+ return{intents:hits,lines,reveals,notes}}
+function nextAsk(sc,turn,last,done){const A=sc.customerAsks||[];
+ return A.find(a=>!done.has(a.id)&&last.includes(a.trigger.afterIntent))||A.find(a=>!done.has(a.id)&&a.trigger.afterTurn!=null&&turn>=a.trigger.afterTurn)||null}
+function judge(a,ans){const n=norm(ans,false),has=k=>n.includes(norm(k,false));
+ for(const g of a.ng||[])if(g.keywords.some(has))return{score:0,feedback:g.feedback};
+ const cov=a.points.filter(p=>p.keywords.some(has)).map(p=>p.label),mis=a.points.map(p=>p.label).filter(l=>!cov.includes(l));
+ const need=Math.min(a.need||2,a.points.length),score=cov.length>=need?2:cov.length?1:0;
+ return{score,feedback:score===2?'大事なところを押さえて答えられています。'+(mis.length?`「${mis[0]}」も添えるとさらに安心です。`:''):score===1?`「${cov[0]}」はできています。「${mis[0]}」も添えましょう。`:`お客様の聞きたいことに届いていません。「${mis[0]}」から答えましょう。`}}
+
+/* ===== 記録（この端末だけ） ===== */
+let ST={records:[],read:{},quiz:[]};
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('pst1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('pst1',JSON.stringify(ST))}catch(e){}};
+
+/* ===== 見た目の部品 ===== */
+const BASE={student:['#038387','people'],senior:['#ca5010','person'],video:['#4f6bed','person'],family:['#c239b3','people'],aipc:['#8764b8','person'],urgent:['#8e562e','person']};
+const DIFF=['','やさしい','ふつう','むずかしい'];
+const NEED={use:'使い道',carry:'持ち運び',school:'大学の案内',years:'使う年数',budget:'予算',first:'パソコンの経験',place:'置き場所',eyes:'困っていること',printer:'プリンター',data:'写真やメール',support:'設定の手助け',office:'Office',users:'使う人',kids:'子どものこと',current:'今のパソコン',urgent:'いつまでに',setup:'設定',monitor:'モニター',storage:'保存する量',software:'使うソフト',interest:'AI への関心',apps:'仕事のソフトと機器',reason:'買い替えの理由'};
+const av=(b,size=40)=>{const [c,i]=BASE[b]||['#7a7574','person'];return `<span class="av" style="width:${size}px;height:${size}px;background:color-mix(in srgb,${c} 16%,var(--surface));border-color:color-mix(in srgb,${c} 45%,transparent);--is:${Math.round(size*.46)}px">${ic(i)}</span>`};
+function ring(v,size=40,sw=4,col){const r=(size-sw)/2,c=2*Math.PI*r,p=Math.max(0,Math.min(1,(v||0)/100));col=col||(v>=80?'var(--brand)':v>=60?'var(--brand)':'var(--warning-ink)');
+ return `<span class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-pressed)" stroke-width="${sw}"/>${v==null?'':`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c*p} ${c}"/>`}</svg><b class="num" style="font-size:${Math.round(size*.3)}px">${v==null?'':Math.round(v)}</b></span>`}
+const meter=(v,cls='')=>`<div class="meter ${cls}"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
+const ORDER=['student','senior','video','family','aipc','urgent'];
+const bases=()=>ORDER.map(b=>D.scenarios.find(s=>s.id===b+'-a')).filter(Boolean);
+const recs=b=>ST.records.filter(r=>r.base===b);
+const best=b=>{const r=recs(b);return r.length?Math.max(...r.map(x=>x.score)):null};
+
+/* ===== 画面の切り替え ===== */
+const S={view:'home',base:null,kcat:null,kcard:null,kq:'',pf:{maker:'all',cp:false,light:false,odd:false},quiz:null,msel:[],msort:'new',mkind:'mobile',mq:'',mopen:null,mcmp:false,mdiff:false,mcmpB:null};
+let R=null;
+const NAV=[['home','home','ホーム'],['learn','book','知識'],['play','chat','ロールプレイ'],['quiz','task-list','クイズ'],['models','product','機種']];
+function navHtml(){const cur=S.view==='scenes'?'play':S.view;
+ return [`<aside class="side"><div class="t">PC接客トレーナー</div><div class="st">接客の練習と知識</div><nav aria-label="画面">${NAV.map(([id,i,l])=>`<a href="#${id}"${cur===id?' aria-current="page"':''}>${ic(i,cur===id)}${l}</a>`).join('')}</nav><div class="ft">designed by KM1</div></aside>`,
+  `<nav class="bnav" aria-label="画面">${NAV.map(([id,i,l])=>`<a href="#${id}"${cur===id?' aria-current="page"':''}>${ic(i,cur===id)}${l}</a>`).join('')}</nav>`]}
+function go(){const h=location.hash.slice(1)||'home';S.view=['home','scenes','play','learn','quiz','models'].includes(h)?h:'home';if(S.view==='play'&&!R)S.view='scenes';render()}
+window.addEventListener('hashchange',go);
+
+/* ===== ホーム ===== */
+function nextScenario(){const bs=bases();const un=bs.find(s=>!recs(s.base).length);if(un)return un;
+ return bs.slice().sort((a,b)=>best(a.base)-best(b.base))[0]}
+function weekly(){const now=new Date(),d=(now.getDay()+6)%7,mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-d).getTime();
+ const c=[0,0,0,0,0,0,0];const wk=ST.records.filter(r=>r.t>=mon);wk.forEach(r=>c[(new Date(r.t).getDay()+6)%7]++);
+ const avg=wk.length?Math.round(wk.reduce((a,r)=>a+r.score,0)/wk.length):null;return{c,d,n:wk.length,avg}}
+function missedOf(b){const m={};recs(b).forEach(r=>(r.missed||[]).forEach(x=>m[x]=(m[x]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>NEED[x[0]]||x[0])}
+function home(){const now=new Date(),wd='日月火水木金土'[now.getDay()],ns=nextScenario(),bs=best(ns.base),mi=missedOf(ns.base),w=weekly();
+ const mx=Math.max(1,...w.c);
+ const wcard=`<div class="card pad"><div style="display:flex;justify-content:space-between"><div><div class="date">今週の練習</div><span class="big num">${w.n}</span> <span class="date">回</span></div><div style="text-align:right"><div class="date">平均点</div><span class="big num">${w.avg??'—'}</span> <span class="date">${w.avg==null?'':'点'}</span></div></div>
+  <div class="wk" style="margin-top:12px">${w.c.map((v,i)=>`<div class="${i===w.d?'td':''}"><i class="${v?'':'z'}" style="height:${v?Math.max(12,90*v/mx):6}px"></i>${'月火水木金土日'[i]}</div>`).join('')}</div></div>`;
+ const qs=ST.quiz.slice(-20),qr=qs.length?Math.round(100*qs.filter(x=>x.ok).length/qs.length):null;
+ const catR=D.knowledge.categories.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id);return{c,r:a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null}}).filter(x=>x.r!=null).sort((a,b)=>a.r-b.r).slice(0,3);
+ const qcard=`<div class="card pad"><div style="display:flex;gap:16px;align-items:center">${qr==null?ring(null,64,6).replace('</b>','—</b>'):ring(qr,64,6)}<div><div class="date">クイズ正答率（直近 ${qs.length} 問）</div><b style="font-size:17px">${catR.length?'苦手な分類':'まだ解いていません'}</b></div></div>
+  ${catR.map(x=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 48px 96px;gap:10px;align-items:center;margin-top:14px;font-size:14px"><span>${esc(x.c.name)}</span><b class="num">${x.r} %</b>${meter(x.r,x.r<70?'o':'')}</div>`).join('')}
+  <a class="km1-btn" style="width:100%;margin-top:18px;min-height:44px;font-weight:700" href="#quiz">${catR.length?'苦手な分類だけ解く':'クイズを解く'}</a></div>`;
+ const list=`<div class="lbl"><span>場面ごとの最高点</span><span>${bases().length} 場面</span></div><div class="card rows">${bases().map(s=>{const b=best(s.base),n=recs(s.base).length;
+  return `<button class="rowi" style="--c:${BASE[s.base][0]}" data-base="${s.base}">${av(s.base)}<span class="tx"><span class="tt">${esc(s.title)}</span><br><span class="ss">${DIFF[s.difficulty]}・${n?n+' 回':'未練習'}</span></span>${b==null?'<span class="tag0">未練習</span>':ring(b,40,4,b<70?'var(--warning-ink)':'var(--brand)')}</button>`}).join('')}</div>`;
+ const next=`<div class="accent"><div style="display:flex;gap:20px;align-items:center">${av(ns.base,72)}<div><div style="color:var(--brand-ink);font-weight:700;font-size:14px">次の練習</div><div style="font:700 24px/32px var(--font-sans);margin:4px 0">${esc(ns.title)}</div><div class="date">${bs!=null?`最高 ${bs} 点。${mi.length?`<b style="color:var(--ink)">${mi.map(esc).join('</b>と<b style="color:var(--ink)">')}</b>を聞き逃しがちです。`:''}`:esc(ns.summary)}</div></div></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:18px"><span class="chipm">${esc(ns.persona.mood.label)}</span><span class="chipm">質問 ${ns.maxTurns} 回まで</span><span class="chipm">約 5 分</span><button class="km1-btn km1-btn--primary" style="margin-left:auto;min-height:48px;padding:0 28px;font-weight:700" data-start="${ns.id}">練習を始める</button></div></div>`;
+ return `<div class="page"><div class="scroll"><div class="date">${now.getMonth()+1}/${now.getDate()}（${wd}）</div><h1 class="h1">今日の練習</h1>
+  <div class="two"><div>${next}${list}</div><div style="display:grid;gap:16px">${wcard}${qcard}</div></div></div></div>`}
+
+/* ===== 場面を選ぶ ===== */
+function scenes(){const b=S.base||bases()[0].base,L=D.scenarios.filter(s=>s.base===b);
+ return `<div class="page"><header class="bar"><a class="iconbtn" href="#home" aria-label="戻る">${ic('arrow-left')}</a><h1>場面を選ぶ<span class="sub">${D.scenarios.length} 場面</span></h1></header><div class="scroll">
+  <div class="chips">${bases().map(s=>`<button class="km1-chip${s.base===b?' km1-chip--selected':''}" data-base="${s.base}">${esc(s.title)}</button>`).join('')}</div>
+  <div class="card rows">${L.map(s=>{const r=ST.records.filter(x=>x.sid===s.id),bb=r.length?Math.max(...r.map(x=>x.score)):null;
+   return `<button class="rowi" style="--c:${BASE[s.base][0]}" data-start="${s.id}">${av(s.base)}<span class="tx"><span class="tt">${esc(s.variant)}</span><br><span class="ss">${DIFF[s.difficulty]}・${esc(s.persona.mood.label)}・質問 ${s.maxTurns} 回まで</span></span>${bb==null?'<span class="tag0">未練習</span>':ring(bb,40,4)}</button>`}).join('')}</div></div></div>`}
+
+/* ===== ロールプレイ ===== */
+const STEPS=['ヒアリング','機種の提案','説明の順番','不安への対応'];
+const STAGE_I={hear:0,compare:1,explain:2,concern:3};
+function start(id){const sc=D.scenarios.find(s=>s.id===id);
+ R={sc,stage:'hear',turn:0,asked:new Set,rev:new Set,log:[],utt:[],asks:[],done:new Set,pending:null,pickId:null,order:[],concern:null,memo:false,diffOnly:false,staffMemo:false,cmpB:null,hints:0};
+ R.log.push({t:'cu',who:sc.persona.defaultSpeaker,text:pick(sc.opening)});
+ if(sc.persona.mood.id!=='normal')R.log.push({t:'sys',text:`お客様の様子（${sc.persona.mood.label}）：${sc.persona.mood.note}`});
+ if(location.hash!=='#play')location.hash='play';else render()}
+function stepsHtml(){const k=STAGE_I[R.stage]??4;
+ return `<div class="steps">${STEPS.map((l,i)=>`${i?'<hr>':''}<span class="s ${i===k?'on':i<k?'done':''}"><span class="n">${i+1}</span>${l}</span>`).join('')}</div>`}
+function segsHtml(){const k=STAGE_I[R.stage]??4;return `<div class="segs">${['ヒアリング','機種','説明','不安'].map((l,i)=>`<span class="${i===k?'on':i<k?'dn':''}"><i></i>${l}</span>`).join('')}</div>`}
+function playBar(title,extra='',noSteps=false){const k=STAGE_I[R.stage];
+ return `<header class="bar"><a class="iconbtn" href="#home" aria-label="戻る">${ic('arrow-left')}</a><h1>${title}</h1>${extra}${k!=null?(noSteps?'':stepsHtml())+`<span class="num phone-only" style="font-size:14px;color:var(--ink-secondary)">${k+1} / 4</span>`:''}</header>`}
+function memoHtml(){const sc=R.sc,got=sc.needs.filter(n=>R.rev.has(n.id)).length;
+ return `<ul>${sc.needs.map(n=>R.rev.has(n.id)?`<li><span class="okc">${ic('status-success',1)}</span><span>${esc(n.label)}</span></li>`:`<li class="off"><span class="dash"></span><span>${esc(NEED[n.id]||'まだ聞けていないこと')}</span></li>`).join('')}</ul>`}
+function fbHtml(fbs){return (fbs||[]).map(f=>`<div class="fb ${f.k}">${ic(f.k==='ok'?'status-success':f.k==='ng'?'status-error':f.k==='wa'?'status-warning':'sparkle',f.k!=='in')}<span>${esc(f.text)}</span></div>`).join('')}
+function logHtml(){return R.log.map(m=>{
+ if(m.t==='sys')return `<div class="lr sys"><span class="who"></span><div class="say">${esc(m.text)}</div></div>`;
+ if(m.t==='me')return `<div class="lr me"><span class="who">あなた</span><div><div class="say">${esc(m.text)}</div>${fbHtml(m.fbs)}</div></div>`;
+ return `<div class="lr cu${m.ask?' ask':''}"><span class="who">${esc(m.who)}</span><div class="say">${esc(m.text)}</div></div>`}).join('')}
+function knowCards(){const ids=(R.sc.remember||[]).map(r=>r.knowledgeId);return ids.map(id=>D.knowledge.items.find(k=>k.id===id)).filter(Boolean)}
+function hear(){const sc=R.sc,left=Math.max(0,sc.maxTurns-R.turn),got=sc.needs.filter(n=>R.rev.has(n.id)).length,kc=knowCards();
+ const comp=R.pending?`<form class="comp" id="f"><div class="top"><span>お客様の質問に答えてください（回数は減りません）</span></div><div class="box"><div class="field"><label for="in">お客様への答え</label><textarea id="in" rows="2" placeholder="例：大学の案内を一緒に確認しましょう"></textarea></div><button class="say-btn" type="submit">${ic('send',1)}答える</button></div></form>`
+  :`<form class="comp" id="f"><div class="top"><button class="hint" type="button" id="hint">${ic('sparkle')}ヒント</button><span>話せるのは あと <b class="num" style="color:var(--ink)">${left}</b> 回</span><button class="lk" type="button" id="toCmp">提案に進む</button></div>
+   ${left?`<div class="box"><div class="field"><label for="in">お客様にかける言葉</label><textarea id="in" rows="2" placeholder="例：どんなことにお使いになりますか？"></textarea></div><button class="say-btn" type="submit">${ic('send',1)}話す</button></div>`:`<div class="fb in" style="font-size:14px">${ic('sparkle')}<span>話せる回数を使い切りました。「提案に進む」で機種を選びましょう。</span></div>`}</form>`;
+ return `<div class="page full">${playBar(esc(sc.title))}<div class="stick">${segsHtml()}
+ <div class="memobar"><button type="button" id="memoT" aria-expanded="${R.memo}"><b>お客様メモ</b><span class="num" style="font-size:13px;color:var(--ink-secondary)">${got} / ${sc.needs.length} 件</span>${meter(100*got/sc.needs.length,'g')}${ic(R.memo?'chevron-down':'chevron-right')}</button>${R.memo?`<div class="memo">${memoHtml()}</div>`:''}</div></div>
+ <div class="hear"><div class="hmain"><div class="persona">${av(sc.base,52)}<div><b style="font-size:16px">${esc(sc.summary)}</b><div class="date">${esc(sc.situation)}</div></div></div>
+  <div class="log" id="log" aria-live="polite">${logHtml()}</div>${comp}</div>
+  <aside class="hside"><div class="memo"><h2>お客様メモ <span class="num" style="font-size:14px;font-weight:400;color:var(--ink-secondary)"><b style="font-size:18px;color:var(--ink)">${got}</b> / ${sc.needs.length} 件</span></h2><div style="margin-top:8px">${meter(100*got/sc.needs.length,'g')}</div>${memoHtml()}</div>
+  <h2 style="margin-top:28px;margin-bottom:8px">この場面で使う知識 <span style="font-size:12px;font-weight:400;color:var(--ink-secondary)">${kc.length} 枚</span></h2>
+  ${kc.map(k=>`<button class="kn" data-kcard="${k.id}">${ic('book')}<span style="flex:1"><b>${esc(k.title)}</b><span>${esc(k.summary.slice(0,34))}${k.summary.length>34?'…':''}</span></span>${ic('chevron-right')}</button>`).join('')}</aside></div></div>`}
+function send(text){const sc=R.sc;
+ if(R.pending){const a=R.pending,j=judge(a,text);R.asks.push({a,j,text});R.done.add(a.id);R.pending=null;
+  R.log.push({t:'me',text,fbs:[{k:['ng','wa','ok'][j.score],text:j.feedback}]});R.log.push({t:'sys',text:'お手本：'+a.model});
+  if(R.stage==='explain')return render();render();return}
+ R.turn++;const r=reply(sc,text,R.asked,R.rev,R.turn),newly=r.reveals.filter(x=>!R.rev.has(x)&&sc.needs.some(n=>n.id===x));
+ r.intents.forEach(i=>R.asked.add(i));r.reveals.forEach(x=>R.rev.add(x));
+ const fbs=[...new Set(newly)].map(x=>({k:'ok',text:`${NEED[x]||'要望'}を聞けました`}));
+ r.notes.forEach(n=>{if(n.quality==='weak'||n.quality==='tip')fbs.push({k:'wa',text:n.feedback});else if(n.quality==='miss')fbs.push({k:'ng',text:n.feedback});else if(!newly.length&&n.feedback&&n.intent)fbs.push({k:'in',text:n.feedback})});
+ R.utt.push({text,intents:r.intents,notes:r.notes,newly});
+ R.log.push({t:'me',text,fbs});r.lines.forEach(l=>R.log.push({t:'cu',who:l.speaker,text:l.text}));
+ const a=nextAsk(sc,R.turn,r.intents,R.done);if(a&&R.turn>=2){R.pending=a;R.log.push({t:'cu',who:a.speaker||sc.persona.defaultSpeaker,text:a.line,ask:true})}
+ render()}
+function hint(){const sc=R.sc,need=sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight)[0];
+ if(!need){R.log.push({t:'sys',text:'ヒント：大事なことは聞けています。「提案に進む」で機種を選びましょう。'});return render()}
+ const iid=Object.keys(sc.responses).find(k=>(sc.responses[k].reveals||[]).includes(need.id)&&D.intents.some(i=>i.id===k&&(i.kind||'ask')==='ask'&&i.defaultQuality!=='weak'));
+ const it=D.intents.find(i=>i.id===iid);R.hints++;
+ R.log.push({t:'sys',text:`ヒント：「${NEED[need.id]||'要望'}」をまだ聞けていません。${it?`たとえば「${it.model}」`:''}`});render()}
+
+/* 比べる */
+const DOT=['#038387','#7a7574','#4f6bed'];
+const sIc={ok:['status-success','合う'],warn:['status-warning','注意'],ng:['status-error','合わない']};
+function compare(){const sc=R.sc,C=sc.proposal.candidates,conds=sc.proposal.conditions||[],narrow=matchMedia('(max-width:899px)').matches;
+ let cols=C.map((c,i)=>({c,i}));
+ if(narrow){const a=cols.find(x=>x.c.id===R.pickId)||cols[0];const others=cols.filter(x=>x!==a);const b=others.find(x=>x.c.id===R.cmpB)||others[0];cols=[a,b]}
+ let keys=conds.map(c=>c.key);if(R.diffOnly)keys=keys.filter(k=>new Set(cols.map(x=>x.c.checks.find(y=>y.key===k)?.status)).size>1);
+ const n=conds.length,okc=c=>c.checks.filter(x=>x.status==='ok').length;
+ const tmpl=`grid-template-columns:${narrow?'':'170px '}repeat(${cols.length},minmax(0,1fr))`;
+ const head=(narrow?'':`<div class="c rh head" style="display:flex;align-items:flex-end;font-size:12px;color:var(--ink-secondary)">お客様にとって<br>大事な順</div>`)+cols.map(({c,i})=>`<div class="c head" style="border-left:${narrow&&cols[0].c===c?'0':''}"><button class="hc${R.pickId===c.id?' on':''}" data-pickc="${c.id}" aria-pressed="${R.pickId===c.id}"><span class="nm"><i style="background:${DOT[i]}"></i>${esc(c.name)}${R.pickId===c.id?'<span class="honmei">本命</span>':''}</span><div class="pr">${esc(c.price)}</div><div class="ft">条件に <b style="color:var(--ink);font-size:14px">${okc(c)}</b> / ${n} 合う</div><div class="sg">${conds.map((_,k)=>`<i class="${k<okc(c)?'on':''}"></i>`).join('')}</div>${R.staffMemo?`<div class="ft" style="margin-top:6px">${esc(c.feedback)}</div>`:''}</button></div>`).join('');
+ const rows=keys.map(k=>{const cd=conds.find(x=>x.key===k);
+  const cells=cols.map(({c},ci)=>{const ck=c.checks.find(x=>x.key===k)||{};const [ii,l]=sIc[ck.status]||sIc.ok;
+   return `<div class="c${R.pickId===c.id?' sel':''}" style="${narrow&&ci===0?'border-left:0':''}"><div class="v"><b>${esc(ck.value)}</b><small class="st-${ck.status}">${ic(ii,1)}${narrow?'':l}</small></div><div class="note">${esc(ck.note)}</div></div>`}).join('');
+  return (narrow?`<div class="c rh" style="grid-column:1/-1;background:var(--surface-subtle);padding:8px 12px"><b style="display:inline">${esc(cd.label)}</b> <span>${esc(cd.text)}</span></div>`:`<div class="c rh"><b>${esc(cd.label)}</b><span>${esc(cd.text)}</span></div>`)+cells}).join('');
+ const p=C.find(c=>c.id===R.pickId);const sh=p?p.name.split(' ').pop():'';
+ const msg=p?`<b>${esc(sh)}</b> は ${n} つの条件${okc(p)===n?'すべてに合います。':`のうち ${okc(p)} つに合います。`}`:'本命にする機種を選んでください（見出しをタップ）。';
+ return `<div class="page full">${playBar(`${narrow?cols.length+' 台を比べる':'ノートパソコンを比べる'}<span class="sub">${narrow?'':C.length+' 台'}</span>`,`${narrow?`<button class="km1-btn km1-btn--subtle" id="swap" style="color:var(--brand-ink);font-weight:700">入れ替える</button>`:`<button class="tg" id="diffOnly" aria-pressed="${R.diffOnly}"><i></i>違いがある行だけ</button><button class="tg" id="staffMemo" aria-pressed="${R.staffMemo}"><i></i>店員メモ</button>`}`,!narrow)}${segsHtml()}
+ <div class="scroll"><div class="conds">${narrow?'':'<span style="font-size:12px;font-weight:700;color:var(--ink-secondary)">お客様の条件</span>'}${conds.map(c=>`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`).join('')}</div>
+ <div class="card cmp" style="${tmpl}">${head}${rows}</div>
+ <div class="legend"><span class="st-ok">${ic('status-success',1)}合う</span><span class="st-warn">${ic('status-warning',1)}注意</span><span class="st-ng">${ic('status-error',1)}合わない</span></div></div>
+ <div class="foot"><span class="msg">${msg}</span><button class="km1-btn km1-btn--primary" id="toExplain">${p?esc(sh)+' の説明へ':'本命を選ぶ'}</button></div></div>`}
+/* 説明の順番 */
+function explain(){const sc=R.sc,T=sc.proposal.talkPoints,p=sc.proposal.candidates.find(c=>c.id===R.pickId);
+ const ask=R.pending?`<div class="card pad" style="margin-bottom:20px"><div class="lr cu ask" style="margin:0"><span class="who">${esc(R.pending.speaker||sc.persona.defaultSpeaker)}</span><div class="say">${esc(R.pending.line)}</div></div>
+  <form id="f" style="margin-top:12px" class="box"><div class="field"><label for="in">お客様への答え</label><textarea id="in" rows="2"></textarea></div><button class="say-btn" type="submit">${ic('send',1)}答える</button></form></div>`:'';
+ const lastAsk=R.asks.length&&R.asks[R.asks.length-1].stage==='explain'?'':'';
+ return `<div class="page full">${playBar(esc(sc.title))}${segsHtml()}<div class="scroll" style="max-width:820px">
+ ${ask}${R.log.slice(-2).some(m=>m.t==='sys'&&m.text.startsWith('お手本'))&&!R.pending?`<div class="card pad" style="margin-bottom:20px">${logHtml.call(null).split('<div class="lr').slice(-2).map(x=>'<div class="lr'+x).join('')}</div>`:''}
+ <h2 style="font:700 20px/28px var(--font-sans);margin:0 0 4px">「${esc(p.name)}」の何から話しますか</h2><p class="date" style="margin:0 0 16px">話す順にタップして、2 つ選びます。お客様の使い方に効くことから話すと伝わります。</p>
+ <div class="pick">${T.map(t=>{const k=R.order.indexOf(t.id);return `<button class="tp${k>=0?' on':''}" data-tp="${t.id}"><i>${k>=0?k+1:''}</i>${esc(t.text)}</button>`}).join('')}</div></div>
+ <div class="foot"><span class="msg">${R.order.length} / 2 選びました</span><button class="km1-btn km1-btn--primary" id="toConcern">この順で話す</button></div></div>`}
+/* 不安への対応 */
+function concern(){const sc=R.sc;
+ return `<div class="page full">${playBar(esc(sc.title))}${segsHtml()}<div class="scroll" style="max-width:820px">
+ <div class="lr cu ask" style="margin-bottom:16px"><span class="who">${esc(sc.persona.defaultSpeaker)}</span><div class="say">${esc(sc.concern.line)}</div></div>
+ <h2 style="font:700 20px/28px var(--font-sans);margin:0 0 12px">どう答えますか</h2><div class="pick">${sc.concern.options.map(o=>`<button class="tp" data-con="${o.id}">${esc(o.text)}</button>`).join('')}</div></div></div>`}
+/* 結果 */
+function scoreOf(){const sc=R.sc,cov=coverage(sc,R.rev),q=R.utt.flatMap(u=>u.notes.filter(n=>n.intent||n.quality==='miss').map(n=>n.quality)),qr=q.length?q.filter(x=>x==='key'||x==='good').length/q.length:0;
+ const ak=R.asks.length?R.asks.reduce((a,x)=>a+x.j.score,0)/(2*R.asks.length):qr;
+ const h=Math.round(cov*30+qr*5+ak*5),pk=sc.proposal.candidates.find(c=>c.id===R.pickId),pr=pk?.fit===2?25:pk?.fit===1?12:0;
+ const T=sc.proposal.talkPoints,f=T.find(t=>t.id===R.order[0]),s2=T.find(t=>t.id===R.order[1]);
+ const ex=(f?(f.bestFirst?12:f.relevant?6:0):0)+(s2&&s2.relevant?8:0),co=Math.round((R.concern?.score||0)*7.5);
+ return{h,pr,ex,co,tot:h+pr+ex+co}}
+function finish(){const s=scoreOf();R.score=s;const prev=ST.records.filter(r=>r.sid===R.sc.id).slice(-1)[0];R.prev=prev?prev.score:null;
+ ST.records.push({sid:R.sc.id,base:R.sc.base,score:s.tot,t:Date.now(),missed:R.sc.needs.filter(n=>!R.rev.has(n.id)&&n.weight>=2).map(n=>n.id)});save();R.stage='result';render()}
+const verdict=t=>t>=80?'良い接客です':t>=60?'あと一歩です':'基本から見直しましょう';
+function nextPoints(){const sc=R.sc,out=[];
+ sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight).slice(0,2).forEach(n=>{const k=Object.keys(sc.responses).find(k=>(sc.responses[k].reveals||[]).includes(n.id)&&sc.responses[k].feedback);out.push({warn:1,t:`${NEED[n.id]||'要望'}を聞き逃しました`,s:k?sc.responses[k].feedback:n.label})});
+ const T=sc.proposal.talkPoints,b=T.find(t=>t.bestFirst);if(b&&R.order[0]!==b.id&&out.length<2)out.push({warn:1,t:'最初の説明は、お客様の使い方に効くことから',s:b.text});
+ const g=R.utt.find(u=>u.newly.length&&u.notes.some(n=>n.quality==='key'));if(g)out.push({warn:0,t:`${NEED[g.newly[0]]||'要望'}を聞けました`,s:g.notes.find(n=>n.quality==='key').feedback});
+ return out}
+function result(){const sc=R.sc,s=R.score,d=R.prev==null?null:s.tot-R.prev;
+ const met=(icn,l,v,m)=>`<div class="card pad met"><div class="k">${ic(icn)}${l}</div><div class="vv"><b class="num">${v}</b> <span>/ ${m}</span></div>${meter(100*v/m,v===m?'g':'')}</div>`;
+ const np=nextPoints();
+ return `<div class="page full"><header class="bar"><a class="iconbtn" href="#home" aria-label="戻る">${ic('arrow-left')}</a><h1>練習の結果</h1></header><div class="scroll"><div class="two eq">
+ <div><div class="accent hero">${ring(s.tot,150,14,'var(--brand)').replace(/font-size:\d+px">(\d+)<\/b>/,'font-size:52px">$1<br><span style="font-size:13px;font-weight:400;color:var(--ink-secondary)">/ 100 点</span></b>')}<div><div style="color:var(--brand-ink);font-weight:700;font-size:14px">${esc(sc.title)}</div><div class="verd">${verdict(s.tot)}</div>${d!=null?`<span class="plus" style="${d<0?'background:var(--warning-tint);color:var(--warning-ink)':''}">前回から ${d>=0?'+':''}${d} 点</span>`:''}</div></div>
+  <div class="mets">${met('chat','ヒアリング',s.h,40)}${met('people','機種の提案',s.pr,25)}${met('list','説明の順番',s.ex,20)}${met('status-success','不安への対応',s.co,15)}</div></div>
+ <div><div class="lbl" style="margin-top:0"><span>次に意識すること</span></div><div class="card"><ul class="nx">${np.map((x,i)=>`<li><span>${x.warn?`<span class="no">${i+1}</span>`:`<span class="okc">${ic('status-success',1)}</span>`}</span><span><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span></li>`).join('')}</ul></div>
+  <div class="lbl"><span>模範の流れ</span></div><div class="card"><ul class="nx fl">${(sc.modelFlow||[]).map((x,i)=>`<li><span class="no">${i+1}</span><span style="font-size:14px">${esc(x)}</span></li>`).join('')}</ul></div></div></div></div>
+ <div class="foot"><button class="km1-btn" id="toReview">言葉ごとのふりかえり</button><button class="km1-btn km1-btn--primary" data-start="${sc.id}">もう一度練習する</button></div></div>`}
+/* ふりかえり */
+const kByTitle=t=>D.knowledge.items.find(k=>k.title.includes(t));
+const KMAP={purpose:'聞く 7',purpose_more:'聞く 7',carry:'画面サイズ',office:'Office',spec_jargon:'専門用語',budget:'聞く 7',school_info:'聞く 7',ai_interest:'Copilot+',summarize:'聞く 7',explain:'専門用語',push_product:'説明の順番'};
+function review(){const sc=R.sc,s=R.score;
+ const card=(lab,text,q,model,ex,kid)=>{const kk=kid&&D.knowledge.items.find(k=>k.id===kid);return `<div class="card rv"><div class="k"><span>あなたの言葉</span><span class="qb ${q}">${{good:'良い',weak:'もう一歩',miss:'聞き逃し'}[q]}</span></div><div class="w">${esc(text)}</div>${model?`<div class="tell"><b>こう言うと伝わる</b>「${esc(model)}」</div>`:''}<p>${esc(ex)}</p>${kk?`<a href="#learn" data-kcard="${kk.id}">${ic('book')} 知識：${esc(kk.title)}</a>`:''}</div>`};
+ const mine=R.utt.map(u=>{const iid=u.intents[0],it=D.intents.find(i=>i.id===iid),n0=u.notes[0]||{},q=n0.quality==='miss'?'weak':(u.notes.some(n=>n.quality==='weak'||n.quality==='tip')?'weak':'good');
+  const kk=KMAP[iid]?kByTitle(KMAP[iid]):null;return card('',u.text,q,it&&it.model&&!it.model.startsWith('（')?it.model:'',u.notes.map(n=>n.feedback).filter(Boolean)[0]||'聞きたいことが伝わっています。',kk&&kk.id)});
+ const missed=sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight).slice(0,2).map(n=>{const k=Object.keys(sc.responses).find(k=>(sc.responses[k].reveals||[]).includes(n.id)&&D.intents.some(i=>i.id===k&&(i.kind||'ask')==='ask'));const it=D.intents.find(i=>i.id===k);
+  return card('','（聞かなかった）','miss',it?it.model:'',`${n.label}。聞けると提案の決め手になります。`,(KMAP[k]&&kByTitle(KMAP[k])||{}).id)});
+ const top=sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight)[0];
+ return `<div class="page full"><header class="bar"><a class="iconbtn" href="#home" aria-label="戻る">${ic('arrow-left')}</a><h1>ふりかえり</h1><span class="num" style="font-size:14px;color:var(--ink-secondary)">${s.tot} 点</span></header><div class="scroll"><div class="two">
+ <div><div class="lbl" style="margin-top:0"><span>あなたの言葉を見直す</span><span>${R.utt.length} 件</span></div><div style="display:grid;gap:14px">${mine.join('')||'<p class="empty">話した言葉はありません。</p>'}</div></div>
+ <div style="display:grid;gap:14px;align-content:start"><div class="accent" style="display:flex;gap:18px;align-items:center;padding:20px">${ring(s.tot,80,8,'var(--brand)')}<div><b style="font-size:18px">${verdict(s.tot)}</b><div class="date">${top?`いちばん伸びるのは<b style="color:var(--ink)">${esc(NEED[top.id]||'要望')}を聞くこと</b>です。`:'大事なことはすべて聞けました。'}</div></div></div>
+  ${missed.join('')}
+  <div class="lbl"><span>この場面で覚えること</span></div><div class="card mem">${(sc.remember||[]).map(r=>`<b>${esc(r.key)}</b><span>${esc(r.text)}</span>`).join('')}</div></div></div></div>
+ <div class="foot"><button class="km1-btn" id="toCards">カードで復習</button><button class="km1-btn km1-btn--primary" data-start="${sc.id}">もう一度練習する</button></div></div>`}
+function play(){return R.stage==='hear'?hear():R.stage==='compare'?compare():R.stage==='explain'?explain():R.stage==='concern'?concern():R.stage==='review'?review():result()}
+
+/* ===== 知識 ===== */
+const KIC={flow:'people',spec:'product',ai:'sparkle',now:'star',form:'keyboard',soft:'document',connect:'link',after:'shield'};
+const KCOL={flow:'#038387',spec:'#4f6bed',ai:'#8764b8',now:'#eaa300',form:'#ca5010',soft:'#c239b3',connect:'#0099bc',after:'#8e562e'};
+const kav=c=>`<span class="av" style="width:40px;height:40px;background:color-mix(in srgb,${KCOL[c]} 14%,var(--surface));border-color:color-mix(in srgb,${KCOL[c]} 40%,transparent)">${ic(KIC[c]||'book')}</span>`;
+const itemsOf=c=>D.knowledge.items.filter(k=>k.category===c);
+const readPct=c=>{const L=itemsOf(c);return L.length?Math.round(100*L.filter(k=>ST.read[k.id]).length/L.length):0};
+const wrongK=id=>ST.quiz.some(x=>x.kid===id&&!x.ok);
+function learn(){const narrow=matchMedia('(max-width:899px)').matches,q=S.kq.trim().toLowerCase();
+ const cats=D.knowledge.categories,all=D.knowledge.items,tot=Math.round(100*all.filter(k=>ST.read[k.id]).length/all.length);
+ if(!S.kcard&&!narrow)S.kcard=(itemsOf(S.kcat||cats[0].id).find(k=>!ST.read[k.id])||itemsOf(S.kcat||cats[0].id)[0]).id;
+ const card=S.kcard&&all.find(k=>k.id===S.kcard);if(card)S.kcat=card.category;
+ const found=q?all.filter(k=>(k.title+k.summary+(k.points||[]).join('')).toLowerCase().includes(q)):null;
+ const list=`<div class="search">${ic('search')}<input id="kq" type="search" placeholder="知識カードを探す" value="${esc(S.kq)}" aria-label="知識カードを探す"></div>
+  ${found?`<div class="card rows">${found.map(k=>`<button class="rowi" data-kcard="${k.id}">${kav(k.category)}<span class="tx"><span class="tt">${esc(k.title)}</span><br><span class="ss">${esc(k.summary.slice(0,40))}</span></span></button>`).join('')||'<p class="empty">見つかりませんでした。</p>'}</div>`
+  :`${narrow&&!S.kcard?today():''}<div class="lbl"><span>分類</span><span>${all.length} 枚中 ${all.filter(k=>ST.read[k.id]).length} 枚を読んだ</span></div><div class="card rows">${cats.map(c=>{const L=itemsOf(c.id),r=readPct(c.id),open=S.kcat===c.id&&!narrow;
+   return `<button class="rowi" style="--c:${open?'var(--brand)':'transparent'};${open?'background:var(--brand-tint)':''}" data-kcat="${c.id}">${kav(c.id)}<span class="tx"><span class="tt">${esc(c.name)}</span><br><span class="ss">${L.length} 枚中 ${L.filter(k=>ST.read[k.id]).length} 枚を読んだ</span></span><span style="width:64px;text-align:right"><b class="num" style="font-size:14px">${r} %</b>${meter(r,r>=80?'g':r<50?'o':'')}</span></button>
+   ${open?`<div class="sub2">${L.map(k=>`<button class="rowi${k.id===S.kcard?' cur':''}" data-kcard="${k.id}">${ST.read[k.id]?`<span class="okc">${ic('status-success',1)}</span>`:'<span class="dash" style="border-style:solid"></span>'}<span class="tx" style="${k.id===S.kcard?'font-weight:700':''}">${esc(k.title)}</span>${wrongK(k.id)?'<span class="qb weak">苦手</span>':''}</button>`).join('')}</div>`:''}`}).join('')}</div>`}`;
+ if(narrow){if(card)return detailPage(card);if(S.kcat&&!found)return catPage();return `<div class="page"><div class="scroll"><h1 class="h1">知識</h1>${list}</div></div>`}
+ return `<div class="page"><div class="kgrid"><div class="klist"><div style="display:flex;justify-content:space-between;align-items:baseline"><h1 class="h1" style="margin-bottom:16px">知識</h1><span class="date">習得度 ${tot} %</span></div>${list}</div><div class="kdet">${card?detail(card):''}</div></div></div>`}
+function today(){const c=D.knowledge.categories.slice().sort((a,b)=>readPct(a.id)-readPct(b.id))[0],k=itemsOf(c.id).find(x=>!ST.read[x.id])||itemsOf(c.id)[0],tot=Math.round(100*D.knowledge.items.filter(x=>ST.read[x.id]).length/D.knowledge.items.length);
+ return `<div class="accent" style="margin-bottom:8px"><div style="display:flex;gap:16px;align-items:center">${ring(tot,72,7,'var(--brand)')}<div><div style="color:var(--brand-ink);font-weight:700;font-size:13px">今日の 1 枚</div><b style="font-size:18px">${esc(k.title)}</b><div class="date">${esc(c.name)}で、まだ読んでいないカードです</div></div></div><button class="km1-btn km1-btn--primary" style="width:100%;margin-top:16px;min-height:48px;font-weight:700" data-kcard="${k.id}">読む（約 2 分）</button></div>`}
+function catPage(){const c=D.knowledge.categories.find(x=>x.id===S.kcat),L=itemsOf(c.id);
+ return `<div class="page"><header class="bar"><button class="iconbtn" id="kback" aria-label="戻る">${ic('arrow-left')}</button><h1>${esc(c.name)}</h1></header><div class="scroll"><p class="date" style="margin-top:0">${esc(c.description)}</p><div class="card rows">${L.map(k=>`<button class="rowi" data-kcard="${k.id}">${ST.read[k.id]?`<span class="okc">${ic('status-success',1)}</span>`:'<span class="dash" style="border-style:solid"></span>'}<span class="tx"><span class="tt">${esc(k.title)}</span><br><span class="ss">${esc(k.summary.slice(0,40))}</span></span>${ic('chevron-right')}</button>`).join('')}</div></div></div>`}
+function nbr(card){const L=itemsOf(card.category),i=L.findIndex(k=>k.id===card.id);return{L,i,prev:L[i-1],next:L[i+1]}}
+function splitT(t){const m=t.match(/^(.*?)（(.*)）$/);return m?`${esc(m[1])}<span>（${esc(m[2])}）</span>`:esc(t)}
+function detail(card){ST.read[card.id]=1;save();const {L,i,prev,next}=nbr(card),c=D.knowledge.categories.find(x=>x.id===card.category),qq=D.quiz.questions.find(q=>q.knowledgeId===card.id);
+ return `<div style="display:flex;align-items:center;gap:10px"><span class="pbadge">${esc(c.name)}</span><span class="date">${i+1} / ${L.length} 枚</span><span style="margin-left:auto;display:flex;gap:8px" class="pc-only"><button class="km1-btn" style="min-width:44px;min-height:44px" ${prev?`data-kcard="${prev.id}"`:''} aria-label="前のカード">${ic('chevron-left')}</button><button class="km1-btn" style="min-width:44px;min-height:44px" ${next?`data-kcard="${next.id}"`:''} aria-label="次のカード">${ic('chevron-right')}</button></span></div>
+ <div class="kt">${splitT(card.title)}</div><p style="font-size:16px;margin:0 0 16px">${esc(card.summary)}</p>
+ ${(card.points||[]).length?`<div class="lbl" style="margin-top:0"><span>大事なこと</span></div><ul class="pts">${card.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+ ${(card.customerTalk||[]).length?`<div class="lbl"><span>お客様への言い方</span></div><div style="display:grid;gap:8px">${card.customerTalk.map(t=>`<div class="card quote"><span>${esc(t.replace(/^「|」$/g,''))}</span></div>`).join('')}</div>`:''}
+ ${(card.cautions||[]).map(t=>`<div class="warnbox">${ic('status-warning',1)}<span>${esc(t)}</span></div>`).join('')}
+ ${qq?`<div class="card pad q1" style="margin-top:16px"><b style="display:flex;gap:8px;align-items:center">${ic('task-list')}1 問で確かめる</b><div style="margin-top:8px">${esc(qq.question)}</div><div class="ops">${qq.choices.map((o,j)=>`<button class="op" data-q1="${qq.id}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="q1r"></div></div>`:''}
+ ${(card.sources||[]).length?`<p class="date" style="font-size:12px;margin-top:16px">出典：${card.sources.map((s,j)=>`<a href="${esc(s)}" target="_blank" rel="noopener">${j+1}</a>`).join(' ')}</p>`:''}`}
+function detailPage(card){const {prev,next}=nbr(card),c=D.knowledge.categories.find(x=>x.id===card.category);const html=detail(card);
+ const nm=k=>esc(k.title.replace(/（.*$/,''));
+ return `<div class="page full"><header class="bar"><button class="iconbtn" id="kback" aria-label="戻る">${ic('arrow-left')}</button><h1>${esc(c.name)}</h1></header><div class="scroll">${html.replace('class="pc-only"','class="pc-only" hidden')}</div>
+ <div class="foot">${prev?`<button class="km1-btn" data-kcard="${prev.id}">‹ ${nm(prev)}</button>`:'<span></span>'}${next?`<button class="km1-btn km1-btn--primary" data-kcard="${next.id}">次：${nm(next)} ›</button>`:`<button class="km1-btn km1-btn--primary" id="kback2">分類に戻る</button>`}</div></div>`}
+
+/* ===== クイズ ===== */
+function quizStart(cat){const Q=D.quiz.questions.filter(q=>!cat||q.category===cat);const sh=Q.slice().sort(()=>Math.random()-.5).slice(0,5);S.quiz={cat,list:sh,i:0,ans:null,ok:0}}
+function quiz(){const cats=D.knowledge.categories;
+ if(!S.quiz)return `<div class="page"><div class="scroll" style="max-width:820px"><h1 class="h1">クイズ</h1><p class="date" style="margin-top:-8px">5 問ずつ出ます。分類を選んでください。</p>
+  <div class="card rows"><button class="rowi" data-qs="">${kav('flow').replace(KCOL.flow,'#10218b')}<span class="tx"><span class="tt">すべての分類から</span><br><span class="ss">${D.quiz.questions.length} 問から 5 問</span></span>${ic('chevron-right')}</button>
+  ${cats.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id),r=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null;return `<button class="rowi" data-qs="${c.id}">${kav(c.id)}<span class="tx"><span class="tt">${esc(c.name)}</span><br><span class="ss">${D.quiz.questions.filter(q=>q.category===c.id).length} 問・${r==null?'まだ解いていません':'正答率 '+r+' %'}</span></span>${ic('chevron-right')}</button>`}).join('')}</div></div></div>`;
+ const z=S.quiz;if(z.i>=z.list.length)return `<div class="page"><div class="scroll" style="max-width:820px"><h1 class="h1">クイズの結果</h1><div class="accent" style="display:flex;gap:20px;align-items:center">${ring(100*z.ok/z.list.length,96,9,'var(--brand)')}<div><b style="font-size:22px">${z.list.length} 問中 ${z.ok} 問 正解</b><div class="date">まちがえた問題の知識カードは「苦手」の印が付きます。</div></div></div><div class="row" style="display:flex;gap:12px;margin-top:20px"><button class="km1-btn" id="qback">分類を選び直す</button><button class="km1-btn km1-btn--primary" data-qs="${z.cat||''}">もう 5 問解く</button></div></div></div>`;
+ const q=z.list[z.i],k=q.knowledgeId&&D.knowledge.items.find(x=>x.id===q.knowledgeId);
+ return `<div class="page"><header class="bar"><button class="iconbtn" id="qback" aria-label="戻る">${ic('arrow-left')}</button><h1>クイズ<span class="sub">${z.i+1} / ${z.list.length} 問</span></h1></header><div class="scroll" style="max-width:820px">
+ <div class="card pad q1"><span class="pbadge">${esc((cats.find(c=>c.id===q.category)||{}).name||'')}</span><div style="font:700 18px/28px var(--font-sans);margin:12px 0 4px">${esc(q.question)}</div>
+ <div class="ops" style="grid-template-columns:minmax(0,1fr)">${q.choices.map((o,j)=>`<button class="op${z.ans!=null?(j===q.answer?' right':j===z.ans?' wrong':''):''}" data-qa="${j}" ${z.ans!=null?'aria-disabled="true"':''}>${esc(o)}</button>`).join('')}</div>
+ ${z.ans!=null?`<div class="fb ${z.ans===q.answer?'ok':'ng'}" style="font-size:15px;margin-top:14px">${ic(z.ans===q.answer?'status-success':'status-error',1)}<b>${z.ans===q.answer?'正解です':'ちがいます'}</b></div><p style="margin:6px 0 0;font-size:14px">${esc(q.explanation)}</p>${k?`<a href="#learn" data-kcard="${k.id}" style="font-size:13px;color:var(--brand-ink)">${ic('book')} 知識：${esc(k.title)}</a>`:''}`:''}</div></div>
+ ${z.ans!=null?`<div class="foot"><button class="km1-btn km1-btn--primary" id="qnext">${z.i+1<z.list.length?'次の問題':'結果を見る'}</button></div>`:''}</div>`}
+
+/* ===== 機種（比べる前提のリスト） ===== */
+const MSORT={new:['新しい順',x=>-Date.parse(x.released||'2026-01-01')],weight:['軽い順',x=>x.weightKg??99],battery:['電池の長い順',x=>-(x.batteryVideoHours??0)]};
+const allModels=()=>D.makers.flatMap(m=>m.models.map(x=>({...x,maker:m.maker,mk:m.makerName.split('（')[0]})));
+const mcpu=n=>D.cpus.find(c=>c.name===n)||{};
+const gb=v=>v==null?'未確認':v>=1024?v/1024+' TB':v+' GB';
+const kg=v=>v==null?'未確認':`約 ${v} kg`,hr=v=>v==null?'未確認':`約 ${v} 時間`;
+function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMedia('(max-width:899px)').matches;
+ const kindOf=x=>x.display.inch<15?'mobile':x.display.inch<20?'note':'desk';
+ const KINDS=[['mobile','モバイル','13・14 型'],['note','ノート','15・16 型'],['desk','一体型','23・27 型']].filter(([k])=>allModels().some(x=>kindOf(x)===k));
+ let L=allModels().filter(x=>kindOf(x)===S.mkind&&(f.maker==='all'||x.maker===f.maker)&&(!f.cp||x.copilotPlus===true)&&(!f.light||(x.weightKg&&x.weightKg<1))&&(!f.odd||x.opticalDrive===true)&&(!q||(x.name+x.cpu+x.mk).toLowerCase().includes(q))&&(!S.monly||S.msel.includes(x.id)));
+ L.sort((a,b)=>MSORT[S.msort][1](a)-MSORT[S.msort][1](b));
+ // 選んだ機種を左に寄せる / checked models come first
+ L=[...L.filter(x=>S.msel.includes(x.id)),...L.filter(x=>!S.msel.includes(x.id))];
+ const chip=(k,v,l)=>{const on=k==='maker'?f.maker===v:f[k];return `<button class="km1-chip${on?' km1-chip--selected':''}" data-pf="${k}" data-v="${v}" aria-pressed="${on}">${l}</button>`};
+ const best=(vals,dir)=>{const v=vals.filter(x=>x!=null);if(v.length<2)return null;const m=dir<0?Math.min(...v):Math.max(...v);return v.every(x=>x===m)?null:m};
+ const yn=v=>v===true?'あり':v===false?'なし':'未確認';
+ const ROWS=[
+  ['CPU',x=>`<b>${esc(x.cpu)}</b><div class="note">${esc(mcpu(x.cpu).family||'')}</div>`,x=>x.cpu,0,''],
+  ['Copilot+ PC',x=>x.copilotPlus===true?'<span class="pbadge">対応</span>':`<b>${x.copilotPlus===false?'対応なし':'未確認'}</b>`,x=>x.copilotPlus,0,''],
+  ['メモリ',x=>`<b>${gb(x.memoryGB)}</b>${x.memoryNote?`<div class="note">${esc(x.memoryNote)}</div>`:''}`,x=>x.memoryGB,1,'多い'],
+  ['保存容量',x=>`<b>${gb(x.storageGB)}</b>`,x=>x.storageGB,1,'多い'],
+  ['画面',x=>`<b>${x.display.inch} 型</b><div class="note">${esc(x.display.resolution||'')}${x.display.touch?'・タッチ':''}</div>`,x=>x.display.inch+(x.display.touch?'t':''),0,''],
+  ['重さ',x=>`<b>${kg(x.weightKg)}</b>`,x=>x.weightKg,-1,'いちばん軽い'],
+  ['電池（動画）',x=>`<b>${hr(x.batteryVideoHours)}</b>`,x=>x.batteryVideoHours,1,'いちばん長い'],
+  ['光学ドライブ',x=>`<b>${yn(x.opticalDrive)}</b>`,x=>x.opticalDrive,0,''],
+  ['Office',x=>`<span class="sm2">${esc(x.office||'未確認')}</span>`,x=>x.office,0,''],
+  ['発売',x=>`<b>${esc(x.season)}</b>${x.released?`<div class="note">${esc(x.released)}</div>`:''}`,x=>x.season,0,''],
+  ['型番',x=>`<span class="sm2">${esc(x.partNumber||'未確認')}</span>`,x=>x.partNumber,0,''],
+  ['接客のポイント',x=>x.notes.length?`<ul class="mnotes">${x.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'<span class="note">—</span>',x=>x.notes.join(),0,''],
+  ['出典',x=>`<span class="note">${x.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(' ')}</span>`,x=>null,0,''],
+ ];
+ const rows=ROWS.filter(([l,,v])=>!S.mdiff||l==='接客のポイント'||l==='出典'||new Set(L.map(x=>String(v(x)))).size>1).map(([l,html,v,dir,lab])=>{const bv=dir&&L.length>1?best(L.map(v),dir):null;
+  return `<tr><th scope="row">${l}</th>${L.map(x=>`<td class="${S.msel.includes(x.id)?'sel':''}">${html(x)}${bv!=null&&v(x)===bv?`<div class="bestm">${ic('status-success',1)}${lab}</div>`:''}</td>`).join('')}</tr>`}).join('');
+ const head=`<tr><th class="corner" scope="col"><span>${L.length} 機種</span></th>${L.map(x=>{const on=S.msel.includes(x.id),c=mcpu(x.cpu);return `<th scope="col" class="${on?'sel':''}"><div class="mh"><button class="mck${on?' on':''}" data-msel="${x.id}" aria-pressed="${on}" aria-label="${esc(x.name)} を選ぶ">${on?ic('check'):''}</button><span class="mk">${esc(x.mk)}</span></div><div class="mnm">${esc(x.name)}</div><div class="mtags">${x.copilotPlus===true?'<span class="pbadge sm">Copilot+</span>':''}${c.arch==='Arm'?'<span class="qb weak sm">Arm</span>':''}</div></th>`}).join('')}</tr>`;
+ return `<div class="page"><div class="scroll"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h1 class="h1" style="margin-bottom:12px">機種</h1><span class="date">2026 年の店頭モデル ${allModels().length} 機種</span></div>
+ <div class="km1-tablist mkinds" role="tablist" aria-label="機種の種類">${KINDS.map(([k,l,sz])=>`<button class="km1-tab" role="tab" aria-selected="${S.mkind===k}" data-mkind="${k}">${l}<span class="mks">${sz}・${allModels().filter(x=>kindOf(x)===k).length}</span></button>`).join('')}</div>
+ <div class="search">${ic('search')}<input id="mq" type="search" placeholder="機種名・CPU で探す" value="${esc(S.mq||'')}" aria-label="機種を探す"></div>
+ <div class="chips">${chip('maker','all','すべて')}${D.makers.map(m=>chip('maker',m.maker,m.makerName.split('（')[0])).join('')}</div>
+ <div class="chips" style="align-items:center">${chip('cp',1,'Copilot+ PC')}${chip('light',1,'1 kg 未満')}${chip('odd',1,'光学ドライブ付き')}
+  <span style="margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="tg" id="monly" aria-pressed="${!!S.monly}"><i></i>選んだ機種だけ（${S.msel.length}）</button><button class="tg" id="mdiff" aria-pressed="${!!S.mdiff}"><i></i>違いがある行だけ</button>
+  <select class="km1-input" id="msortSel" style="min-height:36px" aria-label="並べ順">${Object.entries(MSORT).map(([k,[l]])=>`<option value="${k}"${S.msort===k?' selected':''}>${l}</option>`).join('')}</select></span></div>
+ <p class="date" style="font-size:12px;margin:4px 0 10px">横に機種、縦に比べる項目。チェックした機種は左に寄ります。</p>
+ ${L.length?`<div class="mtab card"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`:'<p class="empty">条件に合う機種はありません。</p>'}</div></div>`}
+
+/* ===== 描画とイベント ===== */
+function render(){const [side,bnav]=navHtml();
+ const body=S.view==='home'?home():S.view==='scenes'?scenes():S.view==='play'?play():S.view==='learn'?learn():S.view==='quiz'?quiz():models();
+ $('#app').innerHTML=side+`<main>${body}</main>`+(body.startsWith('<div class="page full"')?'':bnav);
+ const lg=$('#log');if(lg)lg.scrollIntoView({block:'end'});
+ const inp=$('#in');if(inp)inp.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kcard]');if(!t)return;const d=t.dataset;
+ if(d.start){start(d.start);return}
+ if(d.base){S.base=d.base;if(location.hash!=='#scenes')location.hash='scenes';else render();return}
+ if(d.kcard){e.preventDefault();S.kcard=d.kcard;S.kq='';if(location.hash!=='#learn')location.hash='learn';else render();window.scrollTo(0,0);return}
+ if(d.kcat){S.kcat=d.kcat;S.kcard=matchMedia('(max-width:899px)').matches?null:(itemsOf(d.kcat)[0]||{}).id;render();return}
+ if(t.id==='kback'||t.id==='kback2'){if(S.kcard)S.kcard=null;else S.kcat=null;render();return}
+ if(d.q1){const q=D.quiz.questions.find(x=>x.id===d.q1),j=+d.j,ok=j===q.answer;ST.quiz.push({qid:q.id,ok,cat:q.category,kid:q.knowledgeId});save();
+  t.parentElement.querySelectorAll('.op').forEach((b,k)=>{b.classList.toggle('right',k===q.answer);if(k===j&&!ok)b.classList.add('wrong')});
+  $('#q1r').innerHTML=`<p style="font-size:14px;margin:10px 0 0">${ok?'<b style="color:var(--success-ink)">正解です。</b>':'<b style="color:var(--danger-ink)">ちがいます。</b>'}${esc(q.explanation)}</p>`;return}
+ if(d.qs!==undefined){quizStart(d.qs||null);render();return}
+ if(d.qa!==undefined&&S.quiz&&S.quiz.ans==null){const z=S.quiz,q=z.list[z.i];z.ans=+d.qa;const ok=z.ans===q.answer;if(ok)z.ok++;ST.quiz.push({qid:q.id,ok,cat:q.category,kid:q.knowledgeId});save();render();return}
+ if(t.id==='qnext'){S.quiz.i++;S.quiz.ans=null;render();return}
+ if(t.id==='qback'){S.quiz=null;render();return}
+ if(d.pf){const k=d.pf;if(k==='maker')S.pf.maker=d.v;else S.pf[k]=!S.pf[k];render();return}
+ if(d.msel){const i=S.msel.indexOf(d.msel);if(i>=0)S.msel.splice(i,1);else S.msel.push(d.msel);if(!S.msel.length)S.monly=false;render();return}
+ if(d.mkind){S.mkind=d.mkind;render();return}
+ if(t.id==='monly'){if(!S.msel.length){toast('機種名の上のチェックで選んでください。');return}S.monly=!S.monly;render();return}
+ if(t.id==='mdiff'){S.mdiff=!S.mdiff;render();return}
+ if(!R)return;
+ if(t.id==='memoT'){R.memo=!R.memo;render();return}
+ if(t.id==='hint'){hint();return}
+ if(t.id==='toCmp'){R.stage='compare';render();window.scrollTo(0,0);return}
+ if(d.pickc){R.pickId=d.pickc;render();return}
+ if(t.id==='swap'){const C=R.sc.proposal.candidates.filter(c=>c.id!==(R.pickId||R.sc.proposal.candidates[0].id));const cur=C.findIndex(c=>c.id===R.cmpB);R.cmpB=C[(cur+1)%C.length].id;render();return}
+ if(t.id==='diffOnly'){R.diffOnly=!R.diffOnly;render();return}
+ if(t.id==='staffMemo'){R.staffMemo=!R.staffMemo;render();return}
+ if(t.id==='toExplain'){if(!R.pickId)return;const c=R.sc.proposal.candidates.find(x=>x.id===R.pickId);R.log.push({t:'me',text:`「${c.name}」をおすすめします。`,fbs:[{k:c.fit===2?'ok':c.fit===1?'wa':'ng',text:c.feedback}]});
+  const a=(R.sc.customerAsks||[]).find(x=>!R.done.has(x.id)&&x.trigger.afterIntent==='propose');if(a)R.pending=a;R.stage='explain';render();window.scrollTo(0,0);return}
+ if(d.tp){const i=R.order.indexOf(d.tp);if(i>=0)R.order.splice(i,1);else if(R.order.length<2)R.order.push(d.tp);render();return}
+ if(t.id==='toConcern'){if(R.pending){$('#in').focus();return}if(R.order.length<2)return;R.stage='concern';render();window.scrollTo(0,0);return}
+ if(d.con){R.concern=R.sc.concern.options.find(o=>o.id===d.con);finish();window.scrollTo(0,0);return}
+ if(t.id==='toReview'){R.stage='review';render();window.scrollTo(0,0);return}
+ if(t.id==='toCards'){const k=knowCards()[0];if(k){S.kcard=k.id;location.hash='learn'}return}});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='kq'||id==='mq'){if(id==='kq')S.kq=e.target.value;else S.mq=e.target.value;const pos=e.target.selectionStart;render();const k=$('#'+id);k.focus();k.setSelectionRange(pos,pos)}});
+document.addEventListener('change',e=>{if(e.target.id==='msortSel'){S.msort=e.target.value;render()}});
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value.trim();if(v)send(v)});
+document.addEventListener('keydown',e=>{if(e.target.id==='in'&&e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
+let lastW=innerWidth;addEventListener('resize',()=>{if((innerWidth<900)!==(lastW<900)){lastW=innerWidth;render()}});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})
+ .catch(()=>{$('#app').innerHTML='<p style="padding:32px">データを読み込めませんでした。ページを開き直してください。</p>'});
+}

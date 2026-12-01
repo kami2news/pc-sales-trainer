@@ -1,0 +1,19 @@
+# Web 試作 / Web prototype
+
+Flutter 版を作る前に、画面の流れと会話 DB の動きを確かめるための Web 試作。デザインは 2026-11-30 のキャンバス（KM1）に合わせている。
+
+*A web prototype to check the screen flow and the conversation DB before the Flutter app. The look follows the KM1 design canvas.*
+
+- 中身：ホーム、ロールプレイ（ヒアリング → 機種の提案 → 説明の順番 → 不安への対応 → 結果 → ふりかえり）、知識、クイズ、機種（横に機種・縦に項目。モバイル 13・14 型／ノート 15・16 型／一体型）
+- 言葉の判定は `tools/matcher.py` と同じ手順を JavaScript に写したもの。検査の文 179 文で同じ結果になることを確かめている
+- 練習の記録は、開いたブラウザにだけ残る（localStorage）
+- 機種の価格は載せない（`data.json` にも入れない）
+
+## 作り方 / Build
+
+```
+python3 tools/build_web.py   # web/src/ と db/ から web/index.html と web/data.json を作る
+cd web && python3 -m http.server 8000   # http://localhost:8000 で開く
+```
+
+直すのは `web/src/`（`head.html` が見た目、`app.js` が動き）。`web/index.html` と `web/data.json` は作られるもの。`web/km1/` は KM1 デザイン標準の写し。
