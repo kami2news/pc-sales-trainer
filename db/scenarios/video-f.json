@@ -545,6 +545,43 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "仕事は会社の PC で、Office は要らない"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "ssd",
+    "label": "保存容量",
+    "text": "512 GB 以上"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "使い方"
+   },
+   {
+    "key": "weight",
+    "label": "重さ",
+    "text": "カフェへの持ち歩き"
+   },
+   {
+    "key": "monitor",
+    "label": "モニター",
+    "text": "モニターを持っていない"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 25 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "b",
@@ -559,7 +596,58 @@
     ],
     "price": "25 万円台",
     "fit": 1,
-    "feedback": "Office を付けない分、性能に予算を回せる、メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 512 GB で動画の素材も入る。条件は満たします。ただ、14 型スタンダード F の方が 5 万円ほど安く、同じ条件を満たします。"
+    "feedback": "Office を付けない分、性能に予算を回せる、メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 512 GB で動画の素材も入る。条件は満たします。ただ、14 型スタンダード F の方が 5 万円ほど安く、同じ条件を満たします。",
+    "checks": [
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB でフル HD の編集に足りる量を満たす"
+     },
+     {
+      "key": "ssd",
+      "label": "保存容量",
+      "value": "512 GB",
+      "status": "ok",
+      "note": "保存容量 512 GB で動画の素材も入る"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 355（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 7 355（シリーズ3） で使い方も快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.1 kg",
+      "status": "ok",
+      "note": "約 1.1 kg でカフェへの持ち歩きにも向く"
+     },
+     {
+      "key": "monitor",
+      "label": "モニター",
+      "value": "ノート",
+      "status": "ok",
+      "note": "ノートなので、モニターがなくてもすぐ使える"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "25 万円台",
+      "status": "ok",
+      "note": "25 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "c",
@@ -574,7 +662,58 @@
     ],
     "price": "34 万円台",
     "fit": 0,
-    "feedback": "持ち運べない形なので、カフェへの持ち歩きには向きません。34 万円台で、ご予算の 25 万円を大きく超えます。モニターを持っていないので、本体とは別にモニターが要ります。"
+    "feedback": "持ち運べない形なので、カフェへの持ち歩きには向きません。34 万円台で、ご予算の 25 万円を大きく超えます。モニターを持っていないので、本体とは別にモニターが要ります。",
+    "checks": [
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "32 GB",
+      "status": "ok",
+      "note": "メモリ 32 GB でフル HD の編集に足りる量を満たす"
+     },
+     {
+      "key": "ssd",
+      "label": "保存容量",
+      "value": "1 TB",
+      "status": "ok",
+      "note": "保存容量 2000 GB で動画の素材も入る"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 265（デスクトップ）",
+      "status": "ok",
+      "note": "Core Ultra 7 265（デスクトップ） で使い方も快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "据え置き",
+      "status": "ng",
+      "note": "持ち運べない形なので、カフェへの持ち歩きには向きません。"
+     },
+     {
+      "key": "monitor",
+      "label": "モニター",
+      "value": "デスクトップ",
+      "status": "warn",
+      "note": "モニターを持っていないので、本体とは別にモニターが要ります。"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "34 万円台",
+      "status": "ng",
+      "note": "34 万円台で、ご予算の 25 万円を大きく超えます。"
+     }
+    ]
    },
    {
     "id": "f",
@@ -589,7 +728,58 @@
     ],
     "price": "20 万円台",
     "fit": 2,
-    "feedback": "Office を付けない分、性能に予算を回せる、メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 1000 GB で動画の素材も入る。条件をすべて満たします。"
+    "feedback": "Office を付けない分、性能に予算を回せる、メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 1000 GB で動画の素材も入る。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB でフル HD の編集に足りる量を満たす"
+     },
+     {
+      "key": "ssd",
+      "label": "保存容量",
+      "value": "1000 GB",
+      "status": "ok",
+      "note": "保存容量 1000 GB で動画の素材も入る"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 355（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 7 355（シリーズ3） で使い方も快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.4 kg",
+      "status": "ok",
+      "note": "約 1.4 kg でカフェへの持ち歩きにも向く"
+     },
+     {
+      "key": "monitor",
+      "label": "モニター",
+      "value": "ノート",
+      "status": "ok",
+      "note": "ノートなので、モニターがなくてもすぐ使える"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "20 万円台",
+      "status": "ok",
+      "note": "20 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

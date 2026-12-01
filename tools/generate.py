@@ -228,6 +228,51 @@ def feedback(row, ctx, k):
     return ''.join(x[2] for x in row['v'])
 
 
+def value_of(key, c):
+    """比べる表に出す値。 / value shown in the comparison grid"""
+    return {
+        'weight': lambda: f"約 {c['weight']} kg" if c.get('kind', 'note') == 'note' else '据え置き',
+        'mem': lambda: f"{c['mem']} GB", 'tier': lambda: c['cpu'], 'gpu': lambda: c.get('gpuName') or 'なし',
+        'ssd': lambda: f"{c['ssd']} GB" if c['ssd'] < 1024 else f"{c['ssd'] // 1024} TB",
+        'office': lambda: OFFICE_NAME.get(c.get('office', 'none'), 'なし') if c.get('office', 'none') != 'none' else 'なし',
+        'budget': lambda: c['priceLabel'], 'size': lambda: f"{c['size']} 型", 'sizemax': lambda: f"{c['size']} 型",
+        'stock': lambda: '在庫あり' if c.get('stock', True) else f"取り寄せ（{c.get('arrive', '3 日')}）",
+        'arm': lambda: 'Snapdragon（Arm）' if c.get('arch') == 'arm' else c['cpu'],
+        'battery': lambda: f"約 {c.get('battery', 0)} 時間", 'copilot': lambda: 'Copilot+ PC' if c.get('copilot') else '対応なし',
+        'touch': lambda: 'タッチ・ペン対応' if c.get('touch') else 'なし', 'monitor': lambda: 'ノート' if c.get('kind', 'note') == 'note' else 'デスクトップ',
+    }[key]()
+
+
+def checks_of(row, keys, ctx):
+    """条件ごとの合う・注意・合わない。 / per-condition fit for the comparison grid"""
+    out = []
+    for key in keys:
+        v = [x for x in row['v'] if x[1] == key]
+        status = 'ng' if any(x[0] == 'hard' for x in v) else ('warn' if v else 'ok')
+        note = v[0][2] if v else GOOD[key](row['c'], ctx)
+        out.append(dict(key=key, label=KEY_LABEL[key], value=value_of(key, row['c']), status=status, note=note))
+    return out
+
+
+def conditions_of(keys, k, ctx):
+    """お客様の条件（比べる画面の見出しに使う）。 / customer conditions for the comparison grid"""
+    def g(name, alt):
+        try:
+            v = ctx[name]
+            return v[0] if isinstance(v, list) else v
+        except KeyError:
+            return alt
+    text = {
+        'weight': lambda: g('carryShort', '持ち運ぶ'), 'mem': lambda: f"{k.get('minMem', 16)} GB 以上",
+        'tier': lambda: g('tierReasonShort', '性能'), 'gpu': lambda: '専用 GPU が要る', 'ssd': lambda: (f"{k.get('minSsd', 512)} GB 以上" if k.get('minSsd', 512) < 1000 else f"{round(k['minSsd'] / 1000)} TB 以上"),
+        'office': lambda: g('officeNeedShort', 'Office') if OFFICE_RANK[k['office']] > 0 else g('officeExtraShort', 'Office は不要'),
+        'budget': lambda: f"予算 {k['budget']} 万円まで", 'size': lambda: g('sizeReasonShort', '大きな画面'), 'sizemax': lambda: g('placeShort', '置き場所'),
+        'stock': lambda: g('deadlineShort', 'すぐ使う'), 'arm': lambda: g('appsShort', '使うソフト'), 'battery': lambda: g('batteryReasonShort', '電池'),
+        'copilot': lambda: g('aiShort', 'AI 機能'), 'touch': lambda: g('touchReasonShort', 'タッチ'), 'monitor': lambda: 'モニターを持っていない',
+    }
+    return [dict(key=key, label=KEY_LABEL[key], text=text[key]()) for key in keys]
+
+
 def build(t, var):
     chosen = dict(var['params'])
     ctx, k = Ctx(t.get('values', {})), dict(t.get('constraints', {}))
@@ -266,6 +311,11 @@ def build(t, var):
     rows = evaluate(t['candidates'], k, ctx)
     b, near, poor = choose(rows, var.get('preferBy'))
     shown = sorted([b, near, poor], key=lambda r: r['c']['id'])
+    keys = []
+    for ck in k:
+        key = CONS_KEY.get(ck)
+        if key and key not in keys and not (key == 'monitor' and b['c'].get('kind') == 'desktop'):
+            keys.append(key)
     candidates = []
     for r in shown:
         fb, fit = feedback(r, ctx, k), r['fit']
@@ -279,13 +329,8 @@ def build(t, var):
                 fb += f"ただ、{b['c']['name']} の方が {r['c']['price'] - b['c']['price']:.0f} 万円ほど安く、同じ条件を満たします。"
             else:
                 fb += f"ただ、条件への合い方は {b['c']['name']} の方が上です。"
-        candidates.append(dict(id=r['c']['id'], name=r['c']['name'], specs=specs(r['c']), price=r['c']['priceLabel'], fit=fit, feedback=fb))
-
-    keys = []
-    for ck in k:
-        key = CONS_KEY.get(ck)
-        if key and key not in keys and not (key == 'monitor' and b['c'].get('kind') == 'desktop'):
-            keys.append(key)
+        candidates.append(dict(id=r['c']['id'], name=r['c']['name'], specs=specs(r['c']), price=r['c']['priceLabel'], fit=fit, feedback=fb,
+                               checks=checks_of(r, keys, ctx)))
     first = var.get('firstKeys', keys[:1])
     points = [dict(id='', key=key, text=POINT[key](b['c'], ctx), relevant=True, bestFirst=key in first) for key in keys[:4]]
     seed = sum(map(ord, t['id'] + var['id']))
@@ -342,7 +387,7 @@ def build(t, var):
                      mood=dict(id=mood_id, label=mood['label'], note=mood['note']), asides=asides),
         opening=opening,
         needs=needs, responses=responses, customerAsks=asks,
-        proposal=dict(candidates=candidates, talkPoints=talk),
+        proposal=dict(conditions=conditions_of(keys, k, ctx), candidates=candidates, talkPoints=talk),
         concern=concern, modelFlow=flow, remember=remember,
     )
 

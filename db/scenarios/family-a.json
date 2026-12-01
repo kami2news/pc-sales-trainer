@@ -546,6 +546,28 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "家族 4 人で長く使う"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "Excel の家計簿"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 13 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "a",
@@ -560,7 +582,37 @@
     ],
     "price": "14 万円台",
     "fit": 1,
-    "feedback": "14 万円台で、ご予算の 13 万円を少し超えます。"
+    "feedback": "14 万円台で、ご予算の 13 万円を少し超えます。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で家族 4 人で長く使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 320（シリーズ3） で家族 4 人で長く使うも快適"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "ok",
+      "note": "Office Home 2024付きでExcel の家計簿がすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "14 万円台",
+      "status": "warn",
+      "note": "14 万円台で、ご予算の 13 万円を少し超えます。"
+     }
+    ]
    },
    {
     "id": "b",
@@ -575,7 +627,37 @@
     ],
     "price": "8 万円台",
     "fit": 0,
-    "feedback": "メモリ 8 GB は、家族 4 人で長く使う量に届きません。Intel プロセッサー N150 は、家族 4 人で長く使うには力不足です。Office が入っておらず、Excel の家計簿のために別に用意が要ります。"
+    "feedback": "メモリ 8 GB は、家族 4 人で長く使う量に届きません。Intel プロセッサー N150 は、家族 4 人で長く使うには力不足です。Office が入っておらず、Excel の家計簿のために別に用意が要ります。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ng",
+      "note": "メモリ 8 GB は、家族 4 人で長く使う量に届きません。"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Intel プロセッサー N150",
+      "status": "ng",
+      "note": "Intel プロセッサー N150 は、家族 4 人で長く使うには力不足です。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ng",
+      "note": "Office が入っておらず、Excel の家計簿のために別に用意が要ります。"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "8 万円台",
+      "status": "ok",
+      "note": "8 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "g",
@@ -590,7 +672,37 @@
     ],
     "price": "13 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で家族 4 人で長く使う量を満たす、Core 5 320（シリーズ3） で家族 4 人で長く使うも快適、Office Home 2024付きでExcel の家計簿がすぐできる。条件をすべて満たします。"
+    "feedback": "メモリ 16 GB で家族 4 人で長く使う量を満たす、Core 5 320（シリーズ3） で家族 4 人で長く使うも快適、Office Home 2024付きでExcel の家計簿がすぐできる。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で家族 4 人で長く使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 320（シリーズ3） で家族 4 人で長く使うも快適"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "ok",
+      "note": "Office Home 2024付きでExcel の家計簿がすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "13 万円台",
+      "status": "ok",
+      "note": "13 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

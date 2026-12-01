@@ -575,6 +575,38 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "size",
+    "label": "画面",
+    "text": "目が疲れやすい人"
+   },
+   {
+    "key": "sizemax",
+    "label": "大きさ",
+    "text": "狭い机や片付ける使い方"
+   },
+   {
+    "key": "arm",
+    "label": "ソフトの動作",
+    "text": "5、6 年前のプリンター"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "町内会のお知らせづくり"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 20 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "a",
@@ -589,7 +621,51 @@
     ],
     "price": "21 万円台",
     "fit": 1,
-    "feedback": "21 万円台で、ご予算の 20 万円を少し超えます。"
+    "feedback": "21 万円台で、ご予算の 20 万円を少し超えます。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "16 型",
+      "status": "ok",
+      "note": "16 型の画面で目が疲れやすい人も見やすい"
+     },
+     {
+      "key": "sizemax",
+      "label": "大きさ",
+      "value": "16 型",
+      "status": "ok",
+      "note": "16 型で狭い机や片付ける使い方にも置きやすい"
+     },
+     {
+      "key": "arm",
+      "label": "ソフトの動作",
+      "value": "Core Ultra 5 325（シリーズ3）",
+      "status": "ok",
+      "note": "Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きで町内会のお知らせづくりがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "21 万円台",
+      "status": "warn",
+      "note": "21 万円台で、ご予算の 20 万円を少し超えます。"
+     }
+    ]
    },
    {
     "id": "b",
@@ -605,7 +681,51 @@
     ],
     "price": "23 万円台",
     "fit": 0,
-    "feedback": "23 万円台で、ご予算の 20 万円を大きく超えます。14 型の画面は、目が疲れやすい人には小さめです。Snapdragon（Arm）なので、5、6 年前のプリンターが動くか先に確かめる必要があります。"
+    "feedback": "23 万円台で、ご予算の 20 万円を大きく超えます。14 型の画面は、目が疲れやすい人には小さめです。Snapdragon（Arm）なので、5、6 年前のプリンターが動くか先に確かめる必要があります。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "14 型",
+      "status": "warn",
+      "note": "14 型の画面は、目が疲れやすい人には小さめです。"
+     },
+     {
+      "key": "sizemax",
+      "label": "大きさ",
+      "value": "14 型",
+      "status": "ok",
+      "note": "14 型で狭い机や片付ける使い方にも置きやすい"
+     },
+     {
+      "key": "arm",
+      "label": "ソフトの動作",
+      "value": "Snapdragon（Arm）",
+      "status": "warn",
+      "note": "Snapdragon（Arm）なので、5、6 年前のプリンターが動くか先に確かめる必要があります。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きで町内会のお知らせづくりがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "23 万円台",
+      "status": "ng",
+      "note": "23 万円台で、ご予算の 20 万円を大きく超えます。"
+     }
+    ]
    },
    {
     "id": "d",
@@ -620,7 +740,51 @@
     ],
     "price": "17 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、15.6 型の画面で目が疲れやすい人も見やすい、15.6 型で狭い机や片付ける使い方にも置きやすい。条件をすべて満たします。"
+    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、15.6 型の画面で目が疲れやすい人も見やすい、15.6 型で狭い机や片付ける使い方にも置きやすい。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "15.6 型",
+      "status": "ok",
+      "note": "15.6 型の画面で目が疲れやすい人も見やすい"
+     },
+     {
+      "key": "sizemax",
+      "label": "大きさ",
+      "value": "15.6 型",
+      "status": "ok",
+      "note": "15.6 型で狭い机や片付ける使い方にも置きやすい"
+     },
+     {
+      "key": "arm",
+      "label": "ソフトの動作",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "ok",
+      "note": "Office Home 2024付きで町内会のお知らせづくりがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "17 万円台",
+      "status": "ok",
+      "note": "17 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

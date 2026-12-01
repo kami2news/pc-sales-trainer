@@ -571,6 +571,33 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "画像編集ソフト"
+   },
+   {
+    "key": "weight",
+    "label": "重さ",
+    "text": "毎日の電車通学"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "大学の Office が使える"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "32 GB 以上"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 25 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "b",
@@ -585,7 +612,44 @@
     ],
     "price": "13 万円台",
     "fit": 0,
-    "feedback": "約 1.7 kg は、毎日の電車通学には重めです。メモリ 8 GB は、大きな画像を扱うデザインの課題に届きません。Core 5 320（シリーズ3） は、画像編集ソフトには力不足です。Office 付きですが、大学の Office が使えるので重なります。"
+    "feedback": "約 1.7 kg は、毎日の電車通学には重めです。メモリ 8 GB は、大きな画像を扱うデザインの課題に届きません。Core 5 320（シリーズ3） は、画像編集ソフトには力不足です。Office 付きですが、大学の Office が使えるので重なります。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ng",
+      "note": "Core 5 320（シリーズ3） は、画像編集ソフトには力不足です。"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.7 kg",
+      "status": "warn",
+      "note": "約 1.7 kg は、毎日の電車通学には重めです。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "warn",
+      "note": "Office 付きですが、大学の Office が使えるので重なります。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ng",
+      "note": "メモリ 8 GB は、大きな画像を扱うデザインの課題に届きません。"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "13 万円台",
+      "status": "ok",
+      "note": "13 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "e",
@@ -600,7 +664,44 @@
     ],
     "price": "25 万円台",
     "fit": 2,
-    "feedback": "Core Ultra 7 355（シリーズ3） で画像編集ソフトも快適、約 1.3 kg で毎日の電車通学にも向く、大学の Office を使えば、付けない分を性能と予算に回せる。条件をすべて満たします。"
+    "feedback": "Core Ultra 7 355（シリーズ3） で画像編集ソフトも快適、約 1.3 kg で毎日の電車通学にも向く、大学の Office を使えば、付けない分を性能と予算に回せる。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 355（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 7 355（シリーズ3） で画像編集ソフトも快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.3 kg",
+      "status": "ok",
+      "note": "約 1.3 kg で毎日の電車通学にも向く"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "大学の Office を使えば、付けない分を性能と予算に回せる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "32 GB",
+      "status": "ok",
+      "note": "メモリ 32 GB で大きな画像を扱うデザインの課題を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "25 万円台",
+      "status": "ok",
+      "note": "25 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "f",
@@ -615,7 +716,44 @@
     ],
     "price": "24 万円台",
     "fit": 1,
-    "feedback": "約 1.8 kg は、毎日の電車通学には重めです。"
+    "feedback": "約 1.8 kg は、毎日の電車通学には重めです。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 355（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 7 355（シリーズ3） で画像編集ソフトも快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.8 kg",
+      "status": "warn",
+      "note": "約 1.8 kg は、毎日の電車通学には重めです。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "大学の Office を使えば、付けない分を性能と予算に回せる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "32 GB",
+      "status": "ok",
+      "note": "メモリ 32 GB で大きな画像を扱うデザインの課題を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "24 万円台",
+      "status": "ok",
+      "note": "24 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

@@ -545,6 +545,38 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "仕事は会社の PC で、Office は要らない"
+   },
+   {
+    "key": "gpu",
+    "label": "GPU",
+    "text": "専用 GPU が要る"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "32 GB 以上"
+   },
+   {
+    "key": "ssd",
+    "label": "保存容量",
+    "text": "1 TB 以上"
+   },
+   {
+    "key": "weight",
+    "label": "重さ",
+    "text": "カフェへの持ち歩き"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 35 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "a",
@@ -560,7 +592,51 @@
     ],
     "price": "29 万円台",
     "fit": 1,
-    "feedback": "約 2.3 kg は、カフェへの持ち歩きには重めです。"
+    "feedback": "約 2.3 kg は、カフェへの持ち歩きには重めです。",
+    "checks": [
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
+     },
+     {
+      "key": "gpu",
+      "label": "GPU",
+      "value": "GeForce RTX 5060 Laptop GPU",
+      "status": "ok",
+      "note": "GeForce RTX 5060 Laptop GPU で 4K 編集もなめらか"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "32 GB",
+      "status": "ok",
+      "note": "メモリ 32 GB で4K の素材を並べて編集する量を満たす"
+     },
+     {
+      "key": "ssd",
+      "label": "保存容量",
+      "value": "1000 GB",
+      "status": "ok",
+      "note": "保存容量 1000 GB で4K の素材も入る"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 2.3 kg",
+      "status": "warn",
+      "note": "約 2.3 kg は、カフェへの持ち歩きには重めです。"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "29 万円台",
+      "status": "ok",
+      "note": "29 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "b",
@@ -575,7 +651,51 @@
     ],
     "price": "25 万円台",
     "fit": 0,
-    "feedback": "メモリ 16 GB は、4K の素材を並べて編集する量に届きません。専用 GPU がなく、4K 動画の編集には力不足です。保存容量 512 GB では、4K の素材足りなくなりがちです。"
+    "feedback": "メモリ 16 GB は、4K の素材を並べて編集する量に届きません。専用 GPU がなく、4K 動画の編集には力不足です。保存容量 512 GB では、4K の素材足りなくなりがちです。",
+    "checks": [
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
+     },
+     {
+      "key": "gpu",
+      "label": "GPU",
+      "value": "なし",
+      "status": "ng",
+      "note": "専用 GPU がなく、4K 動画の編集には力不足です。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ng",
+      "note": "メモリ 16 GB は、4K の素材を並べて編集する量に届きません。"
+     },
+     {
+      "key": "ssd",
+      "label": "保存容量",
+      "value": "512 GB",
+      "status": "warn",
+      "note": "保存容量 512 GB では、4K の素材足りなくなりがちです。"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.1 kg",
+      "status": "ok",
+      "note": "約 1.1 kg でカフェへの持ち歩きにも向く"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "25 万円台",
+      "status": "ok",
+      "note": "25 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "d",
@@ -591,7 +711,51 @@
     ],
     "price": "32 万円台",
     "fit": 2,
-    "feedback": "Office を付けない分、性能に予算を回せる、GeForce RTX 5050 Laptop GPU で 4K 編集もなめらか、メモリ 32 GB で4K の素材を並べて編集する量を満たす。条件をすべて満たします。"
+    "feedback": "Office を付けない分、性能に予算を回せる、GeForce RTX 5050 Laptop GPU で 4K 編集もなめらか、メモリ 32 GB で4K の素材を並べて編集する量を満たす。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
+     },
+     {
+      "key": "gpu",
+      "label": "GPU",
+      "value": "GeForce RTX 5050 Laptop GPU",
+      "status": "ok",
+      "note": "GeForce RTX 5050 Laptop GPU で 4K 編集もなめらか"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "32 GB",
+      "status": "ok",
+      "note": "メモリ 32 GB で4K の素材を並べて編集する量を満たす"
+     },
+     {
+      "key": "ssd",
+      "label": "保存容量",
+      "value": "1000 GB",
+      "status": "ok",
+      "note": "保存容量 1000 GB で4K の素材も入る"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.6 kg",
+      "status": "ok",
+      "note": "約 1.6 kg でカフェへの持ち歩きにも向く"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "32 万円台",
+      "status": "ok",
+      "note": "32 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

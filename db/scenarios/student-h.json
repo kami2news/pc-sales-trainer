@@ -584,6 +584,33 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "4 年間のレポートと授業"
+   },
+   {
+    "key": "weight",
+    "label": "重さ",
+    "text": "毎日の自転車通学"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "レポートやプレゼン"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "8 GB 以上"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 14 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "b",
@@ -598,7 +625,44 @@
     ],
     "price": "13 万円台",
     "fit": 1,
-    "feedback": "約 1.7 kg は、毎日の自転車通学には重めです。"
+    "feedback": "約 1.7 kg は、毎日の自転車通学には重めです。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.7 kg",
+      "status": "warn",
+      "note": "約 1.7 kg は、毎日の自転車通学には重めです。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きでレポートやプレゼンがすぐできる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ok",
+      "note": "メモリ 8 GB で大学の推奨（8 GB 以上）を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "13 万円台",
+      "status": "ok",
+      "note": "13 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "f",
@@ -613,7 +677,44 @@
     ],
     "price": "24 万円台",
     "fit": 0,
-    "feedback": "約 1.8 kg は、毎日の自転車通学には重めです。Office が入っておらず、レポートやプレゼンのために別に用意が要ります。24 万円台で、ご予算の 14 万円を大きく超えます。"
+    "feedback": "約 1.8 kg は、毎日の自転車通学には重めです。Office が入っておらず、レポートやプレゼンのために別に用意が要ります。24 万円台で、ご予算の 14 万円を大きく超えます。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 355（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 7 355（シリーズ3） で4 年間のレポートと授業も快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.8 kg",
+      "status": "warn",
+      "note": "約 1.8 kg は、毎日の自転車通学には重めです。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ng",
+      "note": "Office が入っておらず、レポートやプレゼンのために別に用意が要ります。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "32 GB",
+      "status": "ok",
+      "note": "メモリ 32 GB で大学の推奨（8 GB 以上）を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "24 万円台",
+      "status": "ng",
+      "note": "24 万円台で、ご予算の 14 万円を大きく超えます。"
+     }
+    ]
    },
    {
     "id": "h",
@@ -628,7 +729,44 @@
     ],
     "price": "12 万円台",
     "fit": 2,
-    "feedback": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適、約 1.45 kg で毎日の自転車通学にも向く、Office Home 2024付きでレポートやプレゼンがすぐできる。条件をすべて満たします。"
+    "feedback": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適、約 1.45 kg で毎日の自転車通学にも向く、Office Home 2024付きでレポートやプレゼンがすぐできる。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.45 kg",
+      "status": "ok",
+      "note": "約 1.45 kg で毎日の自転車通学にも向く"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "ok",
+      "note": "Office Home 2024付きでレポートやプレゼンがすぐできる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ok",
+      "note": "メモリ 8 GB で大学の推奨（8 GB 以上）を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "12 万円台",
+      "status": "ok",
+      "note": "12 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

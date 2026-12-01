@@ -578,6 +578,33 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "size",
+    "label": "画面",
+    "text": "目が疲れやすい人"
+   },
+   {
+    "key": "arm",
+    "label": "ソフトの動作",
+    "text": "5、6 年前のプリンター"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "町内会のお知らせづくり"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 25 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "b",
@@ -593,7 +620,44 @@
     ],
     "price": "23 万円台",
     "fit": 0,
-    "feedback": "14 型の画面は、目が疲れやすい人には小さめです。Snapdragon（Arm）なので、5、6 年前のプリンターが動くか先に確かめる必要があります。"
+    "feedback": "14 型の画面は、目が疲れやすい人には小さめです。Snapdragon（Arm）なので、5、6 年前のプリンターが動くか先に確かめる必要があります。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "14 型",
+      "status": "warn",
+      "note": "14 型の画面は、目が疲れやすい人には小さめです。"
+     },
+     {
+      "key": "arm",
+      "label": "ソフトの動作",
+      "value": "Snapdragon（Arm）",
+      "status": "warn",
+      "note": "Snapdragon（Arm）なので、5、6 年前のプリンターが動くか先に確かめる必要があります。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きで町内会のお知らせづくりがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "23 万円台",
+      "status": "ok",
+      "note": "23 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "d",
@@ -608,7 +672,44 @@
     ],
     "price": "17 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、15.6 型の画面で目が疲れやすい人も見やすい、Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない。条件をすべて満たします。"
+    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、15.6 型の画面で目が疲れやすい人も見やすい、Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "15.6 型",
+      "status": "ok",
+      "note": "15.6 型の画面で目が疲れやすい人も見やすい"
+     },
+     {
+      "key": "arm",
+      "label": "ソフトの動作",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "ok",
+      "note": "Office Home 2024付きで町内会のお知らせづくりがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "17 万円台",
+      "status": "ok",
+      "note": "17 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "g",
@@ -623,7 +724,44 @@
     ],
     "price": "19 万円台",
     "fit": 1,
-    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、15.6 型の画面で目が疲れやすい人も見やすい、Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない。条件は満たします。ただ、15.6 型スタンダード D の方が 2 万円ほど安く、同じ条件を満たします。"
+    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、15.6 型の画面で目が疲れやすい人も見やすい、Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない。条件は満たします。ただ、15.6 型スタンダード D の方が 2 万円ほど安く、同じ条件を満たします。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "15.6 型",
+      "status": "ok",
+      "note": "15.6 型の画面で目が疲れやすい人も見やすい"
+     },
+     {
+      "key": "arm",
+      "label": "ソフトの動作",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きで町内会のお知らせづくりがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "19 万円台",
+      "status": "ok",
+      "note": "19 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

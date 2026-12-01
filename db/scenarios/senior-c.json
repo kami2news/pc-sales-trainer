@@ -564,6 +564,28 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "size",
+    "label": "画面",
+    "text": "目が疲れやすい人"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "いつものメール"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 30 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "b",
@@ -579,7 +601,37 @@
     ],
     "price": "23 万円台",
     "fit": 1,
-    "feedback": "14 型の画面は、目が疲れやすい人には小さめです。"
+    "feedback": "14 型の画面は、目が疲れやすい人には小さめです。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "14 型",
+      "status": "warn",
+      "note": "14 型の画面は、目が疲れやすい人には小さめです。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きでいつものメールがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "23 万円台",
+      "status": "ok",
+      "note": "23 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "c",
@@ -593,7 +645,37 @@
     ],
     "price": "24 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、23.8 型の画面で目が疲れやすい人も見やすい、Office Home & Business 2024付きでいつものメールがすぐできる。条件をすべて満たします。"
+    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、23.8 型の画面で目が疲れやすい人も見やすい、Office Home & Business 2024付きでいつものメールがすぐできる。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "23.8 型",
+      "status": "ok",
+      "note": "23.8 型の画面で目が疲れやすい人も見やすい"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きでいつものメールがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "24 万円台",
+      "status": "ok",
+      "note": "24 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "f",
@@ -608,7 +690,37 @@
     ],
     "price": "13 万円台",
     "fit": 0,
-    "feedback": "メモリ 8 GB は、長く快適に使う目安に届きません。Outlook が入っておらず、いつものメールのために別に用意が要ります。14 型の画面は、目が疲れやすい人には小さめです。"
+    "feedback": "メモリ 8 GB は、長く快適に使う目安に届きません。Outlook が入っておらず、いつものメールのために別に用意が要ります。14 型の画面は、目が疲れやすい人には小さめです。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ng",
+      "note": "メモリ 8 GB は、長く快適に使う目安に届きません。"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "14 型",
+      "status": "warn",
+      "note": "14 型の画面は、目が疲れやすい人には小さめです。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "ng",
+      "note": "Outlook が入っておらず、いつものメールのために別に用意が要ります。"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "13 万円台",
+      "status": "ok",
+      "note": "13 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

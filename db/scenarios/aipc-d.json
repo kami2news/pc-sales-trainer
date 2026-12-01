@@ -550,6 +550,38 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "仕事の資料作りと会議"
+   },
+   {
+    "key": "arm",
+    "label": "ソフトの動作",
+    "text": "会社の VPN ソフトと古いスキャナー"
+   },
+   {
+    "key": "weight",
+    "label": "重さ",
+    "text": "出張の持ち運び"
+   },
+   {
+    "key": "battery",
+    "label": "電池",
+    "text": "新幹線での作業"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 30 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "c",
@@ -564,7 +596,51 @@
     ],
     "price": "17 万円台",
     "fit": 0,
-    "feedback": "約 1.9 kg は、出張の持ち運びには重めです。電池が約 9 時間で、新幹線での作業には短めです。"
+    "feedback": "約 1.9 kg は、出張の持ち運びには重めです。電池が約 9 時間で、新幹線での作業には短めです。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core i7-1355U（第 13 世代・NPU なし）",
+      "status": "ok",
+      "note": "Core i7-1355U（第 13 世代・NPU なし） で仕事の資料作りと会議も快適"
+     },
+     {
+      "key": "arm",
+      "label": "ソフトの動作",
+      "value": "Core i7-1355U（第 13 世代・NPU なし）",
+      "status": "ok",
+      "note": "Intel・AMD の機種で会社の VPN ソフトと古いスキャナーが動かない心配が少ない"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.9 kg",
+      "status": "warn",
+      "note": "約 1.9 kg は、出張の持ち運びには重めです。"
+     },
+     {
+      "key": "battery",
+      "label": "電池",
+      "value": "約 9 時間",
+      "status": "warn",
+      "note": "電池が約 9 時間で、新幹線での作業には短めです。"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "17 万円台",
+      "status": "ok",
+      "note": "17 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "e",
@@ -580,7 +656,51 @@
     ],
     "price": "18 万円台",
     "fit": 1,
-    "feedback": "Snapdragon（Arm）なので、会社の VPN ソフトと古いスキャナーが動くか先に確かめる必要があります。"
+    "feedback": "Snapdragon（Arm）なので、会社の VPN ソフトと古いスキャナーが動くか先に確かめる必要があります。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Snapdragon X2 Plus",
+      "status": "ok",
+      "note": "Snapdragon X2 Plus で仕事の資料作りと会議も快適"
+     },
+     {
+      "key": "arm",
+      "label": "ソフトの動作",
+      "value": "Snapdragon（Arm）",
+      "status": "warn",
+      "note": "Snapdragon（Arm）なので、会社の VPN ソフトと古いスキャナーが動くか先に確かめる必要があります。"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.2 kg",
+      "status": "ok",
+      "note": "約 1.2 kg で出張の持ち運びにも向く"
+     },
+     {
+      "key": "battery",
+      "label": "電池",
+      "value": "約 18 時間",
+      "status": "ok",
+      "note": "電池が約 18 時間で新幹線での作業も安心"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "18 万円台",
+      "status": "ok",
+      "note": "18 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "f",
@@ -596,7 +716,51 @@
     ],
     "price": "21 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適、Intel・AMD の機種で会社の VPN ソフトと古いスキャナーが動かない心配が少ない。条件をすべて満たします。"
+    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適、Intel・AMD の機種で会社の VPN ソフトと古いスキャナーが動かない心配が少ない。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 5 325（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適"
+     },
+     {
+      "key": "arm",
+      "label": "ソフトの動作",
+      "value": "Core Ultra 5 325（シリーズ3）",
+      "status": "ok",
+      "note": "Intel・AMD の機種で会社の VPN ソフトと古いスキャナーが動かない心配が少ない"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.25 kg",
+      "status": "ok",
+      "note": "約 1.25 kg で出張の持ち運びにも向く"
+     },
+     {
+      "key": "battery",
+      "label": "電池",
+      "value": "約 17 時間",
+      "status": "ok",
+      "note": "電池が約 17 時間で新幹線での作業も安心"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "21 万円台",
+      "status": "ok",
+      "note": "21 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

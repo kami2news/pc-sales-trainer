@@ -578,6 +578,33 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "4 年間のレポートと授業"
+   },
+   {
+    "key": "size",
+    "label": "画面",
+    "text": "家での長い作業"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "レポートやプレゼン"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "8 GB 以上"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 18 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "b",
@@ -592,7 +619,44 @@
     ],
     "price": "13 万円台",
     "fit": 2,
-    "feedback": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適、15.6 型の画面で家での長い作業も見やすい、Office Home & Business 2024付きでレポートやプレゼンがすぐできる。条件をすべて満たします。"
+    "feedback": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適、15.6 型の画面で家での長い作業も見やすい、Office Home & Business 2024付きでレポートやプレゼンがすぐできる。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "15.6 型",
+      "status": "ok",
+      "note": "15.6 型の画面で家での長い作業も見やすい"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きでレポートやプレゼンがすぐできる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ok",
+      "note": "メモリ 8 GB で大学の推奨（8 GB 以上）を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "13 万円台",
+      "status": "ok",
+      "note": "13 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "e",
@@ -607,7 +671,44 @@
     ],
     "price": "25 万円台",
     "fit": 0,
-    "feedback": "Office が入っておらず、レポートやプレゼンのために別に用意が要ります。25 万円台で、ご予算の 18 万円を大きく超えます。14 型の画面は、家での長い作業には小さめです。"
+    "feedback": "Office が入っておらず、レポートやプレゼンのために別に用意が要ります。25 万円台で、ご予算の 18 万円を大きく超えます。14 型の画面は、家での長い作業には小さめです。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 355（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 7 355（シリーズ3） で4 年間のレポートと授業も快適"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "14 型",
+      "status": "warn",
+      "note": "14 型の画面は、家での長い作業には小さめです。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ng",
+      "note": "Office が入っておらず、レポートやプレゼンのために別に用意が要ります。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "32 GB",
+      "status": "ok",
+      "note": "メモリ 32 GB で大学の推奨（8 GB 以上）を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "25 万円台",
+      "status": "ng",
+      "note": "25 万円台で、ご予算の 18 万円を大きく超えます。"
+     }
+    ]
    },
    {
     "id": "h",
@@ -622,7 +723,44 @@
     ],
     "price": "12 万円台",
     "fit": 1,
-    "feedback": "14 型の画面は、家での長い作業には小さめです。"
+    "feedback": "14 型の画面は、家での長い作業には小さめです。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適"
+     },
+     {
+      "key": "size",
+      "label": "画面",
+      "value": "14 型",
+      "status": "warn",
+      "note": "14 型の画面は、家での長い作業には小さめです。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "ok",
+      "note": "Office Home 2024付きでレポートやプレゼンがすぐできる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ok",
+      "note": "メモリ 8 GB で大学の推奨（8 GB 以上）を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "12 万円台",
+      "status": "ok",
+      "note": "12 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

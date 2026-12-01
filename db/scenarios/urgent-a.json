@@ -557,6 +557,28 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "stock",
+    "label": "在庫",
+    "text": "明日の朝"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "Outlook のメール"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 18 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "a",
@@ -572,7 +594,37 @@
     ],
     "price": "17 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、今日お持ち帰りできる、Office Home & Business 2024付きでOutlook のメールがすぐできる。条件をすべて満たします。"
+    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、今日お持ち帰りできる、Office Home & Business 2024付きでOutlook のメールがすぐできる。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "stock",
+      "label": "在庫",
+      "value": "在庫あり",
+      "status": "ok",
+      "note": "今日お持ち帰りできる"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きでOutlook のメールがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "17 万円台",
+      "status": "ok",
+      "note": "17 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "b",
@@ -588,7 +640,37 @@
     ],
     "price": "21 万円台",
     "fit": 0,
-    "feedback": "21 万円台で、ご予算の 18 万円を大きく超えます。取り寄せ（3 日）になり、明日の朝に間に合いません。"
+    "feedback": "21 万円台で、ご予算の 18 万円を大きく超えます。取り寄せ（3 日）になり、明日の朝に間に合いません。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "stock",
+      "label": "在庫",
+      "value": "取り寄せ（3 日）",
+      "status": "ng",
+      "note": "取り寄せ（3 日）になり、明日の朝に間に合いません。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きでOutlook のメールがすぐできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "21 万円台",
+      "status": "ng",
+      "note": "21 万円台で、ご予算の 18 万円を大きく超えます。"
+     }
+    ]
    },
    {
     "id": "d",
@@ -604,7 +686,37 @@
     ],
     "price": "16 万円台",
     "fit": 0,
-    "feedback": "Outlook が入っておらず、Outlook のメールのために別に用意が要ります。"
+    "feedback": "Outlook が入っておらず、Outlook のメールのために別に用意が要ります。",
+    "checks": [
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "stock",
+      "label": "在庫",
+      "value": "在庫あり",
+      "status": "ok",
+      "note": "今日お持ち帰りできる"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "ng",
+      "note": "Outlook が入っておらず、Outlook のメールのために別に用意が要ります。"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "16 万円台",
+      "status": "ok",
+      "note": "16 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [

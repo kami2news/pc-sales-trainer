@@ -580,6 +580,33 @@
   }
  ],
  "proposal": {
+  "conditions": [
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "4 年間のレポートと授業"
+   },
+   {
+    "key": "weight",
+    "label": "重さ",
+    "text": "毎日の電車通学"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "大学の Office が使える"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 18 万円まで"
+   }
+  ],
   "candidates": [
    {
     "id": "a",
@@ -594,7 +621,44 @@
     ],
     "price": "17 万円台",
     "fit": 2,
-    "feedback": "Core Ultra 5 325（シリーズ3） で4 年間のレポートと授業も快適、約 1.2 kg で毎日の電車通学にも向く、大学の Office を使えば、付けない分を性能と予算に回せる。条件をすべて満たします。"
+    "feedback": "Core Ultra 5 325（シリーズ3） で4 年間のレポートと授業も快適、約 1.2 kg で毎日の電車通学にも向く、大学の Office を使えば、付けない分を性能と予算に回せる。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 5 325（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 5 325（シリーズ3） で4 年間のレポートと授業も快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.2 kg",
+      "status": "ok",
+      "note": "約 1.2 kg で毎日の電車通学にも向く"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "大学の Office を使えば、付けない分を性能と予算に回せる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で大学の推奨（16 GB 以上）を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "17 万円台",
+      "status": "ok",
+      "note": "17 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "d",
@@ -609,7 +673,44 @@
     ],
     "price": "18 万円台",
     "fit": 1,
-    "feedback": "Office 付きですが、大学の Office が使えるので重なります。"
+    "feedback": "Office 付きですが、大学の Office が使えるので重なります。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 330（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 330（シリーズ3） で4 年間のレポートと授業も快適"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 0.98 kg",
+      "status": "ok",
+      "note": "約 0.98 kg で毎日の電車通学にも向く"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "warn",
+      "note": "Office 付きですが、大学の Office が使えるので重なります。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で大学の推奨（16 GB 以上）を満たす"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "18 万円台",
+      "status": "ok",
+      "note": "18 万円台で予算内"
+     }
+    ]
    },
    {
     "id": "g",
@@ -624,7 +725,44 @@
     ],
     "price": "10 万円台",
     "fit": 0,
-    "feedback": "約 1.65 kg は、毎日の電車通学には重めです。メモリ 8 GB は、大学の推奨（16 GB 以上）に届きません。Core 3 100U（前の世代） は、4 年間のレポートと授業には力不足です。Office 付きですが、大学の Office が使えるので重なります。"
+    "feedback": "約 1.65 kg は、毎日の電車通学には重めです。メモリ 8 GB は、大学の推奨（16 GB 以上）に届きません。Core 3 100U（前の世代） は、4 年間のレポートと授業には力不足です。Office 付きですが、大学の Office が使えるので重なります。",
+    "checks": [
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 3 100U（前の世代）",
+      "status": "ng",
+      "note": "Core 3 100U（前の世代） は、4 年間のレポートと授業には力不足です。"
+     },
+     {
+      "key": "weight",
+      "label": "重さ",
+      "value": "約 1.65 kg",
+      "status": "warn",
+      "note": "約 1.65 kg は、毎日の電車通学には重めです。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "warn",
+      "note": "Office 付きですが、大学の Office が使えるので重なります。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ng",
+      "note": "メモリ 8 GB は、大学の推奨（16 GB 以上）に届きません。"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "10 万円台",
+      "status": "ok",
+      "note": "10 万円台で予算内"
+     }
+    ]
    }
   ],
   "talkPoints": [
