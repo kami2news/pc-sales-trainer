@@ -213,6 +213,16 @@ svg.i{width:20px;height:20px;flex:none}
 .staffrow th,.staffrow td{background:var(--warning-tint)!important}
 .mkinds{margin-bottom:16px}.mkinds .km1-tab{min-height:44px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px;padding:0 16px}
 .mks{font-size:12px;font-weight:400;color:var(--ink-secondary)}
+.mrows{padding:14px 16px;margin-bottom:12px}
+.mrh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.mrh b{font-size:15px}
+.mrg{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:start;padding-top:8px;border-top:1px solid var(--stroke-subtle)}
+.mrg .chips{margin-bottom:8px}.mrgl{font-size:13px;font-weight:700;color:var(--ink-secondary);padding-top:7px}
+.mrg .km1-chip svg{width:14px;height:14px;margin-right:2px}
+.mrc{margin-left:6px;font-size:11px;color:var(--ink-secondary);font-variant-numeric:tabular-nums}
+.km1-chip--selected .mrc{color:inherit;opacity:.8}
+@media(max-width:599px){.page.full .bar h1{white-space:nowrap;font-size:17px}.page.full .bar h1 .sub{display:none}}
+#mrowsBtn svg{width:16px;height:16px;margin-right:6px}
+@media (max-width:599px){.mrg{grid-template-columns:minmax(0,1fr)}.mrgl{padding-top:0}}
 .mtab{overflow:auto;max-height:calc(100vh - 260px);padding:0}
 .mtab table{border-collapse:separate;border-spacing:0;font-size:14px;line-height:20px}
 .mtab th,.mtab td{border-bottom:1px solid var(--stroke-subtle);border-right:1px solid var(--stroke-subtle);padding:10px 14px;vertical-align:top;text-align:left;width:190px;min-width:190px;max-width:190px;background:var(--surface)}

@@ -25,7 +25,13 @@
 | `weightKg` `batteryVideoHours` | 重さと、動画再生時の電池（JEITA 3.0） |
 | `opticalDrive` `office` `copilotPlus` | 光学ドライブ、Office、Copilot+ PC か |
 | `price` | `yen`（比べるための目安の数）・`text`（出典の書き方）・`kind`（店頭予想・量販店通販・指定価格など）・`asOf`・`source` |
+| `ports` | 端子：`usbC`・`usbA`（数）、`hdmi`（あり・なし）、`card`（`SD`・`microSD`・なし） |
+| `wifi` `biometrics` `camera` | Wi-Fi の規格、顔認証・指紋、カメラ |
+| `surface` `thicknessMm` `tenkey` | 画面の表面（光沢・非光沢）、厚さ（mm）、テンキー |
+| `replaceableBattery` `warranty` `colors` | 自分で替えられる電池、メーカー保証、色 |
 | `notes` `sources` | 接客で使える特徴と、出典（https） |
+
+端子から色までの項目は、出典で確かめられたものだけ入れる（ない項目は「分からない」と同じ）。
 
 **分からないことは `null` にする。** 推測で埋めない。記事から推定したものは `notes` に「要確認」と書く。
 

@@ -82,8 +82,12 @@
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2151445.html",
     "https://dempa-digital.com/?p=728925",
-    "https://weekly.ascii.jp/elem/000/004/446/4446002/"
-   ]
+    "https://weekly.ascii.jp/elem/000/004/446/4446002/",
+    "https://www.gizmodo.jp/article/nec_lavie_new_models/"
+   ],
+   "biometrics": "顔認証",
+   "surface": "非光沢",
+   "thicknessMm": 18.9
   },
   {
    "id": "nec-s13",
@@ -114,8 +118,18 @@
    ],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/446/4446002/",
-    "https://gaming-st.com/news/nec-lavie-s13-n13-panther-lake-wildcat-lake/"
-   ]
+    "https://gaming-st.com/news/nec-lavie-s13-n13-panther-lake-wildcat-lake/",
+    "https://dempa-digital.com/?p=728925"
+   ],
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "thicknessMm": 12.9
   },
   {
    "id": "nec-n13",
@@ -148,7 +162,18 @@
     "https://pc.watch.impress.co.jp/docs/news/2151445.html",
     "https://gaming-st.com/news/nec-lavie-s13-n13-panther-lake-wildcat-lake/"
    ],
-   "memoryNote": "シングルチャネル"
+   "memoryNote": "シングルチャネル",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "surface": "非光沢",
+   "thicknessMm": 15.0
   },
   {
    "id": "nec-n1575-nas",
@@ -183,6 +208,11 @@
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2156906.html"
+   ],
+   "surface": "非光沢",
+   "thicknessMm": 18.9,
+   "colors": [
+    "クラリスシルバー"
    ]
   },
   {
@@ -218,6 +248,11 @@
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2156906.html"
+   ],
+   "surface": "非光沢",
+   "thicknessMm": 18.9,
+   "colors": [
+    "クラリスシルバー"
    ]
   },
   {

@@ -73,7 +73,13 @@
    ],
    "sources": [
     "https://kakaku.com/item/K0001796673/",
-    "https://dynabook.com/press-release/20260805.html"
+    "https://dynabook.com/press-release/20260805.html",
+    "https://www.ksdenki.com/shop/g/g4571588194369/"
+   ],
+   "replaceableBattery": true,
+   "thicknessMm": 18.9,
+   "colors": [
+    "ダークテックブルー"
    ]
   },
   {
@@ -107,6 +113,10 @@
    "sources": [
     "https://kakaku.com/item/K0001796674/",
     "https://dynabook.com/press-release/20260805.html"
+   ],
+   "replaceableBattery": true,
+   "colors": [
+    "ダークテックブルー"
    ]
   },
   {
@@ -142,7 +152,8 @@
    "sources": [
     "https://kakaku.com/item/J0000051097/",
     "https://dynabook.com/press-release/20260805.html"
-   ]
+   ],
+   "replaceableBattery": true
   },
   {
    "id": "dyn-x7",
@@ -175,7 +186,8 @@
    "sources": [
     "https://kakaku.com/item/J0000051098/",
     "https://dynabook.com/press-release/20260805.html"
-   ]
+   ],
+   "replaceableBattery": true
   },
   {
    "id": "dyn-g9",
@@ -244,7 +256,9 @@
    "sources": [
     "https://kakaku.com/item/J0000051100/spec/",
     "https://dynabook.com/press-release/20260805.html"
-   ]
+   ],
+   "replaceableBattery": true,
+   "warranty": "メーカー 2 年"
   },
   {
    "id": "dyn-t6",
@@ -278,7 +292,24 @@
    ],
    "sources": [
     "https://kakaku.com/item/J0000051101/spec/"
-   ]
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "顔認証",
+   "camera": "約 200 万画素",
+   "tenkey": true,
+   "surface": "非光沢",
+   "thicknessMm": 25.7,
+   "colors": [
+    "アッシュブルー",
+    "アッシュゴールド"
+   ],
+   "replaceableBattery": true
   },
   {
    "id": "dyn-c7",
@@ -313,6 +344,10 @@
    "sources": [
     "https://www.biccamera.com/bc/item/15388590/",
     "https://dynabook.com/press-release/20260805.html"
+   ],
+   "replaceableBattery": true,
+   "colors": [
+    "アッシュブルー"
    ]
   },
   {

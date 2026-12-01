@@ -59,8 +59,10 @@
    ],
    "sources": [
     "https://getnavi.jp/gadgets/1121461/",
-    "https://weekly.ascii.jp/elem/000/004/451/4451516/"
-   ]
+    "https://weekly.ascii.jp/elem/000/004/451/4451516/",
+    "https://kunkoku.jp/?p=185093"
+   ],
+   "warranty": "メーカー 1 年（落下・水濡れも対象）"
   },
   {
    "id": "vaio-f16-2026-c5",
@@ -96,8 +98,15 @@
    ],
    "sources": [
     "https://getnavi.jp/gadgets/1121461/",
-    "https://pc.watch.impress.co.jp/docs/news/2156893.html"
-   ]
+    "https://pc.watch.impress.co.jp/docs/news/2156893.html",
+    "https://kunkoku.jp/?p=185093"
+   ],
+   "ports": {
+    "usbC": 2
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "warranty": "メーカー 1 年（落下・水濡れも対象）"
   },
   {
    "id": "vaio-f16-2026-c7",
@@ -125,8 +134,15 @@
     "店頭価格は要確認"
    ],
    "sources": [
-    "https://getnavi.jp/gadgets/1121461/"
-   ]
+    "https://getnavi.jp/gadgets/1121461/",
+    "https://kunkoku.jp/?p=185093"
+   ],
+   "ports": {
+    "usbC": 2
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "warranty": "メーカー 1 年（落下・水濡れも対象）"
   },
   {
    "id": "vaio-sx14r-2026",

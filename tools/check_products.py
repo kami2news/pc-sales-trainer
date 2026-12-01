@@ -75,6 +75,17 @@ def check():
                     errors.append(f'{where}: 価格が不自然')
                 if not p.get('kind') or not p.get('asOf') or not str(p.get('source', '')).startswith('https://'):
                     errors.append(f'{where}: 価格に種類・時点・出典がない')
+            pr = m.get('ports') or {}
+            for k in ('usbC', 'usbA'):
+                if k in pr and pr[k] is not None and not (isinstance(pr[k], int) and 0 <= pr[k] <= 6):
+                    errors.append(f'{where}: 端子 {k} の数が不自然')
+            if pr.get('card') not in (None, 'SD', 'microSD'):
+                errors.append(f'{where}: カードスロットは SD か microSD')
+            t = m.get('thicknessMm')
+            if t is not None and not 8 <= t <= 60:
+                errors.append(f'{where}: 厚さ {t} mm が不自然')
+            if m.get('surface') not in (None, '光沢', '非光沢'):
+                errors.append(f'{where}: 画面の表面は 光沢 か 非光沢')
             if not m.get('sources') or not all(str(s).startswith('https://') for s in m['sources']):
                 errors.append(f'{where}: 出典（https）がない')
             for f in FIELDS:
