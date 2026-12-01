@@ -18,3 +18,10 @@ cd web && python3 -m http.server 8000   # http://localhost:8000 で開く
 ```
 
 直すのは `web/src/`（`head.html` が見た目、`app.js` が動き）。`web/index.html` と `web/data.json` は作られるもの。`web/km1/` は KM1 デザイン標準の写し。
+
+## 公開ページ / Live page
+
+`main` に push すると GitHub Actions（`.github/workflows/pages.yml`）が作り直して GitHub Pages に出します。
+On every push to `main`, GitHub Actions rebuilds the prototype and deploys it to GitHub Pages.
+
+https://kami2news.github.io/pc-sales-trainer/
