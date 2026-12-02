@@ -32,6 +32,15 @@ def normalize(text, strip_endings=True):
     s = s.replace('ー', '') if False else s
     s = _PUNCT.sub('', s)
     if strip_endings:
+        # 文の頭のつなぎ言葉を落とす / drop leading fillers such as ちなみに・えっと
+        changed = True
+        while changed:
+            changed = False
+            for f in COMMON.get('fillers', []):
+                f2 = _kata_to_hira(f)
+                if s.startswith(f2) and len(s) > len(f2) + 3:
+                    s = s[len(f2):]
+                    changed = True
         for e in COMMON['endings']:
             e2 = _kata_to_hira(e)
             if len(s) > len(e2) + 2 and s.endswith(e2):
@@ -87,6 +96,7 @@ _SENTK = re.compile(r'([。！？!?\n]+)')
 ECHO = {i['id'] for i in INTENTS if i.get('echo')}
 _QEND = re.compile(r'(か|かな|かね|でしょう|でしょうか|ですかね)$')
 _ECHOEND = re.compile(r'(ね|よね|ねえ)$')
+_ASKEND = re.compile(r'(くださいね|下さいね)$')  # 頼む言い方は聞き返しではない / a request is not a repeat-back
 
 
 def is_echo(sentence, mark=''):
@@ -95,7 +105,7 @@ def is_echo(sentence, mark=''):
     if '?' in mark or '？' in mark:
         return False
     s = _PUNCT.sub('', unicodedata.normalize('NFKC', sentence))
-    return bool(_ECHOEND.search(s)) and not _QEND.search(s)
+    return bool(_ECHOEND.search(s)) and not _QEND.search(s) and not _ASKEND.search(s)
 
 
 def _demote(hits, sentence, mark=''):
