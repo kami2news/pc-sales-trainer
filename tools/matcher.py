@@ -81,19 +81,44 @@ def score_all(text):
 
 KIND = {i['id']: i.get('kind', 'ask') for i in INTENTS}
 _SENT = re.compile(r'[。！？!?\n]+')
+_SENTK = re.compile(r'([。！？!?\n]+)')
+
+
+ECHO = {i['id'] for i in INTENTS if i.get('echo')}
+_QEND = re.compile(r'(か|かな|かね|でしょう|でしょうか|ですかね)$')
+_ECHOEND = re.compile(r'(ね|よね|ねえ)$')
+
+
+def is_echo(sentence, mark=''):
+    """「動画編集ですね」のような、お客様の言葉の聞き返し（復唱）か。「？」や「〜か」で終わる文は質問。
+    True if the sentence repeats back what the customer said (ends in ね, no question mark)."""
+    if '?' in mark or '？' in mark:
+        return False
+    s = _PUNCT.sub('', unicodedata.normalize('NFKC', sentence))
+    return bool(_ECHOEND.search(s)) and not _QEND.search(s)
+
+
+def _demote(hits, sentence, mark=''):
+    """聞き返しの文が聞くための聞きたいことに当たったら、相づちとして扱う / a repeat-back is acknowledgement, not a question"""
+    if (not hits or hits[0] in ECHO) and is_echo(sentence, mark):
+        return ['acknowledge']
+    return hits
 
 
 def match(text):
     """当てはまった聞きたいことの id の並び（多くて 3 つ）。無ければ空。
     「寒いですね。今日はどんなパソコンを…」のように文が分かれていれば、文ごとに当てはめてつなぐ。
-    Split into sentences and match each, so small talk plus a question both count."""
-    parts = [p for p in _SENT.split(text) if normalize(p)]
+    「動画編集ですね」のような聞き返しは、質問ではなく相づちとして扱う。
+    Split into sentences and match each; a repeat-back ending in ね counts as acknowledgement."""
+    bits = _SENTK.split(text)
+    parts = [(bits[i], bits[i + 1] if i + 1 < len(bits) else '') for i in range(0, len(bits), 2)]
+    parts = [(p, m) for p, m in parts if normalize(p)]
     whole = match_one(text)
     if len(parts) <= 1 or (whole and whole[0] in PRIO):
-        return whole
+        return _demote(whole, text, parts[-1][1] if parts else '')
     hits = []
-    for p in parts:
-        for h in match_one(p)[:1]:
+    for p, m in parts:
+        for h in _demote(match_one(p), p, m)[:1]:
             if h not in hits:
                 hits.append(h)
     return hits[:3]

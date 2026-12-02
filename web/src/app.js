@@ -25,9 +25,12 @@ function matchOne(t){const w=D.dict.match;let sc=scoreAll(t);const hits=[];const
  const k=sc.findIndex(r=>prio.has(r.id)&&r.kw>0&&r.s>=w.threshold);if(k>0)sc=[sc[k],...sc.slice(0,k),...sc.slice(k+1)];
  if(sc.length&&sc[0].s>=w.threshold){hits.push(sc[0].id);for(const r of sc.slice(1,3))if(r.s>=w.secondaryThreshold&&r.kw&&!(kindOfI(r.id)==='chat'&&kindOfI(hits[0])!=='chat'))hits.push(r.id)}return hits}
 // 文が分かれていれば文ごとに当てはめてつなぐ（tools/matcher.py の match と同じ）
-function match(t){const parts=t.split(/[。！？!?\n]+/).filter(p=>norm(p)),whole=matchOne(t);
- if(parts.length<=1||(whole.length&&D.intents.find(i=>i.id===whole[0]).priority))return whole;
- const hits=[];for(const p of parts)for(const h of matchOne(p).slice(0,1))if(!hits.includes(h))hits.push(h);return hits.slice(0,3)}
+// 「動画編集ですね」のような聞き返し（復唱）は、質問ではなく相づち（tools/matcher.py の is_echo と同じ）
+const isEcho=(t,mark='')=>{if(/[?？]/.test(mark))return false;const s=t.normalize('NFKC').replace(PUNCT,'');return /(ね|よね|ねえ)$/.test(s)&&!/(か|かな|かね|でしょう|でしょうか|ですかね)$/.test(s)};
+const demote=(h,t,mark)=>(!h.length||(D.intents.find(i=>i.id===h[0])||{}).echo)&&isEcho(t,mark)?['acknowledge']:h;
+function match(t){const bits=t.split(/([。！？!?\n]+)/),parts=[];for(let i=0;i<bits.length;i+=2)if(norm(bits[i]))parts.push([bits[i],bits[i+1]||'']);const whole=matchOne(t);
+ if(parts.length<=1||(whole.length&&D.intents.find(i=>i.id===whole[0]).priority))return demote(whole,t,parts.length?parts[parts.length-1][1]:'');
+ const hits=[];for(const [p,m] of parts)for(const h of demote(matchOne(p),p,m).slice(0,1))if(!hits.includes(h))hits.push(h);return hits.slice(0,3)}
 const casual=t=>{const s=t.normalize('NFKC').replace(PUNCT,'');return D.dict.casualEndings.some(e=>s.endsWith(e))};
 const jargon=t=>{const s=t.normalize('NFKC').toLowerCase();return D.dict.jargon.filter(j=>s.includes(j.toLowerCase()))};
 const coverage=(sc,rev)=>{const tot=sc.needs.reduce((a,n)=>a+n.weight,0)||1;return sc.needs.filter(n=>rev.has(n.id)).reduce((a,n)=>a+n.weight,0)/tot};

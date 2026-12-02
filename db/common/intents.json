@@ -113,7 +113,8 @@
     "メインの用途",
     "主な"
    ],
-   "genericAnswer": "ネットとか、ちょっとした書類くらいですね。"
+   "genericAnswer": "ネットとか、ちょっとした書類くらいですね。",
+   "echo": true
   },
   {
    "id": "purpose_more",
@@ -159,7 +160,8 @@
     "動画を見",
     "動画は見"
    ],
-   "genericAnswer": "うーん、今のところはそれくらいです。"
+   "genericAnswer": "うーん、今のところはそれくらいです。",
+   "echo": true
   },
   {
    "id": "carry",
@@ -230,7 +232,8 @@
     "もちある",
     "外出先"
    ],
-   "genericAnswer": "たまに持ち出すかもしれないですけど、ほとんど家ですね。"
+   "genericAnswer": "たまに持ち出すかもしれないですけど、ほとんど家ですね。",
+   "echo": true
   },
   {
    "id": "place",
@@ -267,7 +270,8 @@
     "どのあたり",
     "設置"
    ],
-   "genericAnswer": "家の机で使うと思います。"
+   "genericAnswer": "家の机で使うと思います。",
+   "echo": true
   },
   {
    "id": "current_pc",
@@ -319,7 +323,8 @@
     "windows10",
     "os"
    ],
-   "genericAnswer": "今は古いのを使ってます。"
+   "genericAnswer": "今は古いのを使ってます。",
+   "echo": true
   },
   {
    "id": "pain",
@@ -344,7 +349,10 @@
     "買い替えようと思ったきっかけは何ですか",
     "何が原因で買い替えを考えていますか",
     "今のパソコンの気になる点はどこですか",
-    "今のパソコンで、困っていることや使いにくいところはありますか？"
+    "今のパソコンで、困っていることや使いにくいところはありますか？",
+    "今のパソコンだと使いづらいところがあるんですか",
+    "今までのパソコンでは、やりにくいことがあったんですか",
+    "今のパソコンで不自由しているところはありますか"
    ],
    "keywords": [
     "困",
@@ -361,9 +369,14 @@
     "買い替えの理由",
     "気になっているところ",
     "原因",
-    "気になる点"
+    "気になる点",
+    "使いづら",
+    "使いずら",
+    "やりづら",
+    "不自由"
    ],
-   "genericAnswer": "特に困ってはいないんですけど、そろそろかなと思って。"
+   "genericAnswer": "特に困ってはいないんですけど、そろそろかなと思って。",
+   "echo": true
   },
   {
    "id": "user",
@@ -407,7 +420,8 @@
     "自分用",
     "向けのパソコン"
    ],
-   "genericAnswer": "自分で使います。"
+   "genericAnswer": "自分で使います。",
+   "echo": true
   },
   {
    "id": "office",
@@ -455,7 +469,8 @@
     "表計算",
     "メールは"
    ],
-   "genericAnswer": "Office…あった方がいいんですかね？"
+   "genericAnswer": "Office…あった方がいいんですかね？",
+   "echo": true
   },
   {
    "id": "budget",
@@ -493,7 +508,8 @@
     "費用",
     "万円"
    ],
-   "genericAnswer": "できれば安いほうがいいですけど…"
+   "genericAnswer": "できれば安いほうがいいですけど…",
+   "echo": true
   },
   {
    "id": "deadline",
@@ -535,7 +551,8 @@
     "いつ頃から",
     "使い始めたい"
    ],
-   "genericAnswer": "特に急いではないです。"
+   "genericAnswer": "特に急いではないです。",
+   "echo": true
   },
   {
    "id": "years",
@@ -568,7 +585,8 @@
     "お使いになる予定",
     "使う予定ですか"
    ],
-   "genericAnswer": "できるだけ長く使いたいです。"
+   "genericAnswer": "できるだけ長く使いたいです。",
+   "echo": true
   },
   {
    "id": "school_info",
@@ -601,7 +619,8 @@
     "大学から",
     "会社から"
    ],
-   "genericAnswer": "特に指定はないと思います。"
+   "genericAnswer": "特に指定はないと思います。",
+   "echo": true
   },
   {
    "id": "data",
@@ -636,7 +655,8 @@
     "写真を",
     "どうしますか"
    ],
-   "genericAnswer": "移せるなら移したいです。"
+   "genericAnswer": "移せるなら移したいです。",
+   "echo": true
   },
   {
    "id": "setup",
@@ -671,7 +691,8 @@
     "最初の設定",
     "使えるようにして"
    ],
-   "genericAnswer": "たぶん自分でできると思います。"
+   "genericAnswer": "たぶん自分でできると思います。",
+   "echo": true
   },
   {
    "id": "peripherals",
@@ -706,7 +727,8 @@
     "マウス",
     "テレビ"
    ],
-   "genericAnswer": "特にないです。"
+   "genericAnswer": "特にないです。",
+   "echo": true
   },
   {
    "id": "software",
@@ -732,7 +754,8 @@
     "アプリ",
     "vpn"
    ],
-   "genericAnswer": "特に決まってないです。"
+   "genericAnswer": "特に決まってないです。",
+   "echo": true
   },
   {
    "id": "game",
@@ -757,7 +780,8 @@
     "スチーム",
     "ゲームなど"
    ],
-   "genericAnswer": "ゲームはしないです。"
+   "genericAnswer": "ゲームはしないです。",
+   "echo": true
   },
   {
    "id": "screen",
@@ -787,7 +811,8 @@
     "目は",
     "疲れ"
    ],
-   "genericAnswer": "普通くらいでいいです。"
+   "genericAnswer": "普通くらいでいいです。",
+   "echo": true
   },
   {
    "id": "experience",
@@ -824,7 +849,8 @@
     "パソコン歴",
     "自信"
    ],
-   "genericAnswer": "人並みには使えると思います。"
+   "genericAnswer": "人並みには使えると思います。",
+   "echo": true
   },
   {
    "id": "battery",
@@ -852,7 +878,8 @@
     "持ちは",
     "充電せず"
    ],
-   "genericAnswer": "長いに越したことはないです。"
+   "genericAnswer": "長いに越したことはないです。",
+   "echo": true
   },
   {
    "id": "preference",
@@ -883,7 +910,8 @@
     "色は",
     "見た目"
    ],
-   "genericAnswer": "特にこだわりはないです。"
+   "genericAnswer": "特にこだわりはないです。",
+   "echo": true
   },
   {
    "id": "worry",
@@ -911,7 +939,8 @@
     "気になっていること",
     "気になること"
    ],
-   "genericAnswer": "今は大丈夫です。"
+   "genericAnswer": "今は大丈夫です。",
+   "echo": true
   },
   {
    "id": "ai_interest",
@@ -940,7 +969,8 @@
     "コパイロット",
     "人工知能"
    ],
-   "genericAnswer": "AIはよく分からないです。"
+   "genericAnswer": "AIはよく分からないです。",
+   "echo": true
   },
   {
    "id": "spec_jargon",
@@ -1073,7 +1103,8 @@
     "壊れたとき",
     "保証の期間"
    ],
-   "genericAnswer": "保証は…あった方が安心ですかね。"
+   "genericAnswer": "保証は…あった方が安心ですかね。",
+   "echo": true
   },
   {
    "id": "security",
@@ -1095,7 +1126,8 @@
     "怪しい",
     "詐欺"
    ],
-   "genericAnswer": "ウイルスとかは怖いですね。"
+   "genericAnswer": "ウイルスとかは怖いですね。",
+   "echo": true
   },
   {
    "id": "smartphone",
@@ -1119,7 +1151,8 @@
     "携帯",
     "スマホの写真"
    ],
-   "genericAnswer": "iPhone を使ってます。"
+   "genericAnswer": "iPhone を使ってます。",
+   "echo": true
   },
   {
    "id": "chat_weather",
@@ -1510,7 +1543,8 @@
     "ウィンドウズとマック",
     "neo"
    ],
-   "genericAnswer": "Mac は使ったことがなくて…Windows の方が安心かなと。"
+   "genericAnswer": "Mac は使ったことがなくて…Windows の方が安心かなと。",
+   "echo": true
   },
   {
    "id": "payment",
@@ -1749,5 +1783,6 @@
    ],
    "genericAnswer": "いえいえ。"
   }
- ]
+ ],
+ "note": ""
 }
