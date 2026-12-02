@@ -709,11 +709,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "mem",
-    "label": "メモリ",
-    "text": "16 GB 以上"
-   },
-   {
     "key": "office",
     "label": "Office",
     "text": "Outlook のメール"
@@ -727,6 +722,11 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 18 万円まで"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
    }
   ],
   "candidates": [
@@ -747,13 +747,6 @@
     "feedback": "約 1.7 kg は、取引先への持ち歩きには重めです。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
-     },
-     {
       "key": "office",
       "label": "Office",
       "value": "Office Home & Business 2024",
@@ -773,6 +766,13 @@
       "value": "17 万円台",
       "status": "ok",
       "note": "17 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
      }
     ]
    },
@@ -793,13 +793,6 @@
     "feedback": "約 1.7 kg は、取引先への持ち歩きには重めです。Office が入っておらず、Outlook のメールのために別に用意が要ります。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
-     },
-     {
       "key": "office",
       "label": "Office",
       "value": "なし",
@@ -819,6 +812,13 @@
       "value": "13 万円台",
       "status": "ok",
       "note": "13 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
      }
     ]
    },
@@ -836,15 +836,8 @@
     ],
     "price": "18 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Office Home & Business 2024付きでOutlook のメールがすぐできる、約 1.0 kg で取引先への持ち歩きにも向く。条件をすべて満たします。",
+    "feedback": "Office Home & Business 2024付きでOutlook のメールがすぐできる、約 1.0 kg で取引先への持ち歩きにも向く、18 万円台で予算内。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
-     },
      {
       "key": "office",
       "label": "Office",
@@ -865,6 +858,13 @@
       "value": "18 万円台",
       "status": "ok",
       "note": "18 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
      }
     ]
    }
@@ -879,10 +879,10 @@
    },
    {
     "id": "t2",
-    "key": "office",
-    "text": "Office Home & Business 2024付きで、Outlook のメールがすぐ始められる",
+    "key": "weight",
+    "text": "約 1.0 kg で、取引先への持ち歩きでも負担が少ない",
     "relevant": true,
-    "bestFirst": false
+    "bestFirst": true
    },
    {
     "id": "t3",
@@ -893,22 +893,22 @@
    },
    {
     "id": "t4",
-    "key": "weight",
-    "text": "約 1.0 kg で、取引先への持ち歩きでも負担が少ない",
-    "relevant": true,
-    "bestFirst": true
-   },
-   {
-    "id": "t5",
     "key": "budget",
     "text": "18 万円台で、ご予算の 18 万円に収まる",
     "relevant": true,
     "bestFirst": false
    },
    {
-    "id": "t6",
+    "id": "t5",
     "key": "mem",
     "text": "メモリ 16 GB で、仕事で快適に使う量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "office",
+    "text": "Office Home & Business 2024付きで、Outlook のメールがすぐ始められる",
     "relevant": true,
     "bestFirst": false
    }
@@ -940,7 +940,7 @@
  "modelFlow": [
   "いつから使うかを最初に聞き、使うソフト・データの状態・設定の不安・予算を確かめる。",
   "13.3 型 軽量 E を本命に、15.6 型スタンダード A を比べる 1 台にする。",
-  "「重さ」→「Office」→「価格」→「メモリ」の順に話す。",
+  "「重さ」→「価格」→「メモリ」→「Office」の順に話す。",
   "壊れた PC のデータは取り出せない場合もあると先に伝え、今日戻せるデータから戻す。"
  ],
  "remember": [

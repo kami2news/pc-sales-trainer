@@ -405,14 +405,14 @@ const save=()=>{try{localStorage.setItem('pst1',JSON.stringify(ST))}catch(e){}};
 const keepScroll=f=>{const els=[...document.querySelectorAll('.kdet,.scroll')],tops=els.map(e=>e.scrollTop),y=window.scrollY;f();[...document.querySelectorAll('.kdet,.scroll')].forEach((e,i)=>{if(tops[i]!=null)e.scrollTop=tops[i]});window.scrollTo(0,y)};
 
 /* ===== 見た目の部品 ===== */
-const BASE={student:['#038387','people'],senior:['#ca5010','person'],video:['#4f6bed','person'],family:['#c239b3','people'],aipc:['#8764b8','person'],urgent:['#8e562e','person']};
+const BASE={student:['#038387','people'],senior:['#ca5010','person'],video:['#4f6bed','person'],family:['#c239b3','people'],aipc:['#8764b8','person'],urgent:['#8e562e','person'],gaming:['#107c10','people']};
 const DIFF=['','やさしい','ふつう','むずかしい'];
 const NEED={use:'使い道',carry:'持ち運び',school:'大学の案内',years:'使う年数',budget:'予算',first:'パソコンの経験',place:'置き場所',eyes:'困っていること',printer:'プリンター',data:'写真やメール',support:'設定の手助け',office:'Office',users:'使う人',kids:'子どものこと',current:'今のパソコン',urgent:'いつまでに',setup:'設定',monitor:'モニター',storage:'保存する量',software:'使うソフト',interest:'AI への関心',apps:'仕事のソフトと機器',reason:'買い替えの理由',story:'打ち解けると聞ける話'};
 const av=(b,size=40)=>{const [c,i]=BASE[b]||['#7a7574','person'];return `<span class="av" style="width:${size}px;height:${size}px;background:color-mix(in srgb,${c} 16%,var(--surface));border-color:color-mix(in srgb,${c} 45%,transparent);--is:${Math.round(size*.46)}px">${ic(i)}</span>`};
 function ring(v,size=40,sw=4,col){const r=(size-sw)/2,c=2*Math.PI*r,p=Math.max(0,Math.min(1,(v||0)/100));col=col||(v>=80?'var(--brand)':v>=60?'var(--brand)':'var(--warning-ink)');
  return `<span class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-pressed)" stroke-width="${sw}"/>${v==null?'':`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c*p} ${c}"/>`}</svg><b class="num" style="font-size:${Math.round(size*.3)}px">${v==null?'':Math.round(v)}</b></span>`}
 const meter=(v,cls='')=>`<div class="meter ${cls}"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
-const ORDER=['student','senior','video','family','aipc','urgent'];
+const ORDER=['student','senior','video','family','aipc','urgent','gaming'];
 const bases=()=>ORDER.map(b=>D.scenarios.find(s=>s.id===b+'-a')).filter(Boolean);
 const recs=b=>ST.records.filter(r=>r.base===b);
 const best=b=>{const r=recs(b);return r.length?Math.max(...r.map(x=>x.score)):null};
@@ -532,7 +532,7 @@ function compare(){const sc=R.sc,C=sc.proposal.candidates,conds=sc.proposal.cond
   return (narrow?`<div class="c rh" style="grid-column:1/-1;background:var(--surface-subtle);padding:8px 12px"><b style="display:inline">${esc(cd.label)}</b> <span>${esc(cd.text)}</span></div>`:`<div class="c rh"><b>${esc(cd.label)}</b><span>${esc(cd.text)}</span></div>`)+cells}).join('');
  const p=C.find(c=>c.id===R.pickId);const sh=p?p.name.split(' ').pop():'';
  const msg=p?`<b>${esc(sh)}</b> は ${n} つの条件${okc(p)===n?'すべてに合います。':`のうち ${okc(p)} つに合います。`}`:'本命にする機種を選んでください（見出しをタップ）。';
- return `<div class="page full">${playBar(`${narrow?cols.length+' 台を比べる':'ノートパソコンを比べる'}<span class="sub">${narrow?'':C.length+' 台'}</span>`,`${narrow?`<button class="km1-btn km1-btn--subtle" id="swap" style="color:var(--brand-ink);font-weight:700">入れ替える</button>`:`<button class="tg" id="diffOnly" aria-pressed="${R.diffOnly}"><i></i>違いがある行だけ</button><button class="tg" id="staffMemo" aria-pressed="${R.staffMemo}"><i></i>店員メモ</button>`}`,!narrow)}${segsHtml()}
+ return `<div class="page full">${playBar(`${narrow?cols.length+' 台を比べる':'パソコンを比べる'}<span class="sub">${narrow?'':C.length+' 台'}</span>`,`${narrow?`<button class="km1-btn km1-btn--subtle" id="swap" style="color:var(--brand-ink);font-weight:700">入れ替える</button>`:`<button class="tg" id="diffOnly" aria-pressed="${R.diffOnly}"><i></i>違いがある行だけ</button><button class="tg" id="staffMemo" aria-pressed="${R.staffMemo}"><i></i>店員メモ</button>`}`,!narrow)}${segsHtml()}
  <div class="scroll"><div class="conds">${narrow?'':'<span style="font-size:12px;font-weight:700;color:var(--ink-secondary)">お客様の条件</span>'}${conds.map(c=>`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`).join('')}</div>
  <div class="card cmp" style="${tmpl}">${head}${rows}</div>
  <div class="legend"><span class="st-ok">${ic('status-success',1)}合う</span><span class="st-warn">${ic('status-warning',1)}注意</span><span class="st-ng">${ic('status-error',1)}合わない</span></div></div>
@@ -550,7 +550,7 @@ function explain(){const sc=R.sc,T=sc.proposal.talkPoints,p=sc.proposal.candidat
 /* 不安への対応 */
 function concern(){const sc=R.sc;
  return `<div class="page full">${playBar(esc(sc.title))}${segsHtml()}<div class="scroll" style="max-width:820px">
- <div class="lr cu ask" style="margin-bottom:16px"><span class="who">${esc(sc.persona.defaultSpeaker)}</span><div class="say">${esc(sc.concern.line)}</div></div>
+ <div class="lr cu ask" style="margin-bottom:16px"><span class="who">${esc(sc.concern.speaker||sc.persona.defaultSpeaker)}</span><div class="say">${esc(sc.concern.line)}</div></div>
  <h2 style="font:700 20px/28px var(--font-sans);margin:0 0 12px">どう答えますか</h2><div class="pick">${sc.concern.options.map(o=>`<button class="tp" data-con="${o.id}">${esc(o.text)}</button>`).join('')}</div></div></div>`}
 /* 結果 */
 // 雑談の点（0〜1）：時間がないお客様には雑談しないほど良い。ほかは打ち解けるほど良く、雑談しすぎると下がる

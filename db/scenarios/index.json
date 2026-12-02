@@ -1,7 +1,7 @@
 {
  "version": "2026-12-01",
  "note": "機種はすべて練習用の架空のものです。価格は練習用の目安で、実際の販売価格ではありません。",
- "count": 39,
+ "count": 45,
  "scenarios": [
   {
    "id": "aipc-a",
@@ -98,6 +98,54 @@
    "variant": "中 1・使いすぎが心配・下調べ済み",
    "difficulty": 3,
    "summary": "40 代の母親。中学 1 年生の息子がいる"
+  },
+  {
+   "id": "gaming-a",
+   "base": "gaming",
+   "title": "ゲーミング PC を探す高校生と親",
+   "variant": "標準：対戦 FPS・部屋に置く・モニターあり",
+   "difficulty": 2,
+   "summary": "高校 2 年生と、そのお母さま"
+  },
+  {
+   "id": "gaming-b",
+   "base": "gaming",
+   "title": "ゲーミング PC を探す高校生と親",
+   "variant": "マイクラ中心・リビングと行き来",
+   "difficulty": 2,
+   "summary": "高校 2 年生と、そのお父さま"
+  },
+  {
+   "id": "gaming-c",
+   "base": "gaming",
+   "title": "ゲーミング PC を探す高校生と親",
+   "variant": "重い 3D ゲーム・モニターなし・予算 35 万円",
+   "difficulty": 3,
+   "summary": "高校 2 年生と、そのお父さま"
+  },
+  {
+   "id": "gaming-d",
+   "base": "gaming",
+   "title": "ゲーミング PC を探す高校生と親",
+   "variant": "対戦 FPS・リビングと行き来・予算 28 万円",
+   "difficulty": 3,
+   "summary": "高校 2 年生と、そのお母さま"
+  },
+  {
+   "id": "gaming-e",
+   "base": "gaming",
+   "title": "ゲーミング PC を探す高校生と親",
+   "variant": "対戦 FPS・部屋に置く・モニターあり・話好き",
+   "difficulty": 3,
+   "summary": "高校 2 年生と、そのお母さま"
+  },
+  {
+   "id": "gaming-f",
+   "base": "gaming",
+   "title": "ゲーミング PC を探す高校生と親",
+   "variant": "重い 3D ゲーム・モニターなし・予算 35 万円・下調べ済み",
+   "difficulty": 3,
+   "summary": "高校 2 年生と、そのお父さま"
   },
   {
    "id": "senior-a",

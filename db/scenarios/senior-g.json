@@ -723,11 +723,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "mem",
-    "label": "メモリ",
-    "text": "16 GB 以上"
-   },
-   {
     "key": "arm",
     "label": "ソフトの動作",
     "text": "5、6 年前のプリンター"
@@ -741,6 +736,11 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 20 万円まで"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
    }
   ],
   "candidates": [
@@ -759,13 +759,6 @@
     "fit": 1,
     "feedback": "21 万円台で、ご予算の 20 万円を少し超えます。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
-     },
      {
       "key": "arm",
       "label": "ソフトの動作",
@@ -786,6 +779,13 @@
       "value": "21 万円台",
       "status": "warn",
       "note": "21 万円台で、ご予算の 20 万円を少し超えます。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
      }
     ]
    },
@@ -806,13 +806,6 @@
     "feedback": "23 万円台で、ご予算の 20 万円を大きく超えます。Snapdragon（Arm）なので、5、6 年前のプリンターが動くか先に確かめる必要があります。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
-     },
-     {
       "key": "arm",
       "label": "ソフトの動作",
       "value": "Snapdragon（Arm）",
@@ -832,6 +825,13 @@
       "value": "23 万円台",
       "status": "ng",
       "note": "23 万円台で、ご予算の 20 万円を大きく超えます。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
      }
     ]
    },
@@ -848,15 +848,8 @@
     ],
     "price": "17 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない、Office Home 2024付きで町内会のお知らせづくりがすぐできる。条件をすべて満たします。",
+    "feedback": "Intel・AMD の機種で5、6 年前のプリンターが動かない心配が少ない、Office Home 2024付きで町内会のお知らせづくりがすぐできる、17 万円台で予算内。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
-     },
      {
       "key": "arm",
       "label": "ソフトの動作",
@@ -877,6 +870,13 @@
       "value": "17 万円台",
       "status": "ok",
       "note": "17 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
      }
     ]
    }
@@ -884,31 +884,31 @@
   "talkPoints": [
    {
     "id": "t1",
-    "key": "mem",
-    "text": "メモリ 16 GB で、長く快適に使う目安を満たし、長く使える",
-    "relevant": true,
-    "bestFirst": false
-   },
-   {
-    "id": "t2",
     "key": "arm",
     "text": "Intel・AMD の機種なので、5、6 年前のプリンターが動かない心配が少ない",
     "relevant": true,
     "bestFirst": false
    },
    {
-    "id": "t3",
+    "id": "t2",
     "key": "office",
     "text": "Office Home 2024付きで、町内会のお知らせづくりがすぐ始められる",
     "relevant": true,
     "bestFirst": false
    },
    {
-    "id": "t4",
+    "id": "t3",
     "key": "budget",
     "text": "17 万円台で、ご予算の 20 万円に収まる",
     "relevant": true,
     "bestFirst": true
+   },
+   {
+    "id": "t4",
+    "key": "mem",
+    "text": "メモリ 16 GB で、長く快適に使う目安を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
    },
    {
     "id": "t5",
@@ -952,7 +952,7 @@
  "modelFlow": [
   "買い替えの理由と用途を聞き、画面の見やすさ・置き場所・データ・プリンター・設定の不安を確かめる。",
   "15.6 型スタンダード D を本命に、16 型スタンダード A を比べる 1 台にする。",
-  "「価格」→「メモリ」→「ソフトの動作」→「Office」の順に話す。",
+  "「価格」→「ソフトの動作」→「Office」→「メモリ」の順に話す。",
   "写真とメールの移し方と、初期設定の手助けを先に約束する。"
  ],
  "remember": [

@@ -661,11 +661,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "office",
-    "label": "Office",
-    "text": "仕事は会社の PC で、Office は要らない"
-   },
-   {
     "key": "mem",
     "label": "メモリ",
     "text": "16 GB 以上"
@@ -694,6 +689,11 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 25 万円まで"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "仕事は会社の PC で、Office は要らない"
    }
   ],
   "candidates": [
@@ -710,15 +710,8 @@
     ],
     "price": "25 万円台",
     "fit": 1,
-    "feedback": "Office を付けない分、性能に予算を回せる、メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 512 GB で動画の素材も入る。条件は満たします。ただ、14 型スタンダード F の方が 5 万円ほど安く、同じ条件を満たします。",
+    "feedback": "メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 512 GB で動画の素材も入る、Core Ultra 7 355（シリーズ3） で使い方も快適。条件は満たします。ただ、14 型スタンダード F の方が 5 万円ほど安く、同じ条件を満たします。",
     "checks": [
-     {
-      "key": "office",
-      "label": "Office",
-      "value": "なし",
-      "status": "ok",
-      "note": "Office を付けない分、性能に予算を回せる"
-     },
      {
       "key": "mem",
       "label": "メモリ",
@@ -760,6 +753,13 @@
       "value": "25 万円台",
       "status": "ok",
       "note": "25 万円台で予算内"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
      }
     ]
    },
@@ -778,13 +778,6 @@
     "fit": 0,
     "feedback": "持ち運べない形なので、カフェへの持ち歩きには向きません。34 万円台で、ご予算の 25 万円を大きく超えます。モニターを持っていないので、本体とは別にモニターが要ります。",
     "checks": [
-     {
-      "key": "office",
-      "label": "Office",
-      "value": "なし",
-      "status": "ok",
-      "note": "Office を付けない分、性能に予算を回せる"
-     },
      {
       "key": "mem",
       "label": "メモリ",
@@ -826,6 +819,13 @@
       "value": "34 万円台",
       "status": "ng",
       "note": "34 万円台で、ご予算の 25 万円を大きく超えます。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
      }
     ]
    },
@@ -842,15 +842,8 @@
     ],
     "price": "20 万円台",
     "fit": 2,
-    "feedback": "Office を付けない分、性能に予算を回せる、メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 1000 GB で動画の素材も入る。条件をすべて満たします。",
+    "feedback": "メモリ 16 GB でフル HD の編集に足りる量を満たす、保存容量 1000 GB で動画の素材も入る、Core Ultra 7 355（シリーズ3） で使い方も快適。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "office",
-      "label": "Office",
-      "value": "なし",
-      "status": "ok",
-      "note": "Office を付けない分、性能に予算を回せる"
-     },
      {
       "key": "mem",
       "label": "メモリ",
@@ -892,6 +885,13 @@
       "value": "20 万円台",
       "status": "ok",
       "note": "20 万円台で予算内"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
      }
     ]
    }
@@ -906,29 +906,29 @@
    },
    {
     "id": "t2",
+    "key": "weight",
+    "text": "約 1.4 kg で、カフェへの持ち歩きでも負担が少ない",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
     "key": "tier",
     "text": "Core Ultra 7 355（シリーズ3） で、使い方も快適にこなせる",
     "relevant": true,
     "bestFirst": true
    },
    {
-    "id": "t3",
+    "id": "t4",
     "key": "ssd",
     "text": "保存容量 1000 GB で、動画の素材も入る",
     "relevant": true,
     "bestFirst": false
    },
    {
-    "id": "t4",
+    "id": "t5",
     "key": "mem",
     "text": "メモリ 16 GB で、フル HD の編集に足りる量を満たし、長く使える",
-    "relevant": true,
-    "bestFirst": false
-   },
-   {
-    "id": "t5",
-    "key": "office",
-    "text": "Office を付けない分、性能に予算を回せる",
     "relevant": true,
     "bestFirst": false
    },
@@ -967,7 +967,7 @@
  "modelFlow": [
   "素材の画質（フル HD の短い動画の編集）と編集ソフト、使う場所、モニターの有無、素材の量、予算を聞く。",
   "14 型スタンダード F を本命に、14 型モバイル B を比べる 1 台にする。",
-  "「性能」→「保存容量」→「メモリ」→「Office」の順に話す。",
+  "「性能」→「重さ」→「保存容量」→「メモリ」の順に話す。",
   "素材が増えたときのために、外付け SSD での保存のしかたも案内する。"
  ],
  "remember": [

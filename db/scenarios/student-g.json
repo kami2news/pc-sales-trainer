@@ -788,11 +788,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "tier",
-    "label": "性能",
-    "text": "プログラミングやデータ分析"
-   },
-   {
     "key": "weight",
     "label": "重さ",
     "text": "毎日の自転車通学"
@@ -806,6 +801,11 @@
     "key": "mem",
     "label": "メモリ",
     "text": "16 GB 以上"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "プログラミングやデータ分析"
    },
    {
     "key": "budget",
@@ -830,13 +830,6 @@
     "feedback": "約 1.7 kg は、毎日の自転車通学には重めです。メモリ 8 GB は、大学の推奨（16 GB 以上）に届きません。Core 5 320（シリーズ3） は、プログラミングやデータ分析には力不足です。Office 付きですが、大学の Office が使えるので重なります。",
     "checks": [
      {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core 5 320（シリーズ3）",
-      "status": "ng",
-      "note": "Core 5 320（シリーズ3） は、プログラミングやデータ分析には力不足です。"
-     },
-     {
       "key": "weight",
       "label": "重さ",
       "value": "約 1.7 kg",
@@ -856,6 +849,13 @@
       "value": "8 GB",
       "status": "ng",
       "note": "メモリ 8 GB は、大学の推奨（16 GB 以上）に届きません。"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ng",
+      "note": "Core 5 320（シリーズ3） は、プログラミングやデータ分析には力不足です。"
      },
      {
       "key": "budget",
@@ -879,15 +879,8 @@
     ],
     "price": "25 万円台",
     "fit": 2,
-    "feedback": "Core Ultra 7 355（シリーズ3） でプログラミングやデータ分析も快適、約 1.3 kg で毎日の自転車通学にも向く、大学の Office を使えば、付けない分を性能と予算に回せる。条件をすべて満たします。",
+    "feedback": "約 1.3 kg で毎日の自転車通学にも向く、大学の Office を使えば、付けない分を性能と予算に回せる、メモリ 32 GB で大学の推奨（16 GB 以上）を満たす。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core Ultra 7 355（シリーズ3）",
-      "status": "ok",
-      "note": "Core Ultra 7 355（シリーズ3） でプログラミングやデータ分析も快適"
-     },
      {
       "key": "weight",
       "label": "重さ",
@@ -908,6 +901,13 @@
       "value": "32 GB",
       "status": "ok",
       "note": "メモリ 32 GB で大学の推奨（16 GB 以上）を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 355（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 7 355（シリーズ3） でプログラミングやデータ分析も快適"
      },
      {
       "key": "budget",
@@ -934,13 +934,6 @@
     "feedback": "約 1.8 kg は、毎日の自転車通学には重めです。",
     "checks": [
      {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core Ultra 7 355（シリーズ3）",
-      "status": "ok",
-      "note": "Core Ultra 7 355（シリーズ3） でプログラミングやデータ分析も快適"
-     },
-     {
       "key": "weight",
       "label": "重さ",
       "value": "約 1.8 kg",
@@ -962,6 +955,13 @@
       "note": "メモリ 32 GB で大学の推奨（16 GB 以上）を満たす"
      },
      {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 355（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 7 355（シリーズ3） でプログラミングやデータ分析も快適"
+     },
+     {
       "key": "budget",
       "label": "価格",
       "value": "24 万円台",
@@ -981,31 +981,31 @@
    },
    {
     "id": "t2",
+    "key": "tier",
+    "text": "Core Ultra 7 355（シリーズ3） で、プログラミングやデータ分析も快適にこなせる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
     "key": "mem",
     "text": "メモリ 32 GB で、大学の推奨（16 GB 以上）を満たし、長く使える",
     "relevant": true,
     "bestFirst": true
    },
    {
-    "id": "t3",
+    "id": "t4",
     "key": "office",
     "text": "大学の Office を使えば、付けない分を性能と予算に回せる",
     "relevant": true,
     "bestFirst": false
    },
    {
-    "id": "t4",
+    "id": "t5",
     "key": "weight",
     "text": "約 1.3 kg で、毎日の自転車通学でも負担が少ない",
     "relevant": true,
     "bestFirst": false
-   },
-   {
-    "id": "t5",
-    "key": "tier",
-    "text": "Core Ultra 7 355（シリーズ3） で、プログラミングやデータ分析も快適にこなせる",
-    "relevant": true,
-    "bestFirst": true
    },
    {
     "id": "t6",
@@ -1042,7 +1042,7 @@
  "modelFlow": [
   "用途（プログラミング・データ分析）と、毎日の自転車通学かどうか、大学の案内を聞く。",
   "14 型ハイスペック E を本命に、16 型クリエイター F を比べる 1 台にする。",
-  "「メモリ」→「性能」→「Office」→「重さ」の順に話す。",
+  "「性能」→「メモリ」→「Office」→「重さ」の順に話す。",
   "初めての自分のパソコンなので、初期設定と Microsoft アカウントの準備を案内する。"
  ],
  "remember": [

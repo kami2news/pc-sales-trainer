@@ -111,7 +111,7 @@ def violations(c, k, ctx):
     if 'minTier' in k and c['tier'] < k['minTier']:
         v.append(('hard', 'tier', f"{c['cpu']} は、{ctx['tierReasonShort']}には力不足です。"))
     if 'needGpu' in k and k['needGpu'] and not c.get('gpuName'):
-        v.append(('hard', 'gpu', '専用 GPU がなく、4K 動画の編集には力不足です。'))
+        v.append(('hard', 'gpu', f"専用 GPU がなく、{ctx['gpuReasonShort']}には力不足です。"))
     if 'minSsd' in k and c['ssd'] < k['minSsd']:
         v.append(('soft', 'ssd', f"保存容量 {c['ssd']} GB では、{ctx['ssdReasonShort']}足りなくなりがちです。"))
     if 'office' in k:
@@ -151,7 +151,7 @@ GOOD = {
     'weight': lambda c, ctx: f"約 {c['weight']} kg で{ctx['carryShort']}にも向く",
     'mem': lambda c, ctx: f"メモリ {c['mem']} GB で{ctx['memReasonShort']}を満たす",
     'tier': lambda c, ctx: f"{c['cpu']} で{ctx['tierReasonShort']}も快適",
-    'gpu': lambda c, ctx: f"{c['gpuName']} で 4K 編集もなめらか",
+    'gpu': lambda c, ctx: f"{c['gpuName']} で{ctx['gpuGoodShort']}",
     'ssd': lambda c, ctx: f"保存容量 {c['ssd']} GB で{ctx['ssdReasonShort']}も入る",
     'office': lambda c, ctx: (f"{OFFICE_NAME[c['office']]}付きで{ctx['officeNeedShort']}がすぐできる" if c.get('office', 'none') != 'none' else ctx['officeNoneReason']),
     'budget': lambda c, ctx: f"{c['priceLabel']}で予算内",
@@ -169,7 +169,7 @@ POINT = {
     'weight': lambda c, ctx: f"約 {c['weight']} kg で、{ctx['carryShort']}でも負担が少ない",
     'mem': lambda c, ctx: f"メモリ {c['mem']} GB で、{ctx['memReasonShort']}を満たし、長く使える",
     'tier': lambda c, ctx: f"{c['cpu']} で、{ctx['tierReasonShort']}も快適にこなせる",
-    'gpu': lambda c, ctx: f"専用 GPU（{c['gpuName']}）で、4K 動画のプレビューと書き出しがなめらか",
+    'gpu': lambda c, ctx: f"専用 GPU（{c['gpuName']}）で、{ctx['gpuPointShort']}",
     'ssd': lambda c, ctx: f"保存容量 {c['ssd']} GB で、{ctx['ssdReasonShort']}も入る",
     'office': lambda c, ctx: (f"{OFFICE_NAME[c['office']]}付きで、{ctx['officeNeedShort']}がすぐ始められる" if c.get('office', 'none') != 'none' else ctx['officeNoneReason']),
     'budget': lambda c, ctx: f"{c['priceLabel']}で、ご予算の {ctx['budget']} 万円に収まる",
@@ -276,7 +276,9 @@ def conditions_of(keys, k, ctx):
 
 def build(t, var):
     chosen = dict(var['params'])
-    ctx, k = Ctx(t.get('values', {})), dict(t.get('constraints', {}))
+    # 条件は、パターンで変わるもの（お客様ごとの事情）を先に、型で共通のもの（Office など）をあとに並べる
+    # constraints from the chosen options come first, template-wide ones (e.g. Office) last
+    ctx, k = Ctx(t.get('values', {})), {}
     labels = []
     for pk, pdef in t['params'].items():
         oid = chosen[pk]
@@ -286,6 +288,8 @@ def build(t, var):
         k.update(o.get('constraints', {}))
     ctx.update(var.get('values', {}))
     k.update(var.get('constraints', {}))
+    for kk, vv in t.get('constraints', {}).items():
+        k.setdefault(kk, vv)
     ctx.update({kk: vv for kk, vv in k.items() if kk == 'budget'})
     ctx = Ctx({kk: (render(vv, ctx) if isinstance(vv, (str, list)) else vv) for kk, vv in ctx.items()})
 
@@ -326,6 +330,8 @@ def build(t, var):
             fb = fb.replace('条件をすべて満たします。', '条件は満たします。')
             if var.get('preferBy') == 'size':
                 fb += f"ただ、{b['c']['name']} の方が画面が大きく、見やすさでまさります。"
+            elif var.get('preferBy') == 'gpuRank':
+                fb += f"ただ、{b['c']['name']} の方が GPU の性能が上で、ゲームがよりなめらかに動きます。"
             elif r['c']['price'] > b['c']['price']:
                 fb += f"ただ、{b['c']['name']} の方が {r['c']['price'] - b['c']['price']:.0f} 万円ほど安く、同じ条件を満たします。"
             else:

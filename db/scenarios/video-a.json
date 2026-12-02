@@ -676,11 +676,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "office",
-    "label": "Office",
-    "text": "仕事は会社の PC で、Office は要らない"
-   },
-   {
     "key": "gpu",
     "label": "GPU",
     "text": "専用 GPU が要る"
@@ -699,6 +694,11 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 30 万円まで"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "仕事は会社の PC で、Office は要らない"
    }
   ],
   "candidates": [
@@ -716,15 +716,8 @@
     ],
     "price": "29 万円台",
     "fit": 2,
-    "feedback": "Office を付けない分、性能に予算を回せる、GeForce RTX 5060 Laptop GPU で 4K 編集もなめらか、メモリ 32 GB で4K の素材を並べて編集する量を満たす。条件をすべて満たします。",
+    "feedback": "GeForce RTX 5060 Laptop GPU で 4K 編集もなめらか、メモリ 32 GB で4K の素材を並べて編集する量を満たす、保存容量 1000 GB で4K の素材も入る。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "office",
-      "label": "Office",
-      "value": "なし",
-      "status": "ok",
-      "note": "Office を付けない分、性能に予算を回せる"
-     },
      {
       "key": "gpu",
       "label": "GPU",
@@ -752,6 +745,13 @@
       "value": "29 万円台",
       "status": "ok",
       "note": "29 万円台で予算内"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
      }
     ]
    },
@@ -770,13 +770,6 @@
     "fit": 0,
     "feedback": "メモリ 16 GB は、4K の素材を並べて編集する量に届きません。専用 GPU がなく、4K 動画の編集には力不足です。保存容量 512 GB では、4K の素材足りなくなりがちです。",
     "checks": [
-     {
-      "key": "office",
-      "label": "Office",
-      "value": "なし",
-      "status": "ok",
-      "note": "Office を付けない分、性能に予算を回せる"
-     },
      {
       "key": "gpu",
       "label": "GPU",
@@ -804,6 +797,13 @@
       "value": "25 万円台",
       "status": "ok",
       "note": "25 万円台で予算内"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
      }
     ]
    },
@@ -823,13 +823,6 @@
     "fit": 0,
     "feedback": "32 万円台で、ご予算の 30 万円を大きく超えます。",
     "checks": [
-     {
-      "key": "office",
-      "label": "Office",
-      "value": "なし",
-      "status": "ok",
-      "note": "Office を付けない分、性能に予算を回せる"
-     },
      {
       "key": "gpu",
       "label": "GPU",
@@ -857,6 +850,13 @@
       "value": "32 万円台",
       "status": "ng",
       "note": "32 万円台で、ご予算の 30 万円を大きく超えます。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "なし",
+      "status": "ok",
+      "note": "Office を付けない分、性能に予算を回せる"
      }
     ]
    }
@@ -871,17 +871,17 @@
    },
    {
     "id": "t2",
-    "key": "mem",
-    "text": "メモリ 32 GB で、4K の素材を並べて編集する量を満たし、長く使える",
+    "key": "ssd",
+    "text": "保存容量 1000 GB で、4K の素材も入る",
     "relevant": true,
     "bestFirst": false
    },
    {
     "id": "t3",
-    "key": "office",
-    "text": "Office を付けない分、性能に予算を回せる",
+    "key": "gpu",
+    "text": "専用 GPU（GeForce RTX 5060 Laptop GPU）で、4K 動画のプレビューと書き出しがなめらか",
     "relevant": true,
-    "bestFirst": false
+    "bestFirst": true
    },
    {
     "id": "t4",
@@ -892,17 +892,17 @@
    },
    {
     "id": "t5",
-    "key": "ssd",
-    "text": "保存容量 1000 GB で、4K の素材も入る",
+    "key": "budget",
+    "text": "29 万円台で、ご予算の 30 万円に収まる",
     "relevant": true,
     "bestFirst": false
    },
    {
     "id": "t6",
-    "key": "gpu",
-    "text": "専用 GPU（GeForce RTX 5060 Laptop GPU）で、4K 動画のプレビューと書き出しがなめらか",
+    "key": "mem",
+    "text": "メモリ 32 GB で、4K の素材を並べて編集する量を満たし、長く使える",
     "relevant": true,
-    "bestFirst": true
+    "bestFirst": false
    }
   ]
  },
@@ -932,7 +932,7 @@
  "modelFlow": [
   "素材の画質（4K 動画の編集）と編集ソフト、使う場所、モニターの有無、素材の量、予算を聞く。",
   "16 型ゲーミングノート A を本命に、14 型クリエイターノート D を比べる 1 台にする。",
-  "「GPU」→「メモリ」→「Office」→「保存容量」の順に話す。",
+  "「GPU」→「保存容量」→「価格」→「メモリ」の順に話す。",
   "素材が増えたときのために、外付け SSD での保存のしかたも案内する。"
  ],
  "remember": [

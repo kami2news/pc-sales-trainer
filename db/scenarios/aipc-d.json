@@ -679,16 +679,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "mem",
-    "label": "メモリ",
-    "text": "16 GB 以上"
-   },
-   {
-    "key": "tier",
-    "label": "性能",
-    "text": "仕事の資料作りと会議"
-   },
-   {
     "key": "arm",
     "label": "ソフトの動作",
     "text": "会社の VPN ソフトと古いスキャナー"
@@ -707,6 +697,16 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 30 万円まで"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "仕事の資料作りと会議"
    }
   ],
   "candidates": [
@@ -725,20 +725,6 @@
     "fit": 0,
     "feedback": "約 1.9 kg は、出張の持ち運びには重めです。電池が約 9 時間で、新幹線での作業には短めです。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
-     },
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core i7-1355U（第 13 世代・NPU なし）",
-      "status": "ok",
-      "note": "Core i7-1355U（第 13 世代・NPU なし） で仕事の資料作りと会議も快適"
-     },
      {
       "key": "arm",
       "label": "ソフトの動作",
@@ -766,6 +752,20 @@
       "value": "17 万円台",
       "status": "ok",
       "note": "17 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core i7-1355U（第 13 世代・NPU なし）",
+      "status": "ok",
+      "note": "Core i7-1355U（第 13 世代・NPU なし） で仕事の資料作りと会議も快適"
      }
     ]
    },
@@ -785,20 +785,6 @@
     "fit": 1,
     "feedback": "Snapdragon（Arm）なので、会社の VPN ソフトと古いスキャナーが動くか先に確かめる必要があります。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
-     },
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Snapdragon X2 Plus",
-      "status": "ok",
-      "note": "Snapdragon X2 Plus で仕事の資料作りと会議も快適"
-     },
      {
       "key": "arm",
       "label": "ソフトの動作",
@@ -826,6 +812,20 @@
       "value": "18 万円台",
       "status": "ok",
       "note": "18 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Snapdragon X2 Plus",
+      "status": "ok",
+      "note": "Snapdragon X2 Plus で仕事の資料作りと会議も快適"
      }
     ]
    },
@@ -843,22 +843,8 @@
     ],
     "price": "21 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適、Intel・AMD の機種で会社の VPN ソフトと古いスキャナーが動かない心配が少ない。条件をすべて満たします。",
+    "feedback": "Intel・AMD の機種で会社の VPN ソフトと古いスキャナーが動かない心配が少ない、約 1.25 kg で出張の持ち運びにも向く、電池が約 17 時間で新幹線での作業も安心。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
-     },
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core Ultra 5 325（シリーズ3）",
-      "status": "ok",
-      "note": "Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適"
-     },
      {
       "key": "arm",
       "label": "ソフトの動作",
@@ -886,6 +872,20 @@
       "value": "21 万円台",
       "status": "ok",
       "note": "21 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 5 325（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適"
      }
     ]
    }
@@ -900,24 +900,24 @@
    },
    {
     "id": "t2",
-    "key": "tier",
-    "text": "Core Ultra 5 325（シリーズ3） で、仕事の資料作りと会議も快適にこなせる",
-    "relevant": true,
-    "bestFirst": false
-   },
-   {
-    "id": "t3",
     "key": "weight",
     "text": "約 1.25 kg で、出張の持ち運びでも負担が少ない",
     "relevant": true,
     "bestFirst": false
    },
    {
-    "id": "t4",
-    "key": "mem",
-    "text": "メモリ 16 GB で、仕事で快適に使う量を満たし、長く使える",
+    "id": "t3",
+    "key": "budget",
+    "text": "21 万円台で、ご予算の 30 万円に収まる",
     "relevant": true,
     "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "arm",
+    "text": "Intel・AMD の機種なので、会社の VPN ソフトと古いスキャナーが動かない心配が少ない",
+    "relevant": true,
+    "bestFirst": true
    },
    {
     "id": "t5",
@@ -928,10 +928,10 @@
    },
    {
     "id": "t6",
-    "key": "arm",
-    "text": "Intel・AMD の機種なので、会社の VPN ソフトと古いスキャナーが動かない心配が少ない",
+    "key": "battery",
+    "text": "電池が動画再生で約 17 時間あり、新幹線での作業でも安心",
     "relevant": true,
-    "bestFirst": true
+    "bestFirst": false
    }
   ]
  },
@@ -961,7 +961,7 @@
  "modelFlow": [
   "AI に何を期待しているかと用途、持ち運び、使うソフトや機器、予算を聞く。",
   "14 型 Copilot+ PC F（Intel） を本命に、13 型 Copilot+ PC E（Snapdragon） を比べる 1 台にする。",
-  "「ソフトの動作」→「性能」→「重さ」→「メモリ」の順に話す。",
+  "「ソフトの動作」→「重さ」→「価格」→「電池」の順に話す。",
   "「Copilot のチャットは今の PC でも使える」と正しく伝え、プライバシーの不安には設定を見せて答える。"
  ],
  "remember": [

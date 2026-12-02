@@ -1,0 +1,1203 @@
+{
+ "id": "gaming",
+ "title": "ゲーミング PC を探す高校生と親",
+ "difficulty": 2,
+ "maxTurns": 7,
+ "summary": "高校 2 年生と、その{payer}",
+ "situation": "週末の売り場。子どもはゲーミング PC の展示に夢中で、親は値札を見て少し驚いている。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "GPU",
+  "グラボ",
+  "fps",
+  "Hz",
+  "メモリ",
+  "RTX"
+ ],
+ "knows": "遊びたいゲームの名前、「グラボ」が大事らしいこと",
+ "doesNotKnow": "ノートとデスクトップで同じ名前の GPU でも性能が違うこと",
+ "honestWorry": "{worryShort}",
+ "opening": [
+  "ゲーミング PC が欲しいんですけど、どれがいいんですか？",
+  "友だちと PC でゲームしたくて…グラボってどれくらいのがいいですか？"
+ ],
+ "params": {
+  "payer": {
+   "label": "来店者",
+   "options": {
+    "mother": {
+     "label": "母と来店",
+     "values": {
+      "payer": "お母さま",
+      "worryShort": "ゲームばかりになって勉強しなくならないか／値段が高すぎないか"
+     }
+    },
+    "father": {
+     "label": "父と来店",
+     "values": {
+      "payer": "お父さま",
+      "worryShort": "すぐ性能が足りなくならないか／値段に見合うか"
+     }
+    }
+   }
+  },
+  "game": {
+   "label": "遊ぶゲーム",
+   "options": {
+    "fps": {
+     "label": "対戦 FPS（なめらかさ重視）",
+     "values": {
+      "useLine": [
+       "Apex とか VALORANT みたいな対戦のゲームを、友だちとやりたいです。",
+       "FPS です。カクカクすると負けちゃうので、なめらかに動くのがいいです。"
+      ],
+      "useShort": "対戦 FPS（なめらかさ重視）",
+      "gpuReasonShort": "対戦ゲームをなめらかに動かす",
+      "gpuGoodShort": "対戦ゲームもなめらか",
+      "gpuPointShort": "対戦ゲームを高いフレームレートでなめらかに動かせる",
+      "memReasonShort": "ゲームと通話を同時に動かす量",
+      "tierReasonShort": "対戦ゲーム"
+     },
+     "constraints": {
+      "needGpu": true,
+      "minMem": 16
+     }
+    },
+    "mc": {
+     "label": "マイクラなど軽めのゲーム",
+     "values": {
+      "useLine": [
+       "マイクラとか、そんなに重くないゲームです。あと動画を見たり。",
+       "マインクラフトを友だちと遊びたいです。重いゲームはそんなにやらないです。"
+      ],
+      "useShort": "マイクラなど軽めのゲーム",
+      "memReasonShort": "ゲームと動画を同時に開く量",
+      "tierReasonShort": "軽めのゲームと普段使い"
+     },
+     "constraints": {
+      "minMem": 16,
+      "minTier": 3
+     }
+    },
+    "aaa": {
+     "label": "重い 3D ゲーム（高画質）",
+     "values": {
+      "useLine": [
+       "最新のオープンワールドのゲームを、きれいな画質でやりたいです。",
+       "重いゲームを高画質で遊びたいです。友だちの PC だと最高設定で動いてて。"
+      ],
+      "useShort": "重い 3D ゲームを高画質で",
+      "gpuReasonShort": "重い 3D ゲームを高画質で動かす",
+      "gpuGoodShort": "重いゲームも高画質で動く",
+      "gpuPointShort": "重い 3D ゲームも高画質で動かせる",
+      "memReasonShort": "重いゲームを快適に動かす量",
+      "ssdReasonShort": "重いゲームのデータ",
+      "tierReasonShort": "重い 3D ゲーム"
+     },
+     "constraints": {
+      "needGpu": true,
+      "minMem": 32,
+      "minSsd": 1000
+     }
+    }
+   }
+  },
+  "form": {
+   "label": "置き方",
+   "options": {
+    "desk": {
+     "label": "自分の部屋に置く",
+     "values": {
+      "carryLine": "持ち運びはしないです。自分の部屋の机で使います。",
+      "placeLine": "自分の部屋の机です。けっこう広いです。",
+      "placeNeed": "自分の部屋の机で使う（持ち運ばない）"
+     }
+    },
+    "note": {
+     "label": "リビングと部屋を行き来",
+     "values": {
+      "carryLine": "リビングでも使いたいって親に言われてて…部屋と行き来すると思います。",
+      "placeLine": "部屋とリビングです。夜はリビングで、って約束で。",
+      "placeNeed": "部屋とリビングを行き来する（家族の目の届く所でも使う）",
+      "carryShort": "部屋とリビングの行き来"
+     },
+     "constraints": {
+      "maxWeight": 2.6
+     }
+    }
+   }
+  },
+  "monitor": {
+   "label": "モニター",
+   "options": {
+    "yes": {
+     "label": "ゲーム用モニターあり",
+     "values": {
+      "monitorLine": "兄のお下がりの 144 Hz のモニターがあります。",
+      "monitorNeed": "144 Hz のモニターを持っている"
+     }
+    },
+    "no": {
+     "label": "モニターなし（テレビだけ）",
+     "values": {
+      "monitorLine": "モニターはないです。テレビならありますけど…",
+      "monitorNeed": "モニターは持っていない（テレビだけ）"
+     },
+     "constraints": {
+      "needMonitor": true
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b22": {
+     "label": "22 万円まで",
+     "values": {
+      "budgetLine": "22 万円くらいまでで、と思ってます。お年玉も足して。"
+     },
+     "constraints": {
+      "budget": 22
+     }
+    },
+    "b28": {
+     "label": "28 万円まで",
+     "values": {
+      "budgetLine": "28 万円くらいまでなら…長く使えるなら。"
+     },
+     "constraints": {
+      "budget": 28
+     }
+    },
+    "b35": {
+     "label": "35 万円まで",
+     "values": {
+      "budgetLine": "35 万円までは考えてます。誕生日とクリスマスまとめて、ということで。"
+     },
+     "constraints": {
+      "budget": 35
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "student",
+   "name": "お客様",
+   "profile": "高校 2 年生。ゲームの話は詳しいが、パソコンの選び方は分からない。"
+  },
+  {
+   "id": "parent",
+   "name": "{payer}",
+   "profile": "お金を出す人。値段と、ゲームばかりにならないかを気にする。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "遊ぶゲーム：{useShort}",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "{placeNeed}",
+   "weight": 2
+  },
+  {
+   "id": "monitor",
+   "label": "{monitorNeed}",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安",
+   "weight": 2
+  },
+  {
+   "id": "parent",
+   "label": "親の心配：{worryShort}",
+   "weight": 2
+  },
+  {
+   "id": "study",
+   "label": "勉強（レポート・調べもの）にも使う",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": [
+   {
+    "text": [
+     "ゲーミング PC が欲しくて…",
+     "PC でゲームしたくて見に来ました。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "{useLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "ゲームの種類が分かると、GPU とメモリがどれだけ要るか決まります。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "学校の調べものとかレポートにも使います。あと YouTube を見たり。",
+    "reveals": [
+     "study"
+    ],
+    "quality": "good",
+    "feedback": "ゲーム以外の使い道が分かると、親の納得にもつながります。"
+   }
+  ],
+  "game": [
+   {
+    "text": "{useLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "ゲームの名前まで聞くと、必要な性能がはっきりします。"
+   }
+  ],
+  "carry": [
+   {
+    "text": "{carryLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "ノートかデスクトップかが、ここで決まります。"
+   }
+  ],
+  "place": [
+   {
+    "text": "{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "置き場所でノートかデスクトップかが決まります。"
+   }
+  ],
+  "peripherals": [
+   {
+    "text": "{monitorLine}",
+    "reveals": [
+     "monitor"
+    ],
+    "quality": "good",
+    "feedback": "モニターがないとデスクトップは総額が上がります。"
+   }
+  ],
+  "screen": [
+   {
+    "text": "{monitorLine}",
+    "reveals": [
+     "monitor"
+    ],
+    "quality": "good"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key",
+    "feedback": "予算で GPU の格が決まります。親の前で聞くときは、用途を聞いてから。",
+    "speaker": "{payer}"
+   }
+  ],
+  "user": [
+   {
+    "text": "この子が使います。たまに私もネットを見るかも。",
+    "reveals": [
+     "parent"
+    ],
+    "quality": "good",
+    "feedback": "親も使うなら、アカウントを分ける話につながります。",
+    "speaker": "{payer}"
+   }
+  ],
+  "worry": [
+   {
+    "text": "ゲームばっかりにならないかが心配で…",
+    "reveals": [
+     "parent"
+    ],
+    "quality": "key",
+    "feedback": "親の心配を聞けると、見守りの設定や時間の約束の話ができます。",
+    "speaker": "{payer}"
+   }
+  ],
+  "security": [
+   {
+    "text": "子ども用の設定って、パソコンでもできるんですか？",
+    "reveals": [
+     "parent"
+    ],
+    "quality": "good",
+    "feedback": "見守り（ファミリーセーフティ）は親の安心につながります。",
+    "speaker": "{payer}"
+   }
+  ],
+  "current_pc": [
+   {
+    "text": "今は Switch とスマホだけです。パソコンは学校のしか触ったことないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "pain": [
+   {
+    "text": "友だちはみんな PC でやってて、ボイスチャットで一緒に遊べないんです。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "experience": [
+   {
+    "text": "学校のタブレットくらいです。でもゲームの設定とかは調べられます。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "office": [
+   {
+    "text": "学校のアカウントで Word とか使えるって聞きました。",
+    "reveals": [
+     "study"
+    ],
+    "quality": "good",
+    "feedback": "学校の Office が使えるなら、その分を GPU に回せます。"
+   }
+  ],
+  "school_info": [
+   {
+    "text": "学校は特に指定ないです。レポートは学校のアカウントで出します。",
+    "reveals": [
+     "study"
+    ],
+    "quality": "good"
+   }
+  ],
+  "years": [
+   {
+    "text": "高校卒業して、大学でも使えたらいいなって。",
+    "reveals": [
+     "study"
+    ],
+    "quality": "good",
+    "feedback": "長く使うなら、メモリや GPU に余裕を持たせる理由になります。",
+    "speaker": "{payer}"
+   }
+  ],
+  "deadline": [
+   {
+    "text": "冬休み前にあるとうれしいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "data": [
+   {
+    "text": "移すものは特にないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "setup": [
+   {
+    "text": "ゲームのインストールとかは自分でできると思います。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "software": [
+   {
+    "text": "Steam と Discord を入れたいです。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good",
+    "feedback": "ボイスチャットを使うなら、マイク付きのヘッドセットの話もできます。"
+   }
+  ],
+  "battery": [
+   {
+    "text": "家で使うので、あんまり気にしないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "preference": [
+   {
+    "text": [
+     "光るのがいいです！",
+     "黒くて光るやつがかっこいいです。"
+    ],
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "ai_interest": [
+   {
+    "text": "AI はあんまり…ゲームが動けばいいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "グラボが大事なのは知ってます。RTX ってやつですよね。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "このお客様はゲームの用語は少し知っています。遊ぶゲームから聞くと確実です。"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "え、それってどのゲームが動くんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "遊ぶゲームを聞く前にすすめても、合うかが分かりません。"
+   }
+  ],
+  "smartphone": [
+   {
+    "text": "iPhone です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "warranty": [
+   {
+    "text": "壊したら困るので、保証は気になります。",
+    "reveals": [
+     "parent"
+    ],
+    "quality": "good",
+    "speaker": "{payer}"
+   }
+  ],
+  "mac": [
+   {
+    "text": "Mac だとゲームがあんまりできないって聞きました。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "payment": [
+   {
+    "text": "分割ってできますか？",
+    "reveals": [],
+    "quality": "good",
+    "speaker": "{payer}"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "古いパソコンはないです。",
+    "reveals": [],
+    "quality": "good",
+    "speaker": "{payer}"
+   }
+  ],
+  "stock": [
+   {
+    "text": "今日持って帰れたらうれしいです！",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "ネットで BTO っていうのも見たんですけど、よく分からなくて。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "BTO（注文して組み立てる PC）との違いを、すぐ使えることや相談できることで伝えられます。"
+   }
+  ],
+  "closing": [
+   {
+    "text": "これにします！…いいよね？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "propose": [
+   {
+    "text": "これならあのゲームも動きますか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "はい。あと、夜はリビングで使うって約束してるんです。",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "まとめると、親子の約束のような大事なことを足してくれます。",
+    "speaker": "{payer}"
+   }
+  ],
+  "chat_weather": [
+   {
+    "text": [
+     "寒いですよね。部屋でゲームしてると気にならないんですけど（笑）",
+     "ですね。今日は親についてきてもらいました。"
+    ],
+    "reveals": []
+   }
+  ],
+  "chat_day": [
+   {
+    "text": "部活が休みなので、親に頼んで連れてきてもらいました。",
+    "reveals": [
+     "parent"
+    ],
+    "quality": "good",
+    "feedback": "親に「頼んで」来たことが分かると、親の納得が大事だと見えてきます。"
+   }
+  ],
+  "chat_life": [
+   {
+    "text": "高 2 です。部活はバスケで、終わったら友だちとゲームしてます。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good",
+    "feedback": "暮らしぶりを聞くと、遊ぶ時間や相手が見えてきます。"
+   }
+  ],
+  "chat_congrats": [
+   {
+    "text": "ありがとうございます。ちょっとは頑張ったので…",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_self": [
+   {
+    "text": "え、店員さんも PC でゲームするんですか？何やってます？",
+    "reveals": []
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "name": "16 型ゲーミングノート A",
+   "cpu": "Core Ultra 7 255HX",
+   "tier": 3,
+   "mem": 16,
+   "ssd": 1000,
+   "price": 24.8,
+   "priceLabel": "24 万円台",
+   "size": 16,
+   "weight": 2.3,
+   "office": "none",
+   "battery": 6,
+   "gpuName": "GeForce RTX 5060 Laptop GPU",
+   "gpuRank": 2
+  },
+  {
+   "id": "b",
+   "name": "15.6 型ゲーミングノート B",
+   "cpu": "Core 7 240H",
+   "tier": 3,
+   "mem": 16,
+   "ssd": 512,
+   "price": 19.8,
+   "priceLabel": "19 万円台",
+   "size": 15.6,
+   "weight": 2.1,
+   "office": "none",
+   "battery": 5,
+   "gpuName": "GeForce RTX 5050 Laptop GPU",
+   "gpuRank": 1
+  },
+  {
+   "id": "c",
+   "name": "タワー型ゲーミング PC C",
+   "cpu": "Core Ultra 7 265F（デスクトップ）",
+   "tier": 3,
+   "mem": 32,
+   "ssd": 1000,
+   "price": 21.8,
+   "priceLabel": "21 万円台",
+   "size": 0,
+   "weight": null,
+   "office": "none",
+   "battery": null,
+   "kind": "desktop",
+   "gpuName": "GeForce RTX 5060 Ti",
+   "gpuRank": 3
+  },
+  {
+   "id": "d",
+   "name": "タワー型ゲーミング PC D",
+   "cpu": "Core Ultra 7 265K（デスクトップ）",
+   "tier": 3,
+   "mem": 32,
+   "ssd": 2000,
+   "price": 33.8,
+   "priceLabel": "33 万円台",
+   "size": 0,
+   "weight": null,
+   "office": "none",
+   "battery": null,
+   "kind": "desktop",
+   "gpuName": "GeForce RTX 5070 Ti",
+   "gpuRank": 5
+  },
+  {
+   "id": "e",
+   "name": "14 型スタンダード E",
+   "cpu": "Core Ultra 7 355（シリーズ3）",
+   "tier": 3,
+   "mem": 16,
+   "ssd": 512,
+   "price": 16.8,
+   "priceLabel": "16 万円台",
+   "size": 14,
+   "weight": 1.4,
+   "office": "none",
+   "battery": 14
+  },
+  {
+   "id": "f",
+   "name": "16 型ゲーミングノート F",
+   "cpu": "Core Ultra 9 275HX",
+   "tier": 3,
+   "mem": 32,
+   "ssd": 1000,
+   "price": 34.8,
+   "priceLabel": "34 万円台",
+   "size": 16,
+   "weight": 2.5,
+   "office": "none",
+   "battery": 5,
+   "gpuName": "GeForce RTX 5070 Laptop GPU",
+   "gpuRank": 4
+  }
+ ],
+ "constraints": {
+  "office": "none"
+ },
+ "values": {
+  "carryShort": "部屋とリビングの行き来",
+  "memReasonShort": "使い方に合う量",
+  "tierReasonShort": "使い方",
+  "ssdReasonShort": "データ",
+  "officeNeedShort": "書類づくり",
+  "officeExtraShort": "学校の Office が使える",
+  "officeNoneReason": "学校の Office を使えば、その分を GPU に回せる",
+  "sizeReasonShort": "見やすさ",
+  "placeShort": "置き場所",
+  "deadlineShort": "必要な日",
+  "appsShort": "使うソフトや機器",
+  "batteryReasonShort": "外での作業",
+  "aiShort": "AI",
+  "touchReasonShort": "手書きの学習",
+  "gpuReasonShort": "4K 動画の編集",
+  "gpuGoodShort": " 4K 編集もなめらか",
+  "gpuPointShort": "4K 動画のプレビューと書き出しがなめらか"
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：対戦 FPS・部屋に置く・モニターあり",
+   "difficulty": 2,
+   "params": {
+    "payer": "mother",
+    "game": "fps",
+    "form": "desk",
+    "monitor": "yes",
+    "budget": "b22"
+   },
+   "concern": "time",
+   "firstKeys": [
+    "gpu"
+   ],
+   "preferBy": "gpuRank"
+  },
+  {
+   "id": "b",
+   "title": "マイクラ中心・リビングと行き来",
+   "difficulty": 2,
+   "params": {
+    "payer": "father",
+    "game": "mc",
+    "form": "note",
+    "monitor": "no",
+    "budget": "b22"
+   },
+   "concern": "enough",
+   "firstKeys": [
+    "tier"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "重い 3D ゲーム・モニターなし・予算 35 万円",
+   "difficulty": 3,
+   "params": {
+    "payer": "father",
+    "game": "aaa",
+    "form": "desk",
+    "monitor": "no",
+    "budget": "b35"
+   },
+   "concern": "desktop",
+   "firstKeys": [
+    "gpu",
+    "mem"
+   ],
+   "preferBy": "gpuRank"
+  },
+  {
+   "id": "d",
+   "title": "対戦 FPS・リビングと行き来・予算 28 万円",
+   "difficulty": 3,
+   "params": {
+    "payer": "mother",
+    "game": "fps",
+    "form": "note",
+    "monitor": "no",
+    "budget": "b28"
+   },
+   "concern": "noise",
+   "firstKeys": [
+    "gpu",
+    "weight"
+   ],
+   "preferBy": "gpuRank"
+  },
+  {
+   "id": "e",
+   "title": "対戦 FPS・部屋に置く・モニターあり・話好き",
+   "difficulty": 3,
+   "params": {
+    "payer": "mother",
+    "game": "fps",
+    "form": "desk",
+    "monitor": "yes",
+    "budget": "b22"
+   },
+   "concern": "time",
+   "firstKeys": [
+    "gpu"
+   ],
+   "preferBy": "gpuRank",
+   "mood": "chatty"
+  },
+  {
+   "id": "f",
+   "title": "重い 3D ゲーム・モニターなし・予算 35 万円・下調べ済み",
+   "difficulty": 3,
+   "params": {
+    "payer": "father",
+    "game": "aaa",
+    "form": "desk",
+    "monitor": "no",
+    "budget": "b35"
+   },
+   "concern": "desktop",
+   "firstKeys": [
+    "gpu",
+    "mem"
+   ],
+   "preferBy": "gpuRank",
+   "mood": "researched"
+  }
+ ],
+ "concerns": {
+  "time": {
+   "line": "ゲームばっかりになって、勉強しなくなるのが心配なんです…",
+   "speaker": "{payer}",
+   "options": [
+    {
+     "id": "c1",
+     "text": "お子さま用のアカウントを作ると、使える時間やゲームの年齢制限を親御さんの側から決められます。ご家族で約束を決めて、その時間を設定しておくと安心です。レポートや調べものにも使えます。",
+     "score": 2,
+     "feedback": "親の心配に、具体的な仕組みと使い方の提案で答えています。"
+    },
+    {
+     "id": "c2",
+     "text": "高校生ならみんなゲームしてますよ。",
+     "score": 0,
+     "feedback": "親の心配を受け止めていません。"
+    },
+    {
+     "id": "c3",
+     "text": "勉強にも使えるので大丈夫だと思います。",
+     "score": 1,
+     "feedback": "方向は良いですが、心配への具体的な答え（時間の設定など）がありません。"
+    }
+   ]
+  },
+  "enough": {
+   "line": "マイクラくらいなら、グラボなしでも本当に動きますか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "マイクラや軽めのゲームなら、この性能の CPU に入っている GPU で遊べます。影 MOD のような重い追加を入れたくなったら、そのときは GPU 付きが必要です。",
+     "score": 2,
+     "feedback": "今の用途で足りる理由と、足りなくなる条件の両方を伝えています。"
+    },
+    {
+     "id": "c2",
+     "text": "ゲームならグラボは絶対必要です。",
+     "score": 0,
+     "feedback": "用途に合わない上位機をすすめ、予算と重さで不利にします。"
+    },
+    {
+     "id": "c3",
+     "text": "たぶん動くと思います。",
+     "score": 1,
+     "feedback": "根拠がなく、判断できません。"
+    }
+   ]
+  },
+  "desktop": {
+   "line": "ノートとデスクトップ、どっちがいいんですか？同じグラボならどっちも同じ？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "同じ名前の GPU でも、ノート用はデスクトップ用より控えめな性能です。部屋に置くならデスクトップの方が同じ予算で強く、冷えやすいです。ただモニターがないので、モニター代も入れて比べましょう。",
+     "score": 2,
+     "feedback": "ノート用とデスクトップ用の違いを正しく伝え、モニター代まで含めて比べています。"
+    },
+    {
+     "id": "c2",
+     "text": "同じ名前なら性能も同じです。",
+     "score": 0,
+     "feedback": "誤りです。ノート用の GPU は電力と熱の制限で性能が控えめです。"
+    },
+    {
+     "id": "c3",
+     "text": "デスクトップの方が速いです。",
+     "score": 1,
+     "feedback": "方向は正しいですが、モニターがないことを見落としています。"
+    }
+   ]
+  },
+  "noise": {
+   "line": "リビングで使うなら、ファンの音がうるさくないですか？",
+   "speaker": "{payer}",
+   "options": [
+    {
+     "id": "c1",
+     "text": "ゲーム中はファンが回って音がします。静かめのモードもあるので、展示機で実際の音を一緒に聞いてみましょう。ヘッドセットを使えば、周りにも聞こえにくいです。",
+     "score": 2,
+     "feedback": "事実を伝え、その場で確かめる方法を出せています。"
+    },
+    {
+     "id": "c2",
+     "text": "全然うるさくないですよ。",
+     "score": 0,
+     "feedback": "事実と違う可能性があり、家で不満になります。"
+    },
+    {
+     "id": "c3",
+     "text": "デスクトップなら机の下に置けます。",
+     "score": 1,
+     "feedback": "リビングと行き来したいという条件を見落としています。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "遊ぶゲーム（{useShort}）、部屋に置くかリビングと行き来するか、モニターの有無、予算、親の心配を聞く。",
+ "closing": "見守りの設定（使える時間・年齢制限）と、ゲームのインストールの段取りを親子と決める。",
+ "remember": [
+  {
+   "key": "GPU",
+   "text": "対戦ゲームや重いゲームは専用 GPU が効く。軽いゲームなら内蔵でも遊べる",
+   "knowledgeId": "spec-gpu"
+  },
+  {
+   "key": "ノートとデスクトップ",
+   "text": "同じ名前の GPU でも、ノート用は性能が控えめ。部屋に置くならデスクトップが有利",
+   "knowledgeId": "spec-gaming"
+  },
+  {
+   "key": "見守り",
+   "text": "子どものアカウントで、使う時間や年齢制限を親が決められる",
+   "knowledgeId": "after-security"
+  },
+  {
+   "key": "モニター",
+   "text": "デスクトップはモニター代も含めて総額で比べる",
+   "knowledgeId": "form-types",
+   "when": {
+    "monitor": "no"
+   }
+  }
+ ],
+ "customerAsks": [
+  {
+   "id": "console",
+   "line": "Switch とか PS5 じゃダメなんですか？パソコンって高いですよね…",
+   "trigger": {
+    "afterTurn": 3
+   },
+   "points": [
+    {
+     "label": "遊びたいゲームや友だちとの遊び方から答える",
+     "keywords": [
+      "友だち",
+      "ボイス",
+      "ゲーム",
+      "遊び",
+      "pc で",
+      "パソコンで"
+     ]
+    },
+    {
+     "label": "勉強や調べもの、動画編集にも使えると伝える",
+     "keywords": [
+      "勉強",
+      "レポート",
+      "調べ",
+      "動画",
+      "プログラミング",
+      "学校"
+     ]
+    },
+    {
+     "label": "値段や置き場所の違いも正直に言う",
+     "keywords": [
+      "高い",
+      "値段",
+      "価格",
+      "置き場所",
+      "モニター",
+      "ゲーム機の方が"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "ゲーム機を否定する",
+     "keywords": [
+      "ゲーム機はだめ",
+      "ゲーム機はやめ",
+      "pc の方が絶対",
+      "パソコンの方が絶対"
+     ],
+     "feedback": "ゲーム機を否定すると、親の信頼を落とします。違いを事実で伝えましょう。"
+    }
+   ],
+   "model": "遊びたいゲームが友だちと PC で遊ぶものなら、PC が合います。ゲーム機より高くなりますが、レポートや調べもの、動画編集など勉強にも使えるのが違いです。",
+   "need": 2,
+   "speaker": "{payer}"
+  },
+  {
+   "id": "hz",
+   "line": "144 Hz のモニターって必要なんですか？",
+   "trigger": {
+    "afterIntent": "propose"
+   },
+   "points": [
+    {
+     "label": "なめらかさ（1 秒に何回描くか）を説明する",
+     "keywords": [
+      "なめらか",
+      "滑らか",
+      "1 秒",
+      "フレーム",
+      "コマ",
+      "描き"
+     ]
+    },
+    {
+     "label": "GPU の性能とセットで考えると伝える",
+     "keywords": [
+      "gpu",
+      "グラボ",
+      "性能",
+      "rtx",
+      "セット"
+     ]
+    },
+    {
+     "label": "今あるモニターや予算で判断する",
+     "keywords": [
+      "今の",
+      "お持ち",
+      "予算",
+      "あとから",
+      "テレビ"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "絶対必要と言い切る",
+     "keywords": [
+      "絶対必要",
+      "必須です",
+      "ないと勝てない"
+     ],
+     "feedback": "言い切らず、遊ぶゲームと予算で判断できるように伝えましょう。"
+    }
+   ],
+   "model": "144 Hz は 1 秒間に 144 回画面を書き換えるので、対戦ゲームの動きがなめらかに見えます。ただ GPU がその速さで描けることが前提なので、本体の性能とセットで考えます。予算によっては、あとから買い足すこともできます。",
+   "need": 2
+  },
+  {
+   "id": "upgrade",
+   "line": "グラボって、あとから交換できるんですか？",
+   "trigger": {
+    "afterTurn": 6
+   },
+   "points": [
+    {
+     "label": "デスクトップは交換できることが多い",
+     "keywords": [
+      "デスクトップ",
+      "タワー",
+      "交換でき"
+     ]
+    },
+    {
+     "label": "ノートは交換できないと伝える",
+     "keywords": [
+      "ノートは",
+      "ノートだと",
+      "できない",
+      "交換できません"
+     ]
+    },
+    {
+     "label": "電源や大きさの確認が要る",
+     "keywords": [
+      "電源",
+      "大きさ",
+      "サイズ",
+      "確認",
+      "対応"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "ノートでも交換できると言う",
+     "keywords": [
+      "ノートでも交換でき",
+      "ノートも交換でき"
+     ],
+     "feedback": "ノートの GPU は基板に付いていて交換できません。"
+    }
+   ],
+   "model": "デスクトップなら、電源や本体の大きさが合えばグラボを交換できることが多いです。ノートは基板に付いているので交換できません。長く使って性能を上げたいなら、デスクトップが向いています。",
+   "need": 2
+  },
+  {
+   "id": "warranty2",
+   "line": "ゲームしてて、ジュースこぼしたりしたら直してもらえるんですか？",
+   "trigger": {
+    "afterIntent": "warranty"
+   },
+   "points": [
+    {
+     "label": "対象を分けて言う（ふつうの故障／落下・水濡れ）",
+     "keywords": [
+      "自然故障",
+      "ふつうの故障",
+      "落と",
+      "落下",
+      "水",
+      "こぼ",
+      "破損"
+     ]
+    },
+    {
+     "label": "限度額・回数・対象外のどれかにふれる",
+     "keywords": [
+      "限度",
+      "回数",
+      "何度",
+      "何回",
+      "対象外",
+      "なくし",
+      "盗",
+      "購入金額",
+      "買った値段"
+     ]
+    },
+    {
+     "label": "子どもが使うことや置き場所に結びつける",
+     "keywords": [
+      "お子",
+      "お部屋",
+      "リビング",
+      "子ども",
+      "ゲーム"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "何でも無料で直ると言い切る",
+     "keywords": [
+      "何でも無料",
+      "全部直",
+      "全部無料",
+      "絶対直",
+      "必ず直",
+      "何でも直"
+     ],
+     "feedback": "対象外（なくした・盗まれた・電池の劣化など）があるので、「何でも無料」と言い切ると、あとで信頼を失います。"
+    }
+   ],
+   "model": "水こぼしや落下も対象になる保証があります。お子さまが使うならそちらが安心です。何度でも、購入金額まで修理代が出ます。わざと壊した場合やなくした場合は対象外です。",
+   "need": 2,
+   "speaker": "{payer}"
+  }
+ ],
+ "asides": [
+  {
+   "text": "友だちはみんな、もう PC でやってるんですよ。",
+   "follow": "そうなんです。それで欲しくなって…"
+  },
+  {
+   "text": "この前、大会の配信を見てすごいなって。",
+   "follow": "いつか自分も出てみたいです（笑）"
+  },
+  {
+   "text": "{payer}は、ゲームのことよく分かってないんです。",
+   "follow": "…あ、パソコンの話でしたね。"
+  }
+ ],
+ "story": {
+  "label": "将来は情報系に進みたい。プログラミングもやってみたい（雑談から）",
+  "line": "実は、大学は情報系に行きたいなって思ってて。プログラミングもこのパソコンでやってみたいんです。"
+ },
+ "cues": {
+  "act": "（親がスマホで時間をちらっと確かめた）",
+  "wrap": "あの、そろそろ、どれがいいか教えてもらえますか？",
+  "over": "このあと塾があるので…。おすすめだけ教えてもらえますか？"
+ },
+ "researched": {
+  "text": "RTX 5060 以上で、メモリ 32 GB がいいって調べてきました。",
+  "reveals": [
+   "use"
+  ],
+  "quality": "good",
+  "feedback": "このお客様は調べてきています。数字を受け止めて、遊ぶゲームで本当に要るかを確かめましょう。"
+ }
+}

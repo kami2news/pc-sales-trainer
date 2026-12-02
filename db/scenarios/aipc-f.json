@@ -666,16 +666,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "mem",
-    "label": "メモリ",
-    "text": "16 GB 以上"
-   },
-   {
-    "key": "tier",
-    "label": "性能",
-    "text": "仕事の資料作りと会議"
-   },
-   {
     "key": "copilot",
     "label": "AI 機能",
     "text": "会議の字幕や翻訳"
@@ -689,6 +679,16 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 22 万円まで"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "仕事の資料作りと会議"
    }
   ],
   "candidates": [
@@ -709,20 +709,6 @@
     "feedback": "26 万円台で、ご予算の 22 万円を大きく超えます。会社の決まりの条件（Intel 搭載）に合いません。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
-     },
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Snapdragon X2 Elite（NPU 80 TOPS）",
-      "status": "ok",
-      "note": "Snapdragon X2 Elite（NPU 80 TOPS） で仕事の資料作りと会議も快適"
-     },
-     {
       "key": "copilot",
       "label": "AI 機能",
       "value": "Copilot+ PC",
@@ -742,6 +728,20 @@
       "value": "26 万円台",
       "status": "ng",
       "note": "26 万円台で、ご予算の 22 万円を大きく超えます。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Snapdragon X2 Elite（NPU 80 TOPS）",
+      "status": "ok",
+      "note": "Snapdragon X2 Elite（NPU 80 TOPS） で仕事の資料作りと会議も快適"
      }
     ]
    },
@@ -762,20 +762,6 @@
     "feedback": "会社の決まりの条件（Intel 搭載）に合いません。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
-     },
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Ryzen AI 7 445（NPU 最大 60 TOPS 級）",
-      "status": "ok",
-      "note": "Ryzen AI 7 445（NPU 最大 60 TOPS 級） で仕事の資料作りと会議も快適"
-     },
-     {
       "key": "copilot",
       "label": "AI 機能",
       "value": "Copilot+ PC",
@@ -795,6 +781,20 @@
       "value": "22 万円台",
       "status": "ok",
       "note": "22 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Ryzen AI 7 445（NPU 最大 60 TOPS 級）",
+      "status": "ok",
+      "note": "Ryzen AI 7 445（NPU 最大 60 TOPS 級） で仕事の資料作りと会議も快適"
      }
     ]
    },
@@ -812,22 +812,8 @@
     ],
     "price": "21 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で仕事で快適に使う量を満たす、Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適、Copilot+ PC で会議の字幕や翻訳の機能が使える。条件をすべて満たします。",
+    "feedback": "Copilot+ PC で会議の字幕や翻訳の機能が使える、Intel・AMD の機種で会社の決まりが動かない心配が少ない、21 万円台で予算内。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
-     },
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core Ultra 5 325（シリーズ3）",
-      "status": "ok",
-      "note": "Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適"
-     },
      {
       "key": "copilot",
       "label": "AI 機能",
@@ -848,6 +834,20 @@
       "value": "21 万円台",
       "status": "ok",
       "note": "21 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で仕事で快適に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 5 325（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 5 325（シリーズ3） で仕事の資料作りと会議も快適"
      }
     ]
    }
@@ -862,31 +862,31 @@
    },
    {
     "id": "t2",
+    "key": "mem",
+    "text": "メモリ 16 GB で、仕事で快適に使う量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t3",
+    "key": "budget",
+    "text": "21 万円台で、ご予算の 22 万円に収まる",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
     "key": "arm",
     "text": "Intel・AMD の機種なので、会社の決まりが動かない心配が少ない",
     "relevant": true,
     "bestFirst": true
    },
    {
-    "id": "t3",
+    "id": "t5",
     "key": "copilot",
     "text": "Copilot+ PC なので、会議の字幕や翻訳の機能が PC の中で動く",
     "relevant": true,
     "bestFirst": true
-   },
-   {
-    "id": "t4",
-    "key": "tier",
-    "text": "Core Ultra 5 325（シリーズ3） で、仕事の資料作りと会議も快適にこなせる",
-    "relevant": true,
-    "bestFirst": false
-   },
-   {
-    "id": "t5",
-    "key": "mem",
-    "text": "メモリ 16 GB で、仕事で快適に使う量を満たし、長く使える",
-    "relevant": true,
-    "bestFirst": false
    },
    {
     "id": "t6",
@@ -923,7 +923,7 @@
  "modelFlow": [
   "AI に何を期待しているかと用途、持ち運び、使うソフトや機器、予算を聞く。",
   "14 型 Copilot+ PC F（Intel） を本命に、14 型 Copilot+ PC D（AMD） を比べる 1 台にする。",
-  "「ソフトの動作」→「AI 機能」→「性能」→「メモリ」の順に話す。",
+  "「ソフトの動作」→「AI 機能」→「メモリ」→「価格」の順に話す。",
   "「Copilot のチャットは今の PC でも使える」と正しく伝え、プライバシーの不安には設定を見せて答える。"
  ],
  "remember": [

@@ -107,6 +107,11 @@ import check_products  # noqa: E402
 _pe, _pr = check_products.check()
 print('\n'.join(_pr))
 errors += _pe
+# 場面の「覚えておくこと」が知識カードを指しているか / remember items point at real cards
+_kids = {i['id'] for i in json.loads((ROOT.parent / 'assets/content/knowledge.json').read_text(encoding='utf-8'))['items']}
+for e in index['scenarios']:
+    for r in m.load_json(ROOT / 'scenarios' / f'{e["id"]}.json').get('remember', []):
+        if r.get('knowledgeId') and r['knowledgeId'] not in _kids: errors.append(f'{e["id"]}: 知識カード「{r["knowledgeId"]}」がない')
 # 知識カードとクイズ / knowledge cards and quiz
 import check_knowledge  # noqa: E402
 errors += check_knowledge.check()

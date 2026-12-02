@@ -777,11 +777,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "tier",
-    "label": "性能",
-    "text": "4 年間のレポートと授業"
-   },
-   {
     "key": "weight",
     "label": "重さ",
     "text": "毎日の自転車通学"
@@ -800,6 +795,11 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 14 万円まで"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "4 年間のレポートと授業"
    }
   ],
   "candidates": [
@@ -818,13 +818,6 @@
     "fit": 1,
     "feedback": "約 1.7 kg は、毎日の自転車通学には重めです。",
     "checks": [
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core 5 320（シリーズ3）",
-      "status": "ok",
-      "note": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適"
-     },
      {
       "key": "weight",
       "label": "重さ",
@@ -852,6 +845,13 @@
       "value": "13 万円台",
       "status": "ok",
       "note": "13 万円台で予算内"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適"
      }
     ]
    },
@@ -870,13 +870,6 @@
     "fit": 0,
     "feedback": "約 1.8 kg は、毎日の自転車通学には重めです。Office が入っておらず、レポートやプレゼンのために別に用意が要ります。24 万円台で、ご予算の 14 万円を大きく超えます。",
     "checks": [
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core Ultra 7 355（シリーズ3）",
-      "status": "ok",
-      "note": "Core Ultra 7 355（シリーズ3） で4 年間のレポートと授業も快適"
-     },
      {
       "key": "weight",
       "label": "重さ",
@@ -904,6 +897,13 @@
       "value": "24 万円台",
       "status": "ng",
       "note": "24 万円台で、ご予算の 14 万円を大きく超えます。"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 7 355（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 7 355（シリーズ3） で4 年間のレポートと授業も快適"
      }
     ]
    },
@@ -920,15 +920,8 @@
     ],
     "price": "12 万円台",
     "fit": 2,
-    "feedback": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適、約 1.45 kg で毎日の自転車通学にも向く、Office Home 2024付きでレポートやプレゼンがすぐできる。条件をすべて満たします。",
+    "feedback": "約 1.45 kg で毎日の自転車通学にも向く、Office Home 2024付きでレポートやプレゼンがすぐできる、メモリ 8 GB で大学の推奨（8 GB 以上）を満たす。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core 5 320（シリーズ3）",
-      "status": "ok",
-      "note": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適"
-     },
      {
       "key": "weight",
       "label": "重さ",
@@ -956,6 +949,13 @@
       "value": "12 万円台",
       "status": "ok",
       "note": "12 万円台で予算内"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 320（シリーズ3） で4 年間のレポートと授業も快適"
      }
     ]
    }
@@ -970,29 +970,29 @@
    },
    {
     "id": "t2",
+    "key": "budget",
+    "text": "12 万円台で、ご予算の 14 万円に収まる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
     "key": "mem",
     "text": "メモリ 8 GB で、大学の推奨（8 GB 以上）を満たし、長く使える",
     "relevant": true,
     "bestFirst": false
    },
    {
-    "id": "t3",
+    "id": "t4",
     "key": "office",
     "text": "Office Home 2024付きで、レポートやプレゼンがすぐ始められる",
     "relevant": true,
     "bestFirst": true
    },
    {
-    "id": "t4",
+    "id": "t5",
     "key": "weight",
     "text": "約 1.45 kg で、毎日の自転車通学でも負担が少ない",
-    "relevant": true,
-    "bestFirst": false
-   },
-   {
-    "id": "t5",
-    "key": "tier",
-    "text": "Core 5 320（シリーズ3） で、4 年間のレポートと授業も快適にこなせる",
     "relevant": true,
     "bestFirst": false
    },
@@ -1031,7 +1031,7 @@
  "modelFlow": [
   "用途（レポート・オンライン授業）と、毎日の自転車通学かどうか、大学の案内を聞く。",
   "14 型スタンダード H を本命に、15.6 型スタンダード B を比べる 1 台にする。",
-  "「Office」→「メモリ」→「重さ」→「性能」の順に話す。",
+  "「価格」→「Office」→「メモリ」→「重さ」の順に話す。",
   "初めての自分のパソコンなので、初期設定と Microsoft アカウントの準備を案内する。"
  ],
  "remember": [

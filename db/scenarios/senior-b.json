@@ -692,11 +692,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "mem",
-    "label": "メモリ",
-    "text": "16 GB 以上"
-   },
-   {
     "key": "office",
     "label": "Office",
     "text": "いつものメール"
@@ -705,6 +700,11 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 20 万円まで"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
    }
   ],
   "candidates": [
@@ -724,13 +724,6 @@
     "feedback": "21 万円台で、ご予算の 20 万円を少し超えます。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
-     },
-     {
       "key": "office",
       "label": "Office",
       "value": "Office Home & Business 2024",
@@ -743,6 +736,13 @@
       "value": "21 万円台",
       "status": "warn",
       "note": "21 万円台で、ご予算の 20 万円を少し超えます。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
      }
     ]
    },
@@ -762,13 +762,6 @@
     "feedback": "メモリ 8 GB は、長く快適に使う目安に届きません。Outlook が入っておらず、いつものメールのために別に用意が要ります。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "8 GB",
-      "status": "ng",
-      "note": "メモリ 8 GB は、長く快適に使う目安に届きません。"
-     },
-     {
       "key": "office",
       "label": "Office",
       "value": "Office Home 2024",
@@ -781,6 +774,13 @@
       "value": "13 万円台",
       "status": "ok",
       "note": "13 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ng",
+      "note": "メモリ 8 GB は、長く快適に使う目安に届きません。"
      }
     ]
    },
@@ -797,15 +797,8 @@
     ],
     "price": "19 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、Office Home & Business 2024付きでいつものメールがすぐできる、19 万円台で予算内。条件をすべて満たします。",
+    "feedback": "Office Home & Business 2024付きでいつものメールがすぐできる、19 万円台で予算内、メモリ 16 GB で長く快適に使う目安を満たす。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
-     },
      {
       "key": "office",
       "label": "Office",
@@ -819,6 +812,13 @@
       "value": "19 万円台",
       "status": "ok",
       "note": "19 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
      }
     ]
    }
@@ -833,10 +833,10 @@
    },
    {
     "id": "t2",
-    "key": "office",
-    "text": "Office Home & Business 2024付きで、いつものメールがすぐ始められる",
+    "key": "budget",
+    "text": "19 万円台で、ご予算の 20 万円に収まる",
     "relevant": true,
-    "bestFirst": true
+    "bestFirst": false
    },
    {
     "id": "t3",
@@ -847,15 +847,15 @@
    },
    {
     "id": "t4",
-    "key": "mem",
-    "text": "メモリ 16 GB で、長く快適に使う目安を満たし、長く使える",
+    "key": "office",
+    "text": "Office Home & Business 2024付きで、いつものメールがすぐ始められる",
     "relevant": true,
-    "bestFirst": false
+    "bestFirst": true
    },
    {
     "id": "t5",
-    "key": "budget",
-    "text": "19 万円台で、ご予算の 20 万円に収まる",
+    "key": "mem",
+    "text": "メモリ 16 GB で、長く快適に使う目安を満たし、長く使える",
     "relevant": true,
     "bestFirst": false
    }
@@ -887,7 +887,7 @@
  "modelFlow": [
   "買い替えの理由と用途を聞き、画面の見やすさ・置き場所・データ・プリンター・設定の不安を確かめる。",
   "15.6 型スタンダード G を本命に、16 型スタンダード A を比べる 1 台にする。",
-  "「Office」→「メモリ」→「価格」の順に話す。",
+  "「Office」→「価格」→「メモリ」の順に話す。",
   "写真とメールの移し方と、初期設定の手助けを先に約束する。"
  ],
  "remember": [

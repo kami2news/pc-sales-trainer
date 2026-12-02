@@ -774,11 +774,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "tier",
-    "label": "性能",
-    "text": "4 年間のレポートと授業"
-   },
-   {
     "key": "weight",
     "label": "重さ",
     "text": "毎日の電車通学"
@@ -797,6 +792,11 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 18 万円まで"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "4 年間のレポートと授業"
    }
   ],
   "candidates": [
@@ -813,15 +813,8 @@
     ],
     "price": "17 万円台",
     "fit": 2,
-    "feedback": "Core Ultra 5 325（シリーズ3） で4 年間のレポートと授業も快適、約 1.2 kg で毎日の電車通学にも向く、大学の Office を使えば、付けない分を性能と予算に回せる。条件をすべて満たします。",
+    "feedback": "約 1.2 kg で毎日の電車通学にも向く、大学の Office を使えば、付けない分を性能と予算に回せる、メモリ 16 GB で大学の推奨（16 GB 以上）を満たす。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core Ultra 5 325（シリーズ3）",
-      "status": "ok",
-      "note": "Core Ultra 5 325（シリーズ3） で4 年間のレポートと授業も快適"
-     },
      {
       "key": "weight",
       "label": "重さ",
@@ -849,6 +842,13 @@
       "value": "17 万円台",
       "status": "ok",
       "note": "17 万円台で予算内"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 5 325（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 5 325（シリーズ3） で4 年間のレポートと授業も快適"
      }
     ]
    },
@@ -867,13 +867,6 @@
     "fit": 1,
     "feedback": "Office 付きですが、大学の Office が使えるので重なります。",
     "checks": [
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core 5 330（シリーズ3）",
-      "status": "ok",
-      "note": "Core 5 330（シリーズ3） で4 年間のレポートと授業も快適"
-     },
      {
       "key": "weight",
       "label": "重さ",
@@ -901,6 +894,13 @@
       "value": "18 万円台",
       "status": "ok",
       "note": "18 万円台で予算内"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 330（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 330（シリーズ3） で4 年間のレポートと授業も快適"
      }
     ]
    },
@@ -919,13 +919,6 @@
     "fit": 0,
     "feedback": "約 1.65 kg は、毎日の電車通学には重めです。メモリ 8 GB は、大学の推奨（16 GB 以上）に届きません。Core 3 100U（前の世代） は、4 年間のレポートと授業には力不足です。Office 付きですが、大学の Office が使えるので重なります。",
     "checks": [
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core 3 100U（前の世代）",
-      "status": "ng",
-      "note": "Core 3 100U（前の世代） は、4 年間のレポートと授業には力不足です。"
-     },
      {
       "key": "weight",
       "label": "重さ",
@@ -953,6 +946,13 @@
       "value": "10 万円台",
       "status": "ok",
       "note": "10 万円台で予算内"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 3 100U（前の世代）",
+      "status": "ng",
+      "note": "Core 3 100U（前の世代） は、4 年間のレポートと授業には力不足です。"
      }
     ]
    }
@@ -967,10 +967,10 @@
    },
    {
     "id": "t2",
-    "key": "weight",
-    "text": "約 1.2 kg で、毎日の電車通学でも負担が少ない",
+    "key": "office",
+    "text": "大学の Office を使えば、付けない分を性能と予算に回せる",
     "relevant": true,
-    "bestFirst": true
+    "bestFirst": false
    },
    {
     "id": "t3",
@@ -981,24 +981,24 @@
    },
    {
     "id": "t4",
-    "key": "office",
-    "text": "大学の Office を使えば、付けない分を性能と予算に回せる",
-    "relevant": true,
-    "bestFirst": false
-   },
-   {
-    "id": "t5",
     "key": "mem",
     "text": "メモリ 16 GB で、大学の推奨（16 GB 以上）を満たし、長く使える",
     "relevant": true,
     "bestFirst": false
    },
    {
-    "id": "t6",
-    "key": "tier",
-    "text": "Core Ultra 5 325（シリーズ3） で、4 年間のレポートと授業も快適にこなせる",
+    "id": "t5",
+    "key": "budget",
+    "text": "17 万円台で、ご予算の 18 万円に収まる",
     "relevant": true,
     "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "weight",
+    "text": "約 1.2 kg で、毎日の電車通学でも負担が少ない",
+    "relevant": true,
+    "bestFirst": true
    }
   ]
  },
@@ -1028,7 +1028,7 @@
  "modelFlow": [
   "用途（レポート・オンライン授業）と、毎日の電車通学かどうか、大学の案内を聞く。",
   "14 型モバイル A を本命に、13.3 型 軽量 D を比べる 1 台にする。",
-  "「重さ」→「Office」→「メモリ」→「性能」の順に話す。",
+  "「重さ」→「Office」→「メモリ」→「価格」の順に話す。",
   "初めての自分のパソコンなので、初期設定と Microsoft アカウントの準備を案内する。"
  ],
  "remember": [

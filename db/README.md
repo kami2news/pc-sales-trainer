@@ -4,7 +4,7 @@
 
 *The role-play customer answers only with fixed lines from this DB. Free-text staff input is matched to an "intent", and the scenario's line for that intent is returned.*
 
-いまの量：聞きたいこと 40 件・言い方の例 579 件、場面の型 6 件から作った場面 39 件、お客様からの逆質問 117 問。
+いまの量：聞きたいこと 45 件・言い方の例 671 件、場面の型 7 件から作った場面 45 件、お客様からの逆質問 194 問、当てはめの検査の文 597 件。
 
 ## ファイル / Files
 
@@ -85,6 +85,12 @@
 | `video-d` | 動画編集を始めたい 20 代 | 4K・モニターなし・予算 35 万円 | ★★★ |
 | `video-e` | 動画編集を始めたい 20 代 | 4K・家の机・モニターあり・下調べ済み | ★★★ |
 | `video-f` | 動画編集を始めたい 20 代 | フル HD の Vlog・予算 25 万円・口数少なめ | ★★★ |
+| `gaming-a` | ゲーミング PC を探す高校生と親 | 標準：対戦 FPS・部屋に置く・モニターあり | ★★ |
+| `gaming-b` | ゲーミング PC を探す高校生と親 | マイクラ中心・リビングと行き来 | ★★ |
+| `gaming-c` | ゲーミング PC を探す高校生と親 | 重い 3D ゲーム・モニターなし・予算 35 万円 | ★★★ |
+| `gaming-d` | ゲーミング PC を探す高校生と親 | 対戦 FPS・リビングと行き来・予算 28 万円 | ★★★ |
+| `gaming-e` | ゲーミング PC を探す高校生と親 | 対戦 FPS・部屋に置く・モニターあり・話好き | ★★★ |
+| `gaming-f` | ゲーミング PC を探す高校生と親 | 重い 3D ゲーム・モニターなし・予算 35 万円・下調べ済み | ★★★ |
 
 ## お客様の振る舞い / Customer behavior
 

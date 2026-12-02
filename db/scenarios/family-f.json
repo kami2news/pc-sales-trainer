@@ -756,16 +756,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "mem",
-    "label": "メモリ",
-    "text": "16 GB 以上"
-   },
-   {
-    "key": "tier",
-    "label": "性能",
-    "text": "家族 4 人で長く使う"
-   },
-   {
     "key": "office",
     "label": "Office",
     "text": "Office は使わない"
@@ -774,6 +764,16 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 13 万円まで"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "家族 4 人で長く使う"
    }
   ],
   "candidates": [
@@ -793,20 +793,6 @@
     "feedback": "メモリ 8 GB は、家族 4 人で長く使う量に届きません。Core 3 100U（前の世代） は、家族 4 人で長く使うには力不足です。Office 付きですが、Office は使わないので重なります。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "8 GB",
-      "status": "ng",
-      "note": "メモリ 8 GB は、家族 4 人で長く使う量に届きません。"
-     },
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core 3 100U（前の世代）",
-      "status": "ng",
-      "note": "Core 3 100U（前の世代） は、家族 4 人で長く使うには力不足です。"
-     },
-     {
       "key": "office",
       "label": "Office",
       "value": "Office Home 2024",
@@ -819,6 +805,20 @@
       "value": "11 万円台",
       "status": "ok",
       "note": "11 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ng",
+      "note": "メモリ 8 GB は、家族 4 人で長く使う量に届きません。"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 3 100U（前の世代）",
+      "status": "ng",
+      "note": "Core 3 100U（前の世代） は、家族 4 人で長く使うには力不足です。"
      }
     ]
    },
@@ -838,20 +838,6 @@
     "feedback": "Office 付きですが、Office は使わないので重なります。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で家族 4 人で長く使う量を満たす"
-     },
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Core 5 320（シリーズ3）",
-      "status": "ok",
-      "note": "Core 5 320（シリーズ3） で家族 4 人で長く使うも快適"
-     },
-     {
       "key": "office",
       "label": "Office",
       "value": "Office Home 2024",
@@ -864,6 +850,20 @@
       "value": "13 万円台",
       "status": "ok",
       "note": "13 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で家族 4 人で長く使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 5 320（シリーズ3）",
+      "status": "ok",
+      "note": "Core 5 320（シリーズ3） で家族 4 人で長く使うも快適"
      }
     ]
    },
@@ -880,22 +880,8 @@
     ],
     "price": "9 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で家族 4 人で長く使う量を満たす、Ryzen 5 7535HS（前の世代） で家族 4 人で長く使うも快適、Office を付けない分、価格を抑えられる。条件をすべて満たします。",
+    "feedback": "Office を付けない分、価格を抑えられる、9 万円台で予算内、メモリ 16 GB で家族 4 人で長く使う量を満たす。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で家族 4 人で長く使う量を満たす"
-     },
-     {
-      "key": "tier",
-      "label": "性能",
-      "value": "Ryzen 5 7535HS（前の世代）",
-      "status": "ok",
-      "note": "Ryzen 5 7535HS（前の世代） で家族 4 人で長く使うも快適"
-     },
      {
       "key": "office",
       "label": "Office",
@@ -909,6 +895,20 @@
       "value": "9 万円台",
       "status": "ok",
       "note": "9 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で家族 4 人で長く使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Ryzen 5 7535HS（前の世代）",
+      "status": "ok",
+      "note": "Ryzen 5 7535HS（前の世代） で家族 4 人で長く使うも快適"
      }
     ]
    }
@@ -923,24 +923,24 @@
    },
    {
     "id": "t2",
-    "key": "tier",
-    "text": "Ryzen 5 7535HS（前の世代） で、家族 4 人で長く使うも快適にこなせる",
-    "relevant": true,
-    "bestFirst": true
-   },
-   {
-    "id": "t3",
     "key": "budget",
     "text": "9 万円台で、ご予算の 13 万円に収まる",
     "relevant": true,
     "bestFirst": false
    },
    {
-    "id": "t4",
-    "key": "mem",
-    "text": "メモリ 16 GB で、家族 4 人で長く使う量を満たし、長く使える",
+    "id": "t3",
+    "key": "tier",
+    "text": "Ryzen 5 7535HS（前の世代） で、家族 4 人で長く使うも快適にこなせる",
     "relevant": true,
     "bestFirst": true
+   },
+   {
+    "id": "t4",
+    "key": "office",
+    "text": "Office を付けない分、価格を抑えられる",
+    "relevant": true,
+    "bestFirst": false
    },
    {
     "id": "t5",
@@ -951,10 +951,10 @@
    },
    {
     "id": "t6",
-    "key": "office",
-    "text": "Office を付けない分、価格を抑えられる",
+    "key": "mem",
+    "text": "メモリ 16 GB で、家族 4 人で長く使う量を満たし、長く使える",
     "relevant": true,
-    "bestFirst": false
+    "bestFirst": true
    }
   ]
  },

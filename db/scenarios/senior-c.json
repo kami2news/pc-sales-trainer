@@ -691,11 +691,6 @@
  "proposal": {
   "conditions": [
    {
-    "key": "mem",
-    "label": "メモリ",
-    "text": "16 GB 以上"
-   },
-   {
     "key": "size",
     "label": "画面",
     "text": "目が疲れやすい人"
@@ -709,6 +704,11 @@
     "key": "budget",
     "label": "価格",
     "text": "予算 30 万円まで"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
    }
   ],
   "candidates": [
@@ -729,13 +729,6 @@
     "feedback": "14 型の画面は、目が疲れやすい人には小さめです。",
     "checks": [
      {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
-     },
-     {
       "key": "size",
       "label": "画面",
       "value": "14 型",
@@ -755,6 +748,13 @@
       "value": "23 万円台",
       "status": "ok",
       "note": "23 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
      }
     ]
    },
@@ -770,15 +770,8 @@
     ],
     "price": "24 万円台",
     "fit": 2,
-    "feedback": "メモリ 16 GB で長く快適に使う目安を満たす、23.8 型の画面で目が疲れやすい人も見やすい、Office Home & Business 2024付きでいつものメールがすぐできる。条件をすべて満たします。",
+    "feedback": "23.8 型の画面で目が疲れやすい人も見やすい、Office Home & Business 2024付きでいつものメールがすぐできる、24 万円台で予算内。条件をすべて満たします。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "16 GB",
-      "status": "ok",
-      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
-     },
      {
       "key": "size",
       "label": "画面",
@@ -799,6 +792,13 @@
       "value": "24 万円台",
       "status": "ok",
       "note": "24 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で長く快適に使う目安を満たす"
      }
     ]
    },
@@ -817,13 +817,6 @@
     "fit": 0,
     "feedback": "メモリ 8 GB は、長く快適に使う目安に届きません。Outlook が入っておらず、いつものメールのために別に用意が要ります。14 型の画面は、目が疲れやすい人には小さめです。",
     "checks": [
-     {
-      "key": "mem",
-      "label": "メモリ",
-      "value": "8 GB",
-      "status": "ng",
-      "note": "メモリ 8 GB は、長く快適に使う目安に届きません。"
-     },
      {
       "key": "size",
       "label": "画面",
@@ -844,6 +837,13 @@
       "value": "13 万円台",
       "status": "ok",
       "note": "13 万円台で予算内"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ng",
+      "note": "メモリ 8 GB は、長く快適に使う目安に届きません。"
      }
     ]
    }
@@ -858,24 +858,24 @@
    },
    {
     "id": "t2",
-    "key": "size",
-    "text": "23.8 型の大きな画面で、目が疲れやすい人も見やすい",
+    "key": "office",
+    "text": "Office Home & Business 2024付きで、いつものメールがすぐ始められる",
     "relevant": true,
-    "bestFirst": true
+    "bestFirst": false
    },
    {
     "id": "t3",
-    "key": "budget",
-    "text": "24 万円台で、ご予算の 30 万円に収まる",
+    "key": "mem",
+    "text": "メモリ 16 GB で、長く快適に使う目安を満たし、長く使える",
     "relevant": true,
     "bestFirst": false
    },
    {
     "id": "t4",
-    "key": "mem",
-    "text": "メモリ 16 GB で、長く快適に使う目安を満たし、長く使える",
+    "key": "size",
+    "text": "23.8 型の大きな画面で、目が疲れやすい人も見やすい",
     "relevant": true,
-    "bestFirst": false
+    "bestFirst": true
    },
    {
     "id": "t5",
@@ -886,8 +886,8 @@
    },
    {
     "id": "t6",
-    "key": "office",
-    "text": "Office Home & Business 2024付きで、いつものメールがすぐ始められる",
+    "key": "budget",
+    "text": "24 万円台で、ご予算の 30 万円に収まる",
     "relevant": true,
     "bestFirst": false
    }
@@ -919,7 +919,7 @@
  "modelFlow": [
   "買い替えの理由と用途を聞き、画面の見やすさ・置き場所・データ・プリンター・設定の不安を確かめる。",
   "23.8 型一体型 C を本命に、14 型モバイル B を比べる 1 台にする。",
-  "「画面」→「価格」→「メモリ」→「Office」の順に話す。",
+  "「画面」→「Office」→「メモリ」→「価格」の順に話す。",
   "写真とメールの移し方と、初期設定の手助けを先に約束する。"
  ],
  "remember": [
