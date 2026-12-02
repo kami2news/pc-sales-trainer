@@ -74,7 +74,13 @@
    "thicknessMm": 18.9,
    "colors": [
     "ダークテックブルー"
-   ]
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   }
   },
   {
    "id": "dyn-xp7",
@@ -105,7 +111,13 @@
    "replaceableBattery": true,
    "colors": [
     "ダークテックブルー"
-   ]
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   }
   },
   {
    "id": "dyn-x9",
@@ -135,7 +147,11 @@
     "https://kakaku.com/item/J0000051097/",
     "https://dynabook.com/press-release/20260805.html"
    ],
-   "replaceableBattery": true
+   "replaceableBattery": true,
+   "ports": {
+    "hdmi": true,
+    "card": "microSD"
+   }
   },
   {
    "id": "dyn-x7",
@@ -163,7 +179,11 @@
     "https://kakaku.com/item/J0000051098/",
     "https://dynabook.com/press-release/20260805.html"
    ],
-   "replaceableBattery": true
+   "replaceableBattery": true,
+   "ports": {
+    "hdmi": true,
+    "card": "microSD"
+   }
   },
   {
    "id": "dyn-g9",
@@ -190,7 +210,13 @@
    "sources": [
     "https://kakaku.com/item/J0000051099/",
     "https://dynabook.com/press-release/20260805.html"
-   ]
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   }
   },
   {
    "id": "dyn-t7",

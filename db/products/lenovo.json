@@ -46,7 +46,20 @@
    "sources": [
     "https://www.biccamera.com/bc/item/15031538/"
    ],
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証（IR カメラ）",
+   "camera": "フル HD（IR・プライバシーシャッター付き）",
+   "thicknessMm": 16.9,
+   "colors": [
+    "ルナグレー"
+   ]
   },
   {
    "id": "len-83uq003mjp",
@@ -98,6 +111,17 @@
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009838723/"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "wifi": "Wi-Fi 6",
+   "biometrics": "顔認証（IR カメラ）",
+   "camera": "フル HD（IR・プライバシーシャッター付き）",
+   "colors": [
+    "ルナグレー"
    ]
   },
   {

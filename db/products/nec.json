@@ -80,7 +80,17 @@
    ],
    "biometrics": "顔認証",
    "surface": "非光沢",
-   "thicknessMm": 18.9
+   "thicknessMm": 18.9,
+   "ports": {
+    "usbC": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD",
+   "colors": [
+    "タイタニウムシルバー"
+   ]
   },
   {
    "id": "nec-s13",
@@ -110,7 +120,8 @@
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/446/4446002/",
     "https://gaming-st.com/news/nec-lavie-s13-n13-panther-lake-wildcat-lake/",
-    "https://dempa-digital.com/?p=728925"
+    "https://dempa-digital.com/?p=728925",
+    "https://pc.watch.impress.co.jp/docs/news/2151445.html"
    ],
    "ports": {
     "usbC": 3,
@@ -120,7 +131,13 @@
    },
    "biometrics": "顔認証",
    "camera": "フル HD",
-   "thicknessMm": 12.9
+   "thicknessMm": 12.9,
+   "wifi": "Wi-Fi 7",
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "アイシーパープル"
+   ]
   },
   {
    "id": "nec-n13",
@@ -162,7 +179,11 @@
    "biometrics": "顔認証",
    "camera": "フル HD",
    "surface": "非光沢",
-   "thicknessMm": 15.0
+   "thicknessMm": 15.0,
+   "colors": [
+    "ライトシルバー",
+    "セージグリーン"
+   ]
   },
   {
    "id": "nec-n1575-nas",

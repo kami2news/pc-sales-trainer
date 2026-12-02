@@ -61,6 +61,19 @@
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html",
     "https://www.bcnretail.com/news/detail/20261031_672946.html"
+   ],
+   "ports": {
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "ピクトブラック"
    ]
   },
   {
@@ -89,6 +102,20 @@
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ],
+   "ports": {
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト"
    ]
   },
   {
@@ -119,7 +146,21 @@
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html"
    ],
-   "replaceableBattery": true
+   "replaceableBattery": true,
+   "ports": {
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト"
+   ]
   },
   {
    "id": "fmv-u55-l3",
@@ -145,6 +186,20 @@
    "notes": [],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ],
+   "ports": {
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト"
    ]
   },
   {
@@ -174,6 +229,19 @@
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ],
+   "ports": {
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "ピクトブラック"
    ]
   },
   {
@@ -202,6 +270,18 @@
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ],
+   "ports": {
+    "usbC": 2,
+    "hdmi": true
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "camera": "約 500 万画素",
+   "thicknessMm": 14.6,
+   "colors": [
+    "ホライゾンブルー",
+    "ピンクゴールド"
    ]
   },
   {
@@ -230,6 +310,20 @@
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 19.5,
+   "colors": [
+    "ブルーブラック",
+    "シルバー"
    ]
   },
   {
@@ -258,6 +352,18 @@
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 19.9,
+   "colors": [
+    "コールブラック"
    ]
   },
   {
@@ -287,6 +393,19 @@
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html",
     "https://www.bcnretail.com/news/detail/20261031_672946.html"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 26.8,
+   "colors": [
+    "ブライトブラック",
+    "シルキーホワイト"
    ]
   },
   {
@@ -315,6 +434,20 @@
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 26.8,
+   "colors": [
+    "ブライトブラック",
+    "シルキーホワイト",
+    "メタリックブルー"
    ]
   },
   {
