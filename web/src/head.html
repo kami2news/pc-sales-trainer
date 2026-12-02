@@ -87,6 +87,17 @@ svg.i{width:20px;height:20px;flex:none}
 @media(max-width:599px){.comp .rap>span:first-child{display:none}}
 .ltag{display:inline-block;font-size:11px;font-weight:700;line-height:18px;padding:0 6px;border-radius:4px;margin-right:8px;vertical-align:2px;background:var(--surface-subtle);color:var(--ink-secondary);border:1px solid var(--stroke-subtle)}
 .lr.confide .ltag{background:var(--success-tint);color:var(--success-ink);border-color:transparent}
+.ksec{margin:0 0 18px}.ksec h3{font:700 16px/24px var(--font-sans);margin:0 0 6px}.ksec p{margin:0 0 8px;font-size:15px;line-height:26px}
+.ktabw{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--stroke-subtle);border-radius:8px;background:var(--surface)}
+.ktab{border-collapse:collapse;width:100%;font-size:14px;line-height:22px}.ktab th,.ktab td{padding:8px 12px;border-bottom:1px solid var(--stroke-subtle);text-align:left;vertical-align:top}
+.ktab thead th{background:var(--surface-subtle);font-size:12px;color:var(--ink-secondary);white-space:nowrap}.ktab tbody th{font-weight:700;min-width:7em}.ktab tr:last-child>*{border-bottom:0}
+.faq details{border-bottom:1px solid var(--stroke-subtle);padding:0}.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px}.faq summary::before{content:'Q';color:var(--brand-ink);font-weight:700}
+.faq details p{margin:0;padding:0 16px 14px 36px;font-size:14px;line-height:24px}
+.kcheck h3{font:700 17px/26px var(--font-sans)}.cq{padding:12px 0;border-top:1px solid var(--stroke-subtle)}.cq:first-of-type{border-top:0}
+.cqq{display:flex;gap:10px;font-weight:700;font-size:15px;line-height:24px;margin-bottom:8px}.cqq .no{flex:none;width:24px;height:24px;border-radius:12px;background:var(--brand-tint);color:var(--brand-ink);font-size:13px;display:grid;place-items:center}
+.cq .ops{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.cqe{margin:8px 0 0;font-size:14px;line-height:22px}.dash.half{border:2px solid var(--brand);background:linear-gradient(90deg,var(--brand) 50%,transparent 50%)}
 .persona{display:flex;gap:16px;align-items:center;padding:20px 32px}
 .log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 32px 12px}
 .lr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--stroke-subtle)}
@@ -180,7 +191,7 @@ svg.i{width:20px;height:20px;flex:none}
 .mem b{color:var(--brand-ink)}
 /* 知識 */
 .kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);flex:1}
-.klist{padding:24px 16px 24px 20px;border-right:1px solid var(--stroke-subtle)}
+.klist{padding:24px 16px 24px 20px;border-right:1px solid var(--stroke-subtle);position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
 .kdet{padding:24px 32px}
 .search{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--stroke);border-radius:6px;background:var(--surface);margin-bottom:16px}
 .search input{border:0;outline:0;flex:1;background:transparent;font-size:15px}
@@ -284,7 +295,7 @@ svg.i{width:20px;height:20px;flex:none}
  .comp{bottom:0}
  .hmain{min-height:calc(100vh - 61px - 52px)}
  .kgrid{grid-template-columns:minmax(0,1fr)}
- .klist{border-right:0;padding:20px 16px}
+ .klist{border-right:0;padding:20px 16px;position:static;max-height:none;overflow:visible}
  .kdet{padding:20px 16px}
  .q1 .ops{grid-template-columns:minmax(0,1fr)}
  .cmp .c{padding:10px 10px}

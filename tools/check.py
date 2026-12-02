@@ -107,6 +107,9 @@ import check_products  # noqa: E402
 _pe, _pr = check_products.check()
 print('\n'.join(_pr))
 errors += _pe
+# 知識カードとクイズ / knowledge cards and quiz
+import check_knowledge  # noqa: E402
+errors += check_knowledge.check()
 
 if errors:
     print('\n'.join(['', '問題:'] + ['  ' + x for x in errors]))

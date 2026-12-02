@@ -84,9 +84,11 @@ function judge(a,ans){const n=norm(ans,false),has=k=>n.includes(norm(k,false));
  return{score,feedback:score===2?'大事なところを押さえて答えられています。'+(mis.length?`「${mis[0]}」も添えるとさらに安心です。`:''):score===1?`「${cov[0]}」はできています。「${mis[0]}」も添えましょう。`:`お客様の聞きたいことに届いていません。「${mis[0]}」から答えましょう。`}}
 
 /* ===== 記録（この端末だけ） ===== */
-let ST={records:[],read:{},quiz:[]};
+let ST={records:[],read:{},quiz:[],mastered:{}};
 try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('pst1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('pst1',JSON.stringify(ST))}catch(e){}};
+// 描き直しても、読んでいた位置を保つ / re-render without losing the scroll position
+const keepScroll=f=>{const els=[...document.querySelectorAll('.kdet,.scroll')],tops=els.map(e=>e.scrollTop),y=window.scrollY;f();[...document.querySelectorAll('.kdet,.scroll')].forEach((e,i)=>{if(tops[i]!=null)e.scrollTop=tops[i]});window.scrollTo(0,y)};
 
 /* ===== 見た目の部品 ===== */
 const BASE={student:['#038387','people'],senior:['#ca5010','person'],video:['#4f6bed','person'],family:['#c239b3','people'],aipc:['#8764b8','person'],urgent:['#8e562e','person']};
@@ -291,33 +293,56 @@ const KIC={flow:'people',spec:'product',ai:'sparkle',now:'star',form:'keyboard',
 const KCOL={flow:'#038387',spec:'#4f6bed',ai:'#8764b8',now:'#eaa300',form:'#ca5010',soft:'#c239b3',connect:'#0099bc',after:'#8e562e'};
 const kav=c=>`<span class="av" style="width:40px;height:40px;background:color-mix(in srgb,${KCOL[c]} 14%,var(--surface));border-color:color-mix(in srgb,${KCOL[c]} 40%,transparent)">${ic(KIC[c]||'book')}</span>`;
 const itemsOf=c=>D.knowledge.items.filter(k=>k.category===c);
-const readPct=c=>{const L=itemsOf(c);return L.length?Math.round(100*L.filter(k=>ST.read[k.id]).length/L.length):0};
+// 進捗は「習得」だけで数える：確認問題にすべて正解したカード。読んだだけでは進まない
+// Progress counts mastered cards only (all check questions right); opening a card does not count
+const mastered=id=>!!(ST.mastered||{})[id];
+const masterPct=c=>{const L=itemsOf(c);return L.length?Math.round(100*L.filter(k=>mastered(k.id)).length/L.length):0};
 const wrongK=id=>ST.quiz.some(x=>x.kid===id&&!x.ok);
+const kState=k=>mastered(k.id)?`<span class="okc" title="習得">${ic('status-success',1)}</span>`:ST.read[k.id]?'<span class="dash half" title="読んだ（確認問題がまだ）"></span>':'<span class="dash" style="border-style:solid" title="まだ"></span>';
+const shuf=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function learn(){const narrow=matchMedia('(max-width:899px)').matches,q=S.kq.trim().toLowerCase();
- const cats=D.knowledge.categories,all=D.knowledge.items,tot=Math.round(100*all.filter(k=>ST.read[k.id]).length/all.length);
- if(!S.kcard&&!narrow)S.kcard=(itemsOf(S.kcat||cats[0].id).find(k=>!ST.read[k.id])||itemsOf(S.kcat||cats[0].id)[0]).id;
+ const cats=D.knowledge.categories,all=D.knowledge.items,nm=all.filter(k=>mastered(k.id)).length,tot=Math.round(100*nm/all.length);
+ if(!S.kcard&&!narrow)S.kcard=(itemsOf(S.kcat||cats[0].id).find(k=>!mastered(k.id))||itemsOf(S.kcat||cats[0].id)[0]).id;
  const card=S.kcard&&all.find(k=>k.id===S.kcard);if(card)S.kcat=card.category;
- const found=q?all.filter(k=>(k.title+k.summary+(k.points||[]).join('')).toLowerCase().includes(q)):null;
+ const text=k=>[k.title,k.summary,...(k.points||[]),...(k.sections||[]).flatMap(x=>[x.h,x.p,...(x.list||[]),...((x.table||{}).rows||[]).flat()]),...(k.faq||[]).flatMap(f=>[f.q,f.a])].join(' ').toLowerCase();
+ const found=q?all.filter(k=>text(k).includes(q)):null;
  const list=`<div class="search">${ic('search')}<input id="kq" type="search" placeholder="知識カードを探す" value="${esc(S.kq)}" aria-label="知識カードを探す"></div>
   ${found?`<div class="card rows">${found.map(k=>`<button class="rowi" data-kcard="${k.id}">${kav(k.category)}<span class="tx"><span class="tt">${esc(k.title)}</span><br><span class="ss">${esc(k.summary.slice(0,40))}</span></span></button>`).join('')||'<p class="empty">見つかりませんでした。</p>'}</div>`
-  :`${narrow&&!S.kcard?today():''}<div class="lbl"><span>分類</span><span>${all.length} 枚中 ${all.filter(k=>ST.read[k.id]).length} 枚を読んだ</span></div><div class="card rows">${cats.map(c=>{const L=itemsOf(c.id),r=readPct(c.id),open=S.kcat===c.id&&!narrow;
-   return `<button class="rowi" style="--c:${open?'var(--brand)':'transparent'};${open?'background:var(--brand-tint)':''}" data-kcat="${c.id}">${kav(c.id)}<span class="tx"><span class="tt">${esc(c.name)}</span><br><span class="ss">${L.length} 枚中 ${L.filter(k=>ST.read[k.id]).length} 枚を読んだ</span></span><span style="width:64px;text-align:right"><b class="num" style="font-size:14px">${r} %</b>${meter(r,r>=80?'g':r<50?'o':'')}</span></button>
-   ${open?`<div class="sub2">${L.map(k=>`<button class="rowi${k.id===S.kcard?' cur':''}" data-kcard="${k.id}">${ST.read[k.id]?`<span class="okc">${ic('status-success',1)}</span>`:'<span class="dash" style="border-style:solid"></span>'}<span class="tx" style="${k.id===S.kcard?'font-weight:700':''}">${esc(k.title)}</span>${wrongK(k.id)?'<span class="qb weak">苦手</span>':''}</button>`).join('')}</div>`:''}`}).join('')}</div>`}`;
+  :`${narrow&&!S.kcard?today():''}<div class="lbl"><span>分類</span><span>${all.length} 枚中 ${nm} 枚を習得</span></div><div class="card rows">${cats.map(c=>{const L=itemsOf(c.id),r=masterPct(c.id),open=S.kcat===c.id&&!narrow;
+   return `<button class="rowi" style="--c:${open?'var(--brand)':'transparent'};${open?'background:var(--brand-tint)':''}" data-kcat="${c.id}">${kav(c.id)}<span class="tx"><span class="tt">${esc(c.name)}</span><br><span class="ss">${L.length} 枚中 ${L.filter(k=>mastered(k.id)).length} 枚を習得</span></span><span style="width:64px;text-align:right"><b class="num" style="font-size:14px">${r} %</b>${meter(r,r>=80?'g':r<50?'o':'')}</span></button>
+   ${open?`<div class="sub2">${L.map(k=>`<button class="rowi${k.id===S.kcard?' cur':''}" data-kcard="${k.id}">${kState(k)}<span class="tx" style="${k.id===S.kcard?'font-weight:700':''}">${esc(k.title)}</span>${wrongK(k.id)&&!mastered(k.id)?'<span class="qb weak">苦手</span>':''}</button>`).join('')}</div>`:''}`}).join('')}</div>
+  <p class="date" style="font-size:12px;margin-top:10px">${ic('status-success',1)} 習得：確認問題にすべて正解　<span class="dash half" style="display:inline-block;vertical-align:-3px"></span> 読んだが確認がまだ（進捗には数えません）</p>`}`;
  if(narrow){if(card)return detailPage(card);if(S.kcat&&!found)return catPage();return `<div class="page"><div class="scroll"><h1 class="h1">知識</h1>${list}</div></div>`}
- return `<div class="page"><div class="kgrid"><div class="klist"><div style="display:flex;justify-content:space-between;align-items:baseline"><h1 class="h1" style="margin-bottom:16px">知識</h1><span class="date">習得度 ${tot} %</span></div>${list}</div><div class="kdet">${card?detail(card):''}</div></div></div>`}
-function today(){const c=D.knowledge.categories.slice().sort((a,b)=>readPct(a.id)-readPct(b.id))[0],k=itemsOf(c.id).find(x=>!ST.read[x.id])||itemsOf(c.id)[0],tot=Math.round(100*D.knowledge.items.filter(x=>ST.read[x.id]).length/D.knowledge.items.length);
- return `<div class="accent" style="margin-bottom:8px"><div style="display:flex;gap:16px;align-items:center">${ring(tot,72,7,'var(--brand)')}<div><div style="color:var(--brand-ink);font-weight:700;font-size:13px">今日の 1 枚</div><b style="font-size:18px">${esc(k.title)}</b><div class="date">${esc(c.name)}で、まだ読んでいないカードです</div></div></div><button class="km1-btn km1-btn--primary" style="width:100%;margin-top:16px;min-height:48px;font-weight:700" data-kcard="${k.id}">読む（約 2 分）</button></div>`}
+ return `<div class="page"><div class="kgrid"><div class="klist"><div style="display:flex;justify-content:space-between;align-items:baseline"><h1 class="h1" style="margin-bottom:16px">知識</h1><span class="date">習得 ${tot} %</span></div>${list}</div><div class="kdet">${card?detail(card):''}</div></div></div>`}
+function today(){const c=D.knowledge.categories.slice().sort((a,b)=>masterPct(a.id)-masterPct(b.id))[0],k=itemsOf(c.id).find(x=>!mastered(x.id))||itemsOf(c.id)[0],tot=Math.round(100*D.knowledge.items.filter(x=>mastered(x.id)).length/D.knowledge.items.length);
+ return `<div class="accent" style="margin-bottom:8px"><div style="display:flex;gap:16px;align-items:center">${ring(tot,72,7,'var(--brand)')}<div><div style="color:var(--brand-ink);font-weight:700;font-size:13px">今日の 1 枚</div><b style="font-size:18px">${esc(k.title)}</b><div class="date">${esc(c.name)}で、まだ習得していないカードです</div></div></div><button class="km1-btn km1-btn--primary" style="width:100%;margin-top:16px;min-height:48px;font-weight:700" data-kcard="${k.id}">学ぶ（約 ${k.minutes||3} 分＋確認問題 ${(k.check||[]).length} 問）</button></div>`}
 function catPage(){const c=D.knowledge.categories.find(x=>x.id===S.kcat),L=itemsOf(c.id);
- return `<div class="page"><header class="bar"><button class="iconbtn" id="kback" aria-label="戻る">${ic('arrow-left')}</button><h1>${esc(c.name)}</h1></header><div class="scroll"><p class="date" style="margin-top:0">${esc(c.description)}</p><div class="card rows">${L.map(k=>`<button class="rowi" data-kcard="${k.id}">${ST.read[k.id]?`<span class="okc">${ic('status-success',1)}</span>`:'<span class="dash" style="border-style:solid"></span>'}<span class="tx"><span class="tt">${esc(k.title)}</span><br><span class="ss">${esc(k.summary.slice(0,40))}</span></span>${ic('chevron-right')}</button>`).join('')}</div></div></div>`}
+ return `<div class="page"><header class="bar"><button class="iconbtn" id="kback" aria-label="戻る">${ic('arrow-left')}</button><h1>${esc(c.name)}</h1></header><div class="scroll"><p class="date" style="margin-top:0">${esc(c.description)}</p><div class="card rows">${L.map(k=>`<button class="rowi" data-kcard="${k.id}">${kState(k)}<span class="tx"><span class="tt">${esc(k.title)}</span><br><span class="ss">${esc(k.summary.slice(0,40))}</span></span>${ic('chevron-right')}</button>`).join('')}</div></div></div>`}
 function nbr(card){const L=itemsOf(card.category),i=L.findIndex(k=>k.id===card.id);return{L,i,prev:L[i-1],next:L[i+1]}}
 function splitT(t){const m=t.match(/^(.*?)（(.*)）$/);return m?`${esc(m[1])}<span>（${esc(m[2])}）</span>`:esc(t)}
-function detail(card){ST.read[card.id]=1;save();const {L,i,prev,next}=nbr(card),c=D.knowledge.categories.find(x=>x.id===card.category),qq=D.quiz.questions.find(q=>q.knowledgeId===card.id);
- return `<div style="display:flex;align-items:center;gap:10px"><span class="pbadge">${esc(c.name)}</span><span class="date">${i+1} / ${L.length} 枚</span><span style="margin-left:auto;display:flex;gap:8px" class="pc-only"><button class="km1-btn" style="min-width:44px;min-height:44px" ${prev?`data-kcard="${prev.id}"`:''} aria-label="前のカード">${ic('chevron-left')}</button><button class="km1-btn" style="min-width:44px;min-height:44px" ${next?`data-kcard="${next.id}"`:''} aria-label="次のカード">${ic('chevron-right')}</button></span></div>
+// 確認問題：毎回、選択肢の並びを変える。3 問すべて正解で習得 / check: shuffled each try, all right = mastered
+function chkOf(card){if(!S.kchk||S.kchk.id!==card.id)S.kchk={id:card.id,ord:(card.check||[]).map(q=>shuf(q.choices.length)),ans:(card.check||[]).map(()=>null),done:false};return S.kchk}
+function checkHtml(card){const C=card.check||[];if(!C.length)return '';const z=chkOf(card),got=z.ans.filter(a=>a!=null).length,ok=C.filter((q,i)=>z.ans[i]!=null&&z.ord[i][z.ans[i]]===q.answer).length;
+ const head=mastered(card.id)&&!got?`<div class="fb ok" style="font-size:14px">${ic('status-success',1)}<span>習得済みです。もう一度解いて確かめることもできます。</span></div>`:'';
+ const qs=C.map((q,i)=>{const a=z.ans[i];return `<div class="cq"><div class="cqq"><span class="no">${i+1}</span>${esc(q.q)}</div><div class="ops" style="grid-template-columns:minmax(0,1fr)">${z.ord[i].map((oi,j)=>`<button class="op${a!=null?(oi===q.answer?' right':j===a?' wrong':''):''}" data-kc="${i}" data-j="${j}" ${a!=null?'aria-disabled="true"':''}>${esc(q.choices[oi])}</button>`).join('')}</div>
+  ${a!=null?`<p class="cqe"><b>${z.ord[i][a]===q.answer?'正解':'ちがいます'}</b>　${esc(q.explanation)}</p>`:''}</div>`}).join('');
+ const res=got<C.length?`<p class="date" style="margin:4px 0 0">${got} / ${C.length} 問 解きました。すべて正解すると「習得」になります。</p>`
+  :ok===C.length?`<div class="fb ok" style="font-size:15px;margin-top:8px">${ic('status-success',1)}<b>${C.length} 問すべて正解。このカードを習得しました</b></div>`
+  :`<div class="fb ng" style="font-size:15px;margin-top:8px">${ic('status-error',1)}<b>${C.length} 問中 ${ok} 問 正解。習得にはすべて正解が必要です</b></div><p class="date" style="margin:6px 0 10px">まちがえたところをもう一度読んでから、解き直しましょう。選択肢の並びは毎回変わります。</p><button class="km1-btn km1-btn--primary" data-kretry="${card.id}">もう一度解く</button>`;
+ return `<section class="card pad kcheck" aria-label="理解の確認"><h3 style="display:flex;gap:8px;align-items:center;margin:0 0 4px">${ic('task-list')}理解の確認（${C.length} 問）</h3>${head}${qs}${res}</section>`}
+function secHtml(x){return `<section class="ksec"><h3>${esc(x.h)}</h3>${x.p?`<p>${esc(x.p)}</p>`:''}${(x.list||[]).length?`<ul class="pts">${x.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
+ ${x.table?`<div class="ktabw"><table class="ktab"><thead><tr>${x.table.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.table.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}</section>`}
+function detail(card){if(!ST.read[card.id]){ST.read[card.id]=1;save()}const {L,i,prev,next}=nbr(card),c=D.knowledge.categories.find(x=>x.id===card.category);
+ const rel=(card.related||[]).map(id=>D.knowledge.items.find(k=>k.id===id)).filter(Boolean);
+ return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="pbadge">${esc(c.name)}</span><span class="date">${i+1} / ${L.length} 枚・約 ${card.minutes||3} 分</span>${mastered(card.id)?`<span class="qb good">習得</span>`:''}<span style="margin-left:auto;display:flex;gap:8px" class="pc-only"><button class="km1-btn" style="min-width:44px;min-height:44px" ${prev?`data-kcard="${prev.id}"`:''} aria-label="前のカード">${ic('chevron-left')}</button><button class="km1-btn" style="min-width:44px;min-height:44px" ${next?`data-kcard="${next.id}"`:''} aria-label="次のカード">${ic('chevron-right')}</button></span></div>
  <div class="kt">${splitT(card.title)}</div><p style="font-size:16px;margin:0 0 16px">${esc(card.summary)}</p>
- ${(card.points||[]).length?`<div class="lbl" style="margin-top:0"><span>大事なこと</span></div><ul class="pts">${card.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+ ${(card.points||[]).length?`<div class="lbl" style="margin-top:0"><span>要点</span></div><ul class="pts">${card.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+ ${(card.sections||[]).length?`<div class="lbl"><span>くわしく</span></div>${card.sections.map(secHtml).join('')}`:''}
  ${(card.customerTalk||[]).length?`<div class="lbl"><span>お客様への言い方</span></div><div style="display:grid;gap:8px">${card.customerTalk.map(t=>`<div class="card quote"><span>${esc(t.replace(/^「|」$/g,''))}</span></div>`).join('')}</div>`:''}
+ ${(card.faq||[]).length?`<div class="lbl"><span>こう聞かれたら</span></div><div class="card rows faq">${card.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`:''}
  ${(card.cautions||[]).map(t=>`<div class="warnbox">${ic('status-warning',1)}<span>${esc(t)}</span></div>`).join('')}
- ${qq?`<div class="card pad q1" style="margin-top:16px"><b style="display:flex;gap:8px;align-items:center">${ic('task-list')}1 問で確かめる</b><div style="margin-top:8px">${esc(qq.question)}</div><div class="ops">${qq.choices.map((o,j)=>`<button class="op" data-q1="${qq.id}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="q1r"></div></div>`:''}
+ <div style="margin-top:20px">${checkHtml(card)}</div>
+ ${rel.length?`<div class="lbl"><span>あわせて読む</span></div><div class="chips">${rel.map(k=>`<button class="km1-chip" data-kcard="${k.id}">${esc(k.title)}</button>`).join('')}</div>`:''}
  ${(card.sources||[]).length?`<p class="date" style="font-size:12px;margin-top:16px">出典：${card.sources.map((s,j)=>`<a href="${esc(s)}" target="_blank" rel="noopener">${j+1}</a>`).join(' ')}</p>`:''}`}
 function detailPage(card){const {prev,next}=nbr(card),c=D.knowledge.categories.find(x=>x.id===card.category);const html=detail(card);
  const nm=k=>esc(k.title.replace(/（.*$/,''));
@@ -325,17 +350,19 @@ function detailPage(card){const {prev,next}=nbr(card),c=D.knowledge.categories.f
  <div class="foot">${prev?`<button class="km1-btn" data-kcard="${prev.id}">‹ ${nm(prev)}</button>`:'<span></span>'}${next?`<button class="km1-btn km1-btn--primary" data-kcard="${next.id}">次：${nm(next)} ›</button>`:`<button class="km1-btn km1-btn--primary" id="kback2">分類に戻る</button>`}</div></div>`}
 
 /* ===== クイズ ===== */
-function quizStart(cat){const Q=D.quiz.questions.filter(q=>!cat||q.category===cat);const sh=Q.slice().sort(()=>Math.random()-.5).slice(0,5);S.quiz={cat,list:sh,i:0,ans:null,ok:0}}
+// クイズの問題：quiz.json と、知識カードの確認問題。選択肢は毎回並べ替える / pool = quiz.json + card checks, shuffled
+const quizPool=()=>[...D.quiz.questions,...D.knowledge.items.flatMap(k=>(k.check||[]).map(q=>({id:q.id,category:k.category,question:q.q,choices:q.choices,answer:q.answer,explanation:q.explanation,knowledgeId:k.id})))];
+function quizStart(cat){const Q=quizPool().filter(q=>!cat||q.category===cat);const sh=Q.slice().sort(()=>Math.random()-.5).slice(0,5).map(q=>{const o=shuf(q.choices.length);return{...q,choices:o.map(i=>q.choices[i]),answer:o.indexOf(q.answer)}});S.quiz={cat,list:sh,i:0,ans:null,ok:0}}
 function quiz(){const cats=D.knowledge.categories;
  if(!S.quiz)return `<div class="page"><div class="scroll" style="max-width:820px"><h1 class="h1">クイズ</h1><p class="date" style="margin-top:-8px">5 問ずつ出ます。分類を選んでください。</p>
-  <div class="card rows"><button class="rowi" data-qs="">${kav('flow').replace(KCOL.flow,'#10218b')}<span class="tx"><span class="tt">すべての分類から</span><br><span class="ss">${D.quiz.questions.length} 問から 5 問</span></span>${ic('chevron-right')}</button>
-  ${cats.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id),r=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null;return `<button class="rowi" data-qs="${c.id}">${kav(c.id)}<span class="tx"><span class="tt">${esc(c.name)}</span><br><span class="ss">${D.quiz.questions.filter(q=>q.category===c.id).length} 問・${r==null?'まだ解いていません':'正答率 '+r+' %'}</span></span>${ic('chevron-right')}</button>`}).join('')}</div></div></div>`;
- const z=S.quiz;if(z.i>=z.list.length)return `<div class="page"><div class="scroll" style="max-width:820px"><h1 class="h1">クイズの結果</h1><div class="accent" style="display:flex;gap:20px;align-items:center">${ring(100*z.ok/z.list.length,96,9,'var(--brand)')}<div><b style="font-size:22px">${z.list.length} 問中 ${z.ok} 問 正解</b><div class="date">まちがえた問題の知識カードは「苦手」の印が付きます。</div></div></div><div class="row" style="display:flex;gap:12px;margin-top:20px"><button class="km1-btn" id="qback">分類を選び直す</button><button class="km1-btn km1-btn--primary" data-qs="${z.cat||''}">もう 5 問解く</button></div></div></div>`;
+  <div class="card rows"><button class="rowi" data-qs="">${kav('flow').replace(KCOL.flow,'#10218b')}<span class="tx"><span class="tt">すべての分類から</span><br><span class="ss">${quizPool().length} 問から 5 問</span></span>${ic('chevron-right')}</button>
+  ${cats.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id),r=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null;return `<button class="rowi" data-qs="${c.id}">${kav(c.id)}<span class="tx"><span class="tt">${esc(c.name)}</span><br><span class="ss">${quizPool().filter(q=>q.category===c.id).length} 問・${r==null?'まだ解いていません':'正答率 '+r+' %'}</span></span>${ic('chevron-right')}</button>`}).join('')}</div></div></div>`;
+ const z=S.quiz;if(z.i>=z.list.length)return `<div class="page"><div class="scroll" style="max-width:820px"><h1 class="h1">クイズの結果</h1><div class="accent" style="display:flex;gap:20px;align-items:center">${ring(100*z.ok/z.list.length,96,9,'var(--brand)')}<div><b style="font-size:22px">${z.list.length} 問中 ${z.ok} 問 正解</b><div class="date">まちがえた問題の知識カードは「苦手」の印が付き、習得していたカードは習得が外れます。</div></div></div><div class="row" style="display:flex;gap:12px;margin-top:20px"><button class="km1-btn" id="qback">分類を選び直す</button><button class="km1-btn km1-btn--primary" data-qs="${z.cat||''}">もう 5 問解く</button></div></div></div>`;
  const q=z.list[z.i],k=q.knowledgeId&&D.knowledge.items.find(x=>x.id===q.knowledgeId);
  return `<div class="page"><header class="bar"><button class="iconbtn" id="qback" aria-label="戻る">${ic('arrow-left')}</button><h1>クイズ<span class="sub">${z.i+1} / ${z.list.length} 問</span></h1></header><div class="scroll" style="max-width:820px">
  <div class="card pad q1"><span class="pbadge">${esc((cats.find(c=>c.id===q.category)||{}).name||'')}</span><div style="font:700 18px/28px var(--font-sans);margin:12px 0 4px">${esc(q.question)}</div>
  <div class="ops" style="grid-template-columns:minmax(0,1fr)">${q.choices.map((o,j)=>`<button class="op${z.ans!=null?(j===q.answer?' right':j===z.ans?' wrong':''):''}" data-qa="${j}" ${z.ans!=null?'aria-disabled="true"':''}>${esc(o)}</button>`).join('')}</div>
- ${z.ans!=null?`<div class="fb ${z.ans===q.answer?'ok':'ng'}" style="font-size:15px;margin-top:14px">${ic(z.ans===q.answer?'status-success':'status-error',1)}<b>${z.ans===q.answer?'正解です':'ちがいます'}</b></div><p style="margin:6px 0 0;font-size:14px">${esc(q.explanation)}</p>${k?`<a href="#learn" data-kcard="${k.id}" style="font-size:13px;color:var(--brand-ink)">${ic('book')} 知識：${esc(k.title)}</a>`:''}`:''}</div></div>
+ ${z.ans!=null?`<div class="fb ${z.ans===q.answer?'ok':'ng'}" style="font-size:15px;margin-top:14px">${ic(z.ans===q.answer?'status-success':'status-error',1)}<b>${z.ans===q.answer?'正解です':'ちがいます'}</b></div><p style="margin:6px 0 0;font-size:14px">${esc(q.explanation)}</p>${k&&(z.lost||[]).includes(k.id)&&z.ans!==q.answer?`<p class="date" style="margin:6px 0 0;color:var(--warning-ink)">「${esc(k.title)}」の習得を外しました。読み直して、確認問題に解き直しましょう。</p>`:''}${k?`<a href="#learn" data-kcard="${k.id}" style="font-size:13px;color:var(--brand-ink)">${ic('book')} 知識：${esc(k.title)}</a>`:''}`:''}</div></div>
  ${z.ans!=null?`<div class="foot"><button class="km1-btn km1-btn--primary" id="qnext">${z.i+1<z.list.length?'次の問題':'結果を見る'}</button></div>`:''}</div>`}
 
 /* ===== 機種（比べる前提のリスト） ===== */
@@ -428,11 +455,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
  if(d.kcard){e.preventDefault();S.kcard=d.kcard;S.kq='';if(location.hash!=='#learn')location.hash='learn';else render();window.scrollTo(0,0);return}
  if(d.kcat){S.kcat=d.kcat;S.kcard=matchMedia('(max-width:899px)').matches?null:(itemsOf(d.kcat)[0]||{}).id;render();return}
  if(t.id==='kback'||t.id==='kback2'){if(S.kcard)S.kcard=null;else S.kcat=null;render();return}
- if(d.q1){const q=D.quiz.questions.find(x=>x.id===d.q1),j=+d.j,ok=j===q.answer;ST.quiz.push({qid:q.id,ok,cat:q.category,kid:q.knowledgeId});save();
-  t.parentElement.querySelectorAll('.op').forEach((b,k)=>{b.classList.toggle('right',k===q.answer);if(k===j&&!ok)b.classList.add('wrong')});
-  $('#q1r').innerHTML=`<p style="font-size:14px;margin:10px 0 0">${ok?'<b style="color:var(--success-ink)">正解です。</b>':'<b style="color:var(--danger-ink)">ちがいます。</b>'}${esc(q.explanation)}</p>`;return}
+ // 確認問題の答え・解き直し。画面の位置はそのままにする / answer a check question, keep the scroll position
+ if(d.kc!==undefined&&S.kchk){const card=D.knowledge.items.find(k=>k.id===S.kchk.id),z=S.kchk,i=+d.kc;if(z.ans[i]!=null)return;z.ans[i]=+d.j;
+  const q=card.check[i],ok=z.ord[i][z.ans[i]]===q.answer;ST.quiz.push({qid:q.id,ok,cat:card.category,kid:card.id});
+  if(z.ans.every(x=>x!=null)){const all=card.check.every((q,k)=>z.ord[k][z.ans[k]]===q.answer);if(all){ST.mastered=ST.mastered||{};ST.mastered[card.id]=Date.now()}}
+  save();keepScroll(render);return}
+ if(d.kretry){S.kchk=null;keepScroll(render);return}
  if(d.qs!==undefined){quizStart(d.qs||null);render();return}
- if(d.qa!==undefined&&S.quiz&&S.quiz.ans==null){const z=S.quiz,q=z.list[z.i];z.ans=+d.qa;const ok=z.ans===q.answer;if(ok)z.ok++;ST.quiz.push({qid:q.id,ok,cat:q.category,kid:q.knowledgeId});save();render();return}
+ if(d.qa!==undefined&&S.quiz&&S.quiz.ans==null){const z=S.quiz,q=z.list[z.i];z.ans=+d.qa;const ok=z.ans===q.answer;if(ok)z.ok++;ST.quiz.push({qid:q.id,ok,cat:q.category,kid:q.knowledgeId});if(!ok&&q.knowledgeId&&mastered(q.knowledgeId)){delete ST.mastered[q.knowledgeId];z.lost=(z.lost||[]).concat(q.knowledgeId)}save();render();return}
  if(t.id==='qnext'){S.quiz.i++;S.quiz.ans=null;render();return}
  if(t.id==='qback'){S.quiz=null;render();return}
  if(d.pf){const k=d.pf;if(k==='maker')S.pf.maker=d.v;else S.pf[k]=!S.pf[k];render();return}
