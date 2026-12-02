@@ -173,6 +173,8 @@
 
 ## 足し方 / How to add
 
+型の元は `templates_src/`（Python）。型ごとの .py に、パターン・答え・候補の機種を書き、`extra.py` に追加の答えと逆質問、`chat.py` に雑談・打ち明け話・しぐさ、`extra_ask.py` に設定サービスと保証の逆質問をまとめている。直したら `python3 db/templates_src/build_all.py && python3 tools/generate.py` で作り直す。
+
 - **当たらなかった言い方を足す：** `common/intents.json` の該当する聞きたいことの `examples` に 1 行足す
 - **パターンを足す：** `templates/<型>.json` の `variants` に 1 件足す（`params` の組み合わせを書く）
 - **変える値を足す：** `params` に選択肢を足し、`values` と `constraints` を書く
