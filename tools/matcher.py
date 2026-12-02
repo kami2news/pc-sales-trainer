@@ -134,8 +134,28 @@ def coverage(sc, revealed):
 
 def new_state():
     """会話のあいだ持ち回る状態。rapport：打ち解け度、aside：返事待ちのお客様の雑談の番号（-1 はなし）、
-    run：本題のない雑談が続いた回数、chats：店員からの雑談の回数、shown：出したお客様の雑談の数、confided：打ち明けたか、nudged：本題に戻された回数"""
-    return dict(rapport=0, aside=-1, run=0, chats=0, shown=0, confided=False, nudged=0)
+    run：本題のない雑談が続いた回数、chats：店員からの雑談の回数、shown：出したお客様の雑談の数、confided：打ち明けたか、nudged：本題に戻された回数、
+    patience：お客様の持ち時間（最初の回に場面の値が入る）、stage：持ち時間の段階（0〜3）、over：時間切れ"""
+    return dict(rapport=0, aside=-1, run=0, chats=0, shown=0, confided=False, nudged=0, stage=0, over=False)
+
+
+def spend(sc, st, cost, lines, notes):
+    """お客様の持ち時間を減らし、段階が進んだらしぐさや「そろそろ…」を足す。
+    Spend the customer's time; when it crosses a stage, add a gesture, a wrap-up request or the last word."""
+    pe, P = sc['persona'], COMMON['patience']
+    st.setdefault('patience', pe['patience'])
+    st['patience'] -= cost
+    r = st['patience'] / pe['patience']
+    stage = 3 if st['patience'] <= 0 else 2 if r <= P['stages'][1] else 1 if r <= P['stages'][0] else 0
+    if stage > st['stage']:
+        key = ['', 'act', 'wrap', 'over'][stage]
+        lines.append(dict(speaker='' if key == 'act' else pe['defaultSpeaker'], text=pe['cues'][key], kind=key))
+        if key == 'over':
+            notes.append(dict(intent=None, quality='tip', feedback=P['notes'][key]))  # しぐさには注意を出さない。気づけるかを見る / gestures carry no hint
+        st['stage'] = stage
+        if stage == 3:
+            st['over'] = True
+            st['aside'] = -1
 
 
 def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
@@ -166,15 +186,16 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
             notes.append(dict(intent=None, quality='tip', feedback=chat['notes']['asideIgnored']))
         st['aside'] = -1
     if not hits and not lines:
-        return dict(intents=[], lines=[dict(speaker=who, text=COMMON['fallback'][0])], reveals=[],
-                    notes=[dict(intent=None, quality='miss', feedback=COMMON['missFeedback'])], state=st)
+        lines, notes = [dict(speaker=who, text=COMMON['fallback'][0])], notes + [dict(intent=None, quality='miss', feedback=COMMON['missFeedback'])]
+        spend(sc, st, COMMON['patience']['cost']['miss'], lines, notes)
+        return dict(intents=[], lines=lines, reveals=[], notes=notes, state=st)
 
     # 2 つ当たったら、まだ聞いていない方を先にする / when two match, answer the new one first
     if len(hits) > 1 and hits[0] in asked and hits[1] not in asked:
         hits = [hits[1], hits[0]] + hits[2:]
     # 雑談には先に答える（「寒いですね。今日は…」→ 寒さの返事が先）/ answer small talk first
     hits = [h for h in hits if KIND[h] == 'chat'] + [h for h in hits if KIND[h] != 'chat']
-    answered = []
+    answered, repeat = [], False
     for iid in list(hits):
         if answered and iid in asked:
             continue  # 2 番目以降が聞き済みなら、くり返さない / don't repeat an already-answered secondary hit
@@ -200,6 +221,7 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
             t = COMMON['repeatPrefix'] + t
         elif iid in asked and r.get('reveals'):
             t = COMMON['repeatPrefix'] + t
+            repeat = True
         if KIND.get(iid) == 'chat':
             st['chats'] += 1
             if iid not in asked and r.get('rapport', 1):
@@ -237,6 +259,14 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     j = [x for x in jargon(text) if x not in pe.get('knownTerms', [])]
     if j and 'spec_jargon' not in hits:
         notes.append(dict(intent=None, quality='tip', feedback=f'「{j[0]}」はお客様の言葉に言い換えると伝わります。'))
+    # 持ち時間：本題の質問 1 回で ask、雑談は軽め。まずい聞き方・くり返し・雑談のしすぎで多く減る
+    c = COMMON['patience']['cost']
+    cost = c['ask'] if biz else (c['chatHurried'] if pe['mood']['id'] == 'hurried' else c['chat'])
+    if any(x['quality'] in ('weak', 'tip') for x in notes): cost += c['weak']
+    if repeat: cost += c['repeat']
+    if extra and extra['kind'] == 'nudge': cost += c['nudge']
+    if st['rapport'] >= 2: cost -= c['rapportBonus']
+    spend(sc, st, cost, lines, notes)
     return dict(intents=hits, lines=lines, reveals=sorted(set(reveals)), notes=notes, state=st)
 
 
@@ -287,7 +317,7 @@ if __name__ == '__main__':
                 print(f"  {l['speaker']}：{l['text']}" + (f"（{l['kind']}）" if l.get('kind') else ''))
             for x in r['notes']:
                 print(f"    [{x['quality']}] {x['feedback']}")
-            print(f"    打ち解け {st['rapport']}・聞けた {sorted(rev)}")
+            print(f"    打ち解け {st['rapport']}・持ち時間 {st['patience']} / {sc['persona']['patience']}・聞けた {sorted(rev)}")
     elif len(sys.argv) >= 5 and sys.argv[1] == '--ask':
         sc = load_json(ROOT / 'scenarios' / f'{sys.argv[2]}.json')
         a = next(x for x in sc['customerAsks'] if x['id'] == sys.argv[3])

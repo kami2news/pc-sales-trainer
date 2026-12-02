@@ -355,7 +355,9 @@ def build(t, var):
     mood = COMMON['moods'][mood_id]
     known = list(t.get('knownTerms', []))
     opening = render(t['opening'], ctx) if isinstance(t['opening'], list) else [render(t['opening'], ctx)]
-    max_turns = var.get('maxTurns', t.get('maxTurns', 6)) + mood.get('turnDelta', 0)
+    # お客様の持ち時間：ふつうの質問 1 回分を perTurn として数える / the customer's time, in units of one question
+    max_turns = var.get('maxTurns', t.get('maxTurns', 6)) + mood.get('patienceDelta', 0)
+    patience = max_turns * COMMON['patience']['perTurn']
     if mood_id == 'quiet':
         for d in responses.values():
             d['text'] = list(dict.fromkeys(first_sentence(x) for x in d['text']))
@@ -393,13 +395,14 @@ def build(t, var):
     return dict(
         id=sid, base=t['id'], variant=var['title'], title=t['title'], params=labels,
         summary=render(t['summary'], ctx), situation=render(t['situation'], ctx),
-        difficulty=var.get('difficulty', t.get('difficulty', 1)), maxTurns=max_turns,
+        difficulty=var.get('difficulty', t.get('difficulty', 1)),
         persona=dict(people=people, defaultSpeaker=render(t.get('defaultSpeaker', 'お客様'), ctx), knownTerms=known,
                      knows=render(t['knows'], ctx), doesNotKnow=t['doesNotKnow'] if mood_id != 'researched' else '用語は少し知っているが、自分の使い方に何が合うかは分からない',
                      honestWorry=render(t['honestWorry'], ctx),
                      mood=dict(id=mood_id, label=mood['label'], note=mood['note']), asides=asides,
                      asideTurns=mood['asideTurns'] if asides else [], confide=render(story['line'], ctx) if story else '',
-                     confideAt=mood['confideAt'], chatRunLimit=mood['chatRunLimit'], nudge=chat['nudge'][mood_id]),
+                     confideAt=mood['confideAt'], chatRunLimit=mood['chatRunLimit'], nudge=chat['nudge'][mood_id],
+                     patience=patience, cues=render(t['cues'], ctx)),
         opening=opening,
         needs=needs, responses=responses, customerAsks=asks,
         proposal=dict(conditions=conditions_of(keys, k, ctx), candidates=candidates, talkPoints=talk),

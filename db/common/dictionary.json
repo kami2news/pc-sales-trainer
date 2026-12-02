@@ -178,7 +178,7 @@
    ],
    "confideAt": 2,
    "chatRunLimit": 2,
-   "turnDelta": 2
+   "patienceDelta": 2
   },
   "quiet": {
    "label": "口数少なめ",
@@ -186,7 +186,7 @@
    "asideTurns": [],
    "confideAt": 3,
    "chatRunLimit": 2,
-   "turnDelta": 2
+   "patienceDelta": 2
   },
   "chatty": {
    "label": "話好き",
@@ -199,16 +199,16 @@
    ],
    "confideAt": 2,
    "chatRunLimit": 3,
-   "turnDelta": 2
+   "patienceDelta": 2
   },
   "hurried": {
    "label": "時間がない",
-   "note": "あまり時間がありません。雑談は控えめに、大事なことから聞いてやりとりを少なくまとめましょう。",
+   "note": "あまり時間がありません。雑談は控えめに、大事なことから聞いてやりとりを少なくまとめましょう。様子の変化に気をつけて。",
    "openingSuffix": "あの、あまり時間がないんですけど…",
-   "turnDelta": -1,
    "asideTurns": [],
    "confideAt": 99,
-   "chatRunLimit": 1
+   "chatRunLimit": 1,
+   "patienceDelta": -1
   },
   "researched": {
    "label": "下調べ済み",
@@ -218,7 +218,7 @@
    ],
    "confideAt": 2,
    "chatRunLimit": 2,
-   "turnDelta": 2
+   "patienceDelta": 2
   }
  },
  "askScoring": {
@@ -278,5 +278,38 @@
    "again": "同じ種類の雑談をくり返しても、それ以上は打ち解けません。"
   }
  },
- "missFeedback": "聞きたいことが伝わりませんでした。短く、ひとつずつ聞いてみましょう。"
+ "missFeedback": "聞きたいことが伝わりませんでした。短く、ひとつずつ聞いてみましょう。",
+ "patience": {
+  "note": "お客様の持ち時間（見えない）。場面の persona.patience から始まり、やりとりごとに減る。残りが stages[0] 以下でしぐさ（act）、stages[1] 以下で「そろそろ…」（wrap）、0 以下で時間切れ（over）になり、聞き取りが終わる。",
+  "cost": {
+   "ask": 10,
+   "chat": 6,
+   "chatHurried": 16,
+   "miss": 14,
+   "weak": 4,
+   "repeat": 6,
+   "nudge": 8,
+   "rapportBonus": 2
+  },
+  "perTurn": 10,
+  "stages": [
+   0.35,
+   0.15
+  ],
+  "moods": {
+   "normal": "落ち着いて話している",
+   "tense": "少し緊張している",
+   "hurried": "急いでいる様子",
+   "warm1": "少しほぐれてきた",
+   "warm2": "打ち解けて話している",
+   "act": "そわそわし始めた",
+   "wrap": "時計を気にしている",
+   "over": "提案を待っている"
+  },
+  "notes": {
+   "act": "お客様の様子が変わってきました。聞くことを絞りましょう。",
+   "wrap": "お客様は提案を待っています。そろそろ「提案に進む」へ。",
+   "over": "お客様の時間がなくなりました。聞く順番を絞り、同じことをくり返さないようにしましょう。"
+  }
+ }
 }
