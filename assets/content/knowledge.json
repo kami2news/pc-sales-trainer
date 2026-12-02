@@ -3131,7 +3131,7 @@
    "summary": "買い切りの Office 2024 と、毎年払う Microsoft 365。Outlook が要るか、何台・何人で使うか、AI（Copilot）を使うかで選ぶ。",
    "points": [
     "Office Home & Business 2024：Word・Excel・PowerPoint・Outlook・OneNote。買い切り。",
-    "Office Home 2024：Word・Excel・PowerPoint・OneNote。Outlook は入っていない。買い切り。",
+    "Office Home 2024：Word・Excel・PowerPoint・OneNote。Outlook は入っていない。買い切り。家庭・学校向けで、仕事（商用）には Home & Business を選ぶ。",
     "Microsoft 365 Personal（年 21,300 円）：1 人。常に最新版、OneDrive 1 TB、Copilot 付き。",
     "Microsoft 365 Family（年 27,400 円）：最大 6 人で共有。AI は契約者だけ。",
     "大学や会社が Microsoft 365 を提供していることがある。Office 付きにする前に確認する。"
@@ -3283,7 +3283,8 @@
    ],
    "related": [
     "soft-homepro",
-    "after-setup"
+    "after-setup",
+    "after-business"
    ],
    "sources": [
     "https://www.microsoft.com/ja-jp/microsoft-365/personal-family",
@@ -5131,6 +5132,158 @@
     "after-security"
    ],
    "minutes": 5
+  },
+  {
+   "id": "after-business",
+   "category": "after",
+   "title": "会社・個人事業主のお客様への対応",
+   "summary": "仕事で使うパソコンは、家庭用と選び方が違う。Office の使用権（仕事に使えるか）、Windows の Home と Pro、業務ソフトの対応、会社名の領収書、法人向けの保証を確かめる。",
+   "points": [
+    "Office Home 2024 は家庭・学校向け。Home & Business 2024 には Outlook と、仕事（商用）に使う権利が入っている。",
+    "Microsoft 365 Personal・Family は個人向け。会社では法人向けの Microsoft 365（Business プランなど）を使う。",
+    "共有フォルダ・会社のドメイン・外から会社の PC への接続を使うなら Windows 11 Pro が要ることが多い。",
+    "会計ソフトなどの業務ソフトは、Windows 11 への対応とライセンスの移し方を確かめる。",
+    "会社名の領収書・請求書、法人向けの保証やサポートを確認する。経費や税金の扱いは税理士などに確かめてもらう。"
+   ],
+   "sections": [
+    {
+     "h": "Office の使用権",
+     "p": "安い方の Office を選ぶと、仕事に使えないことがある。Microsoft は、Office Home & Business 2024 を「Office Home 2024 のすべてに加え、Outlook と商用目的でのアプリ使用権」が入ったものとしている。Excel しか使わない会社でも、仕事で使うなら Home & Business（または法人向けの Microsoft 365）を選ぶ。",
+     "table": {
+      "head": [
+       "製品",
+       "入っているアプリ",
+       "仕事（商用）に使えるか"
+      ],
+      "rows": [
+       [
+        "Office Home 2024",
+        "Word・Excel・PowerPoint・OneNote",
+        "家庭・学校向け"
+       ],
+       [
+        "Office Home & Business 2024",
+        "上に加えて Outlook",
+        "使える"
+       ],
+       [
+        "Microsoft 365 Personal・Family",
+        "Office アプリ・OneDrive・Copilot",
+        "個人向け"
+       ],
+       [
+        "法人向けの Microsoft 365（Business プランなど）",
+        "プランによる。メールやチームの管理も",
+        "会社向け"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Home と Pro",
+     "p": "Windows 11 の Home と Pro で速さは変わらない。違うのは会社向けの機能で、共有フォルダの細かい設定、会社のドメインへの参加、外から会社の PC につなぐ（リモートデスクトップの接続先になる）、暗号化（BitLocker）の管理などは Pro が必要。あとから Pro に上げると費用がかかるので、会社の使い方を先に聞く。前の業者や会社の担当者に「Pro が要るか」を確かめてもらうのも確実。"
+    },
+    {
+     "h": "業務ソフトとデータ",
+     "p": "会計ソフト・給与ソフト・図面のソフトなどは、ソフトの会社が Windows 11 や新しい CPU（Arm を含む）への対応を出している。パッケージ版は、新しい PC に入れ替えるときにライセンスの移し方（古い PC での解除など）が決まっていることがある。データはソフトのバックアップ機能で移すのが基本。月曜から使いたいなどの期限があるなら、入れ替えの段取りまで一緒に決める。"
+    },
+    {
+     "h": "会社としての買い物",
+     "p": "",
+     "list": [
+      "会社名の領収書・請求書：宛名と、インボイス（適格請求書）に対応した書類が要るかを聞く",
+      "支払い：会社のカード・振込・掛け払いなど、店で使える方法を確かめる",
+      "保証・サポート：法人のお客様向けの扱いがあるかを店舗の案内で確かめる",
+      "経費・税金：金額によって扱いが変わることがある。店員は言い切らず、税理士などに確かめてもらう",
+      "台数がまとまる・設定まで頼みたい：法人の窓口や出張設定の案内につなぐ"
+     ]
+    }
+   ],
+   "customerTalk": [
+    "「安い方の Office Home は家庭向けで、会社のお仕事には使えない決まりなんです。仕事なら Home & Business になります」",
+    "「事務所の共有フォルダや、外から会社のパソコンにつなぐのを使うなら、Windows 11 Pro が要ることが多いです」",
+    "「会計ソフトのメーカーのサイトで、Windows 11 への対応と入れ替えの方法を一緒に確かめましょう」"
+   ],
+   "faq": [
+    {
+     "q": "「バレないなら安い Office でいいでしょ？」と言われたら？",
+     "a": "ライセンスの決まりに反することは、すすめない。仕事に使える選択肢（Home & Business・法人向けの Microsoft 365）と、その違いを伝える。"
+    },
+    {
+     "q": "「Pro の方が速いんでしょ？」と聞かれたら？",
+     "a": "速さは同じで、会社向けの機能が増えるだけだと伝える。必要かどうかは会社の使い方で決まる。"
+    },
+    {
+     "q": "「これ、全部経費になりますよね？」と聞かれたら？",
+     "a": "金額や会社の状況で扱いが変わることがあるので、顧問の税理士などに確かめてもらう。店員は言い切らない。"
+    }
+   ],
+   "cautions": [
+    "ライセンスの決まりに反する提案は、どんな理由があってもしない。",
+    "税金や経費の扱いを言い切らない。",
+    "会社のネットワークの設定は、店のサービスでどこまでできるかを確かめてから伝える。"
+   ],
+   "check": [
+    {
+     "q": "Excel しか使わない会社に、仕事用として正しい Office は？",
+     "choices": [
+      "Office Home & Business 2024 か、法人向けの Microsoft 365",
+      "Office Home 2024",
+      "Microsoft 365 Personal",
+      "Office は要らない"
+     ],
+     "answer": 0,
+     "explanation": "Office Home 2024 は家庭・学校向けです。仕事に使う権利は Home & Business などに入っています。",
+     "id": "after-business-c1"
+    },
+    {
+     "q": "Windows 11 Pro が要ることが多いのは？",
+     "choices": [
+      "事務所の共有フォルダや、外から会社の PC につなぐ使い方",
+      "ネットとメールだけ",
+      "ゲームをする",
+      "画面を大きくしたい"
+     ],
+     "answer": 0,
+     "explanation": "会社向けのネットワークの機能は Pro にあります。速さは Home と同じです。",
+     "id": "after-business-c2"
+    },
+    {
+     "q": "会計ソフト（パッケージ版）を新しい PC に移すときに確かめることは？",
+     "choices": [
+      "Windows 11 への対応とライセンスの移し方",
+      "キーボードの色",
+      "Wi-Fi 7 に対応しているか",
+      "画面の光沢"
+     ],
+     "answer": 0,
+     "explanation": "対応とライセンスの移し方は、ソフトの会社の案内で確かめます。",
+     "id": "after-business-c3"
+    },
+    {
+     "q": "「全部経費になりますよね？」への答え方として適切なのは？",
+     "choices": [
+      "扱いは変わることがあるので、税理士などに確かめてもらう",
+      "「全部経費になります」と言い切る",
+      "「経費にはなりません」と言い切る",
+      "答えずに話を変える"
+     ],
+     "answer": 0,
+     "explanation": "税金や経費の扱いは、店員が言い切りません。",
+     "id": "after-business-c4"
+    }
+   ],
+   "related": [
+    "soft-office",
+    "soft-homepro",
+    "after-warranty",
+    "after-support"
+   ],
+   "sources": [
+    "https://blogs.windows.com/japan/2024/10/01/office-2024-for-consumers-available-october-1/",
+    "https://learn.microsoft.com/en-us/answers/a/12622495"
+   ],
+   "minutes": 6
   }
  ],
  "note": "各カードの check（確認問題）にすべて正解すると「習得」になる。読んだだけでは進捗に数えない。"

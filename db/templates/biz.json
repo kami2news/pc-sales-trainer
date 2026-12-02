@@ -1,0 +1,1070 @@
+{
+ "id": "biz",
+ "title": "小さな会社の 2 台目を買いに来た事務担当",
+ "difficulty": 3,
+ "maxTurns": 7,
+ "summary": "従業員 6 人の工務店で事務と経理をしている 50 代の女性",
+ "situation": "平日の昼休み。メモ帳に「パソコン 1 台・領収書」と書いてある。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "Excel",
+  "Outlook"
+ ],
+ "knows": "使っている会計ソフトの名前、事務所の共有フォルダのこと（社長がやった）",
+ "doesNotKnow": "Office の種類で仕事に使えるかが違うこと、Home と Pro の違い",
+ "honestWorry": "{worryShort}",
+ "opening": [
+  "会社で使うパソコンを 1 台買いたいんですけど…",
+  "事務所のパソコンをもう 1 台増やしたくて。どれがいいですかね？"
+ ],
+ "params": {
+  "who": {
+   "label": "使う人",
+   "options": {
+    "new": {
+     "label": "来月入る事務の新人",
+     "values": {
+      "whoLine": "来月から入る事務の子が使います。私の隣の机で。",
+      "carryLine": "事務所の机に置きっぱなしです。",
+      "whoNeed": "来月入る事務の新人が、事務所の机で使う",
+      "worryShort": "会計ソフトのデータが共有できるか／すぐ壊れないか"
+     }
+    },
+    "boss": {
+     "label": "社長が外回りで使う",
+     "values": {
+      "whoLine": "社長が現場や打ち合わせに持って行くのに使います。",
+      "carryLine": "社長が毎日車で現場に持って行きます。",
+      "whoNeed": "社長が現場や打ち合わせに毎日持ち歩く",
+      "carryShort": "現場への持ち歩き",
+      "worryShort": "外から会社のデータが見られるか／落として壊さないか"
+     },
+     "constraints": {
+      "maxWeight": 1.3
+     }
+    }
+   }
+  },
+  "soft": {
+   "label": "使うソフト",
+   "options": {
+    "kaikei": {
+     "label": "会計ソフト・請求書・Outlook",
+     "values": {
+      "useLine": "会計ソフトで請求書を作ったり、Outlook で取引先とメールしたりします。",
+      "useShort": "会計ソフト・請求書・Outlook のメール",
+      "appsLine": "会計ソフトはパッケージのを使ってて、新しいパソコンにも入れられるか心配で…",
+      "appsNeed": "会計ソフト（パッケージ版）を入れる。対応を確かめたい"
+     }
+    },
+    "excel": {
+     "label": "Excel だけ（メールは Gmail）",
+     "values": {
+      "useLine": "見積もりを Excel で作るくらいです。メールは Gmail なので。",
+      "useShort": "Excel で見積もり（メールは Gmail）",
+      "appsLine": "特別なソフトはないです。Excel が使えれば。",
+      "appsNeed": "Excel が使えればよい（特別なソフトなし）"
+     }
+    }
+   }
+  },
+  "network": {
+   "label": "事務所のネットワーク",
+   "options": {
+    "nas": {
+     "label": "共有フォルダ・外から接続",
+     "values": {
+      "netLine": "事務所の共有フォルダに図面と帳簿が入ってて、社長は外から会社のパソコンにつないでます。前の業者さんが「Pro じゃないとダメ」って言ってた気がします。",
+      "netNeed": "共有フォルダと、外から会社の PC への接続を使う（Pro が要る）",
+      "proReasonShort": "外から会社の PC への接続や共有の設定"
+     },
+     "constraints": {
+      "needPro": true
+     }
+    },
+    "none": {
+     "label": "特になし",
+     "values": {
+      "netLine": "共有とかは特にしてないです。USB メモリでやりとりしてます。",
+      "netNeed": "共有フォルダなどは使っていない"
+     }
+    }
+   }
+  },
+  "deadline": {
+   "label": "いつまでに",
+   "options": {
+    "monday": {
+     "label": "来週月曜から使う",
+     "values": {
+      "deadlineLine": "来週の月曜から使いたいんです。",
+      "deadlineShort": "来週月曜から使う",
+      "deadlineNeed": "来週の月曜から使う（在庫品が必要）"
+     },
+     "constraints": {
+      "needStock": true
+     }
+    },
+    "none": {
+     "label": "急がない",
+     "values": {
+      "deadlineLine": "来月までにあれば大丈夫です。",
+      "deadlineNeed": "来月までに"
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b15": {
+     "label": "15 万円まで",
+     "values": {
+      "budgetLine": "社長には 15 万円くらいでって言われてます。"
+     },
+     "constraints": {
+      "budget": 15
+     }
+    },
+    "b20": {
+     "label": "20 万円まで",
+     "values": {
+      "budgetLine": "20 万円くらいまでなら、と言われてます。"
+     },
+     "constraints": {
+      "budget": 20
+     }
+    },
+    "b25": {
+     "label": "25 万円まで",
+     "values": {
+      "budgetLine": "社長が使うので、25 万円くらいまでなら。"
+     },
+     "constraints": {
+      "budget": 25
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "customer",
+   "name": "お客様",
+   "profile": "50 代。工務店の事務と経理を担当。パソコンは仕事で毎日使うが、設定は前の業者任せだった。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "用途：{useShort}",
+   "weight": 2
+  },
+  {
+   "id": "who",
+   "label": "{whoNeed}",
+   "weight": 2
+  },
+  {
+   "id": "apps",
+   "label": "{appsNeed}",
+   "weight": 1
+  },
+  {
+   "id": "network",
+   "label": "{netNeed}",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安（会社の経費）",
+   "weight": 1
+  },
+  {
+   "id": "deadline",
+   "label": "{deadlineNeed}",
+   "weight": 1
+  },
+  {
+   "id": "receipt",
+   "label": "会社名の領収書が要る",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": [
+   {
+    "text": [
+     "会社で使うパソコンを探してて…",
+     "事務所用のパソコンを見に来ました。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "{useLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "仕事の中身が分かると、Office の種類と性能が決まります。"
+   }
+  ],
+  "user": [
+   {
+    "text": "{whoLine}",
+    "reveals": [
+     "who"
+    ],
+    "quality": "key",
+    "feedback": "使う人と場所で、ノートの大きさや持ち運びが決まります。"
+   }
+  ],
+  "carry": [
+   {
+    "text": "{carryLine}",
+    "reveals": [
+     "who"
+    ],
+    "quality": "good"
+   }
+  ],
+  "place": [
+   {
+    "text": "{carryLine}",
+    "reveals": [
+     "who"
+    ],
+    "quality": "good"
+   }
+  ],
+  "software": [
+   {
+    "text": "{appsLine}",
+    "reveals": [
+     "apps"
+    ],
+    "quality": "good",
+    "feedback": "業務ソフトは、新しい Windows に対応しているか、ライセンスを移せるかを確かめます。"
+   }
+  ],
+  "office": [
+   {
+    "text": "{useLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "peripherals": [
+   {
+    "text": "事務所の複合機を使います。あと、{netLine}",
+    "reveals": [
+     "network"
+    ],
+    "quality": "key",
+    "feedback": "共有や外からの接続を使うなら、Windows 11 Pro が要ることが多いです。"
+   }
+  ],
+  "data": [
+   {
+    "text": "{netLine}",
+    "reveals": [
+     "network"
+    ],
+    "quality": "key",
+    "feedback": "共有フォルダや外からの接続は、Pro が要るかの判断材料です。"
+   }
+  ],
+  "current_pc": [
+   {
+    "text": "今は私のパソコンと社長のパソコンの 2 台です。どっちも 5 年くらい前のです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "pain": [
+   {
+    "text": "新人さんが来るので、1 台足りなくなるんです。",
+    "reveals": [
+     "who"
+    ],
+    "quality": "good"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key",
+    "feedback": "会社の予算は上の人が決めていることが多いです。"
+   }
+  ],
+  "deadline": [
+   {
+    "text": "{deadlineLine}",
+    "reveals": [
+     "deadline"
+    ],
+    "quality": "key",
+    "feedback": "期限が近いなら、在庫品から選びます。"
+   }
+  ],
+  "stock": [
+   {
+    "text": "{deadlineLine}",
+    "reveals": [
+     "deadline"
+    ],
+    "quality": "good"
+   }
+  ],
+  "setup": [
+   {
+    "text": "設定は前の業者さんにお任せでした…。共有フォルダの設定とかもお願いできるんですか？",
+    "reveals": [
+     "network"
+    ],
+    "quality": "good",
+    "feedback": "会社のネットワークの設定は、店のサービスでどこまでできるかを確かめて伝えます。"
+   }
+  ],
+  "payment": [
+   {
+    "text": "会社のカードで払います。領収書は会社名でお願いしたいです。",
+    "reveals": [
+     "receipt"
+    ],
+    "quality": "key",
+    "feedback": "法人のお客様は、会社名の領収書や請求書が要ることが多いです。"
+   }
+  ],
+  "warranty": [
+   {
+    "text": "会社の物なので、壊れたときのことは気になります。領収書も会社名で欲しいです。",
+    "reveals": [
+     "receipt"
+    ],
+    "quality": "good"
+   }
+  ],
+  "security": [
+   {
+    "text": "取引先の情報が入るので、ウイルスは心配です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "experience": [
+   {
+    "text": "Excel は毎日使ってます。でも設定とかは分からないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "years": [
+   {
+    "text": "5 年くらいは使いたいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "worry": [
+   {
+    "text": "{worryShort}…このへんが心配です。",
+    "reveals": [
+     "network"
+    ],
+    "quality": "good"
+   }
+  ],
+  "screen": [
+   {
+    "text": "事務所なので、画面は大きめがいいです。",
+    "reveals": [],
+    "quality": "good",
+    "when": {
+     "who": "new"
+    }
+   },
+   {
+    "text": "社長は老眼なので、見やすいのがいいかも。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "battery": [
+   {
+    "text": "社長が現場で使うので、1 日もってほしいです。",
+    "reveals": [
+     "who"
+    ],
+    "quality": "good",
+    "when": {
+     "who": "boss"
+    }
+   },
+   {
+    "text": "事務所なので、あまり気にしないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "preference": [
+   {
+    "text": "社長は国産のメーカーがいいって言ってました。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "ai_interest": [
+   {
+    "text": "AI はまだよく分からないです。仕事が楽になるならいいですけど。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "え、メモリ…？前の業者さんに任せてたので分からないです。",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "仕事の中身から聞く方が、正しく選べます。"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "え、それは仕事で使えるんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "会社で使う条件（ソフト・共有・Office）を聞く前にすすめると、使えない機種を選びかねません。"
+   }
+  ],
+  "smartphone": [
+   {
+    "text": "社長は iPhone で、私は Android です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "game": [
+   {
+    "text": "ゲームはしないです（笑）",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "mac": [
+   {
+    "text": "会計ソフトが Windows なので、Windows がいいです。",
+    "reveals": [
+     "apps"
+    ],
+    "quality": "good"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "古いのはまだ使うので、処分はしないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "ネットで法人向けのも見たんですけど、よく分からなくて。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "school_info": [
+   {
+    "text": "学校…？いえ、会社です（笑）",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "場面に合わない質問です。"
+   }
+  ],
+  "closing": [
+   {
+    "text": "これにします。領収書は会社名でお願いします。",
+    "reveals": [
+     "receipt"
+    ],
+    "quality": "good"
+   }
+  ],
+  "propose": [
+   {
+    "text": "これなら会社で使えますか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "はい。あと、領収書は会社名でお願いしたいです。",
+    "reveals": [
+     "receipt"
+    ],
+    "quality": "key",
+    "feedback": "まとめると、言い忘れていた大事なことを足してくれます。"
+   }
+  ],
+  "chat_weather": [
+   {
+    "text": [
+     "寒くなりましたね。現場の人たちは大変そうです。",
+     "ほんとに。昼休みに抜けてきたので、手早く…（笑）"
+    ],
+    "reveals": []
+   }
+  ],
+  "chat_day": [
+   {
+    "text": "昼休みに抜けてきたんです。事務所は私ひとりなので。",
+    "reveals": [
+     "who"
+    ],
+    "quality": "good",
+    "feedback": "事務を 1 人で回していると分かると、設定や相談の手助けの話につながります。"
+   }
+  ],
+  "chat_life": [
+   {
+    "text": "小さい工務店で、事務と経理を全部やってます。社長は主人なんですけどね（笑）",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good",
+    "feedback": "仕事の中身を聞くと、使い方と決める人が見えてきます。"
+   }
+  ],
+  "chat_congrats": [
+   {
+    "text": "ありがとうございます。新しい人が入ってくれて、やっと少し楽になりそうです。",
+    "reveals": [
+     "who"
+    ],
+    "quality": "good"
+   }
+  ],
+  "chat_self": [
+   {
+    "text": "そうなんですか。パソコンのこと、全部聞ける人がいると助かるんですけどね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "name": "15.6 型ビジネスノート A",
+   "cpu": "Core Ultra 5 325（シリーズ3）",
+   "tier": 3,
+   "mem": 16,
+   "ssd": 512,
+   "price": 16.8,
+   "priceLabel": "16 万円台",
+   "size": 15.6,
+   "weight": 1.7,
+   "office": "hb",
+   "battery": 12,
+   "pro": true,
+   "stock": true
+  },
+  {
+   "id": "b",
+   "name": "15.6 型スタンダード B",
+   "cpu": "Core 5 320",
+   "tier": 2,
+   "mem": 16,
+   "ssd": 512,
+   "price": 14.8,
+   "priceLabel": "14 万円台",
+   "size": 15.6,
+   "weight": 1.7,
+   "office": "hb",
+   "battery": 10,
+   "pro": false,
+   "stock": true
+  },
+  {
+   "id": "c",
+   "name": "14 型ビジネスモバイル C",
+   "cpu": "Core Ultra 5 325（シリーズ3）",
+   "tier": 3,
+   "mem": 16,
+   "ssd": 512,
+   "price": 21.8,
+   "priceLabel": "21 万円台",
+   "size": 14,
+   "weight": 1.1,
+   "office": "hb",
+   "battery": 18,
+   "pro": true,
+   "stock": false,
+   "arrive": "1 週間"
+  },
+  {
+   "id": "d",
+   "name": "15.6 型エントリー D",
+   "cpu": "Core 3 100U",
+   "tier": 1,
+   "mem": 8,
+   "ssd": 256,
+   "price": 9.8,
+   "priceLabel": "9 万円台",
+   "size": 15.6,
+   "weight": 1.7,
+   "office": "home",
+   "battery": 8,
+   "pro": false,
+   "stock": true
+  },
+  {
+   "id": "e",
+   "name": "14 型スタンダード E",
+   "cpu": "Core Ultra 5 325（シリーズ3）",
+   "tier": 3,
+   "mem": 16,
+   "ssd": 512,
+   "price": 13.8,
+   "priceLabel": "13 万円台",
+   "size": 14,
+   "weight": 1.3,
+   "office": "none",
+   "battery": 15,
+   "pro": false,
+   "stock": true
+  },
+  {
+   "id": "f",
+   "name": "14 型モバイル F",
+   "cpu": "Core Ultra 5 325（シリーズ3）",
+   "tier": 3,
+   "mem": 16,
+   "ssd": 512,
+   "price": 18.8,
+   "priceLabel": "18 万円台",
+   "size": 14,
+   "weight": 1.1,
+   "office": "hb",
+   "battery": 18,
+   "pro": true,
+   "stock": true
+  }
+ ],
+ "constraints": {
+  "office": "hb",
+  "minMem": 16,
+  "minTier": 2
+ },
+ "values": {
+  "carryShort": "現場への持ち歩き",
+  "memReasonShort": "会計ソフトとメールを同時に使う量",
+  "tierReasonShort": "毎日の事務作業",
+  "ssdReasonShort": "データ",
+  "officeNeedShort": "仕事で使う（商用利用）",
+  "officeExtraShort": "Office は要らない",
+  "officeNoneReason": "Office を付けない分、価格を抑えられる",
+  "sizeReasonShort": "見やすさ",
+  "placeShort": "置き場所",
+  "deadlineShort": "来週月曜から使う",
+  "appsShort": "使うソフトや機器",
+  "batteryReasonShort": "外での作業",
+  "aiShort": "AI",
+  "touchReasonShort": "手書きの学習",
+  "gpuReasonShort": "4K 動画の編集",
+  "gpuGoodShort": " 4K 編集もなめらか",
+  "gpuPointShort": "4K 動画のプレビューと書き出しがなめらか",
+  "proReasonShort": "会社のネットワークへの参加",
+  "officeHomeIssue": "家庭向けの Office Home は仕事に使えず"
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：会計ソフト・新人用・共有フォルダあり",
+   "difficulty": 3,
+   "params": {
+    "who": "new",
+    "soft": "kaikei",
+    "network": "nas",
+    "deadline": "none",
+    "budget": "b20"
+   },
+   "concern": "data",
+   "firstKeys": [
+    "pro",
+    "office"
+   ]
+  },
+  {
+   "id": "b",
+   "title": "Excel だけ・新人用・予算 15 万円",
+   "difficulty": 2,
+   "params": {
+    "who": "new",
+    "soft": "excel",
+    "network": "none",
+    "deadline": "none",
+    "budget": "b15"
+   },
+   "concern": "cheap",
+   "firstKeys": [
+    "office"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "社長の外回り用・外から会社に接続",
+   "difficulty": 3,
+   "params": {
+    "who": "boss",
+    "soft": "kaikei",
+    "network": "nas",
+    "deadline": "none",
+    "budget": "b25"
+   },
+   "concern": "drop",
+   "firstKeys": [
+    "weight",
+    "pro"
+   ]
+  },
+  {
+   "id": "d",
+   "title": "来週月曜から・会計ソフト・共有あり",
+   "difficulty": 3,
+   "params": {
+    "who": "new",
+    "soft": "kaikei",
+    "network": "nas",
+    "deadline": "monday",
+    "budget": "b20"
+   },
+   "concern": "data",
+   "firstKeys": [
+    "stock",
+    "pro"
+   ]
+  },
+  {
+   "id": "e",
+   "title": "会計ソフト・新人用・共有フォルダあり・時間がない",
+   "difficulty": 3,
+   "params": {
+    "who": "new",
+    "soft": "kaikei",
+    "network": "nas",
+    "deadline": "none",
+    "budget": "b20"
+   },
+   "concern": "data",
+   "firstKeys": [
+    "pro",
+    "office"
+   ],
+   "mood": "hurried"
+  },
+  {
+   "id": "f",
+   "title": "Excel だけ・新人用・予算 15 万円・下調べ済み",
+   "difficulty": 3,
+   "params": {
+    "who": "new",
+    "soft": "excel",
+    "network": "none",
+    "deadline": "none",
+    "budget": "b15"
+   },
+   "concern": "cheap",
+   "firstKeys": [
+    "office"
+   ],
+   "mood": "researched"
+  }
+ ],
+ "concerns": {
+  "data": {
+   "line": "今使っている会計ソフトのデータ、新しいパソコンでも使えますか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "会計ソフトの会社のサイトで、Windows 11 への対応と、新しいパソコンへの入れ替え（ライセンスの移し方）を確かめましょう。データは会計ソフトのバックアップ機能で移せることが多いです。型番を教えていただければ一緒に確認します。",
+     "score": 2,
+     "feedback": "対応とライセンスの移し方を、確かめる手順として示せています。"
+    },
+    {
+     "id": "c2",
+     "text": "大丈夫です、そのまま使えます。",
+     "score": 0,
+     "feedback": "確かめずに言い切ると、月曜に使えない事態になりかねません。"
+    },
+    {
+     "id": "c3",
+     "text": "たぶん使えると思います。",
+     "score": 1,
+     "feedback": "根拠がなく、お客様は社長に説明できません。"
+    }
+   ]
+  },
+  "cheap": {
+   "line": "Excel しか使わないんだから、もっと安い Office でいいんじゃないですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "安い方の Office Home は家庭向けで、会社のお仕事には使えない決まりなんです。仕事で使うなら Home & Business か、法人向けの Microsoft 365 になります。",
+     "score": 2,
+     "feedback": "ライセンスの決まり（商用利用）を正しく伝え、選べる道も示せています。"
+    },
+    {
+     "id": "c2",
+     "text": "バレないので大丈夫ですよ。",
+     "score": 0,
+     "feedback": "ライセンス違反をすすめることになります。絶対に言ってはいけません。"
+    },
+    {
+     "id": "c3",
+     "text": "Home & Business の方がいいですよ。",
+     "score": 1,
+     "feedback": "理由（商用利用ができるか）を言わないと、高い方を売りたいだけに聞こえます。"
+    }
+   ]
+  },
+  "drop": {
+   "line": "社長、よく物を落とすんですけど…現場で壊さないか心配で。",
+   "options": [
+    {
+     "id": "c1",
+     "text": "落下や水濡れも対象の保証があります。会社名でのお申し込みや領収書も含めて、法人のお客様向けの扱いを確認しますね。軽い機種なので、持ち運びの負担も少ないです。",
+     "score": 2,
+     "feedback": "保証で備える方法と、法人としての手続きまで気が回っています。"
+    },
+    {
+     "id": "c2",
+     "text": "丈夫なので落としても大丈夫です。",
+     "score": 0,
+     "feedback": "言い切ると、壊れたときに信頼を失います。"
+    },
+    {
+     "id": "c3",
+     "text": "気をつけて使ってもらうしかないですね。",
+     "score": 1,
+     "feedback": "備え方（保証）を示せていません。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "仕事の中身（{useShort}）、使う人と場所、共有フォルダや外からの接続、会計ソフト、予算、期限、領収書を聞く。",
+ "closing": "会社名の領収書、法人のお客様向けの保証・サポート、会計ソフトの入れ替えの段取りを決める。",
+ "remember": [
+  {
+   "key": "Office",
+   "text": "Office Home は家庭向けで仕事に使えない。仕事なら Home & Business か法人向けの Microsoft 365",
+   "knowledgeId": "after-business"
+  },
+  {
+   "key": "Pro",
+   "text": "共有フォルダや外からの接続を使う会社は Windows 11 Pro が要ることが多い",
+   "knowledgeId": "soft-homepro",
+   "when": {
+    "network": "nas"
+   }
+  },
+  {
+   "key": "業務ソフト",
+   "text": "会計ソフトは対応とライセンスの移し方を確かめる",
+   "knowledgeId": "after-business"
+  }
+ ],
+ "customerAsks": [
+  {
+   "id": "officehome",
+   "line": "Excel しか使わないので、安い方の Office でいいですよね？",
+   "trigger": {
+    "afterIntent": "office"
+   },
+   "points": [
+    {
+     "label": "家庭向けの Office Home は仕事に使えないと伝える",
+     "keywords": [
+      "家庭向け",
+      "仕事には使え",
+      "会社では使え",
+      "商用",
+      "仕事で使えない",
+      "会社のお仕事には"
+     ]
+    },
+    {
+     "label": "Home & Business なら仕事に使えると伝える",
+     "keywords": [
+      "home & business",
+      "ホームアンドビジネス",
+      "ビジネス",
+      "h&b"
+     ]
+    },
+    {
+     "label": "法人向けの Microsoft 365 も選べると伝える",
+     "keywords": [
+      "法人向け",
+      "microsoft 365",
+      "マイクロソフト365",
+      "business"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "ライセンスの決まりを破る提案",
+     "keywords": [
+      "バレない",
+      "大丈夫です、安い方で",
+      "安い方で大丈夫",
+      "home で大丈夫"
+     ],
+     "feedback": "Office Home を仕事に使うのはライセンスの決まりに反します。"
+    }
+   ],
+   "model": "安い方の Office Home は家庭向けで、会社のお仕事には使えない決まりです。仕事で使うなら Home & Business か、法人向けの Microsoft 365 になります。",
+   "need": 2
+  },
+  {
+   "id": "pro",
+   "line": "Windows の Home と Pro って、うちは Pro が要るんですか？",
+   "trigger": {
+    "afterTurn": 4
+   },
+   "points": [
+    {
+     "label": "共有フォルダや外からの接続で判断する",
+     "keywords": [
+      "共有",
+      "外から",
+      "リモート",
+      "ネットワーク",
+      "つなぐ"
+     ]
+    },
+    {
+     "label": "速さは同じで、機能の違いだと伝える",
+     "keywords": [
+      "速さは同じ",
+      "性能は同じ",
+      "機能",
+      "違いは"
+     ]
+    },
+    {
+     "label": "あとから上げると費用がかかると伝える",
+     "keywords": [
+      "あとから",
+      "後から",
+      "アップグレード",
+      "費用",
+      "お金"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "Pro の方が速いと言う",
+     "keywords": [
+      "pro の方が速",
+      "proの方が速",
+      "pro は速",
+      "proは速"
+     ],
+     "feedback": "Home と Pro で速さは変わりません。"
+    }
+   ],
+   "model": "速さは同じで、違うのは機能です。事務所の共有フォルダや、外から会社のパソコンにつなぐのを使うなら Pro が要ることが多いです。あとから Pro に上げると費用がかかるので、最初に決めておきましょう。",
+   "need": 2
+  },
+  {
+   "id": "receipt",
+   "line": "領収書は会社名でもらえますか？あと、経費で落とすのって何か気をつけることあります？",
+   "trigger": {
+    "afterIntent": "closing"
+   },
+   "points": [
+    {
+     "label": "会社名の領収書・請求書を用意できると伝える",
+     "keywords": [
+      "会社名",
+      "領収書",
+      "宛名",
+      "インボイス",
+      "適格"
+     ]
+    },
+    {
+     "label": "経費の扱いは税理士などに確かめてもらう",
+     "keywords": [
+      "税理士",
+      "会計士",
+      "顧問",
+      "確認して",
+      "確かめて"
+     ]
+    },
+    {
+     "label": "法人向けの保証やサポートにふれる",
+     "keywords": [
+      "法人",
+      "保証",
+      "サポート"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "税金のことを言い切る",
+     "keywords": [
+      "全部経費",
+      "必ず経費",
+      "経費で全部落ち",
+      "税金は大丈夫"
+     ],
+     "feedback": "経費や税金の扱いは、店員が言い切らずに税理士などに確かめてもらいます。"
+    }
+   ],
+   "model": "会社名で領収書をお出しできます。経費の扱いは金額によって変わることがあるので、顧問の税理士さんに確かめてください。法人のお客様向けの保証やサポートもご案内できます。",
+   "need": 2
+  }
+ ],
+ "asides": [
+  {
+   "text": "最近、インボイスとか電子帳簿とか、覚えることが多くて…",
+   "follow": "ほんとに。パソコンが分かる人がいないので大変です。"
+  },
+  {
+   "text": "前の業者さん、引退しちゃって。",
+   "follow": "それで困ってるんです（笑）。…あ、パソコンの話でしたね。"
+  }
+ ],
+ "story": {
+  "label": "来年、事務所のパソコンをまとめて入れ替えたい（雑談から）",
+  "line": "実は、来年は私と社長のパソコンも古いので、まとめて入れ替えたいって話してて。相談できるところを探してたんです。"
+ },
+ "cues": {
+  "act": "（スマホで時間を確かめた。昼休みが終わりそうだ）",
+  "wrap": "すみません、昼休みが終わっちゃうので、どれがいいか教えてもらえますか？",
+  "over": "もう戻らないといけないので…。おすすめだけ教えてもらえますか？また社長と来ます。"
+ },
+ "researched": {
+  "text": "法人向けのパソコンは Pro がいいって、ネットに書いてありました。",
+  "reveals": [
+   "network"
+  ],
+  "quality": "good",
+  "feedback": "調べてきた内容を受け止めて、本当に Pro が要るか（共有・外からの接続）を確かめましょう。"
+ }
+}

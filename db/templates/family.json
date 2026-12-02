@@ -769,7 +769,9 @@
   "touchReasonShort": "手書きの学習",
   "gpuReasonShort": "4K 動画の編集",
   "gpuGoodShort": " 4K 編集もなめらか",
-  "gpuPointShort": "4K 動画のプレビューと書き出しがなめらか"
+  "gpuPointShort": "4K 動画のプレビューと書き出しがなめらか",
+  "proReasonShort": "会社のネットワークへの参加",
+  "officeHomeIssue": "Outlook が入っておらず"
  },
  "variants": [
   {

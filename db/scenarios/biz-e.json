@@ -1,0 +1,896 @@
+{
+ "id": "biz-e",
+ "base": "biz",
+ "variant": "会計ソフト・新人用・共有フォルダあり・時間がない",
+ "title": "小さな会社の 2 台目を買いに来た事務担当",
+ "params": [
+  {
+   "param": "使う人",
+   "value": "来月入る事務の新人"
+  },
+  {
+   "param": "使うソフト",
+   "value": "会計ソフト・請求書・Outlook"
+  },
+  {
+   "param": "事務所のネットワーク",
+   "value": "共有フォルダ・外から接続"
+  },
+  {
+   "param": "いつまでに",
+   "value": "急がない"
+  },
+  {
+   "param": "予算",
+   "value": "20 万円まで"
+  }
+ ],
+ "summary": "従業員 6 人の工務店で事務と経理をしている 50 代の女性",
+ "situation": "平日の昼休み。メモ帳に「パソコン 1 台・領収書」と書いてある。",
+ "difficulty": 3,
+ "persona": {
+  "people": [
+   {
+    "id": "customer",
+    "name": "お客様",
+    "profile": "50 代。工務店の事務と経理を担当。パソコンは仕事で毎日使うが、設定は前の業者任せだった。"
+   }
+  ],
+  "defaultSpeaker": "お客様",
+  "knownTerms": [
+   "Excel",
+   "Outlook"
+  ],
+  "knows": "使っている会計ソフトの名前、事務所の共有フォルダのこと（社長がやった）",
+  "doesNotKnow": "Office の種類で仕事に使えるかが違うこと、Home と Pro の違い",
+  "honestWorry": "会計ソフトのデータが共有できるか／すぐ壊れないか",
+  "mood": {
+   "id": "hurried",
+   "label": "時間がない",
+   "note": "あまり時間がありません。雑談は控えめに、大事なことから聞いてやりとりを少なくまとめましょう。様子の変化に気をつけて。"
+  },
+  "asides": [],
+  "asideTurns": [],
+  "confide": "",
+  "confideAt": 99,
+  "chatRunLimit": 1,
+  "nudge": "すみません、時間がないので、パソコンの話をいいですか。",
+  "patience": 60,
+  "cues": {
+   "act": "（スマホで時間を確かめた。昼休みが終わりそうだ）",
+   "wrap": "すみません、昼休みが終わっちゃうので、どれがいいか教えてもらえますか？",
+   "over": "もう戻らないといけないので…。おすすめだけ教えてもらえますか？また社長と来ます。"
+  }
+ },
+ "opening": [
+  "会社で使うパソコンを 1 台買いたいんですけど…あの、あまり時間がないんですけど…",
+  "事務所のパソコンをもう 1 台増やしたくて。どれがいいですかね？あの、あまり時間がないんですけど…"
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "用途：会計ソフト・請求書・Outlook のメール",
+   "weight": 2
+  },
+  {
+   "id": "who",
+   "label": "来月入る事務の新人が、事務所の机で使う",
+   "weight": 2
+  },
+  {
+   "id": "apps",
+   "label": "会計ソフト（パッケージ版）を入れる。対応を確かめたい",
+   "weight": 1
+  },
+  {
+   "id": "network",
+   "label": "共有フォルダと、外から会社の PC への接続を使う（Pro が要る）",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "予算の目安（会社の経費）",
+   "weight": 1
+  },
+  {
+   "id": "deadline",
+   "label": "来月までに",
+   "weight": 1
+  },
+  {
+   "id": "receipt",
+   "label": "会社名の領収書が要る",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "greet": {
+   "text": [
+    "会社で使うパソコンを探してて…",
+    "事務所用のパソコンを見に来ました。"
+   ],
+   "reveals": []
+  },
+  "purpose": {
+   "text": [
+    "会計ソフトで請求書を作ったり、Outlook で取引先とメールしたりします。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "key",
+   "feedback": "仕事の中身が分かると、Office の種類と性能が決まります。"
+  },
+  "user": {
+   "text": [
+    "来月から入る事務の子が使います。私の隣の机で。"
+   ],
+   "reveals": [
+    "who"
+   ],
+   "quality": "key",
+   "feedback": "使う人と場所で、ノートの大きさや持ち運びが決まります。"
+  },
+  "carry": {
+   "text": [
+    "事務所の机に置きっぱなしです。"
+   ],
+   "reveals": [
+    "who"
+   ],
+   "quality": "good"
+  },
+  "place": {
+   "text": [
+    "事務所の机に置きっぱなしです。"
+   ],
+   "reveals": [
+    "who"
+   ],
+   "quality": "good"
+  },
+  "software": {
+   "text": [
+    "会計ソフトはパッケージのを使ってて、新しいパソコンにも入れられるか心配で…"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "good",
+   "feedback": "業務ソフトは、新しい Windows に対応しているか、ライセンスを移せるかを確かめます。"
+  },
+  "office": {
+   "text": [
+    "会計ソフトで請求書を作ったり、Outlook で取引先とメールしたりします。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
+  },
+  "peripherals": {
+   "text": [
+    "事務所の複合機を使います。あと、事務所の共有フォルダに図面と帳簿が入ってて、社長は外から会社のパソコンにつないでます。前の業者さんが「Pro じゃないとダメ」って言ってた気がします。"
+   ],
+   "reveals": [
+    "network"
+   ],
+   "quality": "key",
+   "feedback": "共有や外からの接続を使うなら、Windows 11 Pro が要ることが多いです。"
+  },
+  "data": {
+   "text": [
+    "事務所の共有フォルダに図面と帳簿が入ってて、社長は外から会社のパソコンにつないでます。前の業者さんが「Pro じゃないとダメ」って言ってた気がします。"
+   ],
+   "reveals": [
+    "network"
+   ],
+   "quality": "key",
+   "feedback": "共有フォルダや外からの接続は、Pro が要るかの判断材料です。"
+  },
+  "current_pc": {
+   "text": [
+    "今は私のパソコンと社長のパソコンの 2 台です。どっちも 5 年くらい前のです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "pain": {
+   "text": [
+    "新人さんが来るので、1 台足りなくなるんです。"
+   ],
+   "reveals": [
+    "who"
+   ],
+   "quality": "good"
+  },
+  "budget": {
+   "text": [
+    "20 万円くらいまでなら、と言われてます。"
+   ],
+   "reveals": [
+    "budget"
+   ],
+   "quality": "key",
+   "feedback": "会社の予算は上の人が決めていることが多いです。"
+  },
+  "deadline": {
+   "text": [
+    "来月までにあれば大丈夫です。"
+   ],
+   "reveals": [
+    "deadline"
+   ],
+   "quality": "key",
+   "feedback": "期限が近いなら、在庫品から選びます。"
+  },
+  "stock": {
+   "text": [
+    "来月までにあれば大丈夫です。"
+   ],
+   "reveals": [
+    "deadline"
+   ],
+   "quality": "good"
+  },
+  "setup": {
+   "text": [
+    "設定は前の業者さんにお任せでした…。共有フォルダの設定とかもお願いできるんですか？"
+   ],
+   "reveals": [
+    "network"
+   ],
+   "quality": "good",
+   "feedback": "会社のネットワークの設定は、店のサービスでどこまでできるかを確かめて伝えます。"
+  },
+  "payment": {
+   "text": [
+    "会社のカードで払います。領収書は会社名でお願いしたいです。"
+   ],
+   "reveals": [
+    "receipt"
+   ],
+   "quality": "key",
+   "feedback": "法人のお客様は、会社名の領収書や請求書が要ることが多いです。"
+  },
+  "warranty": {
+   "text": [
+    "会社の物なので、壊れたときのことは気になります。領収書も会社名で欲しいです。"
+   ],
+   "reveals": [
+    "receipt"
+   ],
+   "quality": "good"
+  },
+  "security": {
+   "text": [
+    "取引先の情報が入るので、ウイルスは心配です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "experience": {
+   "text": [
+    "Excel は毎日使ってます。でも設定とかは分からないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "years": {
+   "text": [
+    "5 年くらいは使いたいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "worry": {
+   "text": [
+    "会計ソフトのデータが共有できるか／すぐ壊れないか…このへんが心配です。"
+   ],
+   "reveals": [
+    "network"
+   ],
+   "quality": "good"
+  },
+  "screen": {
+   "text": [
+    "事務所なので、画面は大きめがいいです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "battery": {
+   "text": [
+    "事務所なので、あまり気にしないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "preference": {
+   "text": [
+    "社長は国産のメーカーがいいって言ってました。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "ai_interest": {
+   "text": [
+    "AI はまだよく分からないです。仕事が楽になるならいいですけど。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "spec_jargon": {
+   "text": [
+    "え、メモリ…？前の業者さんに任せてたので分からないです。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "仕事の中身から聞く方が、正しく選べます。"
+  },
+  "push_product": {
+   "text": [
+    "え、それは仕事で使えるんですか？"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "会社で使う条件（ソフト・共有・Office）を聞く前にすすめると、使えない機種を選びかねません。"
+  },
+  "smartphone": {
+   "text": [
+    "社長は iPhone で、私は Android です。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "game": {
+   "text": [
+    "ゲームはしないです（笑）"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "mac": {
+   "text": [
+    "会計ソフトが Windows なので、Windows がいいです。"
+   ],
+   "reveals": [
+    "apps"
+   ],
+   "quality": "good"
+  },
+  "trade_in": {
+   "text": [
+    "古いのはまだ使うので、処分はしないです。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "compare_other": {
+   "text": [
+    "ネットで法人向けのも見たんですけど、よく分からなくて。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "school_info": {
+   "text": [
+    "学校…？いえ、会社です（笑）"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "場面に合わない質問です。"
+  },
+  "closing": {
+   "text": [
+    "これにします。領収書は会社名でお願いします。"
+   ],
+   "reveals": [
+    "receipt"
+   ],
+   "quality": "good"
+  },
+  "propose": {
+   "text": [
+    "これなら会社で使えますか？"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "summarize": {
+   "text": [
+    "はい。あと、領収書は会社名でお願いしたいです。"
+   ],
+   "reveals": [
+    "receipt"
+   ],
+   "quality": "key",
+   "feedback": "まとめると、言い忘れていた大事なことを足してくれます。"
+  },
+  "chat_weather": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
+  },
+  "chat_day": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
+  },
+  "chat_life": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
+  },
+  "chat_congrats": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
+  },
+  "chat_self": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
+  }
+ },
+ "customerAsks": [
+  {
+   "id": "officehome",
+   "line": "Excel しか使わないので、安い方の Office でいいですよね？",
+   "trigger": {
+    "afterIntent": "office"
+   },
+   "points": [
+    {
+     "label": "家庭向けの Office Home は仕事に使えないと伝える",
+     "keywords": [
+      "家庭向け",
+      "仕事には使え",
+      "会社では使え",
+      "商用",
+      "仕事で使えない",
+      "会社のお仕事には"
+     ]
+    },
+    {
+     "label": "Home & Business なら仕事に使えると伝える",
+     "keywords": [
+      "home & business",
+      "ホームアンドビジネス",
+      "ビジネス",
+      "h&b"
+     ]
+    },
+    {
+     "label": "法人向けの Microsoft 365 も選べると伝える",
+     "keywords": [
+      "法人向け",
+      "microsoft 365",
+      "マイクロソフト365",
+      "business"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "ライセンスの決まりを破る提案",
+     "keywords": [
+      "バレない",
+      "大丈夫です、安い方で",
+      "安い方で大丈夫",
+      "home で大丈夫"
+     ],
+     "feedback": "Office Home を仕事に使うのはライセンスの決まりに反します。"
+    }
+   ],
+   "model": "安い方の Office Home は家庭向けで、会社のお仕事には使えない決まりです。仕事で使うなら Home & Business か、法人向けの Microsoft 365 になります。",
+   "need": 2
+  },
+  {
+   "id": "pro",
+   "line": "Windows の Home と Pro って、うちは Pro が要るんですか？",
+   "trigger": {
+    "afterTurn": 4
+   },
+   "points": [
+    {
+     "label": "共有フォルダや外からの接続で判断する",
+     "keywords": [
+      "共有",
+      "外から",
+      "リモート",
+      "ネットワーク",
+      "つなぐ"
+     ]
+    },
+    {
+     "label": "速さは同じで、機能の違いだと伝える",
+     "keywords": [
+      "速さは同じ",
+      "性能は同じ",
+      "機能",
+      "違いは"
+     ]
+    },
+    {
+     "label": "あとから上げると費用がかかると伝える",
+     "keywords": [
+      "あとから",
+      "後から",
+      "アップグレード",
+      "費用",
+      "お金"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "Pro の方が速いと言う",
+     "keywords": [
+      "pro の方が速",
+      "proの方が速",
+      "pro は速",
+      "proは速"
+     ],
+     "feedback": "Home と Pro で速さは変わりません。"
+    }
+   ],
+   "model": "速さは同じで、違うのは機能です。事務所の共有フォルダや、外から会社のパソコンにつなぐのを使うなら Pro が要ることが多いです。あとから Pro に上げると費用がかかるので、最初に決めておきましょう。",
+   "need": 2
+  },
+  {
+   "id": "receipt",
+   "line": "領収書は会社名でもらえますか？あと、経費で落とすのって何か気をつけることあります？",
+   "trigger": {
+    "afterIntent": "closing"
+   },
+   "points": [
+    {
+     "label": "会社名の領収書・請求書を用意できると伝える",
+     "keywords": [
+      "会社名",
+      "領収書",
+      "宛名",
+      "インボイス",
+      "適格"
+     ]
+    },
+    {
+     "label": "経費の扱いは税理士などに確かめてもらう",
+     "keywords": [
+      "税理士",
+      "会計士",
+      "顧問",
+      "確認して",
+      "確かめて"
+     ]
+    },
+    {
+     "label": "法人向けの保証やサポートにふれる",
+     "keywords": [
+      "法人",
+      "保証",
+      "サポート"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "税金のことを言い切る",
+     "keywords": [
+      "全部経費",
+      "必ず経費",
+      "経費で全部落ち",
+      "税金は大丈夫"
+     ],
+     "feedback": "経費や税金の扱いは、店員が言い切らずに税理士などに確かめてもらいます。"
+    }
+   ],
+   "model": "会社名で領収書をお出しできます。経費の扱いは金額によって変わることがあるので、顧問の税理士さんに確かめてください。法人のお客様向けの保証やサポートもご案内できます。",
+   "need": 2
+  }
+ ],
+ "proposal": {
+  "conditions": [
+   {
+    "key": "pro",
+    "label": "Windows",
+    "text": "外から会社の PC への接続や共有の設定"
+   },
+   {
+    "key": "budget",
+    "label": "価格",
+    "text": "予算 20 万円まで"
+   },
+   {
+    "key": "office",
+    "label": "Office",
+    "text": "仕事で使う（商用利用）"
+   },
+   {
+    "key": "mem",
+    "label": "メモリ",
+    "text": "16 GB 以上"
+   },
+   {
+    "key": "tier",
+    "label": "性能",
+    "text": "毎日の事務作業"
+   }
+  ],
+  "candidates": [
+   {
+    "id": "a",
+    "name": "15.6 型ビジネスノート A",
+    "specs": [
+     "Core Ultra 5 325（シリーズ3）",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 12 時間（動画再生時）",
+     "Office Home & Business 2024付き",
+     "Windows 11 Pro",
+     "店頭在庫あり・今日持ち帰り可"
+    ],
+    "price": "16 万円台",
+    "fit": 2,
+    "feedback": "Windows 11 Pro で外から会社の PC への接続や共有の設定もできる、16 万円台で予算内、Office Home & Business 2024付きで仕事で使う（商用利用）がすぐできる。条件をすべて満たします。",
+    "checks": [
+     {
+      "key": "pro",
+      "label": "Windows",
+      "value": "Windows 11 Pro",
+      "status": "ok",
+      "note": "Windows 11 Pro で外から会社の PC への接続や共有の設定もできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "16 万円台",
+      "status": "ok",
+      "note": "16 万円台で予算内"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きで仕事で使う（商用利用）がすぐできる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で会計ソフトとメールを同時に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 5 325（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 5 325（シリーズ3） で毎日の事務作業も快適"
+     }
+    ]
+   },
+   {
+    "id": "c",
+    "name": "14 型ビジネスモバイル C",
+    "specs": [
+     "Core Ultra 5 325（シリーズ3）",
+     "メモリ 16 GB",
+     "SSD 512 GB",
+     "14 型・約 1.1 kg",
+     "電池 約 18 時間（動画再生時）",
+     "Office Home & Business 2024付き",
+     "Windows 11 Pro",
+     "取り寄せ（1 週間）"
+    ],
+    "price": "21 万円台",
+    "fit": 1,
+    "feedback": "21 万円台で、ご予算の 20 万円を少し超えます。",
+    "checks": [
+     {
+      "key": "pro",
+      "label": "Windows",
+      "value": "Windows 11 Pro",
+      "status": "ok",
+      "note": "Windows 11 Pro で外から会社の PC への接続や共有の設定もできる"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "21 万円台",
+      "status": "warn",
+      "note": "21 万円台で、ご予算の 20 万円を少し超えます。"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home & Business 2024",
+      "status": "ok",
+      "note": "Office Home & Business 2024付きで仕事で使う（商用利用）がすぐできる"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "16 GB",
+      "status": "ok",
+      "note": "メモリ 16 GB で会計ソフトとメールを同時に使う量を満たす"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core Ultra 5 325（シリーズ3）",
+      "status": "ok",
+      "note": "Core Ultra 5 325（シリーズ3） で毎日の事務作業も快適"
+     }
+    ]
+   },
+   {
+    "id": "d",
+    "name": "15.6 型エントリー D",
+    "specs": [
+     "Core 3 100U",
+     "メモリ 8 GB",
+     "SSD 256 GB",
+     "15.6 型・約 1.7 kg",
+     "電池 約 8 時間（動画再生時）",
+     "Office Home 2024付き",
+     "Windows 11 Home",
+     "店頭在庫あり・今日持ち帰り可"
+    ],
+    "price": "9 万円台",
+    "fit": 0,
+    "feedback": "メモリ 8 GB は、会計ソフトとメールを同時に使う量に届きません。Core 3 100U は、毎日の事務作業には力不足です。家庭向けの Office Home は仕事に使えず、仕事で使う（商用利用）のために別に用意が要ります。Windows 11 Home なので、外から会社の PC への接続や共有の設定ができません（Pro へのアップグレードは別に費用がかかります）。",
+    "checks": [
+     {
+      "key": "pro",
+      "label": "Windows",
+      "value": "Windows 11 Home",
+      "status": "ng",
+      "note": "Windows 11 Home なので、外から会社の PC への接続や共有の設定ができません（Pro へのアップグレードは別に費用がかかります）。"
+     },
+     {
+      "key": "budget",
+      "label": "価格",
+      "value": "9 万円台",
+      "status": "ok",
+      "note": "9 万円台で予算内"
+     },
+     {
+      "key": "office",
+      "label": "Office",
+      "value": "Office Home 2024",
+      "status": "ng",
+      "note": "家庭向けの Office Home は仕事に使えず、仕事で使う（商用利用）のために別に用意が要ります。"
+     },
+     {
+      "key": "mem",
+      "label": "メモリ",
+      "value": "8 GB",
+      "status": "ng",
+      "note": "メモリ 8 GB は、会計ソフトとメールを同時に使う量に届きません。"
+     },
+     {
+      "key": "tier",
+      "label": "性能",
+      "value": "Core 3 100U",
+      "status": "ng",
+      "note": "Core 3 100U は、毎日の事務作業には力不足です。"
+     }
+    ]
+   }
+  ],
+  "talkPoints": [
+   {
+    "id": "t1",
+    "key": "filler",
+    "text": "Wi-Fi 7 に対応している",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t2",
+    "key": "pro",
+    "text": "Windows 11 Pro なので、外から会社の PC への接続や共有の設定もそのままできる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t3",
+    "key": "mem",
+    "text": "メモリ 16 GB で、会計ソフトとメールを同時に使う量を満たし、長く使える",
+    "relevant": true,
+    "bestFirst": false
+   },
+   {
+    "id": "t4",
+    "key": "office",
+    "text": "Office Home & Business 2024付きで、仕事で使う（商用利用）がすぐ始められる",
+    "relevant": true,
+    "bestFirst": true
+   },
+   {
+    "id": "t5",
+    "key": "filler",
+    "text": "キーボードが光る",
+    "relevant": false,
+    "bestFirst": false
+   },
+   {
+    "id": "t6",
+    "key": "budget",
+    "text": "16 万円台で、ご予算の 20 万円に収まる",
+    "relevant": true,
+    "bestFirst": false
+   }
+  ]
+ },
+ "concern": {
+  "line": "今使っている会計ソフトのデータ、新しいパソコンでも使えますか？",
+  "options": [
+   {
+    "id": "c1",
+    "text": "会計ソフトの会社のサイトで、Windows 11 への対応と、新しいパソコンへの入れ替え（ライセンスの移し方）を確かめましょう。データは会計ソフトのバックアップ機能で移せることが多いです。型番を教えていただければ一緒に確認します。",
+    "score": 2,
+    "feedback": "対応とライセンスの移し方を、確かめる手順として示せています。"
+   },
+   {
+    "id": "c2",
+    "text": "大丈夫です、そのまま使えます。",
+    "score": 0,
+    "feedback": "確かめずに言い切ると、月曜に使えない事態になりかねません。"
+   },
+   {
+    "id": "c3",
+    "text": "たぶん使えると思います。",
+    "score": 1,
+    "feedback": "根拠がなく、お客様は社長に説明できません。"
+   }
+  ]
+ },
+ "modelFlow": [
+  "仕事の中身（会計ソフト・請求書・Outlook のメール）、使う人と場所、共有フォルダや外からの接続、会計ソフト、予算、期限、領収書を聞く。",
+  "15.6 型ビジネスノート A を本命に、14 型ビジネスモバイル C を比べる 1 台にする。",
+  "「Windows」→「Office」→「メモリ」→「価格」の順に話す。",
+  "会社名の領収書、法人のお客様向けの保証・サポート、会計ソフトの入れ替えの段取りを決める。"
+ ],
+ "remember": [
+  {
+   "key": "Office",
+   "text": "Office Home は家庭向けで仕事に使えない。仕事なら Home & Business か法人向けの Microsoft 365",
+   "knowledgeId": "after-business"
+  },
+  {
+   "key": "Pro",
+   "text": "共有フォルダや外からの接続を使う会社は Windows 11 Pro が要ることが多い",
+   "knowledgeId": "soft-homepro"
+  },
+  {
+   "key": "業務ソフト",
+   "text": "会計ソフトは対応とライセンスの移し方を確かめる",
+   "knowledgeId": "after-business"
+  }
+ ]
+}

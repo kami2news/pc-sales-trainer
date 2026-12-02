@@ -94,6 +94,8 @@ def specs(c):
     s.append(OFFICE_NAME[c.get('office', 'none')] + ('付き' if c.get('office', 'none') != 'none' else ''))
     if c.get('copilot'):
         s.append('Copilot+ PC')
+    if 'pro' in c:
+        s.append('Windows 11 Pro' if c['pro'] else 'Windows 11 Home')
     if 'stock' in c:
         s.append('店頭在庫あり・今日持ち帰り可' if c['stock'] else f"取り寄せ（{c.get('arrive', '3 日')}）")
     return s
@@ -117,7 +119,7 @@ def violations(c, k, ctx):
     if 'office' in k:
         need, have = OFFICE_RANK[k['office']], OFFICE_RANK[c.get('office', 'none')]
         if have < need:
-            v.append(('hard', 'office', f"{'Office が入っておらず' if have == 0 else 'Outlook が入っておらず'}、{ctx['officeNeedShort']}のために別に用意が要ります。"))
+            v.append(('hard', 'office', f"{'Office が入っておらず' if have == 0 else ctx['officeHomeIssue']}、{ctx['officeNeedShort']}のために別に用意が要ります。"))
         elif need == 0 and have > 0:
             v.append(('soft', 'office', f"Office 付きですが、{ctx['officeExtraShort']}ので重なります。"))
     if 'budget' in k:
@@ -142,6 +144,8 @@ def violations(c, k, ctx):
         v.append(('hard', 'copilot', f"Copilot+ PC ではないので、{ctx['aiShort']}の機能が使えません。"))
     if k.get('needTouch') and not c.get('touch'):
         v.append(('soft', 'touch', f"タッチやペンに対応しておらず、{ctx['touchReasonShort']}には向きません。"))
+    if k.get('needPro') and not c.get('pro'):
+        v.append(('hard', 'pro', f"Windows 11 Home なので、{ctx['proReasonShort']}ができません（Pro へのアップグレードは別に費用がかかります）。"))
     if k.get('needMonitor') and c.get('kind') == 'desktop':
         v.append(('soft', 'monitor', 'モニターを持っていないので、本体とは別にモニターが要ります。'))
     return v
@@ -158,6 +162,7 @@ GOOD = {
     'size': lambda c, ctx: f"{c['size']} 型の画面で{ctx['sizeReasonShort']}も見やすい",
     'sizemax': lambda c, ctx: f"{c['size']} 型で{ctx['placeShort']}にも置きやすい",
     'stock': lambda c, ctx: '今日お持ち帰りできる',
+    'pro': lambda c, ctx: f"Windows 11 Pro で{ctx['proReasonShort']}もできる",
     'arm': lambda c, ctx: f"Intel・AMD の機種で{ctx['appsShort']}が動かない心配が少ない",
     'battery': lambda c, ctx: f"電池が約 {c.get('battery')} 時間で{ctx['batteryReasonShort']}も安心",
     'copilot': lambda c, ctx: f"Copilot+ PC で{ctx['aiShort']}の機能が使える",
@@ -181,12 +186,13 @@ POINT = {
     'copilot': lambda c, ctx: f"Copilot+ PC なので、{ctx['aiShort']}の機能が PC の中で動く",
     'touch': lambda c, ctx: f"タッチとペンが使えて、{ctx['touchReasonShort']}",
     'monitor': lambda c, ctx: 'ノートなので、モニターを買い足さずにすぐ使える',
+    'pro': lambda c, ctx: f"Windows 11 Pro なので、{ctx['proReasonShort']}もそのままできる",
 }
 KEY_LABEL = {'weight': '重さ', 'mem': 'メモリ', 'tier': '性能', 'gpu': 'GPU', 'ssd': '保存容量', 'office': 'Office', 'budget': '価格',
-             'size': '画面', 'sizemax': '大きさ', 'stock': '在庫', 'arm': 'ソフトの動作', 'battery': '電池', 'copilot': 'AI 機能', 'touch': 'タッチ・ペン', 'monitor': 'モニター'}
+             'size': '画面', 'sizemax': '大きさ', 'stock': '在庫', 'arm': 'ソフトの動作', 'battery': '電池', 'copilot': 'AI 機能', 'touch': 'タッチ・ペン', 'monitor': 'モニター', 'pro': 'Windows'}
 CONS_KEY = {'maxWeight': 'weight', 'minMem': 'mem', 'minTier': 'tier', 'needGpu': 'gpu', 'minSsd': 'ssd', 'office': 'office', 'budget': 'budget',
             'minSize': 'size', 'maxSize': 'sizemax', 'needStock': 'stock', 'appsCheck': 'arm', 'needIntel': 'arm', 'minBattery': 'battery',
-            'needCopilot': 'copilot', 'needTouch': 'touch', 'needMonitor': 'monitor'}
+            'needCopilot': 'copilot', 'needTouch': 'touch', 'needMonitor': 'monitor', 'needPro': 'pro'}
 FILLER = ['Wi-Fi 7 に対応している', 'ベンチマークのスコアが高い', 'Thunderbolt 4 に対応している', 'キーボードが光る', 'NPU を搭載している', '本体の色が 3 色から選べる']
 
 
@@ -241,6 +247,7 @@ def value_of(key, c):
         'arm': lambda: 'Snapdragon（Arm）' if c.get('arch') == 'arm' else c['cpu'],
         'battery': lambda: f"約 {c.get('battery', 0)} 時間", 'copilot': lambda: 'Copilot+ PC' if c.get('copilot') else '対応なし',
         'touch': lambda: 'タッチ・ペン対応' if c.get('touch') else 'なし', 'monitor': lambda: 'ノート' if c.get('kind', 'note') == 'note' else 'デスクトップ',
+        'pro': lambda: 'Windows 11 Pro' if c.get('pro') else 'Windows 11 Home',
     }[key]()
 
 
@@ -270,6 +277,7 @@ def conditions_of(keys, k, ctx):
         'budget': lambda: f"予算 {k['budget']} 万円まで", 'size': lambda: g('sizeReasonShort', '大きな画面'), 'sizemax': lambda: g('placeShort', '置き場所'),
         'stock': lambda: g('deadlineShort', 'すぐ使う'), 'arm': lambda: g('appsShort', '使うソフト'), 'battery': lambda: g('batteryReasonShort', '電池'),
         'copilot': lambda: g('aiShort', 'AI 機能'), 'touch': lambda: g('touchReasonShort', 'タッチ'), 'monitor': lambda: 'モニターを持っていない',
+        'pro': lambda: g('proReasonShort', 'Windows 11 Pro'),
     }
     return [dict(key=key, label=KEY_LABEL[key], text=text[key]()) for key in keys]
 
