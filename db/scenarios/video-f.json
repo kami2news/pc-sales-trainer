@@ -32,7 +32,7 @@
  "summary": "20 代の会社員。フル HD の Vlog を作りたい",
  "situation": "休日の夕方。ゲーミングノートとモバイルノートの間を行き来している。",
  "difficulty": 3,
- "maxTurns": 7,
+ "maxTurns": 9,
  "persona": {
   "people": [
    {
@@ -57,9 +57,14 @@
   "mood": {
    "id": "quiet",
    "label": "口数少なめ",
-   "note": "聞かれたことに短く答えます。「A と B ならどちらが近いですか」のように、選びやすい聞き方をすると話が進みます。"
+   "note": "聞かれたことに短く答えます。「A と B ならどちらが近いですか」のように、選びやすい聞き方をすると話が進みます。打ち解けるまで少し時間がかかります。"
   },
-  "asides": []
+  "asides": [],
+  "asideTurns": [],
+  "confide": "実は、いつか動画の編集を副業にできたらなって思ってて。だから、ちょっといいのにしたい気持ちもあるんです。",
+  "confideAt": 3,
+  "chatRunLimit": 2,
+  "nudge": "…あの、パソコンは…"
  },
  "opening": [
   "動画編集を始めたくて。",
@@ -100,6 +105,12 @@
    "id": "office",
    "label": "Office は要らない（仕事は会社の PC）",
    "weight": 1
+  },
+  {
+   "id": "story",
+   "label": "いずれは動画編集を副業にしたい（雑談から）",
+   "weight": 1,
+   "via": "rapport"
   }
  ],
  "responses": {
@@ -403,6 +414,41 @@
     "storage"
    ],
    "quality": "good"
+  },
+  "chat_weather": {
+   "text": [
+    "寒いですね。",
+    "ですね。"
+   ],
+   "reveals": []
+  },
+  "chat_day": {
+   "text": [
+    "休みなんで、いろいろ見比べに来ました。"
+   ],
+   "reveals": []
+  },
+  "chat_life": {
+   "text": [
+    "ふだんは営業です。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "趣味を聞くと、作りたい動画が自然に分かります。"
+  },
+  "chat_congrats": {
+   "text": [
+    "いやいや、まだ始めてもいないんですけどね（笑）"
+   ],
+   "reveals": []
+  },
+  "chat_self": {
+   "text": [
+    "え、店員さんも動画やるんですか？"
+   ],
+   "reveals": []
   }
  },
  "customerAsks": [

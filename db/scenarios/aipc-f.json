@@ -44,9 +44,14 @@
   "mood": {
    "id": "hurried",
    "label": "時間がない",
-   "note": "あまり時間がありません。大事なことから聞き、やりとりを少なくまとめましょう。"
+   "note": "あまり時間がありません。雑談は控えめに、大事なことから聞いてやりとりを少なくまとめましょう。"
   },
-  "asides": []
+  "asides": [],
+  "asideTurns": [],
+  "confide": "",
+  "confideAt": 99,
+  "chatRunLimit": 1,
+  "nudge": "すみません、時間がないので、パソコンの話をいいですか。"
  },
  "opening": [
   "最近よく聞く AI パソコンって、どうなんですか？あの、あまり時間がないんですけど…",
@@ -391,6 +396,51 @@
     "interest"
    ],
    "quality": "good"
+  },
+  "chat_weather": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
+  },
+  "chat_day": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
+  },
+  "chat_life": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
+  },
+  "chat_congrats": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
+  },
+  "chat_self": {
+   "text": [
+    "あ、はい…。すみません、ちょっと急いでて。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "時間がないお客様に雑談は逆効果です。用件から聞きましょう。",
+   "rapport": 0
   }
  },
  "customerAsks": [

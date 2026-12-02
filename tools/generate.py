@@ -13,6 +13,7 @@ DB = Path(__file__).resolve().parent.parent / 'db'
 TEMPLATES = DB / 'templates'
 OUT = DB / 'scenarios'
 COMMON = json.loads((DB / 'common' / 'dictionary.json').read_text(encoding='utf-8'))
+INTENTS = json.loads((DB / 'common' / 'intents.json').read_text(encoding='utf-8'))['intents']
 
 
 def first_sentence(text):
@@ -368,7 +369,19 @@ def build(t, var):
             if isinstance(r2['text'], str):
                 r2['text'] = [r2['text']]
             responses['spec_jargon'] = render(r2, ctx)
-    asides = render(t.get('asides', []), ctx) if mood_id == 'chatty' else []
+    # 雑談 / small talk
+    chat = COMMON['chat']
+    asides = [render(a, ctx) for a in t.get('asides', [])] if mood['asideTurns'] else []
+    if mood_id == 'quiet':
+        asides = [dict(a, text=first_sentence(a['text']), follow=first_sentence(a['follow'])) for a in asides]
+    chat_ids = {i['id'] for i in INTENTS if i.get('kind') == 'chat'}
+    if mood_id == 'hurried':
+        # 時間がないお客様は、雑談に付き合わない / a hurried customer does not join small talk
+        for iid in chat_ids & set(responses):
+            responses[iid] = dict(text=[chat['hurriedAnswer']], reveals=[], quality='weak', feedback=chat['notes']['hurried'], rapport=0)
+    story = t.get('story') if mood['confideAt'] < 99 else None
+    if story:
+        needs.append(dict(id='story', label=render(story['label'], ctx), weight=1, via='rapport'))
 
     # お客様からの逆質問 / questions the customer asks
     asks = []
@@ -384,7 +397,9 @@ def build(t, var):
         persona=dict(people=people, defaultSpeaker=render(t.get('defaultSpeaker', 'お客様'), ctx), knownTerms=known,
                      knows=render(t['knows'], ctx), doesNotKnow=t['doesNotKnow'] if mood_id != 'researched' else '用語は少し知っているが、自分の使い方に何が合うかは分からない',
                      honestWorry=render(t['honestWorry'], ctx),
-                     mood=dict(id=mood_id, label=mood['label'], note=mood['note']), asides=asides),
+                     mood=dict(id=mood_id, label=mood['label'], note=mood['note']), asides=asides,
+                     asideTurns=mood['asideTurns'] if asides else [], confide=render(story['line'], ctx) if story else '',
+                     confideAt=mood['confideAt'], chatRunLimit=mood['chatRunLimit'], nudge=chat['nudge'][mood_id]),
         opening=opening,
         needs=needs, responses=responses, customerAsks=asks,
         proposal=dict(conditions=conditions_of(keys, k, ctx), candidates=candidates, talkPoints=talk),

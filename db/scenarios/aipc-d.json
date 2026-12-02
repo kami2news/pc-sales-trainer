@@ -24,7 +24,7 @@
  "summary": "40 代の会社員。AI で何ができるかはよく分からないが気になる",
  "situation": "仕事帰りの夜。Copilot+ PC のポップを読んでいる。",
  "difficulty": 3,
- "maxTurns": 6,
+ "maxTurns": 8,
  "persona": {
   "people": [
    {
@@ -44,9 +44,25 @@
   "mood": {
    "id": "normal",
    "label": "ふつう",
-   "note": ""
+   "note": "ふつうに話してくれます。雑談で打ち解けると、自分から話してくれることもあります。"
   },
-  "asides": []
+  "asides": [
+   {
+    "text": "最近、会議ばっかりで…",
+    "follow": "ほんとに。資料を作る時間がなくて（笑）"
+   },
+   {
+    "text": "会社のパソコン、重くてもう肩がこっちゃって。",
+    "follow": "そうなんですよ。だから軽いのが気になってて。"
+   }
+  ],
+  "asideTurns": [
+   3
+  ],
+  "confide": "実は来年から海外の担当になりそうで。英語の会議、正直ちょっと不安なんですよ。",
+  "confideAt": 2,
+  "chatRunLimit": 2,
+  "nudge": "あの、それで、パソコンなんですけど…"
  },
  "opening": [
   "最近よく聞く AI パソコンって、どうなんですか？",
@@ -82,6 +98,12 @@
    "id": "current",
    "label": "5 年前のノートが重く、電池がすぐ切れる",
    "weight": 1
+  },
+  {
+   "id": "story",
+   "label": "来年から海外の担当になりそう。英語の会議が不安（雑談から）",
+   "weight": 1,
+   "via": "rapport"
   }
  ],
  "responses": {
@@ -396,6 +418,45 @@
     "interest"
    ],
    "quality": "good"
+  },
+  "chat_weather": {
+   "text": [
+    "夜はもう冷えますね。駅から歩くだけで寒くて。",
+    "ほんとですね。今日は特に冷えます。"
+   ],
+   "reveals": []
+  },
+  "chat_day": {
+   "text": [
+    "仕事帰りです。最近、家で仕事する日が増えたもので。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "雑談から、家での仕事が増えたことが分かりました。"
+  },
+  "chat_life": {
+   "text": [
+    "メーカーで企画をやってます。新しいガジェットが好きで、ついポップを読んじゃうんですよ。"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good",
+   "feedback": "人柄を聞くと、何に関心があるかが分かります。"
+  },
+  "chat_congrats": {
+   "text": [
+    "いえいえ、こちらこそ遅い時間にすみません。"
+   ],
+   "reveals": []
+  },
+  "chat_self": {
+   "text": [
+    "お、店員さんも使ってるんですか。実際どうです？"
+   ],
+   "reveals": []
   }
  },
  "customerAsks": [

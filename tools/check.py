@@ -54,6 +54,15 @@ for e in index['scenarios']:
             if nid not in need_ids: errors.append(f'{e["id"]}/{iid}: 要望「{nid}」が needs にない')
             revealed.add(nid)
         if not r.get('text') or not all(r['text']): errors.append(f'{e["id"]}/{iid}: 答えが空')
+    # 打ち明け話で分かる要望は、お客様が自分から話す / needs revealed by confiding
+    pe = sc['persona']
+    for n in sc['needs']:
+        if n.get('via') == 'rapport':
+            if not pe.get('confide'): errors.append(f'{e["id"]}: 要望「{n["id"]}」は打ち明け話で分かるのに、打ち明け話がない')
+            revealed.add(n['id'])
+    for a in pe.get('asides', []):
+        if not a.get('text') or not a.get('follow'): errors.append(f'{e["id"]}: お客様の雑談に text と follow がない')
+    if pe.get('asideTurns') and not pe.get('asides'): errors.append(f'{e["id"]}: 雑談を出す回があるのに、雑談の文がない')
     for nid in need_ids - revealed:
         errors.append(f'{e["id"]}: 要望「{nid}」を聞き出せる聞きたいことがない')
     for txt in strings(sc):

@@ -32,7 +32,7 @@
  "summary": "春から大学 1 年生の女性と、その母親",
  "situation": "3 月の売り場。2 人で値札を見比べている。",
  "difficulty": 2,
- "maxTurns": 6,
+ "maxTurns": 8,
  "persona": {
   "people": [
    {
@@ -54,9 +54,14 @@
   "mood": {
    "id": "quiet",
    "label": "口数少なめ",
-   "note": "聞かれたことに短く答えます。「A と B ならどちらが近いですか」のように、選びやすい聞き方をすると話が進みます。"
+   "note": "聞かれたことに短く答えます。「A と B ならどちらが近いですか」のように、選びやすい聞き方をすると話が進みます。打ち解けるまで少し時間がかかります。"
   },
-  "asides": []
+  "asides": [],
+  "asideTurns": [],
+  "confide": "あ、そういえば、サークルで写真をやってみたくて。撮った写真の整理とかも、パソコンでできますか？",
+  "confideAt": 3,
+  "chatRunLimit": 2,
+  "nudge": "…あの、パソコンは…"
  },
  "opening": [
   "大学で使うノートパソコンを探してるんですけど、種類が多くてよくわからなくて…",
@@ -92,6 +97,12 @@
    "id": "first",
    "label": "自分のパソコンは初めて。4 月の授業までに設定を終えたい",
    "weight": 1
+  },
+  {
+   "id": "story",
+   "label": "サークルで写真を始めたい。スマホの写真を整理したい（雑談から）",
+   "weight": 1,
+   "via": "rapport"
   }
  ],
  "responses": {
@@ -425,6 +436,46 @@
     "first"
    ],
    "quality": "good"
+  },
+  "chat_weather": {
+   "text": [
+    "まだ朝は寒いですよね。",
+    "ですよね。"
+   ],
+   "reveals": []
+  },
+  "chat_day": {
+   "text": [
+    "今日は入学の準備で、親といろいろ回ってて。"
+   ],
+   "reveals": [
+    "first"
+   ],
+   "quality": "good",
+   "feedback": "雑談から「初めての自分のパソコン」が分かりました。初期設定の手助けを話す材料になります。"
+  },
+  "chat_life": {
+   "text": [
+    "文学部です。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "学部を聞くと、使うソフトや用途が自然に分かります。"
+  },
+  "chat_congrats": {
+   "text": [
+    "ありがとうございます。"
+   ],
+   "reveals": [],
+   "speaker": "お母さま"
+  },
+  "chat_self": {
+   "text": [
+    "え、店員さんも大学生なんですか？"
+   ],
+   "reveals": []
   }
  },
  "customerAsks": [

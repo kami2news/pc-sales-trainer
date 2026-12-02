@@ -28,7 +28,7 @@
  "summary": "50 代の個人事業主。今朝パソコンが起動しなくなった",
  "situation": "開店直後。少し焦った様子でカウンターに来た。",
  "difficulty": 3,
- "maxTurns": 5,
+ "maxTurns": 7,
  "persona": {
   "people": [
    {
@@ -49,9 +49,14 @@
   "mood": {
    "id": "quiet",
    "label": "口数少なめ",
-   "note": "聞かれたことに短く答えます。「A と B ならどちらが近いですか」のように、選びやすい聞き方をすると話が進みます。"
+   "note": "聞かれたことに短く答えます。「A と B ならどちらが近いですか」のように、選びやすい聞き方をすると話が進みます。打ち解けるまで少し時間がかかります。"
   },
-  "asides": []
+  "asides": [],
+  "asideTurns": [],
+  "confide": "ここだけの話、来月から 1 人雇う予定なんですよ。その人の分も、近いうちに要るかもしれません。",
+  "confideAt": 3,
+  "chatRunLimit": 2,
+  "nudge": "…あの、パソコンは…"
  },
  "opening": [
   "パソコンが壊れちゃって、すぐ使えるのがほしいんです。",
@@ -87,6 +92,12 @@
    "id": "place",
    "label": "事務所の机で使う",
    "weight": 1
+  },
+  {
+   "id": "story",
+   "label": "来月 1 人雇う予定。もう 1 台要るかもしれない（雑談から）",
+   "weight": 1,
+   "via": "rapport"
   }
  ],
  "responses": {
@@ -402,6 +413,48 @@
     "setup"
    ],
    "quality": "good"
+  },
+  "chat_weather": {
+   "text": [
+    "そうですね…。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "焦っているお客様には、天気の話より先に困りごとを受け止めましょう。"
+  },
+  "chat_day": {
+   "text": [
+    "朝起きたらパソコンが動かなくて、慌てて来たんですよ。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "chat_life": {
+   "text": [
+    "小さい事務所をやってまして。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "仕事の中身を聞くと、使い方と急ぐ理由が分かります。"
+  },
+  "chat_congrats": {
+   "text": [
+    "いや、ほんと参りましたよ…。"
+   ],
+   "reveals": [],
+   "quality": "good"
+  },
+  "chat_self": {
+   "text": [
+    "そうなんですか。"
+   ],
+   "reveals": [
+    "data"
+   ],
+   "quality": "good",
+   "feedback": "自分の体験を話して共感すると、お客様が一番の心配ごとを話してくれました。"
   }
  },
  "customerAsks": [

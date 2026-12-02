@@ -49,6 +49,7 @@ def dice(a, b):
     return 2 * len(A & B) / (len(A) + len(B))
 
 _PREP = None
+PRIO = {i['id'] for i in INTENTS if i.get('priority')}
 def _prepared():
     global _PREP
     if _PREP is None:
@@ -78,22 +79,42 @@ def score_all(text):
     out.sort(reverse=True)
     return n, out
 
+KIND = {i['id']: i.get('kind', 'ask') for i in INTENTS}
+_SENT = re.compile(r'[。！？!?\n]+')
+
+
 def match(text):
-    """当てはまった聞きたいことの id の並び（多くて 2 つ）。無ければ空。"""
+    """当てはまった聞きたいことの id の並び（多くて 3 つ）。無ければ空。
+    「寒いですね。今日はどんなパソコンを…」のように文が分かれていれば、文ごとに当てはめてつなぐ。
+    Split into sentences and match each, so small talk plus a question both count."""
+    parts = [p for p in _SENT.split(text) if normalize(p)]
+    whole = match_one(text)
+    if len(parts) <= 1 or (whole and whole[0] in PRIO):
+        return whole
+    hits = []
+    for p in parts:
+        for h in match_one(p)[:1]:
+            if h not in hits:
+                hits.append(h)
+    return hits[:3]
+
+
+def match_one(text):
+    """1 つの文の当てはめ（多くて 2 つ）。無ければ空。"""
     w = COMMON['match']
     n, scored = score_all(text)
     hits = []
     # まとめ・説明は話題の言葉を含みやすいので、決め手の言葉があれば先に置く
     # summarize / explain contain topic words, so their cue words take priority
-    prio = {i['id'] for i in INTENTS if i.get('priority')}
     for k, row in enumerate(scored):
-        if row[1] in prio and row[3] > 0 and row[0] >= w['threshold']:
+        if row[1] in PRIO and row[3] > 0 and row[0] >= w['threshold']:
             scored = [row] + scored[:k] + scored[k + 1:]
             break
     if scored and scored[0][0] >= w['threshold']:
         hits.append(scored[0][1])
         for s, iid, ex, kw in scored[1:3]:
-            if s >= w['secondaryThreshold'] and kw:
+            # 本題の文に、雑談はおまけで付けない / no small talk as a by-product of a question
+            if s >= w['secondaryThreshold'] and kw and not (KIND[iid] == 'chat' and KIND[hits[0]] != 'chat'):
                 hits.append(iid)
     return hits
 
@@ -111,24 +132,57 @@ def coverage(sc, revealed):
     return sum(n['weight'] for n in sc['needs'] if n['id'] in set(revealed)) / total
 
 
-def reply(scenario_id, text, asked=(), revealed=(), turn=1):
+def new_state():
+    """会話のあいだ持ち回る状態。rapport：打ち解け度、aside：返事待ちのお客様の雑談の番号（-1 はなし）、
+    run：本題のない雑談が続いた回数、chats：店員からの雑談の回数、shown：出したお客様の雑談の数、confided：打ち明けたか、nudged：本題に戻された回数"""
+    return dict(rapport=0, aside=-1, run=0, chats=0, shown=0, confided=False, nudged=0)
+
+
+def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     """お客様の返事と評価を、DB の決まった文から組み立てる。
-    asked：これまでに当たった聞きたいこと、revealed：聞き出せた要望、turn：何回目のやりとりか（1 から）"""
-    sc = load_json(ROOT / 'scenarios' / f'{scenario_id}.json')
-    who = sc['persona']['defaultSpeaker']
+    asked：これまでに当たった聞きたいこと、revealed：聞き出せた要望、turn：何回目のやりとりか（1 から）、
+    state：new_state() の形（返り値の state を次の回に渡す）"""
+    sc = scenario_id if isinstance(scenario_id, dict) else load_json(ROOT / 'scenarios' / f'{scenario_id}.json')
+    st = dict(state or new_state())
+    pe, chat = sc['persona'], COMMON['chat']
+    who = pe['defaultSpeaker']
+    asked = set(asked)
     hits = match(text)
-    if not hits:
-        return dict(intents=[], lines=[dict(speaker=who, text=COMMON['fallback'][0])], reveals=[], notes=[])
-    # 答えの言い回しが複数あるときは 1 つ目（アプリは毎回ランダムに選ぶ）/ first phrasing here; the app picks at random
+    biz = [h for h in hits if KIND[h] not in ('talk', 'chat') or h in PRIO]
     lines, reveals, notes = [], [], []
+
+    # お客様の雑談への返し / reacting to the customer's small talk
+    aside_open = st['aside'] >= 0
+    if aside_open:
+        n = normalize(text, strip_endings=False)
+        cue = any(normalize(c, strip_endings=False) in n for c in chat['cues'])
+        received = cue or not biz or any(KIND[h] == 'chat' or h == 'acknowledge' for h in hits)
+        if received:
+            st['rapport'] += 1
+            notes.append(dict(intent=None, quality='good', feedback=chat['notes']['asideBack' if biz else 'asideOnly']))
+            if not biz:
+                lines.append(dict(speaker=who, text=pe['asides'][st['aside']]['follow'], kind='follow'))
+        else:
+            notes.append(dict(intent=None, quality='tip', feedback=chat['notes']['asideIgnored']))
+        st['aside'] = -1
+    if not hits and not lines:
+        return dict(intents=[], lines=[dict(speaker=who, text=COMMON['fallback'][0])], reveals=[],
+                    notes=[dict(intent=None, quality='miss', feedback=COMMON['missFeedback'])], state=st)
+
     # 2 つ当たったら、まだ聞いていない方を先にする / when two match, answer the new one first
     if len(hits) > 1 and hits[0] in asked and hits[1] not in asked:
-        hits = [hits[1], hits[0]]
-    for n_hit, iid in enumerate(list(hits)):
-        if n_hit > 0 and iid in asked:
-            # 2 番目に当たった聞きたいことが聞き済みなら、くり返さない / don't repeat an already-answered secondary hit
-            hits = [h for h in hits if h != iid]
-            continue
+        hits = [hits[1], hits[0]] + hits[2:]
+    # 雑談には先に答える（「寒いですね。今日は…」→ 寒さの返事が先）/ answer small talk first
+    hits = [h for h in hits if KIND[h] == 'chat'] + [h for h in hits if KIND[h] != 'chat']
+    answered = []
+    for iid in list(hits):
+        if answered and iid in asked:
+            continue  # 2 番目以降が聞き済みなら、くり返さない / don't repeat an already-answered secondary hit
+        if lines and not biz:
+            continue  # 雑談を受け止めただけの回は、お客様の返しで足りる / the follow line is the answer
+        if biz and KIND[iid] == 'talk' and iid not in PRIO:
+            answered.append(iid)
+            continue  # 本題があれば、相づちやお礼には答えない / no reply to a bare cue when there is a question
         base = next(i for i in INTENTS if i['id'] == iid)
         r = sc['responses'].get(iid)
         quality, fb = None, None
@@ -137,26 +191,53 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1):
             # 十分に聞いたあとの提案は、良い提案として扱う / proposing after enough hearing is good
             r = sc['responses'].get(after['answerKey']) or dict(text=[after['genericAnswer']], reveals=[])
             quality, fb = after['quality'], r.get('feedback') or after['feedback']
-            hits = [after['answerKey'] if h == iid else h for h in hits]
+            iid = after['answerKey']
         if r is None:
             r = dict(text=[base['genericAnswer']], reveals=[])
         t = r['text'][0] if isinstance(r['text'], list) else r['text']
-        if iid in asked and r.get('reveals'):
+        if KIND.get(iid) == 'chat' and iid in asked:
+            r = dict(r, reveals=[], feedback=chat['notes']['again'], quality='good')
             t = COMMON['repeatPrefix'] + t
-        lines.append(dict(speaker=r.get('speaker', who), text=t))
+        elif iid in asked and r.get('reveals'):
+            t = COMMON['repeatPrefix'] + t
+        if KIND.get(iid) == 'chat':
+            st['chats'] += 1
+            if iid not in asked and r.get('rapport', 1):
+                st['rapport'] += r.get('rapport', 1)
+        if not (KIND.get(iid) == 'chat' and r.get('rapport') == 0 and biz):
+            lines.append(dict(speaker=r.get('speaker', who), text=t))  # 急ぐお客様は本題にだけ答える / hurried: answer the question only
         reveals += r.get('reveals', [])
         q = quality or r.get('quality', base['defaultQuality'])
         notes.append(dict(intent=iid, quality=q, feedback=fb or r.get('feedback') or base.get('feedback') or ''))
-    # 話好きのお客様は、ときどき関係のない話をする / chatty customers wander off now and then
-    asides = sc['persona'].get('asides') or []
-    if asides and turn % 2 == 0:
-        lines.append(dict(speaker=who, text=asides[(turn // 2 - 1) % len(asides)]))
+        answered.append(iid)
+    hits = answered or hits
+
+    # 雑談が続いたら、お客様が本題に戻す / too much small talk: the customer steers back
+    st['run'] = 0 if biz else st['run'] + 1
+    extra = None
+    if st['run'] >= pe.get('chatRunLimit', 2):
+        extra = dict(speaker=who, text=pe['nudge'], kind='nudge')
+        notes.append(dict(intent=None, quality='tip', feedback=chat['notes']['overChat']))
+        st['nudged'] += 1
+        st['run'] = 0
+    elif pe.get('confide') and not st['confided'] and turn >= 2 and st['rapport'] >= pe.get('confideAt', 2):
+        # 打ち解けると、自分から話してくれる / at ease, the customer volunteers something
+        extra = dict(speaker=who, text=pe['confide'], kind='confide')
+        reveals.append('story')
+        notes.append(dict(intent=None, quality='key', feedback=chat['notes']['confide']))
+        st['confided'] = True
+    elif st['shown'] < len(pe.get('asides') or []) and turn in (pe.get('asideTurns') or []):
+        extra = dict(speaker=who, text=pe['asides'][st['shown']]['text'], kind='aside')
+        st['aside'] = st['shown']
+        st['shown'] += 1
+    if extra:
+        lines.append(extra)
     if casual(text):
         notes.append(dict(intent=None, quality='tip', feedback=COMMON['casualTip']))
-    j = [x for x in jargon(text) if x not in sc['persona'].get('knownTerms', [])]
+    j = [x for x in jargon(text) if x not in pe.get('knownTerms', [])]
     if j and 'spec_jargon' not in hits:
         notes.append(dict(intent=None, quality='tip', feedback=f'「{j[0]}」はお客様の言葉に言い換えると伝わります。'))
-    return dict(intents=hits, lines=lines, reveals=sorted(set(reveals)), notes=notes)
+    return dict(intents=hits, lines=lines, reveals=sorted(set(reveals)), notes=notes, state=st)
 
 
 def next_ask(sc, turn, last_intents=(), done=()):
@@ -196,7 +277,17 @@ def judge_ask(ask, answer):
 
 if __name__ == '__main__':
     if len(sys.argv) >= 4 and sys.argv[1] == '--reply':
-        print(json.dumps(reply(sys.argv[2], sys.argv[3]), ensure_ascii=False, indent=1))
+        # 続けて渡すと、1 つの会話として順に返す / several lines are played as one conversation
+        sc, asked, rev, st = load_json(ROOT / 'scenarios' / f'{sys.argv[2]}.json'), set(), set(), new_state()
+        for n, t in enumerate(sys.argv[3:], 1):
+            r = reply(sc, t, asked, rev, n, st)
+            asked |= set(r['intents']); rev |= set(r['reveals']); st = r['state']
+            print('店員：' + t)
+            for l in r['lines']:
+                print(f"  {l['speaker']}：{l['text']}" + (f"（{l['kind']}）" if l.get('kind') else ''))
+            for x in r['notes']:
+                print(f"    [{x['quality']}] {x['feedback']}")
+            print(f"    打ち解け {st['rapport']}・聞けた {sorted(rev)}")
     elif len(sys.argv) >= 5 and sys.argv[1] == '--ask':
         sc = load_json(ROOT / 'scenarios' / f'{sys.argv[2]}.json')
         a = next(x for x in sc['customerAsks'] if x['id'] == sys.argv[3])
