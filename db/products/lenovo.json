@@ -150,7 +150,17 @@
    ],
    "sources": [
     "https://nttxstore.jp/shop/g/gLV223625/"
-   ]
+   ],
+   "ports": {
+    "usbC": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証（IR カメラ）",
+   "camera": "フル HD（IR・プライバシーシャッター付き）",
+   "surface": "光沢",
+   "thicknessMm": 16.9
   }
  ]
 }

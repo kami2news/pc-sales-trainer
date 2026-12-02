@@ -150,8 +150,18 @@
    "replaceableBattery": true,
    "ports": {
     "hdmi": true,
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 3
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "camera": "約 500 万画素",
+   "surface": "非光沢",
+   "thicknessMm": 18.9,
+   "colors": [
+    "ダークテックブルー",
+    "ダークテックシルバー"
+   ]
   },
   {
    "id": "dyn-x7",
@@ -182,8 +192,18 @@
    "replaceableBattery": true,
    "ports": {
     "hdmi": true,
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 3
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "camera": "約 500 万画素",
+   "surface": "非光沢",
+   "thicknessMm": 18.9,
+   "colors": [
+    "ダークテックブルー",
+    "ダークテックシルバー"
+   ]
   },
   {
    "id": "dyn-g9",
@@ -248,7 +268,23 @@
     "https://dynabook.com/press-release/20260805.html"
    ],
    "replaceableBattery": true,
-   "warranty": "メーカー 2 年"
+   "warranty": "メーカー 2 年",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "顔認証",
+   "camera": "約 200 万画素",
+   "surface": "非光沢",
+   "thicknessMm": 25.7,
+   "tenkey": true,
+   "colors": [
+    "アッシュブルー",
+    "アッシュゴールド"
+   ]
   },
   {
    "id": "dyn-t6",
@@ -325,8 +361,21 @@
    ],
    "replaceableBattery": true,
    "colors": [
-    "アッシュブルー"
-   ]
+    "アッシュブルー",
+    "アッシュゴールド"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "顔認証",
+   "camera": "約 200 万画素（シャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 21.9,
+   "tenkey": true
   },
   {
    "id": "dyn-t9-spring",
@@ -352,7 +401,9 @@
    "notes": [],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2086260.html"
-   ]
+   ],
+   "surface": "非光沢",
+   "thicknessMm": 25.7
   }
  ]
 }

@@ -55,7 +55,11 @@
     "https://weekly.ascii.jp/elem/000/004/451/4451516/",
     "https://kunkoku.jp/?p=185093"
    ],
-   "warranty": "メーカー 1 年（落下・水濡れも対象）"
+   "warranty": "メーカー 1 年（落下・水濡れも対象）",
+   "colors": [
+    "ブロンズ",
+    "ブラック"
+   ]
   },
   {
    "id": "vaio-f16-2026-c5",
@@ -88,11 +92,19 @@
     "https://kunkoku.jp/?p=185093"
    ],
    "ports": {
-    "usbC": 2
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
    },
    "wifi": "Wi-Fi 7",
    "biometrics": "顔認証",
-   "warranty": "メーカー 1 年（落下・水濡れも対象）"
+   "warranty": "メーカー 1 年（落下・水濡れも対象）",
+   "colors": [
+    "ネイビーブルー",
+    "サテンゴールド",
+    "サテンシルバー"
+   ]
   },
   {
    "id": "vaio-f16-2026-c7",
@@ -121,11 +133,19 @@
     "https://kunkoku.jp/?p=185093"
    ],
    "ports": {
-    "usbC": 2
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
    },
    "wifi": "Wi-Fi 7",
    "biometrics": "顔認証",
-   "warranty": "メーカー 1 年（落下・水濡れも対象）"
+   "warranty": "メーカー 1 年（落下・水濡れも対象）",
+   "colors": [
+    "ネイビーブルー",
+    "サテンゴールド",
+    "サテンシルバー"
+   ]
   },
   {
    "id": "vaio-sx14r-2026",
@@ -154,6 +174,13 @@
    ],
    "sources": [
     "https://www.bcnretail.com/news/detail/20260430_623216.html"
+   ],
+   "colors": [
+    "ディープエメラルド",
+    "アーバンブロンズ",
+    "ファインブラック",
+    "ブライトシルバー",
+    "ファインレッド"
    ]
   }
  ]

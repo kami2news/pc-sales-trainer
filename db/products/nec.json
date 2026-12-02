@@ -275,7 +275,15 @@
     "CPU と型番の対応は記事から推定（要確認）"
    ],
    "sources": [
-    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "https://news.mynavi.jp/article/20260203-4074596/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "colors": [
+    "ネイビーブルー",
+    "パールホワイト",
+    "オリーブグリーン"
    ]
   },
   {
@@ -303,8 +311,11 @@
     "CPU・SSD と型番の対応は記事から推定（要確認）"
    ],
    "sources": [
-    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
-   ]
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "https://news.mynavi.jp/article/20260203-4074596/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true
   },
   {
    "id": "nec-n1655",
@@ -331,7 +342,14 @@
     "CPU・SSD と型番の対応は記事から推定（要確認）"
    ],
    "sources": [
-    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "https://news.mynavi.jp/article/20260203-4074596/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "colors": [
+    "ネイビーブルー",
+    "パールホワイト"
    ]
   },
   {
@@ -357,8 +375,15 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
-   ]
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "https://news.mynavi.jp/article/20260203-4074596/"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E"
   },
   {
    "id": "nec-a23",
@@ -383,8 +408,15 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://weekly.ascii.jp/elem/000/004/429/4429229/"
-   ]
+    "https://weekly.ascii.jp/elem/000/004/429/4429229/",
+    "https://news.mynavi.jp/article/20260203-4074596/"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E"
   },
   {
    "id": "nec-n1685-l",
@@ -413,6 +445,11 @@
    ],
    "sources": [
     "https://news.mynavi.jp/article/20260203-4074596/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "colors": [
+    "ネイビーブルー"
    ]
   }
  ]
