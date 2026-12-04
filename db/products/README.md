@@ -41,11 +41,11 @@
 - **価格は入れない。** 店頭の価格は日々変わり、比較表にも出さないため（`check_products.py` が `price` の欄を見つけたら止める）
 - 量販店で売る標準仕様（店頭モデル）を入れる。直販だけの構成は入れない
 - **量販店オリジナルは `original` で必ず明記する。** 調べる店は量販 7 社（ヨドバシカメラ・ビックカメラ〈コジマ〉・ヤマダデンキ・エディオン・ケーズデンキ・ジョーシン・ノジマ）。比較表では機種名の下に「オリジナル（店名）」と出し、「店オリジナル」で絞り込める
-- 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ）：ヨドバシカメラ 40 件、エディオン 35 件、ヤマダデンキ 13 件、ジョーシン 12 件、ノジマ 12 件、ビックカメラ 7 件、ケーズデンキ 5 件。価格は入れていない
+- 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ）：ヨドバシカメラ 40 件、エディオン 37 件、ヤマダデンキ 13 件、ジョーシン 12 件、ノジマ 12 件、ビックカメラ 7 件、ケーズデンキ 5 件。価格は入れていない
 - FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N）。型番だけで判断したものは `confirmed: false`
 - 検査（`python3 tools/check_products.py`、`tools/check.py` からも呼ばれる）：CPU が `cpus.json` にあるか、`id` の重複、値の範囲、Copilot+ PC の食い違い（CPU が要件を満たさない・メモリ 16 GB 未満）、価格の欄がないこと、機種の出典
 
-## いま入っている機種（198 件、2026-12-04 時点） / Current models
+## いま入っている機種（200 件、2026-12-04 時点） / Current models
 
 | メーカー | 機種 | 店 | 時期 | CPU | メモリ / SSD | 画面 | 重さ | Copilot+ |
 |---|---|---|---|---|---|---|---|---|
@@ -84,12 +84,12 @@
 | FMV | FMV Note U FMVU59L2B6 | オリジナル（エディオン） | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.908 kg | ○ |
 | FMV | FMV Note A FMVA77L2BY | オリジナル（ヤマダデンキ） | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | ? | — |
 | FMV | FMV Note A FMVA75L2LY | オリジナル（ヤマダデンキ） | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | ? | — |
-| FMV | FMV Note A A77-L3WZ（K0AXJR15JF） | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | ? | ○ |
-| FMV | FMV Note A A55-L3WZ | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | ? | ○ |
-| FMV | FMV Note A A79-L3BZ（K0NF0002JP） | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 7 450 | 16 GB / 512 GB | 16.0 型 | ? | ○ |
-| FMV | FMV Note U U77-L3BZ（K0N60009JP） | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | ? | ○ |
-| FMV | FMV Note U U59-L3BZ | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | ? | ○ |
-| FMV | FMV Note M M55-L3SZ（K0NA0005JP） | オリジナル（ジョーシン） | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | ? | — |
+| FMV | FMV Note A A77-L3WZ（K0AXJR15JF） | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg | ○ |
+| FMV | FMV Note A A55-L3WZ | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
+| FMV | FMV Note A A79-L3BZ（K0NF0002JP） | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 7 450 | 16 GB / 512 GB | 16.0 型 | 1.89 kg | ○ |
+| FMV | FMV Note U U77-L3BZ（K0N60009JP） | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 0.889 kg | ○ |
+| FMV | FMV Note U U59-L3BZ | オリジナル（ジョーシン） | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.932 kg | ○ |
+| FMV | FMV Note M M55-L3SZ（K0NA0005JP） | オリジナル（ジョーシン） | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg | — |
 | FMV | FMV Note A A53-L2 FMVA53L2BB | オリジナル（ビックカメラ） | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
 | FMV | FMV Note U FMVU77L3BN | オリジナル（ノジマ） | 2026 冬 | Ryzen AI 7 445 | 32 GB / 512 GB | 14.0 型 | 0.869 kg | ○ |
 | FMV | FMV Note A A78-L2 FMVA78L2LN | 専用型番（ノジマ） | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | ? | — |
@@ -127,11 +127,11 @@
 | NEC | LAVIE N16 PC-N1655LAL-Y | オリジナル（ヤマダデンキ） | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | ? | — |
 | NEC | LAVIE N16 PC-N1675LAE-Y | オリジナル（ヤマダデンキ） | 2026 春 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | ? | — |
 | NEC | LAVIE N16 PC-N1665MAL-Y | オリジナル（ヤマダデンキ） | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | ? | ○ |
-| NEC | LAVIE S13 PC-S1376NAS-J | オリジナル（ジョーシン） | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 13.3 型 | ? | ○ |
-| NEC | LAVIE S13 PC-S1355NAS-J | オリジナル（ジョーシン） | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | ? | ○ |
-| NEC | LAVIE N16 PC-N1686LAW-J-B | オリジナル（ジョーシン） | 2026 春 | Core i7-1355U | 32 GB / 1 TB | 16.0 型 | ? | — |
-| NEC | LAVIE N16 PC-N1676LAL-J-B | オリジナル（ジョーシン） | 2026 春 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | ? | — |
-| NEC | LAVIE N16 PC-N1655LAW-J-B | オリジナル（ジョーシン） | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | ? | — |
+| NEC | LAVIE S13 PC-S1376NAS-J | オリジナル（ジョーシン） | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
+| NEC | LAVIE S13 PC-S1355NAS-J | オリジナル（ジョーシン） | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
+| NEC | LAVIE N16 PC-N1686LAW-J-B | オリジナル（ジョーシン） | 2026 春 | Core i7-1355U | 32 GB / 1 TB | 16.0 型 | 2.2 kg | — |
+| NEC | LAVIE N16 PC-N1676LAL-J-B | オリジナル（ジョーシン） | 2026 春 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
+| NEC | LAVIE N16 PC-N1655LAW-J-B | オリジナル（ジョーシン） | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
 | NEC | LAVIE N16 PC-N1656LZL-2 | 専用型番（ビックカメラ） | 2026 春 | Core i5-1335U | 32 GB / 512 GB | 16.0 型 | 2.2 kg | — |
 | NEC | LAVIE N16 PC-N1676MXL-32 | 専用型番（ノジマ） | 2026 夏 | Ryzen AI 7 445 | 32 GB / 512 GB | 16.0 型 | ? | ○ |
 | NEC | LAVIE N16 PC-N1675MXL-N | 専用型番（ノジマ） | 2026 夏 | Ryzen AI 7 445 | 16 GB / 256 GB | 16.0 型 | ? | ○ |
@@ -238,6 +238,8 @@
 | ASUS | Vivobook 15 X1504MA-C5165WSBUE6 | オリジナル（エディオン） | 2026 秋冬 | Core 5 315 | 16 GB / 512 GB | 15.6 型 | 1.7 kg | — |
 | ASUS | Vivobook 15 M1502NAQ-R7165WSBUE6 | オリジナル（エディオン） | 2026 春 | Ryzen 7 170 | 16 GB / 512 GB | 15.6 型 | 1.7 kg | — |
 | ASUS | Vivobook 16 M1607KA-AI5YAWS | 専用型番（ヤマダデンキ） | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 16.0 型 | ? | ○ |
+| ASUS | Vivobook Go 15 E1504FA-R385WSBLE6 | オリジナル（エディオン） | 2026 夏 | Ryzen 3 7320U | 8 GB / 512 GB | 15.6 型 | 1.63 kg | — |
+| ASUS | Vivobook Go 15 E1504FA-R5165WSBLE6 | オリジナル（エディオン） | 2026 春 | Ryzen 5 7520U | 16 GB / 512 GB | 15.6 型 | 1.63 kg | — |
 | HP | HP OmniBook 3 14 G1（Core 5） |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | — |
 | HP | HP OmniBook 3 14 G1（Core 7） |  | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | — |
 | HP | HP OmniBook 3 14 G1（Core Ultra 5） |  | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | ○ |
@@ -258,5 +260,5 @@
 - Dell・ASUS・HP：ほかの店（ケーズ・ビック・ノジマ）のオリジナル、Dell 16・Dell 14 Plus の通常モデル
 - Lenovo：IdeaPad Slim 5a Gen 11、Yoga シリーズの量販店モデル、IdeaPad Vibe Gen 12（2026 年 12 月 4 日発売）
 - VAIO：SX14-R の標準仕様の内訳
-- 量販店オリジナル：ジョーシンの「違い」（商品ページが自動取得を断る）、ビックカメラ・ノジマの専用型番が本当にその店だけかの確認、店頭だけのモデル
+- 量販店オリジナル：ジョーシンの FMV・LAVIE N16 の「違い」（商品ページにも記載がない）、ビックカメラ・ノジマの専用型番が本当にその店だけかの確認、店頭だけのモデル
 - 未確認の項目（重さ・電池・型番など）を埋める

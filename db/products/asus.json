@@ -119,11 +119,11 @@
    "office": null,
    "copilotPlus": false,
    "notes": [
-    "メモリ 8 GB なので Copilot+ PC の要件に届かない",
-    "CPU は「Snapdragon X」とだけ書かれている（型番は要確認）"
+    "メモリ 8 GB なので Copilot+ PC の要件に届かない"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009938908/"
+    "https://www.yodobashi.com/product/100000001009938908/",
+    "https://shop.tsukumo.co.jp/goods/0199291625358/"
    ],
    "colors": [
     "クワイエットブルー"
@@ -347,7 +347,8 @@
     "有機 EL"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010247725/"
+    "https://www.yodobashi.com/product/100000001010247725/",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0020/id=159384/"
    ],
    "colors": [
     "アークティックブルー"
@@ -376,11 +377,10 @@
    "opticalDrive": false,
    "office": null,
    "copilotPlus": true,
-   "notes": [
-    "CPU は「Snapdragon X」とだけ書かれている（型番は要確認）"
-   ],
+   "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010247718/"
+    "https://www.yodobashi.com/product/100000001010247718/",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0020/id=159384/"
    ],
    "colors": [
     "アークティックブルー",
@@ -679,7 +679,8 @@
     "有機 EL"
    ],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00086881722"
+    "https://www.edion.com/detail.html?p_cd=00086881722",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0020/id=159384/"
    ],
    "original": {
     "store": "エディオン",
@@ -864,6 +865,90 @@
     "diff": null,
     "points": []
    }
+  },
+  {
+   "id": "asus-vivogo15-r3-edion",
+   "series": "vivobook",
+   "name": "Vivobook Go 15 E1504FA-R385WSBLE6",
+   "partNumber": "E1504FA-R385WSBLE6",
+   "season": "2026 夏",
+   "released": "2026-07-10",
+   "channel": "店頭",
+   "cpu": "Ryzen 3 7320U",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.63,
+   "batteryVideoHours": 8.5,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き（M365 Basic 1 年）",
+   "copilotPlus": false,
+   "notes": [
+    "CPU はエディオンの商品ページで途中までしか読めず、ASUS とエディオンのカタログで確かめた",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00085722460",
+    "https://www.edion.com/download/0199291094499.pdf",
+    "https://biz.edion.com/download/0197105810624.pdf"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   },
+   "colors": [
+    "ミックスブラック"
+   ]
+  },
+  {
+   "id": "asus-vivogo15-r5-edion",
+   "series": "vivobook",
+   "name": "Vivobook Go 15 E1504FA-R5165WSBLE6",
+   "partNumber": "E1504FA-R5165WSBLE6",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7520U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.63,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き（M365 Basic 1 年）",
+   "copilotPlus": false,
+   "notes": [
+    "CPU はエディオンの商品ページで途中までしか読めず、ASUS とエディオンのカタログで確かめた",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00085722453",
+    "https://www.edion.com/download/0199291094499.pdf",
+    "https://biz.edion.com/download/0197105810624.pdf"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   },
+   "colors": [
+    "ミックスブラック"
+   ]
   }
  ]
 }

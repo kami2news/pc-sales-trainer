@@ -414,9 +414,8 @@
    "codename": "Krackan Point",
    "arch": "x86",
    "tier": 3,
-   "npuTops": null,
-   "copilotCapable": true,
-   "note": "型番は店の表記どおり（要確認）"
+   "npuTops": 50,
+   "copilotCapable": true
   },
   {
    "name": "Ryzen 7 8840U",
@@ -461,6 +460,28 @@
    "npuTops": 45,
    "copilotCapable": true,
    "note": "Arm。古いドライバや一部のソフトは動作確認が要る"
+  },
+  {
+   "name": "Ryzen 3 7320U",
+   "vendor": "AMD",
+   "family": "Ryzen 7020 シリーズ",
+   "codename": "Mendocino",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "入門向け。NPU なし"
+  },
+  {
+   "name": "Ryzen 5 7520U",
+   "vendor": "AMD",
+   "family": "Ryzen 7020 シリーズ",
+   "codename": "Mendocino",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "入門向け。NPU なし"
   }
  ]
 }

@@ -1591,8 +1591,8 @@
     "resolution": null,
     "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 2.0,
+   "batteryVideoHours": 6.7,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -1606,7 +1606,7 @@
    },
    "notes": [
     "ブライトブラック（A77-L3BZ・K0AXJR14JF）もある",
-    "通常モデルとの違いは出典で未確認"
+    "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
     "https://joshinweb.jp/pc/21178/4570201589230.html",
@@ -1633,8 +1633,8 @@
     "resolution": null,
     "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.8,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -1647,7 +1647,7 @@
     "points": []
    },
    "notes": [
-    "通常モデルとの違いは出典で未確認"
+    "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
     "https://joshinweb.jp/pc/21178/4570201589438.html"
@@ -1672,8 +1672,8 @@
     "resolution": null,
     "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.89,
+   "batteryVideoHours": 14.9,
    "opticalDrive": null,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -1686,7 +1686,7 @@
     "points": []
    },
    "notes": [
-    "通常モデルとの違いは出典で未確認"
+    "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
     "https://joshinweb.jp/pc/21178/4570201589643.html"
@@ -1701,7 +1701,7 @@
    "name": "FMV Note U U77-L3BZ（K0N60009JP）",
    "partNumber": "K0N60009JP",
    "season": "2026 冬",
-   "released": null,
+   "released": "2026-11",
    "channel": "店頭",
    "cpu": "Ryzen AI 7 445",
    "memoryGB": 16,
@@ -1711,8 +1711,8 @@
     "resolution": null,
     "touch": true
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 0.889,
+   "batteryVideoHours": 16.5,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -1726,7 +1726,7 @@
    },
    "notes": [
     "シルバーホワイト（U77-L3WZ・K0N6000AJP）もある",
-    "通常モデルとの違いは出典で未確認"
+    "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
     "https://joshinweb.jp/pc/21178/4570201589797.html",
@@ -1743,7 +1743,7 @@
    "name": "FMV Note U U59-L3BZ",
    "partNumber": null,
    "season": "2026 冬",
-   "released": null,
+   "released": "2026-11",
    "channel": "店頭",
    "cpu": "Ryzen AI 5 430",
    "memoryGB": 16,
@@ -1753,8 +1753,8 @@
     "resolution": null,
     "touch": true
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 0.932,
+   "batteryVideoHours": 16.5,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -1768,7 +1768,7 @@
    },
    "notes": [
     "着脱式バッテリー",
-    "通常モデルとの違いは出典で未確認"
+    "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
     "https://joshinweb.jp/pc/21178/4570201589759.html"
@@ -1784,7 +1784,7 @@
    "name": "FMV Note M M55-L3SZ（K0NA0005JP）",
    "partNumber": "K0NA0005JP",
    "season": "2026 冬",
-   "released": null,
+   "released": "2026-11",
    "channel": "店頭",
    "cpu": "Core 5 315",
    "memoryGB": 16,
@@ -1794,8 +1794,8 @@
     "resolution": null,
     "touch": null
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.39,
+   "batteryVideoHours": 14.8,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -1809,7 +1809,7 @@
    },
    "notes": [
     "着脱式バッテリー",
-    "通常モデルとの違いは出典で未確認"
+    "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
     "https://joshinweb.jp/pc/21178/4570201590120.html"
