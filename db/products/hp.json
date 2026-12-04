@@ -1,0 +1,310 @@
+{
+ "maker": "hp",
+ "makerName": "HP（日本 HP）",
+ "series": [
+  {
+   "id": "omnibook-3",
+   "name": "HP OmniBook 3",
+   "kind": "standard",
+   "summary": "14・16 型の手ごろな定番",
+   "salesPoint": "手ごろに長く使いたい人に"
+  },
+  {
+   "id": "omnibook-5",
+   "name": "HP OmniBook 5",
+   "kind": "standard",
+   "summary": "中位の定番。タッチ付きもある",
+   "salesPoint": "少し上の性能がほしい人に"
+  },
+  {
+   "id": "omnibook-x",
+   "name": "HP OmniBook X",
+   "kind": "mobile",
+   "summary": "14 型の上位。電池が長い",
+   "salesPoint": "外で長く使う人に"
+  },
+  {
+   "id": "omen",
+   "name": "OMEN",
+   "kind": "standard",
+   "summary": "ゲーミングノート。専用 GPU 付き",
+   "salesPoint": "ゲームをしっかり遊びたい人に"
+  }
+ ],
+ "updated": "2026-12-04",
+ "models": [
+  {
+   "id": "hp-ob3-14-c5",
+   "series": "omnibook-3",
+   "name": "HP OmniBook 3 14 G1（Core 5）",
+   "partNumber": "DQ7M1PA-AAAB",
+   "season": "2026 冬",
+   "released": "2026-11-04",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010285151/"
+   ],
+   "colors": [
+    "グレイシャーシルバー"
+   ],
+   "wifi": "Wi-Fi 6"
+  },
+  {
+   "id": "hp-ob3-14-c7",
+   "series": "omnibook-3",
+   "name": "HP OmniBook 3 14 G1（Core 7）",
+   "partNumber": "DQ8X4PA-AAAB",
+   "season": "2026 冬",
+   "released": "2026-11-04",
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010285152/"
+   ],
+   "colors": [
+    "グレイシャーシルバー"
+   ],
+   "wifi": "Wi-Fi 6"
+  },
+  {
+   "id": "hp-ob3-14-u5",
+   "series": "omnibook-3",
+   "name": "HP OmniBook 3 14 G1（Core Ultra 5）",
+   "partNumber": "D80NNPA-AAAD",
+   "season": "2026 冬",
+   "released": "2026-11-04",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": 24.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010285153/"
+   ],
+   "colors": [
+    "グレイシャーシルバー"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "hp-ob3-16-c5",
+   "series": "omnibook-3",
+   "name": "HP OmniBook 3 16 G1（Core 5）",
+   "partNumber": "DF7P1PA-AAAB",
+   "season": "2026 冬",
+   "released": "2026-11-04",
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.64,
+   "batteryVideoHours": 15.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010285154/"
+   ],
+   "colors": [
+    "グレイシャーシルバー"
+   ],
+   "wifi": "Wi-Fi 6"
+  },
+  {
+   "id": "hp-ob3-16-c7",
+   "series": "omnibook-3",
+   "name": "HP OmniBook 3 16 G1（Core 7）",
+   "partNumber": "DF7P3PA-AAAB",
+   "season": "2026 冬",
+   "released": "2026-11-04",
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.64,
+   "batteryVideoHours": 15.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010285155/"
+   ],
+   "colors": [
+    "グレイシャーシルバー"
+   ],
+   "wifi": "Wi-Fi 6"
+  },
+  {
+   "id": "hp-ob3-16-u5",
+   "series": "omnibook-3",
+   "name": "HP OmniBook 3 16 G1（Core Ultra 5）",
+   "partNumber": "D80S1PA-AAAD",
+   "season": "2026 冬",
+   "released": "2026-11-04",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.64,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010285156/"
+   ],
+   "colors": [
+    "グレイシャーシルバー"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "hp-ob5-16",
+   "series": "omnibook-5",
+   "name": "HP OmniBook 5 16 G1",
+   "partNumber": "BF8P4PA-AAAV",
+   "season": "2026 春",
+   "released": "2026-03-03",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 8840U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.79,
+   "batteryVideoHours": 12.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009740948/"
+   ],
+   "colors": [
+    "グレイシャーシルバー"
+   ],
+   "wifi": "Wi-Fi 6E"
+  },
+  {
+   "id": "hp-obx-14",
+   "series": "omnibook-x",
+   "name": "HP OmniBook X 14 G1",
+   "partNumber": "D9VP1PA-AAAB",
+   "season": "2026 夏",
+   "released": "2026-07-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": 29.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009975235/"
+   ],
+   "colors": [
+    "ミッドナイトブルー"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "hp-omen15",
+   "series": "omen",
+   "name": "HyperX OMEN 15 G1",
+   "partNumber": "D5DM6PA-AACB",
+   "season": "2026 秋冬",
+   "released": "2026-09-15",
+   "channel": "店頭",
+   "cpu": "Core i7-14650HX",
+   "memoryGB": 24,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.3,
+    "resolution": "2560×1600",
+    "touch": null
+   },
+   "weightKg": 2.21,
+   "batteryVideoHours": 7.0,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "ゲーム用の専用 GPU 付き"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010192204/"
+   ],
+   "colors": [
+    "シャドウブラック"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6"
+  }
+ ]
+}

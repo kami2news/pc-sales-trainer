@@ -9,7 +9,7 @@
 | ファイル | 中身 |
 |---|---|
 | `cpus.json` | CPU の一覧。世代（family）、性能の格（tier：1 入門・2 標準・3 上位）、NPU の TOPS、Copilot+ PC の要件を満たすか |
-| `fmv.json` `nec.json` `dynabook.json` `lenovo.json` `vaio.json` | メーカーごとのシリーズ（`series`）と機種（`models`） |
+| `fmv.json` `nec.json` `dynabook.json` `lenovo.json` `vaio.json` `dell.json` `asus.json` `hp.json` | メーカーごとのシリーズ（`series`）と機種（`models`） |
 
 ## 機種の項目 / Model fields
 
@@ -28,7 +28,8 @@
 | `wifi` `biometrics` `camera` | Wi-Fi の規格、顔認証・指紋、カメラ |
 | `surface` `thicknessMm` `tenkey` | 画面の表面（光沢・非光沢）、厚さ（mm）、テンキー |
 | `replaceableBattery` `warranty` `colors` | 自分で替えられる電池、メーカー保証、色 |
-| `original` | 量販店オリジナル（その店だけで売る仕様）のときだけ置く。`store`（量販 7 社のどれか）、`label`（店の呼び方。例：ヨドバシカメラ限定、Joshin オリジナル）、`baseModel`（元の型番。分からなければ `null`）、`diff`（通常モデルとの違い。分からなければ `null` にして `notes` に「違いは未確認」と書く）、`confirmed`（店が「オリジナル」「限定」と書いていれば `true`、型番から判断しただけなら `false`） |
+| `original` | 量販店オリジナル（その店だけで売る仕様）のときだけ置く。`store`（量販 7 社のどれか）、`label`（店の呼び方。例：ヨドバシカメラ限定、Joshin オリジナル）、`baseModel`（元の型番。分からなければ `null`）、`diff`（通常モデルとの違い。分からなければ `null` にして `notes` に「違いは未確認」と書く）、`confirmed`（店が「オリジナル」「限定」と書いていれば `true`、型番から判断しただけなら `false`）、`points`（通常モデルと違う項目。比較表でそのセルを色で示す：`touch` `mem` `ssd` `warr` `batt` `bio` `cam` `surface` `color`、表にない項目は `os` `kb` `btn` `svc` `made`） |
+| `gpu` | 専用 GPU があるときだけ、その名前（例：GeForce RTX 5060）。ないときは置かない（CPU に内蔵） |
 | `notes` `sources` | 接客で使える特徴と、出典（https） |
 
 端子から色までの項目は、出典で確かめられたものだけ入れる（ない項目は「分からない」と同じ）。
@@ -40,11 +41,11 @@
 - **価格は入れない。** 店頭の価格は日々変わり、比較表にも出さないため（`check_products.py` が `price` の欄を見つけたら止める）
 - 量販店で売る標準仕様（店頭モデル）を入れる。直販だけの構成は入れない
 - **量販店オリジナルは `original` で必ず明記する。** 調べる店は量販 7 社（ヨドバシカメラ・ビックカメラ〈コジマ〉・ヤマダデンキ・エディオン・ケーズデンキ・ジョーシン・ノジマ）。比較表では機種名の下に「オリジナル（店名）」と出し、「店オリジナル」で絞り込める
-- 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ）：ヨドバシカメラ 32 件、エディオン 26 件、ノジマ 12 件、ヤマダデンキ 11 件、ジョーシン 11 件、ビックカメラ 7 件、ケーズデンキ 5 件。価格は入れていない
+- 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ）：ヨドバシカメラ 40 件、エディオン 35 件、ヤマダデンキ 13 件、ジョーシン 12 件、ノジマ 12 件、ビックカメラ 7 件、ケーズデンキ 5 件。価格は入れていない
 - FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N）。型番だけで判断したものは `confirmed: false`
 - 検査（`python3 tools/check_products.py`、`tools/check.py` からも呼ばれる）：CPU が `cpus.json` にあるか、`id` の重複、値の範囲、Copilot+ PC の食い違い（CPU が要件を満たさない・メモリ 16 GB 未満）、価格の欄がないこと、機種の出典
 
-## いま入っている機種（144 件、2026-12-04 時点） / Current models
+## いま入っている機種（198 件、2026-12-04 時点） / Current models
 
 | メーカー | 機種 | 店 | 時期 | CPU | メモリ / SSD | 画面 | 重さ | Copilot+ |
 |---|---|---|---|---|---|---|---|---|
@@ -192,6 +193,60 @@
 | VAIO | VAIO F16（2026 年 11 月・Core 7） |  | 2026 秋冬 | Core 7 350 | 32 GB / 512 GB | 16.0 型 | 1.57 kg | — |
 | VAIO | VAIO SX14-R（2026 年 5 月・標準仕様） |  | 2026 夏 | Core Ultra（シリーズ3） | ? / ? | 14.0 型 | ? | ○ |
 | VAIO | VAIO T（2026 年 9 月） | オリジナル（ノジマ） | 2026 秋冬 | Core Ultra 5 325 | 16 GB / 512 GB | 13.3 型 | 1.262 kg | ? |
+| Dell | Dell 15 DC15250（Core i5） |  | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg | — |
+| Dell | Dell 15 D15260（Core Ultra 5） |  | 2026 夏 | Core Ultra 5 225H | 16 GB / 512 GB | 15.6 型 | 1.66 kg | — |
+| Dell | Dell 15 D15260（Core Ultra 7） |  | 2026 夏 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | 1.66 kg | — |
+| Dell | Dell 14S DS14265（Ryzen AI 5） |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 1.51 kg | ○ |
+| Dell | Dell 14S DS14265（Ryzen AI 7） |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 1.51 kg | ○ |
+| Dell | Dell 16S DS16265（Ryzen AI 5） |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.81 kg | ○ |
+| Dell | Dell 16S DS16265（Ryzen AI 7） |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.81 kg | ○ |
+| Dell | Dell 14S DS14270（Core 5） |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.15 kg | — |
+| Dell | XPS 14 DA14260 |  | 2026 夏 | Core Ultra X7 358H | 32 GB / 512 GB | 14.0 型 | 1.36 kg | ○ |
+| Dell | Dell 16 Plus 2-in-1 DB06250 |  | 2026 夏 | Core Ultra 7 256V | 16 GB / 1 TB | 16.0 型 | 2.03 kg | ○ |
+| Dell | Dell 15 DC15250 ND55-GNM3SCYD | オリジナル（ヨドバシカメラ） | 2026 春 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg | — |
+| Dell | Dell 16 DC16250 ND46-GNM3SCYD | オリジナル（ヨドバシカメラ） | 2026 春 | Core 5 120U | 8 GB / 512 GB | 16.0 型 | ? | — |
+| Dell | Dell 15 D15260 ND65-GNM3SCYD | 専用型番（ヨドバシカメラ） | 2026 夏 | Core Ultra 5 225H | 16 GB / 512 GB | 15.6 型 | 1.66 kg | — |
+| Dell | Dell 14 Plus DB14255 MCL54-FWM3CYD | 専用型番（ヨドバシカメラ） | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 14.0 型 | 1.52 kg | ○ |
+| Dell | Dell 16 Plus DB16255 NCL56-FWM3CYD | 専用型番（ヨドバシカメラ） | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 16.0 型 | 1.83 kg | ○ |
+| Dell | Dell 14 DC14255 MCD44-GNM3SCYD | 専用型番（ヨドバシカメラ） | 2026 夏 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.56 kg | ○ |
+| Dell | XPS 13 DX13260 MAX53T-GWM3SCYD | 専用型番（ヨドバシカメラ） | 2026 夏 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg | — |
+| Dell | XPS 13 DX13260 MAX43T-GWM3SCYD | 専用型番（ヨドバシカメラ） | 2026 夏 | Core 5 320 | 8 GB / 512 GB | 13.4 型 | 1.0 kg | — |
+| Dell | XPS 13 DX13260 MAX53T-GWM3SE6 | オリジナル（エディオン） | 2026 夏 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg | — |
+| Dell | Dell 15 DC15250 ND55-GWM3SE6 | オリジナル（エディオン） | 2026 秋冬 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg | — |
+| Dell | Dell 15 ND55-GNM3B | 専用型番（ヤマダデンキ） | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | ? | — |
+| Dell | Dell 15 D15260 ND85-GWM3BJ | 専用型番（ジョーシン） | 2026 夏 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | ? | — |
+| ASUS | Vivobook 16 M1607GA（Ryzen AI 7） |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg | ○ |
+| ASUS | Vivobook 16 X1607AA（Core Ultra 5） |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 512 GB | 16.0 型 | 1.88 kg | ○ |
+| ASUS | Vivobook 16 X1607QA（Snapdragon） |  | 2026 夏 | Snapdragon X X1-26-100 | 8 GB / 256 GB | 16.0 型 | 1.88 kg | — |
+| ASUS | Vivobook 15 X1504MA（Core 5） |  | 2026 秋冬 | Core 5 315 | 16 GB / 512 GB | 15.6 型 | 1.7 kg | — |
+| ASUS | Vivobook S 16 S5608QA |  | 2026 秋冬 | Snapdragon X X1-26-101 | 16 GB / 256 GB | 16.0 型 | 1.6 kg | ○ |
+| ASUS | Vivobook S 14 S5408QA |  | 2026 冬 | Snapdragon X X1-26-101 | 16 GB / 256 GB | 14.0 型 | 1.28 kg | ○ |
+| ASUS | Zenbook 14 UM3406GA（Ryzen AI 5） |  | 2026 春 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 1.28 kg | ○ |
+| ASUS | Zenbook 14 UM3406GA（Ryzen AI 7） |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 1 TB | 14.0 型 | 1.28 kg | ○ |
+| ASUS | Zenbook 14 UX3480KA（Ryzen AI 5） |  | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.3 kg | ○ |
+| ASUS | Zenbook 14 UX3480KA（Ryzen AI 7） |  | 2026 冬 | Ryzen AI 7 345 | 16 GB / 512 GB | 14.0 型 | 1.3 kg | ○ |
+| ASUS | Zenbook 14 UX3480QA（Snapdragon） |  | 2026 秋冬 | Snapdragon X X1-26-100 | 16 GB / 256 GB | 14.0 型 | 1.1 kg | ○ |
+| ASUS | Zenbook SORA 16 UX3607QA |  | 2026 夏 | Snapdragon X X1-26-100 | 16 GB / 512 GB | 16.0 型 | 1.1 kg | ○ |
+| ASUS | Zenbook S14 UX5406AA |  | 2026 春 | Core Ultra 9 386H | 32 GB / 1 TB | 14.0 型 | 1.2 kg | ○ |
+| ASUS | Zenbook DUO UX8407AA |  | 2026 春 | Core Ultra X9 388H | 32 GB / 1 TB | 14.0 型 | 1.35 kg | ○ |
+| ASUS | TUF Gaming A16 FA608UMI |  | 2026 春 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
+| ASUS | Vivobook 16 M1607GA-AI7165WSBUE6 | オリジナル（エディオン） | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg | ○ |
+| ASUS | Vivobook S14 M3407KA-AI5165WSGRE6/EC | オリジナル（エディオン） | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | ○ |
+| ASUS | Zenbook 14 UX3480KA-TAI5162BUSE6 | オリジナル（エディオン） | 2026 冬 | Ryzen AI 5 330 | 16 GB / 256 GB | 14.0 型 | 1.3 kg | ○ |
+| ASUS | Zenbook 14 UX3480KA-TAI7165BUSE6 | オリジナル（エディオン） | 2026 冬 | Ryzen AI 7 345 | 16 GB / 512 GB | 14.0 型 | 1.3 kg | ○ |
+| ASUS | Vivobook 15 X1504MA-C385WSBUE6 | オリジナル（エディオン） | 2026 秋冬 | Core 3 304 | 8 GB / 512 GB | 15.6 型 | 1.7 kg | — |
+| ASUS | Vivobook 15 X1504MA-C5165WSBUE6 | オリジナル（エディオン） | 2026 秋冬 | Core 5 315 | 16 GB / 512 GB | 15.6 型 | 1.7 kg | — |
+| ASUS | Vivobook 15 M1502NAQ-R7165WSBUE6 | オリジナル（エディオン） | 2026 春 | Ryzen 7 170 | 16 GB / 512 GB | 15.6 型 | 1.7 kg | — |
+| ASUS | Vivobook 16 M1607KA-AI5YAWS | 専用型番（ヤマダデンキ） | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 16.0 型 | ? | ○ |
+| HP | HP OmniBook 3 14 G1（Core 5） |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | — |
+| HP | HP OmniBook 3 14 G1（Core 7） |  | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | — |
+| HP | HP OmniBook 3 14 G1（Core Ultra 5） |  | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | ○ |
+| HP | HP OmniBook 3 16 G1（Core 5） |  | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 16.0 型 | 1.64 kg | — |
+| HP | HP OmniBook 3 16 G1（Core 7） |  | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 16.0 型 | 1.64 kg | — |
+| HP | HP OmniBook 3 16 G1（Core Ultra 5） |  | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 16.0 型 | 1.64 kg | ○ |
+| HP | HP OmniBook 5 16 G1 |  | 2026 春 | Ryzen 7 8840U | 16 GB / 512 GB | 16.0 型 | 1.79 kg | — |
+| HP | HP OmniBook X 14 G1 |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 1 TB | 14.0 型 | 1.3 kg | ○ |
+| HP | HyperX OMEN 15 G1 |  | 2026 秋冬 | Core i7-14650HX | 24 GB / 1 TB | 15.3 型 | 2.21 kg | — |
 
 ○ は Copilot+ PC、— は違う、? は未確認。「店」の欄の「オリジナル」は店がオリジナル・限定と書いているもの、「専用型番」は店の表記はないがその店向けの型番のもの。
 
@@ -200,6 +255,7 @@
 - dynabook：T9・T5（2026 秋冬）、C6・C5、XD5
 - FMV：Note Q、FMV Desktop F、Note P（2026 春）、Note A の春・夏モデル
 - NEC：LAVIE S13・N13 の店頭型番、LAVIE NEXTREME（2026 夏）、LAVIE N16 の夏モデルの CPU と型番の対応
+- Dell・ASUS・HP：ほかの店（ケーズ・ビック・ノジマ）のオリジナル、Dell 16・Dell 14 Plus の通常モデル
 - Lenovo：IdeaPad Slim 5a Gen 11、Yoga シリーズの量販店モデル、IdeaPad Vibe Gen 12（2026 年 12 月 4 日発売）
 - VAIO：SX14-R の標準仕様の内訳
 - 量販店オリジナル：ジョーシンの「違い」（商品ページが自動取得を断る）、ビックカメラ・ノジマの専用型番が本当にその店だけかの確認、店頭だけのモデル

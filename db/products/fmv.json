@@ -562,7 +562,11 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "フルフラットの画面と顔認証"
+    "diff": "フルフラットの画面と顔認証",
+    "points": [
+     "bio",
+     "surface"
+    ]
    },
    "notes": [],
    "sources": [
@@ -604,7 +608,11 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "フルフラットの画面と顔認証"
+    "diff": "フルフラットの画面と顔認証",
+    "points": [
+     "bio",
+     "surface"
+    ]
    },
    "notes": [
     "メタリックブルーは FMVA53L2LC"
@@ -650,7 +658,11 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "日本製（メイドインジャパン）とフルフラットの画面"
+    "diff": "日本製（メイドインジャパン）とフルフラットの画面",
+    "points": [
+     "surface",
+     "made"
+    ]
    },
    "notes": [
     "ホワイトは K0AXJR19JF"
@@ -691,7 +703,11 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "日本製（メイドインジャパン）とフルフラットの画面"
+    "diff": "日本製（メイドインジャパン）とフルフラットの画面",
+    "points": [
+     "surface",
+     "made"
+    ]
    },
    "notes": [],
    "sources": [
@@ -728,7 +744,11 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "Windows 11 Pro、顔認証と指紋認証の両方"
+    "diff": "Windows 11 Pro、顔認証と指紋認証の両方",
+    "points": [
+     "bio",
+     "os"
+    ]
    },
    "notes": [],
    "sources": [
@@ -767,7 +787,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -807,7 +828,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ホワイトは K0N7000CJP（約 0.947 kg）",
@@ -850,7 +872,10 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "顔認証と指紋認証の両方"
+    "diff": "顔認証と指紋認証の両方",
+    "points": [
+     "bio"
+    ]
    },
    "notes": [],
    "sources": [
@@ -889,7 +914,10 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "抗菌加工のバックライト付きキーボード"
+    "diff": "抗菌加工のバックライト付きキーボード",
+    "points": [
+     "kb"
+    ]
    },
    "notes": [],
    "sources": [
@@ -930,7 +958,10 @@
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メモリ 32 GB（16 GB × 2）"
+    "diff": "メモリ 32 GB（16 GB × 2）",
+    "points": [
+     "mem"
+    ]
    },
    "notes": [
     "ブライトブラックは FMVA76L2BK",
@@ -979,7 +1010,8 @@
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ブライトブラックは FMVA53L2BK",
@@ -1026,7 +1058,11 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メモリ 32 GB・メーカー保証 3 年"
+    "diff": "メモリ 32 GB・メーカー保証 3 年",
+    "points": [
+     "mem",
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1068,7 +1104,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年"
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [
     "ファインシルバーは FMVA75L2S6"
@@ -1114,7 +1153,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1157,7 +1197,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年"
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1199,7 +1242,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年"
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [
     "シルキーホワイトは K0AXJR13JF"
@@ -1245,7 +1291,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ピンクゴールドは K0N90003JP",
@@ -1291,7 +1338,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1335,7 +1383,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1379,7 +1428,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1423,7 +1473,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1466,7 +1517,11 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": true,
     "baseModel": "FMVA77L2BA",
-    "diff": "U-NEXT ボタンと抗菌バックライトキーボード"
+    "diff": "U-NEXT ボタンと抗菌バックライトキーボード",
+    "points": [
+     "kb",
+     "btn"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1504,7 +1559,11 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": true,
     "baseModel": "FMVA75L2SA",
-    "diff": "U-NEXT ボタンとオリジナル色（メタリックブルー）"
+    "diff": "U-NEXT ボタンとオリジナル色（メタリックブルー）",
+    "points": [
+     "color",
+     "btn"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1542,7 +1601,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ブライトブラック（A77-L3BZ・K0AXJR14JF）もある",
@@ -1583,7 +1643,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1621,7 +1682,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1659,7 +1721,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "シルバーホワイト（U77-L3WZ・K0N6000AJP）もある",
@@ -1700,7 +1763,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "着脱式バッテリー",
@@ -1740,7 +1804,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "着脱式バッテリー",
@@ -1780,7 +1845,10 @@
     "label": "ビックカメラ オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": "抗菌キーボード（店の「オリジナルポイント」）"
+    "diff": "抗菌キーボード（店の「オリジナルポイント」）",
+    "points": [
+     "kb"
+    ]
    },
    "notes": [
     "ファインシルバーは FMVA53L2SB"
@@ -1821,7 +1889,10 @@
     "label": "ノジマ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メモリ 32 GB"
+    "diff": "メモリ 32 GB",
+    "points": [
+     "mem"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1857,7 +1928,10 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": "メモリ 32 GB"
+    "diff": "メモリ 32 GB",
+    "points": [
+     "mem"
+    ]
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"

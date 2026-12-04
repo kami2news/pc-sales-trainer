@@ -486,7 +486,10 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "データ復旧サービスの権利つき"
+    "diff": "データ復旧サービスの権利つき",
+    "points": [
+     "svc"
+    ]
    },
    "notes": [
     "フェアリーパープルは PC-S1365LAP2-YC、ムーンブラックは PC-S1365LAB2-YC"
@@ -529,7 +532,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
@@ -578,7 +582,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
@@ -627,7 +632,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "セージグリーンは PC-N1355NAE-YC",
@@ -673,7 +679,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -719,7 +726,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "クラリスシルバー（-MAS-YC）・クラリスゴールド（-MAG-YC）もある",
@@ -768,7 +776,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "クラリスシルバーは PC-N1655MAS-YC",
@@ -815,7 +824,10 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "データ復旧サービスの権利つき"
+    "diff": "データ復旧サービスの権利つき",
+    "points": [
+     "svc"
+    ]
    },
    "notes": [],
    "sources": [
@@ -856,7 +868,10 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メモリ 32 GB"
+    "diff": "メモリ 32 GB",
+    "points": [
+     "mem"
+    ]
    },
    "notes": [],
    "sources": [
@@ -897,7 +912,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -940,7 +956,10 @@
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
     "baseModel": null,
-    "diff": "フル HD の Web カメラ"
+    "diff": "フル HD の Web カメラ",
+    "points": [
+     "cam"
+    ]
    },
    "notes": [
     "カーキグリーンは PC-N1655LKE。-B 付き（PC-N1655LKL-B など）もある"
@@ -989,7 +1008,10 @@
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メモリ 32 GB（16 GB × 2）"
+    "diff": "メモリ 32 GB（16 GB × 2）",
+    "points": [
+     "mem"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1027,7 +1049,8 @@
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ケーズデンキでは「LAVIE SOL」の名前で売っている",
@@ -1071,7 +1094,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年"
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1109,7 +1135,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年"
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1153,7 +1182,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年"
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [
     "クラリスゴールドは PC-N1665MAG-E6"
@@ -1201,7 +1233,11 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年（SSD は 256 GB）"
+    "diff": "メーカー保証 3 年（SSD は 256 GB）",
+    "points": [
+     "ssd",
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1238,7 +1274,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1276,7 +1313,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
@@ -1324,7 +1362,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
@@ -1372,7 +1411,11 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": true,
     "baseModel": "PC-N1655LAL",
-    "diff": "U-NEXT ボタンと大容量バッテリー（動画再生 約 3.6 → 約 6 時間）"
+    "diff": "U-NEXT ボタンと大容量バッテリー（動画再生 約 3.6 → 約 6 時間）",
+    "points": [
+     "batt",
+     "btn"
+    ]
    },
    "notes": [
     "DVD ドライブとテンキー付き",
@@ -1416,7 +1459,11 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": true,
     "baseModel": "PC-N1675LAE",
-    "diff": "U-NEXT ボタンと大容量バッテリー（動画再生 約 4.2 → 約 7.1 時間）"
+    "diff": "U-NEXT ボタンと大容量バッテリー（動画再生 約 4.2 → 約 7.1 時間）",
+    "points": [
+     "batt",
+     "btn"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1456,7 +1503,11 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": true,
     "baseModel": "PC-N1665MAL",
-    "diff": "U-NEXT ボタンと抗菌・抗ウイルスキーボード"
+    "diff": "U-NEXT ボタンと抗菌・抗ウイルスキーボード",
+    "points": [
+     "kb",
+     "btn"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1495,7 +1546,10 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メモリ 32 GB"
+    "diff": "メモリ 32 GB",
+    "points": [
+     "mem"
+    ]
    },
    "notes": [
     "ムーンブラック（-NAB-J）・アイシーパープル（-NAP-J）もある"
@@ -1537,7 +1591,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ムーンブラック（-NAB-J）・アイシーパープル（-NAP-J）もある",
@@ -1580,7 +1635,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1618,7 +1674,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "2026 年 2 月発売の PC-N1676LAL-J もある",
@@ -1657,7 +1714,8 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "2026 年 2 月発売の PC-N1655LAW-J もある",
@@ -1697,7 +1755,10 @@
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": "メモリ 32 GB"
+    "diff": "メモリ 32 GB",
+    "points": [
+     "mem"
+    ]
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1739,7 +1800,10 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": "メモリ 32 GB"
+    "diff": "メモリ 32 GB",
+    "points": [
+     "mem"
+    ]
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"
@@ -1777,7 +1841,8 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -1819,7 +1884,10 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": "メモリ 32 GB"
+    "diff": "メモリ 32 GB",
+    "points": [
+     "mem"
+    ]
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"

@@ -16,7 +16,7 @@ def load(p):
 
 
 def main():
-    makers = [load(f'db/products/{m}.json') for m in ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio']]
+    makers = [load(f'db/products/{m}.json') for m in ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio', 'dell', 'asus', 'hp']]
     for m in makers:
         for x in m['models']:
             x.pop('price', None)

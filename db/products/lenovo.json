@@ -188,7 +188,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": "83UQ003MJP",
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "CPU・メモリ・SSD は元の型番（83UQ003MJP）から",

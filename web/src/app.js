@@ -385,7 +385,7 @@ const allModels=()=>D.makers.flatMap(m=>m.models.map(x=>({...x,maker:m.maker,mk:
 const mcpu=n=>D.cpus.find(c=>c.name===n)||{};
 const gb=v=>v==null?'未確認':v>=1024?v/1024+' TB':v+' GB';
 const kg=v=>v==null?'未確認':`約 ${v} kg`,hr=v=>v==null?'未確認':`約 ${v} 時間`;
-const MROWS_BASIC=['cpu','cp','mem','ssd','disp','weight','batt','odd','office','season'];let MROWS_ALL=MROWS_BASIC;
+const MROWS_BASIC=['cpu','cp','mem','ssd','disp','weight','batt','odd','office','orig','season'];let MROWS_ALL=MROWS_BASIC;
 function mrowsSel(){if(!S.mrows){let v=null;try{v=JSON.parse(localStorage.getItem('pst1.mrows')||'null')}catch(e){}S.mrows=Array.isArray(v)&&v.length?v:[...MROWS_BASIC]}return new Set(S.mrows)}
 function mrowsSave(){try{localStorage.setItem('pst1.mrows',JSON.stringify(S.mrows))}catch(e){}}
 function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMedia('(max-width:899px)').matches;
@@ -404,6 +404,7 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
  const ALL=[
   ['cpu','基本','CPU',x=>`<b>${esc(x.cpu)}</b>${staff?`<div class="note">${esc(mcpu(x.cpu).family||'')}</div>`:''}`,x=>x.cpu,0,''],
   ['npu','基本','NPU',x=>T(x,mcpu(x.cpu).npuTops!=null?mcpu(x.cpu).npuTops+' TOPS':null),x=>mcpu(x.cpu).npuTops??null,1,'いちばん高い'],
+  ['gpu','基本','GPU',x=>T(x,x.gpu||'CPU に内蔵'),x=>x.gpu||null,0,''],
   ['cp','基本','Copilot+ PC',x=>`<b>${x.copilotPlus===true?'対応':x.copilotPlus===false?'—':unk}</b>`,x=>x.copilotPlus,0,''],
   ['mem','基本','メモリ',x=>T(x,x.memoryGB?x.memoryGB+' GB':null),x=>x.memoryGB,1,'いちばん多い'],
   ['ssd','基本','ストレージ',x=>T(x,x.storageGB?'SSD '+gb(x.storageGB):null),x=>x.storageGB,1,'いちばん多い'],
@@ -425,12 +426,12 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
   ['tenkey','その他','テンキー',x=>`<b>${yn(x.tenkey)}</b>`,x=>x.tenkey??null,0,''],
   ['office','その他','Office',x=>`<span class="sm2">${esc(x.office||unk)}</span>`,x=>x.office,0,''],
   ['color','その他','色',x=>`<span class="sm2">${x.colors?.length?x.colors.map(esc).join('・'):unk}</span>`,x=>x.colors?.join()??null,0,''],
-  ['orig','その他','店オリジナル',x=>x.original?`<b>${esc(x.original.label)}</b>${x.original.confirmed===false?'<div class="note">店の表記はなく、型番から判断</div>':''}<div class="note">${esc(x.original.diff||'通常モデルとの違いは未確認')}${x.original.baseModel?`（元の型番：${esc(x.original.baseModel)}）`:''}</div>`:`<span class="sm2">通常モデル</span>`,x=>x.original?.store??null,0,''],
+  ['orig','その他','店オリジナル',x=>x.original?`<div class="optm">${ic('star',1)}オリジナルポイント</div><b>${esc(x.original.label)}</b>${x.original.confirmed===false?'<div class="note">店の表記はなく、型番から判断</div>':''}<div class="note">${esc(x.original.diff||'通常モデルとの違いは未確認')}${x.original.baseModel?`（元の型番：${esc(x.original.baseModel)}）`:''}</div>`:`<span class="sm2">通常モデル</span>`,x=>x.original?x.original.store+(x.original.diff||''):null,0,''],
   ['warr','その他','保証',x=>`<span class="sm2">${esc(x.warranty||unk)}</span>`,x=>x.warranty??null,0,''],
   ['season','その他','発売',x=>`<b>${esc(x.season)}</b>${x.released?`<div class="note">${esc(x.released)}</div>`:''}`,x=>x.season,0,''],
  ];
  MROWS_ALL=ALL.map(r=>r[0]);
- const ROWS=[...ALL.filter(r=>pick.has(r[0])).map(([,,l,h,v,d,lab])=>[l,h,v,d,lab,0]),...(staff?[
+ const ROWS=[...ALL.filter(r=>pick.has(r[0])).map(([k,,l,h,v,d,lab])=>[l,h,v,d,lab,0,k]),...(staff?[
   ['型番',x=>`<span class="sm2">${esc(x.partNumber||'未確認')}</span>`,x=>x.partNumber,0,'',1],
   ['店員メモ',x=>x.notes.length?`<ul class="mnotes">${x.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'<span class="note">—</span>',x=>x.notes.join(),0,'',1],
   ['出典',x=>`<span class="note">${x.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(' ')}</span>`,x=>null,0,'',1]]:[])];
@@ -441,8 +442,9 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
   ${GR.map(g=>`<div class="mrg"><span class="mrgl">${g}</span><div class="chips">${ALL.filter(r=>r[1]===g).map(r=>{const on=pick.has(r[0]),k=known(r);return `<button class="km1-chip${on?' km1-chip--selected':''}" data-mrow="${r[0]}" aria-pressed="${on}">${on?ic('check'):''}${r[2]}<span class="mrc" title="今の表で値が分かっている台数">${k}/${L.length}</span></button>`}).join('')}</div></div>`).join('')}
   <p class="note" style="margin:6px 0 0">右の数字は、今の表で値が分かっている台数です。分からない値は「${staff?'未確認':'—'}」と出ます。</p></section>`:'';
  const rowsBtn=`<button class="km1-btn" id="mrowsBtn" aria-expanded="${!!S.mrowsOpen}" style="min-height:36px">${ic('list')}${narrow&&show?'項目':'項目を選ぶ'}（${pick.size}）</button>`;
- const rows=ROWS.filter(([l,,v,,,st])=>!S.mdiff||st||new Set(L.map(x=>String(v(x)))).size>1).map(([l,html,v,dir,lab,st])=>{const bv=dir&&L.length>1?best(L.map(v),dir):null;
-  return `<tr class="${st?'staffrow':''}"><th scope="row">${l}</th>${L.map(x=>`<td class="${!show&&S.msel.includes(x.id)?'sel':''}">${html(x)}${bv!=null&&v(x)===bv?`<div class="bestm">${ic('status-success',1)}${lab}</div>`:''}</td>`).join('')}</tr>`}).join('');
+ const isOpt=(x,k)=>!!x.original&&(k==='orig'||(x.original.points||[]).includes(k));
+ const rows=ROWS.filter(([l,,v,,,st])=>!S.mdiff||st||new Set(L.map(x=>String(v(x)))).size>1).map(([l,html,v,dir,lab,st,k])=>{const bv=dir&&L.length>1?best(L.map(v),dir):null;
+  return `<tr class="${st?'staffrow':''}"><th scope="row">${l}</th>${L.map(x=>{const o=isOpt(x,k);return `<td class="${!show&&S.msel.includes(x.id)?'sel':''}${o?' opt':''}">${o&&k!=='orig'?`<div class="optm">${ic('star',1)}オリジナルポイント</div>`:''}${html(x)}${bv!=null&&v(x)===bv?`<div class="bestm">${ic('status-success',1)}${lab}</div>`:''}</td>`}).join('')}</tr>`}).join('');
  const head=`<tr><th class="corner" scope="col"><span>${L.length} 台</span></th>${L.map(x=>{const on=S.msel.includes(x.id),c=mcpu(x.cpu);return `<th scope="col" class="${!show&&on?'sel':''}">${show?'':`<div class="mh"><button class="mck${on?' on':''}" data-msel="${x.id}" aria-pressed="${on}" aria-label="${esc(x.name)} を選ぶ">${on?ic('check'):''}</button><span class="mk">${esc(x.mk)}</span></div>`}${show?`<div class="mk">${esc(x.mk)}</div>`:''}<div class="mnm">${esc(x.name)}</div>${x.original?`<div class="obadge${x.original.confirmed===false?' guess':''}" title="${esc(x.original.label)}">${ic('store')}${x.original.confirmed===false?'専用型番':'オリジナル'}（${esc(x.original.store)}）</div>`:''}${staff?`<div class="mtags">${c.arch==='Arm'?'<span class="qb weak sm">Arm</span>':''}</div>`:''}</th>`}).join('')}</tr>`;
  const table=L.length?`<div class="mtab card${show?' show':''}"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`:'<p class="empty">条件に合う機種はありません。</p>';
  if(show)return `<div class="page full"><header class="bar"><button class="iconbtn" id="mshowOff" aria-label="店員の画面に戻る">${ic('arrow-left')}</button><h1>${narrow?'比較':'パソコンを比べる'}<span class="sub">${L.length} 台</span></h1><span style="display:flex;gap:14px;align-items:center">${rowsBtn}<button class="tg" id="mdiff" aria-pressed="${!!S.mdiff}"><i></i>${narrow?'違いだけ':'違いがある行だけ'}</button></span></header>

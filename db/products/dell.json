@@ -1,0 +1,857 @@
+{
+ "maker": "dell",
+ "makerName": "Dell（デル）",
+ "series": [
+  {
+   "id": "dell-15",
+   "name": "Dell 15",
+   "kind": "standard",
+   "summary": "15.6 型の定番。手ごろな大画面",
+   "salesPoint": "家で大きな画面を使う人に"
+  },
+  {
+   "id": "dell-16",
+   "name": "Dell 16",
+   "kind": "standard",
+   "summary": "16 型の定番",
+   "salesPoint": "大画面を手ごろに使いたい人に"
+  },
+  {
+   "id": "dell-14",
+   "name": "Dell 14",
+   "kind": "mobile",
+   "summary": "14 型の定番",
+   "salesPoint": "持ち運びもする人に"
+  },
+  {
+   "id": "dell-14s",
+   "name": "Dell 14S",
+   "kind": "mobile",
+   "summary": "14 型の薄型。2026 年の新シリーズ",
+   "salesPoint": "軽さと画面のきれいさを両方ほしい人に"
+  },
+  {
+   "id": "dell-16s",
+   "name": "Dell 16S",
+   "kind": "standard",
+   "summary": "16 型の薄型。高精細の画面",
+   "salesPoint": "大画面で写真や動画を楽しむ人に"
+  },
+  {
+   "id": "dell-plus",
+   "name": "Dell 14 Plus / 16 Plus",
+   "kind": "standard",
+   "summary": "Copilot+ PC の上位の定番",
+   "salesPoint": "AI 機能を使いたい人に"
+  },
+  {
+   "id": "xps",
+   "name": "XPS",
+   "kind": "mobile",
+   "summary": "Dell の最上位。13・14・16 型",
+   "salesPoint": "デザインと質感にこだわる人に"
+  }
+ ],
+ "updated": "2026-12-04",
+ "models": [
+  {
+   "id": "dell-15-dc15250",
+   "series": "dell-15",
+   "name": "Dell 15 DC15250（Core i5）",
+   "partNumber": "ND55-GWM3SC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.62,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "型番は店ごとに末尾が違う（ヨドバシは …C）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010020047/"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "カーボンブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "dell-15-d15260-u5",
+   "series": "dell-15",
+   "name": "Dell 15 D15260（Core Ultra 5）",
+   "partNumber": "ND65-GWM3SC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010020049/"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "カーボンブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "dell-15-d15260-u7",
+   "series": "dell-15",
+   "name": "Dell 15 D15260（Core Ultra 7）",
+   "partNumber": "ND85-GWM3SC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 255H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "32 GB・1 TB の ND95 もある"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010020051/",
+    "https://www.yodobashi.com/product/100000001010020053/"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "カーボンブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "dell-14s-ai5",
+   "series": "dell-14s",
+   "name": "Dell 14S DS14265（Ryzen AI 5）",
+   "partNumber": "MCS54T-GWM3C",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.51,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010020061/"
+   ],
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "dell-14s-ai7",
+   "series": "dell-14s",
+   "name": "Dell 14S DS14265（Ryzen AI 7）",
+   "partNumber": "MCS84T-GWM3C",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.51,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "32 GB・1 TB の MCS94T もある"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010020063/"
+   ],
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "dell-16s-ai5",
+   "series": "dell-16s",
+   "name": "Dell 16S DS16265（Ryzen AI 5）",
+   "partNumber": "NCS56T-GWM3C",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.81,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010020067/"
+   ],
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "dell-16s-ai7",
+   "series": "dell-16s",
+   "name": "Dell 16S DS16265（Ryzen AI 7）",
+   "partNumber": "NCS86T-GWM3C",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.81,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010020069/"
+   ],
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "dell-14s-ds14270",
+   "series": "dell-14s",
+   "name": "Dell 14S DS14270（Core 5）",
+   "partNumber": "MAS54-GW1M3LIC",
+   "season": "2026 冬",
+   "released": "2026-11-21",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.15,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010322306/"
+   ],
+   "colors": [
+    "リネン"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢"
+  },
+  {
+   "id": "dell-xps14",
+   "series": "xps",
+   "name": "XPS 14 DA14260",
+   "partNumber": "MCX94T-GWM3C",
+   "season": "2026 夏",
+   "released": "2026-08-22",
+   "channel": "店頭",
+   "cpu": "Core Ultra X7 358H",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "2880×1800",
+    "touch": null
+   },
+   "weightKg": 1.36,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010101027/"
+   ],
+   "colors": [
+    "グラファイト"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "dell-16plus-2in1",
+   "series": "dell-plus",
+   "name": "Dell 16 Plus 2-in-1 DB06250",
+   "partNumber": "CCL76P-FWM3C",
+   "season": "2026 夏",
+   "released": "2026-05-30",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 256V",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": 2.03,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "画面が 360 度回る 2-in-1"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009919719/"
+   ],
+   "colors": [
+    "ミッドナイトブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "dell-15-yodobashi",
+   "series": "dell-15",
+   "name": "Dell 15 DC15250 ND55-GNM3SCYD",
+   "partNumber": "ND55-GNM3SCYD",
+   "season": "2026 春",
+   "released": "2026-04-25",
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.62,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009840947/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   },
+   "colors": [
+    "プラチナシルバー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "dell-16-yodobashi",
+   "series": "dell-16",
+   "name": "Dell 16 DC16250 ND46-GNM3SCYD",
+   "partNumber": "ND46-GNM3SCYD",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/community/product/100000001009840950/question.html"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   },
+   "colors": [
+    "プラチナシルバー"
+   ]
+  },
+  {
+   "id": "dell-15-u5-yd",
+   "series": "dell-15",
+   "name": "Dell 15 D15260 ND65-GNM3SCYD",
+   "partNumber": "ND65-GNM3SCYD",
+   "season": "2026 夏",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009878820/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   }
+  },
+  {
+   "id": "dell-14plus-yd",
+   "series": "dell-plus",
+   "name": "Dell 14 Plus DB14255 MCL54-FWM3CYD",
+   "partNumber": "MCL54-FWM3CYD",
+   "season": "2026 夏",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 340",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 1.52,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009878817/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   }
+  },
+  {
+   "id": "dell-16plus-yd",
+   "series": "dell-plus",
+   "name": "Dell 16 Plus DB16255 NCL56-FWM3CYD",
+   "partNumber": "NCL56-FWM3CYD",
+   "season": "2026 夏",
+   "released": "2026-05-30",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 340",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 1.83,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009919723/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   }
+  },
+  {
+   "id": "dell-14-yd",
+   "series": "dell-14",
+   "name": "Dell 14 DC14255 MCD44-GNM3SCYD",
+   "partNumber": "MCD44-GNM3SCYD",
+   "season": "2026 夏",
+   "released": "2026-05-30",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 1.56,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009919721/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   },
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "dell-xps13-16-yd",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MAX53T-GWM3SCYD",
+   "partNumber": "MAX53T-GWM3SCYD",
+   "season": "2026 夏",
+   "released": "2026-08-22",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010037546/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   }
+  },
+  {
+   "id": "dell-xps13-8-yd",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MAX43T-GWM3SCYD",
+   "partNumber": "MAX43T-GWM3SCYD",
+   "season": "2026 夏",
+   "released": "2026-08-22",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010037544/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   }
+  },
+  {
+   "id": "dell-xps13-edion",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MAX53T-GWM3SE6",
+   "partNumber": "MAX53T-GWM3SE6",
+   "season": "2026 夏",
+   "released": "2026-07-31",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "2560×1600",
+    "touch": null
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "Office なしの MAX53T-GWSE6 もある"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086322225",
+    "https://www.edion.com/detail.html?p_cd=00086322218"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "オリジナル保証 4 年（初年度は Dell Care Plus）",
+    "points": [
+     "warr"
+    ]
+   },
+   "colors": [
+    "スカイ"
+   ],
+   "warranty": "4 年（初年度は Dell Care Plus）"
+  },
+  {
+   "id": "dell-15-edion",
+   "series": "dell-15",
+   "name": "Dell 15 DC15250 ND55-GWM3SE6",
+   "partNumber": "ND55-GWM3SE6",
+   "season": "2026 秋冬",
+   "released": "2026-09-18",
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.62,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086962490"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "オリジナル保証つき",
+    "points": [
+     "warr"
+    ]
+   },
+   "colors": [
+    "プラチナシルバー"
+   ],
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "dell-15-yamada",
+   "series": "dell-15",
+   "name": "Dell 15 ND55-GNM3B",
+   "partNumber": "ND55-GNM3B",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "ヤマダデンキ向けの型番（Dell の「ヤマダデンキモデル」カタログがある）。CPU は Dell 15 DC15250 と同じとみなした（要確認）",
+    "シルバーは ND55-GNM3S",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yamada-denkiweb.com/category/207/001/001/",
+    "https://i.dell.com/assetlink/doc/ja/yamada-general-catalog-dl12t731-yamada.pdf"
+   ],
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   },
+   "colors": [
+    "カーボンブラック",
+    "プラチナシルバー"
+   ]
+  },
+  {
+   "id": "dell-15-u7-joshin",
+   "series": "dell-15",
+   "name": "Dell 15 D15260 ND85-GWM3BJ",
+   "partNumber": "ND85-GWM3BJ",
+   "season": "2026 夏",
+   "released": "2026-08",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 255H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "型番の末尾「J」がジョーシン向け。Office なしの ND85-GWSJ・GWBJ もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/69736.html"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   },
+   "colors": [
+    "カーボンブラック",
+    "プラチナシルバー"
+   ],
+   "surface": "非光沢"
+  }
+ ]
+}

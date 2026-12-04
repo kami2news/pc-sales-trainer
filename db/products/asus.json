@@ -1,0 +1,869 @@
+{
+ "maker": "asus",
+ "makerName": "ASUS（エイスース）",
+ "series": [
+  {
+   "id": "vivobook",
+   "name": "Vivobook",
+   "kind": "standard",
+   "summary": "手ごろな定番。15・16 型が中心",
+   "salesPoint": "予算を抑えて大画面がほしい人に"
+  },
+  {
+   "id": "vivobook-s",
+   "name": "Vivobook S",
+   "kind": "mobile",
+   "summary": "薄型の Vivobook。Snapdragon で電池が長い",
+   "salesPoint": "電池の持ちを重視する人に"
+  },
+  {
+   "id": "zenbook",
+   "name": "Zenbook",
+   "kind": "mobile",
+   "summary": "軽くて有機 EL が多い上位シリーズ",
+   "salesPoint": "軽さと画面のきれいさを求める人に"
+  },
+  {
+   "id": "tuf",
+   "name": "TUF Gaming",
+   "kind": "standard",
+   "summary": "丈夫なゲーミングノート。専用 GPU 付き",
+   "salesPoint": "ゲームをしっかり遊びたい人に"
+  }
+ ],
+ "updated": "2026-12-04",
+ "models": [
+  {
+   "id": "asus-vivo16-ai7",
+   "series": "vivobook",
+   "name": "Vivobook 16 M1607GA（Ryzen AI 7）",
+   "partNumber": "M1607GA-AI7165BU",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.88,
+   "batteryVideoHours": 12.6,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [
+    "Office 付きは末尾 S（M1607GA-AI7165BUS）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009757751/"
+   ],
+   "colors": [
+    "クワイエットブルー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "asus-vivo16-u5",
+   "series": "vivobook",
+   "name": "Vivobook 16 X1607AA（Core Ultra 5）",
+   "partNumber": "X1607AA-U5165B",
+   "season": "2026 夏",
+   "released": "2026-07-08",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.88,
+   "batteryVideoHours": 15.7,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009958880/"
+   ],
+   "colors": [
+    "クワイエットブルー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "asus-vivo16-snap",
+   "series": "vivobook",
+   "name": "Vivobook 16 X1607QA（Snapdragon）",
+   "partNumber": "X1607QA-PU85W",
+   "season": "2026 夏",
+   "released": "2026-06-17",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.88,
+   "batteryVideoHours": 19.6,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "メモリ 8 GB なので Copilot+ PC の要件に届かない",
+    "CPU は「Snapdragon X」とだけ書かれている（型番は要確認）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009938908/"
+   ],
+   "colors": [
+    "クワイエットブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢"
+  },
+  {
+   "id": "asus-vivo15-c5",
+   "series": "vivobook",
+   "name": "Vivobook 15 X1504MA（Core 5）",
+   "partNumber": "X1504MA-C5165SL",
+   "season": "2026 秋冬",
+   "released": "2026-09-04",
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 8.0,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "Office 付きは末尾 S"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010166905/"
+   ],
+   "colors": [
+    "クールシルバー"
+   ]
+  },
+  {
+   "id": "asus-vivos16",
+   "series": "vivobook-s",
+   "name": "Vivobook S 16 S5608QA",
+   "partNumber": "S5608QA-PU162BU",
+   "season": "2026 秋冬",
+   "released": "2026-10-28",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-101",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.6,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010272999/"
+   ],
+   "colors": [
+    "ライトブルー",
+    "マットグレー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-vivos14",
+   "series": "vivobook-s",
+   "name": "Vivobook S 14 S5408QA",
+   "partNumber": "S5408QA-PU162BU",
+   "season": "2026 冬",
+   "released": "2026-11-11",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-101",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.28,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [
+    "メモリ 8 GB の S5408QA-PU82BU もある（Copilot+ PC ではない）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010276737/"
+   ],
+   "colors": [
+    "ライトブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-zen14-um-ai5",
+   "series": "zenbook",
+   "name": "Zenbook 14 UM3406GA（Ryzen AI 5）",
+   "partNumber": "UM3406GA-TAI5165WS",
+   "season": "2026 春",
+   "released": "2026-01-28",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.28,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009655706/"
+   ],
+   "colors": [
+    "ジェードブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-zen14-um-ai7",
+   "series": "zenbook",
+   "name": "Zenbook 14 UM3406GA（Ryzen AI 7）",
+   "partNumber": "UM3406GA-TAI7161WS",
+   "season": "2026 春",
+   "released": "2026-01-28",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.28,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009655705/"
+   ],
+   "colors": [
+    "ジェードブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-zen14-ux-ai5",
+   "series": "zenbook",
+   "name": "Zenbook 14 UX3480KA（Ryzen AI 5）",
+   "partNumber": "UX3480KA-TAI5165BUS",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": 33.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "有機 EL"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010247724/"
+   ],
+   "colors": [
+    "アークティックブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-zen14-ux-ai7",
+   "series": "zenbook",
+   "name": "Zenbook 14 UX3480KA（Ryzen AI 7）",
+   "partNumber": "UX3480KA-TAI7165BUS",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 345",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": 33.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "有機 EL"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010247725/"
+   ],
+   "colors": [
+    "アークティックブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-zen14-ux-snap",
+   "series": "zenbook",
+   "name": "Zenbook 14 UX3480QA（Snapdragon）",
+   "partNumber": "UX3480QA-PU162BU",
+   "season": "2026 秋冬",
+   "released": "2026-10-07",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.1,
+   "batteryVideoHours": 30.0,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [
+    "CPU は「Snapdragon X」とだけ書かれている（型番は要確認）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010247718/"
+   ],
+   "colors": [
+    "アークティックブルー",
+    "コモドコーラル"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-sora16",
+   "series": "zenbook",
+   "name": "Zenbook SORA 16 UX3607QA",
+   "partNumber": "UX3607QA-PU1",
+   "season": "2026 夏",
+   "released": "2026-05-22",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.1,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "16 型で約 1.1 kg"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009906945/"
+   ],
+   "colors": [
+    "アイスランドグレー",
+    "ザブリスキーベージュ"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-zens14",
+   "series": "zenbook",
+   "name": "Zenbook S14 UX5406AA",
+   "partNumber": "UX5406AA-T3U9",
+   "season": "2026 春",
+   "released": "2026-04-08",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 386H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.2,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009743917/"
+   ],
+   "colors": [
+    "スカンジナビアンホワイト",
+    "アントリムグレー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-zenduo",
+   "series": "zenbook",
+   "name": "Zenbook DUO UX8407AA",
+   "partNumber": "UX8407AA-X9H321WS",
+   "season": "2026 春",
+   "released": "2026-04-16",
+   "channel": "店頭",
+   "cpu": "Core Ultra X9 388H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.35,
+   "batteryVideoHours": 19.2,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "14 型の画面が 2 枚"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009743913/"
+   ],
+   "colors": [
+    "モーハーグレー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-tuf-a16",
+   "series": "tuf",
+   "name": "TUF Gaming A16 FA608UMI",
+   "partNumber": "FA608UMI",
+   "season": "2026 春",
+   "released": "2026-04-03",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 260",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "ゲーム用の専用 GPU 付き"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009790235/"
+   ],
+   "colors": [
+    "イェーガーグレー"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢"
+  },
+  {
+   "id": "asus-vivo16-edion",
+   "series": "vivobook",
+   "name": "Vivobook 16 M1607GA-AI7165WSBUE6",
+   "partNumber": "M1607GA-AI7165WSBUE6",
+   "season": "2026 夏",
+   "released": "2026-08-07",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.88,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086502733"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": "M1607GA-AI7165BUS",
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
+   },
+   "colors": [
+    "クワイエットブルー"
+   ],
+   "warranty": "メーカー 3 年",
+   "wifi": "Wi-Fi 6",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-vivos14-edion",
+   "series": "vivobook-s",
+   "name": "Vivobook S14 M3407KA-AI5165WSGRE6/EC",
+   "partNumber": "M3407KA-AI5165WSGRE6/EC",
+   "season": "2026 冬",
+   "released": "2026-12-01",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087489910"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メーカー保証 4 年",
+    "points": [
+     "warr"
+    ]
+   },
+   "colors": [
+    "マットグレー"
+   ],
+   "warranty": "メーカー 4 年"
+  },
+  {
+   "id": "asus-zen14-ai5-edion",
+   "series": "zenbook",
+   "name": "Zenbook 14 UX3480KA-TAI5162BUSE6",
+   "partNumber": "UX3480KA-TAI5162BUSE6",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "有機 EL"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086881715"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メーカー保証 4 年",
+    "points": [
+     "warr"
+    ]
+   },
+   "colors": [
+    "アークティックブルー"
+   ],
+   "warranty": "メーカー 4 年",
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "ports": {
+    "hdmi": true,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "asus-zen14-ai7-edion",
+   "series": "zenbook",
+   "name": "Zenbook 14 UX3480KA-TAI7165BUSE6",
+   "partNumber": "UX3480KA-TAI7165BUSE6",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 345",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "有機 EL"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086881722"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": "UX3480KA-TAI7165BUS",
+    "diff": "メーカー保証 4 年",
+    "points": [
+     "warr"
+    ]
+   },
+   "colors": [
+    "アークティックブルー"
+   ],
+   "warranty": "メーカー 4 年",
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "ports": {
+    "hdmi": true,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "asus-vivo15-c3-edion",
+   "series": "vivobook",
+   "name": "Vivobook 15 X1504MA-C385WSBUE6",
+   "partNumber": "X1504MA-C385WSBUE6",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 3 304",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 8.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086502757"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   },
+   "colors": [
+    "クワイエットブルー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-vivo15-c5-edion",
+   "series": "vivobook",
+   "name": "Vivobook 15 X1504MA-C5165WSBUE6",
+   "partNumber": "X1504MA-C5165WSBUE6",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 8.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086502740"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   },
+   "colors": [
+    "クワイエットブルー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-vivo15-r7-edion",
+   "series": "vivobook",
+   "name": "Vivobook 15 M1502NAQ-R7165WSBUE6",
+   "partNumber": "M1502NAQ-R7165WSBUE6",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 170",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00085722446"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   }
+  },
+  {
+   "id": "asus-vivo16-yamada",
+   "series": "vivobook",
+   "name": "Vivobook 16 M1607KA-AI5YAWS",
+   "partNumber": "M1607KA-AI5YAWS",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "型番の「Y」がヤマダデンキ向け。店のページに「オリジナル」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yamada-denkiweb.com/category/207/001/001/"
+   ],
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": null,
+    "points": []
+   }
+  }
+ ]
+}

@@ -12,6 +12,7 @@ SEASON = re.compile(r'^20\d\d (春|夏|秋|秋冬|冬)$')
 DATE = re.compile(r'^20\d\d-\d\d(-\d\d)?$')
 MEMORY = {4, 8, 12, 16, 24, 32, 48, 64, 96, 128}
 # 量販 7 社（ビックカメラとコジマは同じグループ） / the seven retail chains
+POINTS = {'touch', 'mem', 'ssd', 'warr', 'batt', 'bio', 'cam', 'surface', 'color', 'os', 'kb', 'btn', 'svc', 'made'}
 STORES = ['ヨドバシカメラ', 'ビックカメラ', 'コジマ', 'ヤマダデンキ', 'エディオン', 'ケーズデンキ', 'ジョーシン', 'ノジマ']
 FIELDS = ['partNumber', 'released', 'memoryGB', 'storageGB', 'weightKg', 'batteryVideoHours', 'opticalDrive', 'office', 'copilotPlus']
 
@@ -96,6 +97,8 @@ def check():
                     errors.append(f'{where}: original.label（店の呼び方）がない')
                 elif o.get('diff') is None and not any('違い' in n for n in m.get('notes', [])):
                     errors.append(f'{where}: 通常モデルとの違いが分からないなら notes に書く')
+                if not set(o.get('points', [])) <= POINTS:
+                    errors.append(f'{where}: original.points に知らない項目がある')
                 originals += 1
             if not m.get('sources') or not all(str(s).startswith('https://') for s in m['sources']):
                 errors.append(f'{where}: 出典（https）がない')

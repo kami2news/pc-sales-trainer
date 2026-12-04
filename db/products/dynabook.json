@@ -473,7 +473,10 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "タッチパネルを付けた"
+    "diff": "タッチパネルを付けた",
+    "points": [
+     "touch"
+    ]
    },
    "notes": [
     "ネビュラブラックは P1G6ADBB",
@@ -520,7 +523,10 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "タッチパネルを付けた"
+    "diff": "タッチパネルを付けた",
+    "points": [
+     "touch"
+    ]
    },
    "notes": [
     "ネビュラブラックは P1G8ADBB"
@@ -566,7 +572,10 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "タッチパネルを付けた"
+    "diff": "タッチパネルを付けた",
+    "points": [
+     "touch"
+    ]
    },
    "notes": [
     "ネビュラブラックは P1G7ADBB"
@@ -612,7 +621,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -656,7 +666,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "画面が回る 5in1（ペン対応）",
@@ -701,7 +712,10 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": "SSD を 512 GB に増やした"
+    "diff": "SSD を 512 GB に増やした",
+    "points": [
+     "ssd"
+    ]
    },
    "notes": [],
    "sources": [
@@ -739,7 +753,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "2026 年 12 月中旬発売予定",
@@ -780,7 +795,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -824,7 +840,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ダークテックシルバーは P1X9ADBS",
@@ -871,7 +888,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ブルーレイドライブ",
@@ -920,7 +938,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "DVD ドライブ",
@@ -969,7 +988,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "アッシュゴールドは P1C7A3DG",
@@ -1017,7 +1037,8 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "アッシュゴールドは P1C6A3DG",
@@ -1065,7 +1086,11 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メモリ 32 GB・メーカー保証 3 年"
+    "diff": "メモリ 32 GB・メーカー保証 3 年",
+    "points": [
+     "mem",
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1108,7 +1133,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年"
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1150,7 +1178,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年"
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [
     "アッシュゴールドは P3C7A3GE"
@@ -1196,7 +1227,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 3 年"
+    "diff": "メーカー保証 3 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1238,7 +1272,11 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メモリ 32 GB・メーカー保証 3 年"
+    "diff": "メモリ 32 GB・メーカー保証 3 年",
+    "points": [
+     "mem",
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1281,7 +1319,8 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1324,7 +1363,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 4 年"
+    "diff": "メーカー保証 4 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [
     "ネビュラブラックは P4G7ABBE"
@@ -1370,7 +1412,10 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": null,
-    "diff": "メーカー保証 4 年"
+    "diff": "メーカー保証 4 年",
+    "points": [
+     "warr"
+    ]
    },
    "notes": [],
    "sources": [
@@ -1412,7 +1457,11 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": false,
     "baseModel": "P2T7ABPL",
-    "diff": "メモリ 32 GB・メーカー保証 3 年（価格比較サイトの販売店説明）"
+    "diff": "メモリ 32 GB・メーカー保証 3 年（価格比較サイトの販売店説明）",
+    "points": [
+     "mem",
+     "warr"
+    ]
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない"
@@ -1454,7 +1503,8 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1495,7 +1545,8 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1537,7 +1588,8 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1579,7 +1631,8 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1618,7 +1671,8 @@
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1660,7 +1714,8 @@
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1700,7 +1755,8 @@
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1740,7 +1796,8 @@
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1780,7 +1837,8 @@
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1821,7 +1879,8 @@
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1861,7 +1920,8 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -1901,7 +1961,8 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -1941,7 +2002,8 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -1982,7 +2044,8 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -2023,7 +2086,8 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -2063,7 +2127,8 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": null,
-    "diff": null
+    "diff": null,
+    "points": []
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",

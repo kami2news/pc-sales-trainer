@@ -333,6 +333,134 @@
    "tier": 3,
    "npuTops": null,
    "copilotCapable": true
+  },
+  {
+   "name": "Core Ultra 7 255H",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ2",
+   "codename": "Arrow Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 13,
+   "copilotCapable": false,
+   "note": "NPU が要件に届かず Copilot+ PC ではない"
+  },
+  {
+   "name": "Core Ultra 7 256V",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ2",
+   "codename": "Lunar Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 47,
+   "copilotCapable": true,
+   "note": "メモリは CPU と一体で増やせない"
+  },
+  {
+   "name": "Core Ultra 9 386H",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ3",
+   "codename": "Panther Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 50,
+   "copilotCapable": true
+  },
+  {
+   "name": "Core Ultra X7 358H",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ3",
+   "codename": "Panther Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 50,
+   "copilotCapable": true
+  },
+  {
+   "name": "Core Ultra X9 388H",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ3",
+   "codename": "Panther Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 50,
+   "copilotCapable": true
+  },
+  {
+   "name": "Core i7-14650HX",
+   "vendor": "Intel",
+   "family": "第 14 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "ゲーム向けの高性能 CPU。NPU なし"
+  },
+  {
+   "name": "Ryzen AI 5 340",
+   "vendor": "AMD",
+   "family": "Ryzen AI 300 シリーズ",
+   "codename": "Krackan Point",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 50,
+   "copilotCapable": true
+  },
+  {
+   "name": "Ryzen AI 7 345",
+   "vendor": "AMD",
+   "family": "Ryzen AI 300 シリーズ",
+   "codename": "Krackan Point",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": true,
+   "note": "型番は店の表記どおり（要確認）"
+  },
+  {
+   "name": "Ryzen 7 8840U",
+   "vendor": "AMD",
+   "family": "Ryzen 8040 シリーズ",
+   "codename": "Hawk Point",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 16,
+   "copilotCapable": false,
+   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+  },
+  {
+   "name": "Ryzen 7 260",
+   "vendor": "AMD",
+   "family": "Ryzen 200 シリーズ",
+   "codename": "Hawk Point",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 16,
+   "copilotCapable": false,
+   "note": "ゲーミングノートで多い CPU"
+  },
+  {
+   "name": "Ryzen 7 170",
+   "vendor": "AMD",
+   "family": "Ryzen 100 シリーズ",
+   "codename": "Rembrandt-R",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "前の世代の設計。NPU なし"
+  },
+  {
+   "name": "Snapdragon X X1-26-101",
+   "vendor": "Qualcomm",
+   "family": "Snapdragon X",
+   "codename": "Snapdragon X",
+   "arch": "Arm",
+   "tier": 2,
+   "npuTops": 45,
+   "copilotCapable": true,
+   "note": "Arm。古いドライバや一部のソフトは動作確認が要る"
   }
  ]
 }
