@@ -413,7 +413,8 @@
     "diff": null,
     "points": [],
     "baseId": "dell-15-dc15250",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "プラチナシルバー"
@@ -456,7 +457,8 @@
     "diff": null,
     "points": [],
     "baseId": "dell-16-dc16250",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "同じ品名・CPU の通常モデル"
    },
    "colors": [
     "プラチナシルバー"
@@ -498,7 +500,8 @@
     "diff": null,
     "points": [],
     "baseId": "dell-15-d15260-u5",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    }
   },
   {
@@ -537,7 +540,8 @@
     "diff": null,
     "points": [],
     "baseId": "dell-14plus-fnc",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    }
   },
   {
@@ -576,7 +580,8 @@
     "diff": null,
     "points": [],
     "baseId": "dell-16plus-fnc",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    }
   },
   {
@@ -615,7 +620,8 @@
     "diff": null,
     "points": [],
     "baseId": "dell-14-dc14255",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "同じ品名・CPU の通常モデル"
    },
    "ports": {
     "card": "SD"
@@ -653,9 +659,12 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "MAX53T-GWM3SC",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-xps13-16",
+    "baseExact": true,
+    "baseWhy": "型番 MAX53T-GWM3SC の末尾にヨドバシの YD を付けたもの"
    }
   },
   {
@@ -690,9 +699,12 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "MAX43T-GWM3SC",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-xps13-8",
+    "baseExact": true,
+    "baseWhy": "型番 MAX43T-GWM3SC の末尾にヨドバシの YD を付けたもの"
    }
   },
   {
@@ -727,11 +739,14 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "MAX53T-GWM3SC",
     "diff": "オリジナル保証 4 年（初年度は Dell Care Plus）",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "dell-xps13-16",
+    "baseExact": true,
+    "baseWhy": "店は「一般の市販モデル（MAX53T-GWM3SD）をベースにした」と説明。SC と SD は同じ仕様"
    },
    "colors": [
     "スカイ"
@@ -773,7 +788,8 @@
      "warr"
     ],
     "baseId": "dell-15-dc15250",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "プラチナシルバー"
@@ -820,7 +836,8 @@
     "diff": null,
     "points": [],
     "baseId": "dell-15-dc15250",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "カーボンブラック",
@@ -863,7 +880,8 @@
     "diff": null,
     "points": [],
     "baseId": "dell-15-d15260-u7",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "カーボンブラック",
@@ -1001,6 +1019,70 @@
    ],
    "biometrics": "指紋認証",
    "wifi": "Wi-Fi 6E"
+  },
+  {
+   "id": "dell-xps13-16",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MAX53T-GWM3SC",
+   "partNumber": "MAX53T-GWM3SC",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は Dell の資料と店の説明から（2026-12-04 確認）",
+    "一般の市販モデル。同じ仕様の MAX53T-GWM3SD もある（エディオンは「MAX53T-GWM3SD をベースにした」と説明）",
+    "電池の時間は Dell の資料では動画配信の再生で約 17 時間（JEITA の値ではない）"
+   ],
+   "sources": [
+    "https://i.dell.com/assetlink/doc/ja/dx13260-1pager-noima-dl12teet-nojima.pdf",
+    "https://www.edion.com/"
+   ],
+   "colors": [
+    "スカイ"
+   ]
+  },
+  {
+   "id": "dell-xps13-8",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MAX43T-GWM3SC",
+   "partNumber": "MAX43T-GWM3SC",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は Dell の資料と店の説明から（2026-12-04 確認）",
+    "一般の市販モデル。同じ仕様の MAX43T-GWM3SD もある（エディオンは「MAX43T-GWM3SD をベースにした」と説明）"
+   ],
+   "sources": [
+    "https://i.dell.com/assetlink/doc/ja/dx13260-1pager-noima-dl12teet-nojima.pdf"
+   ],
+   "colors": [
+    "スカイ"
+   ]
   }
  ]
 }

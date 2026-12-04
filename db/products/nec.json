@@ -58,7 +58,7 @@
    "id": "nec-x14",
    "series": "x14",
    "name": "LAVIE X14",
-   "partNumber": null,
+   "partNumber": "PC-X1475NAS",
    "season": "2026 秋冬",
    "released": "2026-10-29",
    "channel": "店頭",
@@ -83,7 +83,8 @@
     "https://pc.watch.impress.co.jp/docs/news/2151445.html",
     "https://dempa-digital.com/?p=728925",
     "https://weekly.ascii.jp/elem/000/004/446/4446002/",
-    "https://www.gizmodo.jp/article/nec_lavie_new_models/"
+    "https://www.gizmodo.jp/article/nec_lavie_new_models/",
+    "https://kakaku.com/item/K0001808202/spec/"
    ],
    "biometrics": "顔認証",
    "surface": "非光沢",
@@ -103,7 +104,7 @@
    "id": "nec-s13",
    "series": "s13",
    "name": "LAVIE S13",
-   "partNumber": null,
+   "partNumber": "PC-S1375NAS",
    "season": "2026 秋冬",
    "released": "2026-10-29",
    "channel": "店頭",
@@ -122,13 +123,15 @@
    "copilotPlus": true,
    "notes": [
     "構成によって Core Ultra 5 322 もある",
-    "端子は USB-C 3 つと音声だけ。HDMI と microSD はない"
+    "端子は USB-C 3 つと音声だけ。HDMI と microSD はない",
+    "PC-S1375NAP・PC-S1375NAB（色違い）もある"
    ],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/446/4446002/",
     "https://gaming-st.com/news/nec-lavie-s13-n13-panther-lake-wildcat-lake/",
     "https://dempa-digital.com/?p=728925",
-    "https://pc.watch.impress.co.jp/docs/news/2151445.html"
+    "https://pc.watch.impress.co.jp/docs/news/2151445.html",
+    "https://kakaku.com/item/J0000051779/spec/"
    ],
    "ports": {
     "usbC": 3,
@@ -150,7 +153,7 @@
    "id": "nec-n13",
    "series": "n13",
    "name": "LAVIE N13",
-   "partNumber": null,
+   "partNumber": "PC-N1355NAS",
    "season": "2026 秋冬",
    "released": "2026-10-29",
    "channel": "店頭",
@@ -169,11 +172,13 @@
    "copilotPlus": false,
    "notes": [
     "NPU は 16 TOPS で Copilot+ PC ではない",
-    "HDMI・USB-A・microSD あり"
+    "HDMI・USB-A・microSD あり",
+    "PC-N1355NAE（色違い）もある"
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2151445.html",
-    "https://gaming-st.com/news/nec-lavie-s13-n13-panther-lake-wildcat-lake/"
+    "https://gaming-st.com/news/nec-lavie-s13-n13-panther-lake-wildcat-lake/",
+    "https://kakaku.com/item/J0000051781/spec/"
    ],
    "memoryNote": "シングルチャネル",
    "ports": {
@@ -196,7 +201,7 @@
    "id": "nec-n1575-nas",
    "series": "n15",
    "name": "LAVIE N15 N1575/NAS",
-   "partNumber": "N1575/NAS",
+   "partNumber": "PC-N1575NAS",
    "season": "2026 秋冬",
    "released": "2026-11-19",
    "channel": "店頭",
@@ -217,7 +222,8 @@
     "N1570/NAS との違いは Office だけ"
    ],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2156906.html"
+    "https://pc.watch.impress.co.jp/docs/news/2156906.html",
+    "https://kakaku.com/item/K0001810794/spec/"
    ],
    "surface": "非光沢",
    "thicknessMm": 18.9,
@@ -229,7 +235,7 @@
    "id": "nec-n1570-nas",
    "series": "n15",
    "name": "LAVIE N15 N1570/NAS",
-   "partNumber": "N1570/NAS",
+   "partNumber": "PC-N1570NAS",
    "season": "2026 秋冬",
    "released": "2026-11-19",
    "channel": "店頭",
@@ -248,7 +254,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2156906.html"
+    "https://pc.watch.impress.co.jp/docs/news/2156906.html",
+    "https://kakaku.com/item/K0001810795/spec/"
    ],
    "surface": "非光沢",
    "thicknessMm": 18.9,
@@ -260,7 +267,7 @@
    "id": "nec-n1675",
    "series": "n16",
    "name": "LAVIE N16 N1675",
-   "partNumber": "N1675",
+   "partNumber": "PC-N1675MAL",
    "season": "2026 夏",
    "released": "2026-08-27",
    "channel": "店頭",
@@ -284,7 +291,8 @@
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/",
     "https://news.mynavi.jp/article/20260203-4074596/",
-    "https://www.ksdenki.com/shop/g/g4573640726990/"
+    "https://www.ksdenki.com/shop/g/g4573640726990/",
+    "https://kakaku.com/item/K0001799617/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "tenkey": true,
@@ -298,7 +306,7 @@
    "id": "nec-n1665",
    "series": "n16",
    "name": "LAVIE N16 N1665",
-   "partNumber": "N1665",
+   "partNumber": "PC-N1665MAL",
    "season": "2026 夏",
    "released": "2026-08-27",
    "channel": "店頭",
@@ -316,11 +324,13 @@
    "office": null,
    "copilotPlus": true,
    "notes": [
-    "CPU・SSD と型番の対応は記事から推定（要確認）"
+    "CPU・SSD と型番の対応は記事から推定（要確認）",
+    "PC-N1665MAS・PC-N1665MAG（色違い）もある"
    ],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "https://news.mynavi.jp/article/20260203-4074596/"
+    "https://news.mynavi.jp/article/20260203-4074596/",
+    "https://kakaku.com/item/J0000051231/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "tenkey": true
@@ -329,7 +339,7 @@
    "id": "nec-n1655",
    "series": "n16",
    "name": "LAVIE N16 N1655",
-   "partNumber": "N1655",
+   "partNumber": "PC-N1655MAL",
    "season": "2026 夏",
    "released": "2026-08-27",
    "channel": "店頭",
@@ -347,11 +357,13 @@
    "office": null,
    "copilotPlus": false,
    "notes": [
-    "CPU・SSD と型番の対応は記事から推定（要確認）"
+    "CPU・SSD と型番の対応は記事から推定（要確認）",
+    "PC-N1655MAS（色違い）もある"
    ],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "https://news.mynavi.jp/article/20260203-4074596/"
+    "https://news.mynavi.jp/article/20260203-4074596/",
+    "https://kakaku.com/item/J0000051232/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "tenkey": true,
@@ -363,12 +375,12 @@
   {
    "id": "nec-a27",
    "series": "a-series",
-   "name": "LAVIE A27",
-   "partNumber": null,
-   "season": "2026 夏",
+   "name": "LAVIE A27 A2795/LA",
+   "partNumber": "PC-A2795LAB",
+   "season": "2026 春",
    "released": "2026-08-27",
    "channel": "店頭",
-   "cpu": "Core i5-1335U",
+   "cpu": "Core i7-1355U",
    "memoryGB": 16,
    "storageGB": 512,
    "display": {
@@ -384,7 +396,8 @@
    "notes": [],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "https://news.mynavi.jp/article/20260203-4074596/"
+    "https://news.mynavi.jp/article/20260203-4074596/",
+    "https://kakaku.com/item/K0001767422/spec/"
    ],
    "ports": {
     "usbC": 1,
@@ -396,9 +409,9 @@
   {
    "id": "nec-a23",
    "series": "a-series",
-   "name": "LAVIE A23",
-   "partNumber": null,
-   "season": "2026 夏",
+   "name": "LAVIE A23 A2355/LA",
+   "partNumber": "PC-A2355LAB",
+   "season": "2026 春",
    "released": "2026-08-27",
    "channel": "店頭",
    "cpu": "Core i5-1335U",
@@ -417,7 +430,8 @@
    "notes": [],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "https://news.mynavi.jp/article/20260203-4074596/"
+    "https://news.mynavi.jp/article/20260203-4074596/",
+    "https://kakaku.com/item/K0001767424/spec/"
    ],
    "ports": {
     "usbC": 1,
@@ -430,7 +444,7 @@
    "id": "nec-n1685-l",
    "series": "n16",
    "name": "LAVIE N16 N1685/L",
-   "partNumber": "N1685/L",
+   "partNumber": "PC-N1685LAL",
    "season": "2026 春",
    "released": "2026-02-05",
    "channel": "店頭",
@@ -452,7 +466,8 @@
    ],
    "sources": [
     "https://news.mynavi.jp/article/20260203-4074596/",
-    "https://www.yamada-denkiweb.com/9425158013/"
+    "https://www.yamada-denkiweb.com/9425158013/",
+    "https://kakaku.com/item/K0001767425/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "tenkey": true,
@@ -491,7 +506,8 @@
      "svc"
     ],
     "baseId": "nec-sol-s1365-la2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "フェアリーパープルは PC-S1365LAP2-YC、ムーンブラックは PC-S1365LAB2-YC"
@@ -537,7 +553,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-s1355-na",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
@@ -589,7 +606,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-s13",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
@@ -641,7 +659,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-n13",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "セージグリーンは PC-N1355NAE-YC",
@@ -690,7 +709,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-n1675",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -739,7 +759,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-n1665",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "クラリスシルバー（-MAS-YC）・クラリスゴールド（-MAG-YC）もある",
@@ -791,7 +812,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-n1655",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "クラリスシルバーは PC-N1655MAS-YC",
@@ -843,7 +865,8 @@
      "svc"
     ],
     "baseId": "nec-n1575-nas",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -889,7 +912,8 @@
      "mem"
     ],
     "baseId": "nec-a23",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -933,7 +957,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-a23",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -981,7 +1006,8 @@
      "cam"
     ],
     "baseId": "nec-n1655-la",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "カーキグリーンは PC-N1655LKE。-B 付き（PC-N1655LKL-B など）もある"
@@ -1029,13 +1055,14 @@
     "store": "ケーズデンキ",
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-N1675LAL",
     "diff": "メモリ 32 GB（16 GB × 2）",
     "points": [
      "mem"
     ],
     "baseId": "nec-n1675-la",
-    "baseExact": false
+    "baseExact": true,
+    "baseWhy": "NEC の型番は元の番号に 1 を足して店向けにする（N1675 → N1676）。同じ Ryzen 7 7735U・筐体で、メモリ 32 GB"
    },
    "notes": [],
    "sources": [
@@ -1076,7 +1103,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-s1355-na",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ケーズデンキでは「LAVIE SOL」の名前で売っている",
@@ -1125,7 +1153,8 @@
      "warr"
     ],
     "baseId": "nec-n1555-kal2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -1168,7 +1197,8 @@
      "warr"
     ],
     "baseId": "nec-n1675",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -1217,7 +1247,8 @@
      "warr"
     ],
     "baseId": "nec-n1665",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "クラリスゴールドは PC-N1665MAG-E6"
@@ -1271,7 +1302,8 @@
      "warr"
     ],
     "baseId": "nec-n1655-la",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -1311,7 +1343,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-n1635-la",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1352,7 +1385,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-s13",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
@@ -1403,7 +1437,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-s1355-na",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
@@ -1457,7 +1492,8 @@
      "btn"
     ],
     "baseId": "nec-n1655-la",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "DVD ドライブとテンキー付き",
@@ -1507,7 +1543,8 @@
      "btn"
     ],
     "baseId": "nec-n1675-la",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -1553,7 +1590,8 @@
      "btn"
     ],
     "baseId": "nec-n1665",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -1591,7 +1629,7 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-S1375NAS",
     "diff": "メモリ 32 GB・キーボードとタッチパッドの抗菌・抗ウイルス塗装・録画番組を見るアプリ（店の「Joshin オリジナル仕様」）",
     "points": [
      "mem",
@@ -1599,7 +1637,8 @@
      "svc"
     ],
     "baseId": "nec-s13",
-    "baseExact": false
+    "baseExact": true,
+    "baseWhy": "型番の番号 S1375 → S1376（店向け）。メモリ 32 GB"
    },
    "notes": [
     "ムーンブラック（-NAB-J）・アイシーパープル（-NAP-J）もある"
@@ -1647,7 +1686,8 @@
      "svc"
     ],
     "baseId": "nec-s1355-na",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ムーンブラック（-NAB-J）・アイシーパープル（-NAP-J）もある"
@@ -1688,11 +1728,12 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-N1685LAL",
     "diff": null,
     "points": [],
     "baseId": "nec-n1685-l",
-    "baseExact": false
+    "baseExact": true,
+    "baseWhy": "型番の番号 N1685 → N1686（店向け）。CPU をインテル Core i7-1355U にしたもの"
    },
    "notes": [
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
@@ -1729,11 +1770,12 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-N1675LAL",
     "diff": null,
     "points": [],
     "baseId": "nec-n1675-la",
-    "baseExact": false
+    "baseExact": true,
+    "baseWhy": "型番の番号 N1675 → N1676（店向け）。CPU をインテル Core i7-1355U にしたもの"
    },
    "notes": [
     "2026 年 2 月発売の PC-N1676LAL-J もある",
@@ -1775,7 +1817,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-n1655-la",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "2026 年 2 月発売の PC-N1655LAW-J もある",
@@ -1814,13 +1857,14 @@
     "store": "ビックカメラ",
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "PC-N1655LAL",
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
     ],
     "baseId": "nec-n1655-la",
-    "baseExact": false
+    "baseExact": true,
+    "baseWhy": "型番の番号 N1655 → N1656（店向け）。メモリ 32 GB"
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1861,13 +1905,14 @@
     "store": "ノジマ",
     "label": "ノジマ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "PC-N1675MAL",
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
     ],
     "baseId": "nec-n1675",
-    "baseExact": false
+    "baseExact": true,
+    "baseWhy": "型番の番号 N1675 → N1676（店向け）。同じ Ryzen AI 7 445 で、メモリ 32 GB"
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"
@@ -1908,7 +1953,8 @@
     "diff": null,
     "points": [],
     "baseId": "nec-n1675",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -1949,13 +1995,14 @@
     "store": "ノジマ",
     "label": "ノジマ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "PC-S1375NAS",
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
     ],
     "baseId": "nec-s13",
-    "baseExact": false
+    "baseExact": true,
+    "baseWhy": "型番の番号 S1375 → S1376（店向け）。メモリ 32 GB"
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"

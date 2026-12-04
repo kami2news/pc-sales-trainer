@@ -37,7 +37,7 @@
    "id": "vaio-s13-2026",
    "series": "s13",
    "name": "VAIO S13（2026 年 11 月）",
-   "partNumber": null,
+   "partNumber": "VJS13795101B",
    "season": "2026 秋冬",
    "released": "2026-11-27",
    "channel": "店頭",
@@ -55,12 +55,14 @@
    "office": null,
    "copilotPlus": false,
    "notes": [
-    "落下・画面割れ・水濡れも 1 年間無償修理のメーカー保証"
+    "落下・画面割れ・水濡れも 1 年間無償修理のメーカー保証",
+    "VJS13795101T（ブロンズ）もある"
    ],
    "sources": [
     "https://getnavi.jp/gadgets/1121461/",
     "https://weekly.ascii.jp/elem/000/004/451/4451516/",
-    "https://kunkoku.jp/?p=185093"
+    "https://kunkoku.jp/?p=185093",
+    "https://kakaku.com/item/J0000051915/spec/"
    ],
    "warranty": "メーカー 1 年（落下・水濡れも対象）",
    "colors": [
@@ -72,7 +74,7 @@
    "id": "vaio-f16-2026-c5",
    "series": "f16",
    "name": "VAIO F16（2026 年 11 月・Core 5）",
-   "partNumber": null,
+   "partNumber": "VJF16395103L",
    "season": "2026 秋冬",
    "released": "2026-11-27",
    "channel": "店頭",
@@ -91,12 +93,14 @@
    "copilotPlus": false,
    "notes": [
     "落下・画面割れ・水濡れも 1 年間無償修理のメーカー保証",
-    "USB4 と Wi-Fi 7"
+    "USB4 と Wi-Fi 7",
+    "VJF16395103N（サテンゴールド）もある"
    ],
    "sources": [
     "https://getnavi.jp/gadgets/1121461/",
     "https://pc.watch.impress.co.jp/docs/news/2156893.html",
-    "https://kunkoku.jp/?p=185093"
+    "https://kunkoku.jp/?p=185093",
+    "https://kakaku.com/item/J0000051914/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -117,7 +121,7 @@
    "id": "vaio-f16-2026-c7",
    "series": "f16",
    "name": "VAIO F16（2026 年 11 月・Core 7）",
-   "partNumber": null,
+   "partNumber": "VJF16397301L",
    "season": "2026 秋冬",
    "released": "2026-11-27",
    "channel": "店頭",
@@ -134,10 +138,13 @@
    "opticalDrive": null,
    "office": null,
    "copilotPlus": false,
-   "notes": [],
+   "notes": [
+    "VJF16397301N（サテンゴールド）もある。メモリ 16 GB は VJF16397102L"
+   ],
    "sources": [
     "https://getnavi.jp/gadgets/1121461/",
-    "https://kunkoku.jp/?p=185093"
+    "https://kunkoku.jp/?p=185093",
+    "https://kakaku.com/item/J0000051912/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -157,30 +164,32 @@
   {
    "id": "vaio-sx14r-2026",
    "series": "sx14r",
-   "name": "VAIO SX14-R（2026 年 5 月・標準仕様）",
-   "partNumber": null,
+   "name": "VAIO SX14-R（2026 年 5 月）",
+   "partNumber": "VJS4R295103B",
    "season": "2026 夏",
    "released": "2026-05-22",
    "channel": "店頭",
-   "cpu": "Core Ultra（シリーズ3）",
-   "memoryGB": null,
-   "storageGB": null,
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": 20.5,
+   "weightKg": 0.967,
+   "batteryVideoHours": 15.0,
    "opticalDrive": false,
    "office": null,
    "copilotPlus": true,
    "notes": [
     "1 kg を切る",
-    "標準仕様モデルの CPU・メモリの内訳は要確認"
+    "標準仕様モデルの CPU・メモリの内訳は要確認",
+    "VJS4R295104G（ディープエメラルド）もある。メモリ 32 GB は VJS4R295101B"
    ],
    "sources": [
-    "https://www.bcnretail.com/news/detail/20260430_623216.html"
+    "https://www.bcnretail.com/news/detail/20260430_623216.html",
+    "https://kakaku.com/item/J0000050455/spec/"
    ],
    "colors": [
     "ディープエメラルド",
@@ -194,7 +203,7 @@
    "id": "vaio-t-2026",
    "series": "t",
    "name": "VAIO T（2026 年 9 月）",
-   "partNumber": "VCTNN1",
+   "partNumber": "VCTNN195103B",
    "season": "2026 秋冬",
    "released": "2026-09-22",
    "channel": "店頭",
@@ -215,26 +224,66 @@
     "store": "ノジマ",
     "label": "ノジマ専用モデル（店頭）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "VCTNN18",
     "diff": "量販店の店頭はノジマで販売。VAIO の直販サイトでも同じ機種を売る",
-    "points": []
+    "points": [],
+    "baseId": "vaio-t-direct",
+    "baseExact": true,
+    "baseWhy": "量販店ではノジマが扱う店頭向け型番。中身は直販モデルと同じ"
    },
    "notes": [
     "画面を裏返す「マルチフリップ」で、ノート・タブレット・ビューの 3 つの形",
     "MIL-STD-810H 準拠",
-    "32 GB の構成もある"
+    "32 GB の構成もある",
+    "VCTNN195104R（ファインレッド）もある。メモリ 32 GB は VCTNN195101B"
    ],
    "sources": [
     "https://www.nojima.co.jp/news/category/press/700883/",
     "https://www.bcnretail.com/news/detail/20260925_663530.html",
     "https://news.kakaku.com/prdnews/cd=pc/ctcd=0020/id=158776/",
-    "https://www.nojima.co.jp/campaign/student_pc_2027/"
+    "https://www.nojima.co.jp/campaign/student_pc_2027/",
+    "https://kakaku.com/item/J0000051405/spec/"
    ],
    "colors": [
     "ファインレッド",
     "ファインブラック"
    ],
    "surface": "光沢"
+  },
+  {
+   "id": "vaio-t-direct",
+   "series": "t",
+   "name": "VAIO T VCTNN18（直販）",
+   "partNumber": "VCTNN18",
+   "season": "2026 秋冬",
+   "channel": "直販",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.262,
+   "batteryVideoHours": 12.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）",
+    "VAIO の直販モデル。店頭向けの VCTNN195103B と同じ仕様"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000051405/spec/",
+    "https://kakaku.com/item/J0000051497/spec/"
+   ],
+   "colors": [
+    "ファインブラック",
+    "ファインレッド"
+   ],
+   "biometrics": "顔認証",
+   "thicknessMm": 19.6
   }
  ]
 }

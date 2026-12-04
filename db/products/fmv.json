@@ -44,7 +44,7 @@
    "id": "fmv-ux-l3",
    "series": "note-u",
    "name": "FMV Note U UX-L3",
-   "partNumber": null,
+   "partNumber": "K0N70000JP",
    "season": "2026 冬",
    "released": "2026-11-13",
    "channel": "店頭",
@@ -63,11 +63,13 @@
    "copilotPlus": true,
    "notes": [
     "14 型で約 634 g（メーカー調べで世界最軽量）",
-    "軽さと引き換えに電池は約 7.5 時間"
+    "軽さと引き換えに電池は約 7.5 時間",
+    "UX-L3B"
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "https://www.bcnretail.com/news/detail/20261031_672946.html"
+    "https://www.bcnretail.com/news/detail/20261031_672946.html",
+    "https://www.fmworld.net/fmv/note_u/2610/spec/"
    ],
    "ports": {
     "usbA": 2,
@@ -87,7 +89,7 @@
    "id": "fmv-u77-l3",
    "series": "note-u",
    "name": "FMV Note U U77-L3",
-   "partNumber": null,
+   "partNumber": "K0N60000JP",
    "season": "2026 冬",
    "released": "2026-11-13",
    "channel": "店頭",
@@ -105,10 +107,12 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "重さは黒が約 869 g、白が約 879 g"
+    "重さは黒が約 869 g、白が約 879 g",
+    "U77-L3B。U77-L3W は K0N60001JP"
    ],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://www.fmworld.net/fmv/note_u/2610/spec/"
    ],
    "ports": {
     "usbA": 2,
@@ -129,7 +133,7 @@
    "id": "fmv-u59-l3",
    "series": "note-u",
    "name": "FMV Note U U59-L3",
-   "partNumber": null,
+   "partNumber": "K0N60002JP",
    "season": "2026 冬",
    "released": "2026-11-13",
    "channel": "店頭",
@@ -148,10 +152,12 @@
    "copilotPlus": true,
    "notes": [
     "タッチ対応",
-    "交換式バッテリー"
+    "交換式バッテリー",
+    "U59-L3B。U59-L3W は K0N60003JP"
    ],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://www.fmworld.net/fmv/note_u/2610/spec/"
    ],
    "replaceableBattery": true,
    "ports": {
@@ -173,7 +179,7 @@
    "id": "fmv-u55-l3",
    "series": "note-u",
    "name": "FMV Note U U55-L3",
-   "partNumber": null,
+   "partNumber": "K0N60004JP",
    "season": "2026 冬",
    "released": "2026-11-13",
    "channel": "店頭",
@@ -190,9 +196,12 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "notes": [],
+   "notes": [
+    "U55-L3B。U55-L3W は K0N60005JP"
+   ],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://www.fmworld.net/fmv/note_u/2610/spec/"
    ],
    "ports": {
     "usbA": 2,
@@ -213,7 +222,7 @@
    "id": "fmv-uq-l3",
    "series": "note-u",
    "name": "FMV Note U UQ-L3",
-   "partNumber": null,
+   "partNumber": "K0NG0000JP",
    "season": "2026 冬",
    "released": "2026-11-13",
    "channel": "店頭",
@@ -232,10 +241,12 @@
    "copilotPlus": true,
    "notes": [
     "電池は約 26 時間と長い",
-    "Arm なので、使うソフトや周辺機器の対応を確かめる"
+    "Arm なので、使うソフトや周辺機器の対応を確かめる",
+    "UQ-L3B"
    ],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://kakaku.com/item/K0001807530/spec/"
    ],
    "ports": {
     "usbA": 2,
@@ -255,7 +266,7 @@
    "id": "fmv-c77-l3",
    "series": "note-c",
    "name": "FMV Note C C77-L3",
-   "partNumber": null,
+   "partNumber": "K0N90000JP",
    "season": "2026 冬",
    "released": "2026-11-13",
    "channel": "店頭",
@@ -273,10 +284,12 @@
    "office": null,
    "copilotPlus": true,
    "notes": [
-    "Office と Copilot+ PC かどうかは記事に記載なし（要確認）"
+    "Office と Copilot+ PC かどうかは記事に記載なし（要確認）",
+    "C77-L3L。C77-L3P は K0N90001JP"
    ],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://kakaku.com/item/J0000051742/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -295,7 +308,7 @@
    "id": "fmv-m55-l3",
    "series": "note-m",
    "name": "FMV Note M M55-L3",
-   "partNumber": null,
+   "partNumber": "K0NA0000JP",
    "season": "2026 冬",
    "released": "2026-11-13",
    "channel": "店頭",
@@ -313,10 +326,12 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
-    "Copilot+ PC ではない（CPU の NPU が要件に届かない）"
+    "Copilot+ PC ではない（CPU の NPU が要件に届かない）",
+    "M55-L3B。M55-L3S は K0NA0001JP"
    ],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://kakaku.com/item/J0000051744/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -337,7 +352,7 @@
    "id": "fmv-a79-l3",
    "series": "note-a",
    "name": "FMV Note A A79-L3",
-   "partNumber": null,
+   "partNumber": "K0NF0000JP",
    "season": "2026 冬",
    "released": "2026-10-23",
    "channel": "店頭",
@@ -355,10 +370,12 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "Note A の中で光学ドライブがない機種"
+    "Note A の中で光学ドライブがない機種",
+    "A79-L3B"
    ],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://kakaku.com/item/K0001807548/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -377,7 +394,7 @@
    "id": "fmv-a77-l3",
    "series": "note-a",
    "name": "FMV Note A A77-L3",
-   "partNumber": null,
+   "partNumber": "K0AXJR01JF",
    "season": "2026 冬",
    "released": "2026-10-23",
    "channel": "店頭",
@@ -395,11 +412,13 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "DVD スーパーマルチ付き"
+    "DVD スーパーマルチ付き",
+    "A77-L3B。A77-L3W は K0AXJR02JF"
    ],
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html",
-    "https://www.bcnretail.com/news/detail/20261031_672946.html"
+    "https://www.bcnretail.com/news/detail/20261031_672946.html",
+    "https://www.fmworld.net/fmv/note_a/2610/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -419,7 +438,7 @@
    "id": "fmv-a55-l3",
    "series": "note-a",
    "name": "FMV Note A A55-L3",
-   "partNumber": null,
+   "partNumber": "K0AXJR03JF",
    "season": "2026 冬",
    "released": "2026-10-23",
    "channel": "店頭",
@@ -437,10 +456,12 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "DVD スーパーマルチ付き"
+    "DVD スーパーマルチ付き",
+    "A55-L3B。A55-L3W は K0AXJR04JF、A55-L3L は K0AXJR05JF"
    ],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2149953.html"
+    "https://pc.watch.impress.co.jp/docs/news/2149953.html",
+    "https://www.fmworld.net/fmv/note_a/2610/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -461,7 +482,7 @@
    "id": "fmv-uq-l1",
    "series": "note-u",
    "name": "FMV Note U UQ-L1",
-   "partNumber": null,
+   "partNumber": "FMVUQSL1BA",
    "season": "2026 春",
    "released": null,
    "channel": "店頭",
@@ -479,10 +500,12 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "FMV で初めての Snapdragon 搭載機"
+    "FMV で初めての Snapdragon 搭載機",
+    "FMVUQSL1WA（色違い）もある"
    ],
    "sources": [
-    "https://news.mynavi.jp/article/20260115-3972111/"
+    "https://news.mynavi.jp/article/20260115-3972111/",
+    "https://kakaku.com/item/J0000049716/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -502,7 +525,7 @@
    "id": "fmv-u59-l1",
    "series": "note-u",
    "name": "FMV Note U U59-L1",
-   "partNumber": null,
+   "partNumber": "FMVU59L1BA",
    "season": "2026 春",
    "released": null,
    "channel": "店頭",
@@ -523,7 +546,8 @@
     "メモリ容量は記事に記載なし（要確認）"
    ],
    "sources": [
-    "https://news.mynavi.jp/article/20260115-3972111/"
+    "https://news.mynavi.jp/article/20260115-3972111/",
+    "https://kakaku.com/item/K0001764201/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -568,7 +592,8 @@
      "surface"
     ],
     "baseId": "fmv-a75-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -616,7 +641,8 @@
      "surface"
     ],
     "baseId": "fmv-a53-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "メタリックブルーは FMVA53L2LC"
@@ -668,7 +694,8 @@
      "made"
     ],
     "baseId": "fmv-a55-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ホワイトは K0AXJR19JF"
@@ -715,7 +742,8 @@
      "made"
     ],
     "baseId": "fmv-a77-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -729,7 +757,7 @@
   {
    "id": "fmv-note-u-634-yodobashi",
    "series": "note-u",
-   "name": "FMV Note U K0N70009JP",
+   "name": "FMV Note U UX-L3BC（K0N70009JP）",
    "partNumber": "K0N70009JP",
    "season": "2026 冬",
    "released": "2026-11-13",
@@ -758,7 +786,8 @@
      "os"
     ],
     "baseId": "fmv-ux-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -774,7 +803,7 @@
   {
    "id": "fmv-note-u7-yodobashi",
    "series": "note-u",
-   "name": "FMV Note U K0N7000AJP",
+   "name": "FMV Note U U77-L3BC（K0N7000AJP）",
    "partNumber": "K0N7000AJP",
    "season": "2026 冬",
    "released": "2026-11-13",
@@ -796,11 +825,12 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0N60000JP",
     "diff": null,
     "points": [],
-    "baseId": "fmv-ux-l3",
-    "baseExact": true
+    "baseId": "fmv-u77-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で品名は U77-L3BC。CPU をインテルにしたもの"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -817,7 +847,7 @@
   {
    "id": "fmv-note-u5-yodobashi",
    "series": "note-u",
-   "name": "FMV Note U K0N7000BJP",
+   "name": "FMV Note U U59-L3BC（K0N7000BJP）",
    "partNumber": "K0N7000BJP",
    "season": "2026 冬",
    "released": "2026-11-13",
@@ -839,11 +869,12 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0N60002JP",
     "diff": null,
     "points": [],
-    "baseId": "fmv-ux-l3",
-    "baseExact": false
+    "baseId": "fmv-u59-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で品名は U59-L3BC。重さ（約 932 g）も U59-L3 と同じで、CPU をインテルにしたもの"
    },
    "notes": [
     "ホワイトは K0N7000CJP（約 0.947 kg）",
@@ -891,7 +922,8 @@
      "bio"
     ],
     "baseId": "fmv-m55-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -935,7 +967,8 @@
      "kb"
     ],
     "baseId": "fmv-p75-l1",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -975,13 +1008,14 @@
     "store": "ケーズデンキ",
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVA75L2BA",
     "diff": "メモリ 32 GB（16 GB × 2）",
     "points": [
      "mem"
     ],
     "baseId": "fmv-a75-l2",
-    "baseExact": false
+    "baseExact": true,
+    "baseWhy": "富士通の Note A（2026 年 6 月）の仕様ページに並ぶ店頭向けの品名。同じ Ryzen 7 7735U・筐体で、メモリ 32 GB"
    },
    "notes": [
     "ブライトブラックは FMVA76L2BK",
@@ -1033,7 +1067,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-a53-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ブライトブラックは FMVA53L2BK",
@@ -1086,7 +1121,8 @@
      "warr"
     ],
     "baseId": "fmv-a77-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -1133,7 +1169,8 @@
      "warr"
     ],
     "baseId": "fmv-a75-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ファインシルバーは FMVA75L2S6"
@@ -1182,7 +1219,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-a53-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1230,7 +1268,8 @@
      "warr"
     ],
     "baseId": "fmv-a55-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -1277,7 +1316,8 @@
      "warr"
     ],
     "baseId": "fmv-a77-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "シルキーホワイトは K0AXJR13JF"
@@ -1326,7 +1366,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-c77-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ピンクゴールドは K0N90003JP",
@@ -1375,7 +1416,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-u77-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1396,7 +1438,7 @@
   {
    "id": "fmv-note-u-ai5-edion",
    "series": "note-u",
-   "name": "FMV Note U U59-L3 K0N6000BJP",
+   "name": "FMV Note U U59-L3BE（K0N6000BJP）",
    "partNumber": "K0N6000BJP",
    "season": "2026 冬",
    "released": "2026-11-13",
@@ -1418,11 +1460,12 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0N60002JP",
     "diff": null,
     "points": [],
-    "baseId": "fmv-u55-l3",
-    "baseExact": false
+    "baseId": "fmv-u59-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で品名は U59-L3BE"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1469,7 +1512,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-m55-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1516,7 +1560,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-u59-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1565,7 +1610,8 @@
      "btn"
     ],
     "baseId": "fmv-a77-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -1609,7 +1655,8 @@
      "btn"
     ],
     "baseId": "fmv-a75-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [],
    "sources": [
@@ -1650,7 +1697,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-a77-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ブライトブラック（A77-L3BZ・K0AXJR14JF）もある",
@@ -1669,7 +1717,7 @@
    "id": "fmv-a55-l3-joshin",
    "series": "note-a",
    "name": "FMV Note A A55-L3WZ",
-   "partNumber": null,
+   "partNumber": "K0AXJR28JF",
    "season": "2026 冬",
    "released": null,
    "channel": "店頭",
@@ -1694,13 +1742,15 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-a55-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
-    "https://joshinweb.jp/pc/21178/4570201589438.html"
+    "https://joshinweb.jp/pc/21178/4570201589438.html",
+    "https://www.fmworld.net/fmv/note_a/2610/spec/"
    ],
    "colors": [
     "シルキーホワイト"
@@ -1735,7 +1785,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-a79-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
@@ -1776,7 +1827,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-u77-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "シルバーホワイト（U77-L3WZ・K0N6000AJP）もある",
@@ -1795,7 +1847,7 @@
    "id": "fmv-u59-l3-joshin",
    "series": "note-u",
    "name": "FMV Note U U59-L3BZ",
-   "partNumber": null,
+   "partNumber": "K0N6000CJP",
    "season": "2026 冬",
    "released": "2026-11",
    "channel": "店頭",
@@ -1820,14 +1872,16 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-u59-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "着脱式バッテリー",
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
-    "https://joshinweb.jp/pc/21178/4570201589759.html"
+    "https://joshinweb.jp/pc/21178/4570201589759.html",
+    "https://www.fmworld.net/fmv/note_u/2610/spec/"
    ],
    "colors": [
     "ピクトブラック"
@@ -1863,7 +1917,8 @@
     "diff": null,
     "points": [],
     "baseId": "fmv-m55-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "着脱式バッテリー",
@@ -1908,7 +1963,8 @@
      "kb"
     ],
     "baseId": "fmv-a53-l2",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "ファインシルバーは FMVA53L2SB"
@@ -1926,8 +1982,8 @@
   {
    "id": "fmv-u77-l3-nojima",
    "series": "note-u",
-   "name": "FMV Note U FMVU77L3BN",
-   "partNumber": "FMVU77L3BN",
+   "name": "FMV Note U U77-L3BN（K0N60006JP）",
+   "partNumber": "K0N60006JP",
    "season": "2026 冬",
    "released": null,
    "channel": "店頭",
@@ -1954,11 +2010,15 @@
      "mem"
     ],
     "baseId": "fmv-u77-l3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
-   "notes": [],
+   "notes": [
+    "品名は U77-L3BN"
+   ],
    "sources": [
-    "https://www.nojima.co.jp/campaign/student_pc_2027/"
+    "https://www.nojima.co.jp/campaign/student_pc_2027/",
+    "https://www.fmworld.net/fmv/note_u/2610/spec/"
    ],
    "colors": [
     "ピクトブラック"
@@ -1989,13 +2049,14 @@
     "store": "ノジマ",
     "label": "ノジマ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "FMVA75L2BA",
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
     ],
     "baseId": "fmv-a75-l2",
-    "baseExact": false
+    "baseExact": true,
+    "baseWhy": "富士通の Note A（2026 年 6 月）の仕様ページに並ぶ店頭向けの品名。同じ Ryzen 7 7735U・筐体で、メモリ 32 GB"
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"

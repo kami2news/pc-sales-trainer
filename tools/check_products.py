@@ -44,6 +44,8 @@ def check():
                 errors.append(f'{where}: id が重複')
             ids.add(mid)
             models[mid] = (tag, m)
+            if not m.get('partNumber'):
+                errors.append(f'{tag}/{mid}: 型番（partNumber）がない。どの機種にも型番はある')
             if m.get('series') not in series:
                 errors.append(f'{where}: series「{m.get("series")}」がない')
             if not SEASON.match(m.get('season', '')):
@@ -106,6 +108,10 @@ def check():
                     linked += 1
                     if not isinstance(o.get('baseExact'), bool):
                         errors.append(f'{where}: original.baseExact は true（元モデル）か false（近い通常モデル）')
+                    if not o.get('baseWhy'):
+                        errors.append(f'{where}: original.baseWhy（元モデルと判断した根拠）がない')
+                else:
+                    errors.append(f'{where}: 店オリジナルに元モデル（original.baseId）がない')
             if not m.get('sources') or not all(str(s).startswith('https://') for s in m['sources']):
                 errors.append(f'{where}: 出典（https）がない')
             for f in FIELDS:

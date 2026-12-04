@@ -557,7 +557,8 @@
      "warr"
     ],
     "baseId": "asus-vivo16-ai7",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "クワイエットブルー"
@@ -603,7 +604,8 @@
      "warr"
     ],
     "baseId": "asus-vivos14-m3407ka",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "マットグレー"
@@ -647,7 +649,8 @@
      "warr"
     ],
     "baseId": "asus-zen14-ux-ai5",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "アークティックブルー"
@@ -698,7 +701,8 @@
      "warr"
     ],
     "baseId": "asus-zen14-ux-ai7",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "アークティックブルー"
@@ -742,11 +746,12 @@
     "store": "エディオン",
     "label": "エディオン オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "X1504MA-C385BUA",
     "diff": null,
     "points": [],
-    "baseId": "asus-vivo15-c5",
-    "baseExact": false
+    "baseId": "asus-vivo15-x1504ma-c3",
+    "baseExact": true,
+    "baseWhy": "店は「一般の市販モデル（X1504MA シリーズ）をベースにした」と説明。同じ Core 3 304・8 GB・512 GB の通常構成"
    },
    "colors": [
     "クワイエットブルー"
@@ -793,7 +798,8 @@
     "diff": null,
     "points": [],
     "baseId": "asus-vivo15-c5",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "クワイエットブルー"
@@ -836,11 +842,12 @@
     "store": "エディオン",
     "label": "エディオン オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "M1502NAQ-R7165SIRAS",
     "diff": null,
     "points": [],
-    "baseId": "asus-vivo15-c5",
-    "baseExact": false
+    "baseId": "asus-vivo15-m1502naq",
+    "baseExact": true,
+    "baseWhy": "店は「一般の市販モデルをベースに仕様変更」と説明。同じ Ryzen 7 170・16 GB・512 GB"
    }
   },
   {
@@ -879,7 +886,8 @@
     "diff": null,
     "points": [],
     "baseId": "asus-vivo16-m1607ka",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    }
   },
   {
@@ -920,7 +928,8 @@
     "diff": null,
     "points": [],
     "baseId": "asus-vivogo15-r3",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "ミックスブラック"
@@ -964,7 +973,8 @@
     "diff": null,
     "points": [],
     "baseId": "asus-vivogo15-r5",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "colors": [
     "ミックスブラック"
@@ -1099,6 +1109,74 @@
    ],
    "wifi": "Wi-Fi 6E",
    "thicknessMm": 19.0
+  },
+  {
+   "id": "asus-vivo15-m1502naq",
+   "series": "vivobook",
+   "name": "Vivobook 15 M1502NAQ",
+   "partNumber": "M1502NAQ-R7165SIRAS",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 170",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "Office 付き",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は店の商品説明から（2026-12-04 確認）",
+    "Office なしは M1502NAQ-R7165SIRA。エディオンのオリジナルは「一般の市販モデルをベースに仕様変更」と説明"
+   ],
+   "sources": [
+    "https://search.kakaku.com/M1502NAQ-R7165/",
+    "https://www.edion.com/detail.html?p_cd=00085722446"
+   ],
+   "colors": [
+    "クールシルバー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 19.0
+  },
+  {
+   "id": "asus-vivo15-x1504ma-c3",
+   "series": "vivobook",
+   "name": "Vivobook 15 X1504MA（Core 3）",
+   "partNumber": "X1504MA-C385BUA",
+   "season": "2026 夏",
+   "channel": "通販（Amazon 限定）",
+   "cpu": "Core 3 304",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 8.0,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は販売ページの説明から（2026-12-04 確認）",
+    "国内で型番を確かめられた Core 3 304・8 GB・512 GB の通常構成はこれだけ（Amazon 限定）。エディオンは「X1504MA シリーズをベースにした」と説明"
+   ],
+   "sources": [
+    "https://digimaga.jp/81749/",
+    "https://www.edion.com/detail.html?p_cd=00086502757"
+   ],
+   "colors": [
+    "クワイエットブルー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "thicknessMm": 17.9
   }
  ]
 }

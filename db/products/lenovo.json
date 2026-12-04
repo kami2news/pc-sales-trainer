@@ -191,7 +191,8 @@
     "diff": null,
     "points": [],
     "baseId": "len-83uq003mjp",
-    "baseExact": true
+    "baseExact": true,
+    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
    },
    "notes": [
     "CPU・メモリ・SSD は元の型番（83UQ003MJP）から",
