@@ -30,6 +30,13 @@
    "kind": "standard",
    "summary": "16 型のオールインワン。DVD ドライブ付きの機種がある",
    "salesPoint": "家で大きな画面で使い、CD や DVD も使う人に"
+  },
+  {
+   "id": "note-p",
+   "name": "FMV Note P",
+   "kind": "standard",
+   "summary": "16 型で光学ドライブなしの軽め大画面",
+   "salesPoint": "大画面を家の中で持ち運ぶ人に"
   }
  ],
  "models": [
@@ -530,55 +537,54 @@
    ]
   },
   {
-   "id": "fmv-a76-l2-ks",
+   "id": "fmv-a75-l2-yodobashi",
    "series": "note-a",
-   "name": "FMV Note A A76-L2 FMVA76L2SK",
-   "partNumber": "FMVA76L2SK",
+   "name": "FMV Note A FMVA75L2BC",
+   "partNumber": "FMVA75L2BC",
    "season": "2026 夏",
-   "released": null,
+   "released": "2026-06-19",
    "channel": "店頭",
    "cpu": "Ryzen 7 7735U",
-   "memoryGB": 32,
+   "memoryGB": 16,
    "storageGB": 512,
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
-   "opticalDrive": null,
+   "weightKg": 2.0,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "notes": [
-    "メモリは最大 64 GB まで増やせる",
-    "ブライトブラックは FMVA76L2BK"
-   ],
-   "sources": [
-    "https://www.ksdenki.com/shop/g/g4570105182551/",
-    "https://www.ksdenki.com/categoryList?cate=computer&page=3"
-   ],
    "original": {
-    "store": "ケーズデンキ",
-    "label": "ケーズデンキオリジナルモデル",
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
     "baseModel": null,
-    "diff": "メモリ 32 GB（16 GB × 2）"
+    "diff": "フルフラットの画面と顔認証"
    },
-   "ports": {
-    "hdmi": true
-   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009926824/"
+   ],
    "colors": [
-    "ファインシルバー",
     "ブライトブラック"
-   ]
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "biometrics": "顔認証",
+   "ports": {
+    "card": "SD"
+   }
   },
   {
-   "id": "fmv-a53-l2-ks",
+   "id": "fmv-a53-l2-yodobashi",
    "series": "note-a",
-   "name": "FMV Note A A53-L2 FMVA53L2SK",
-   "partNumber": "FMVA53L2SK",
+   "name": "FMV Note A FMVA53L2SC",
+   "partNumber": "FMVA53L2SC",
    "season": "2026 夏",
-   "released": null,
+   "released": "2026-06-19",
    "channel": "店頭",
    "cpu": "Ryzen 5 7535U",
    "memoryGB": 16,
@@ -586,31 +592,1281 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
-   "weightKg": 1.9,
-   "batteryVideoHours": null,
-   "opticalDrive": null,
+   "weightKg": 2.0,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "フルフラットの画面と顔認証"
+   },
+   "notes": [
+    "メタリックブルーは FMVA53L2LC"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009926825/",
+    "https://www.yodobashi.com/product/100000001009926826/"
+   ],
+   "colors": [
+    "ファインシルバー",
+    "メタリックブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "biometrics": "顔認証",
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "fmv-note-a-ai5-yodobashi",
+   "series": "note-a",
+   "name": "FMV Note A K0AXJR20JF",
+   "partNumber": "K0AXJR20JF",
+   "season": "2026 冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "日本製（メイドインジャパン）とフルフラットの画面"
+   },
+   "notes": [
+    "ホワイトは K0AXJR19JF"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010266011/",
+    "https://www.yodobashi.com/product/100000001010266010/"
+   ],
+   "colors": [
+    "ブルー",
+    "ホワイト"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "fmv-note-a-ai7-yodobashi",
+   "series": "note-a",
+   "name": "FMV Note A K0AXJR08JF",
+   "partNumber": "K0AXJR08JF",
+   "season": "2026 冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "日本製（メイドインジャパン）とフルフラットの画面"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010266009/"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "fmv-note-u-634-yodobashi",
+   "series": "note-u",
+   "name": "FMV Note U K0N70009JP",
+   "partNumber": "K0N70009JP",
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.634,
+   "batteryVideoHours": 7.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "Windows 11 Pro、顔認証と指紋認証の両方"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010266012/"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "biometrics": "顔認証・指紋"
+  },
+  {
+   "id": "fmv-note-u7-yodobashi",
+   "series": "note-u",
+   "name": "FMV Note U K0N7000AJP",
+   "partNumber": "K0N7000AJP",
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.889,
+   "batteryVideoHours": 15.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
    "notes": [
     "通常モデルとの違いは出典で未確認"
    ],
    "sources": [
-    "https://www.ksdenki.com/shop/g/g4570105182575/"
+    "https://www.yodobashi.com/product/100000001010266013/"
    ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢"
+  },
+  {
+   "id": "fmv-note-u5-yodobashi",
+   "series": "note-u",
+   "name": "FMV Note U K0N7000BJP",
+   "partNumber": "K0N7000BJP",
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.932,
+   "batteryVideoHours": 15.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
    "original": {
-    "store": "ケーズデンキ",
-    "label": "ケーズデンキオリジナルモデル",
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
     "baseModel": null,
     "diff": null
    },
-   "ports": {
-    "hdmi": true
+   "notes": [
+    "ホワイトは K0N7000CJP（約 0.947 kg）",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010266015/",
+    "https://www.yodobashi.com/product/100000001010266014/"
+   ],
+   "colors": [
+    "ブラック",
+    "ホワイト"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢"
+  },
+  {
+   "id": "fmv-note-m-yodobashi",
+   "series": "note-m",
+   "name": "FMV Note M K0NA0002JP",
+   "partNumber": "K0NA0002JP",
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
    },
+   "weightKg": 1.39,
+   "batteryVideoHours": 14.8,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "顔認証と指紋認証の両方"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010266016/"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "biometrics": "顔認証・指紋"
+  },
+  {
+   "id": "fmv-note-p-yodobashi",
+   "series": "note-p",
+   "name": "FMV Note P FMVP75L1HC",
+   "partNumber": "FMVP75L1HC",
+   "season": "2026 春",
+   "released": "2026-01-16",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 250",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": 12.3,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "抗菌加工のバックライト付きキーボード"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009607584/"
+   ],
+   "colors": [
+    "ストームグレー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "fmv-a76-l2-ks",
+   "series": "note-a",
+   "name": "FMV Note A A76-L2 FMVA76L2SK",
+   "partNumber": "FMVA76L2SK",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキオリジナルモデル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メモリ 32 GB（16 GB × 2）"
+   },
+   "notes": [
+    "ブライトブラックは FMVA76L2BK",
+    "メモリは最大 64 GB"
+   ],
+   "sources": [
+    "https://www.ksdenki.com/item?sku=4570105182551&cate=computer",
+    "https://www.ksdenki.com/item?sku=4570105182544&cate=computer"
+   ],
+   "colors": [
+    "ファインシルバー",
+    "ブライトブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "camera": "約 207 万画素",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "fmv-a53-l2-ks",
+   "series": "note-a",
+   "name": "FMV Note A A53-L2 FMVA53L2SK",
+   "partNumber": "FMVA53L2SK",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキオリジナルモデル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "ブライトブラックは FMVA53L2BK",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.ksdenki.com/item?sku=4570105182575&cate=computer",
+    "https://www.ksdenki.com/item?sku=4570105182568&cate=computer"
+   ],
+   "colors": [
+    "ファインシルバー",
+    "ブライトブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "camera": "約 207 万画素（シャッター付き）",
    "thicknessMm": 26.8,
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "fmv-a77-l2-edion",
+   "series": "note-a",
+   "name": "FMV Note A FMVA77L2B6",
+   "partNumber": "FMVA77L2B6",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メモリ 32 GB・メーカー保証 3 年"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086077873"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "warranty": "メーカー 3 年",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "fmv-a75-l2-edion",
+   "series": "note-a",
+   "name": "FMV Note A FMVA75L2B6",
+   "partNumber": "FMVA75L2B6",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メーカー保証 3 年"
+   },
+   "notes": [
+    "ファインシルバーは FMVA75L2S6"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086077910",
+    "https://www.edion.com/detail.html?p_cd=00086077927"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー"
+   ],
+   "warranty": "メーカー 3 年",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "fmv-a53-l2-edion",
+   "series": "note-a",
+   "name": "FMV Note A FMVA53L2S6",
+   "partNumber": "FMVA53L2S6",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086077965"
+   ],
    "colors": [
     "ファインシルバー"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "fmv-note-a-ai5-edion",
+   "series": "note-a",
+   "name": "FMV Note A K0AXJR27JF",
+   "partNumber": "K0AXJR27JF",
+   "season": "2026 冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メーカー保証 3 年"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087117134"
+   ],
+   "colors": [
+    "シルキーホワイト"
+   ],
+   "warranty": "メーカー 3 年",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "fmv-note-a-ai7-edion",
+   "series": "note-a",
+   "name": "FMV Note A K0AXJR12JF",
+   "partNumber": "K0AXJR12JF",
+   "season": "2026 冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メーカー保証 3 年"
+   },
+   "notes": [
+    "シルキーホワイトは K0AXJR13JF"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087117127",
+    "https://www.edion.com/detail.html?p_cd=00087117110"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "シルキーホワイト"
+   ],
+   "warranty": "メーカー 3 年",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "fmv-note-c-edion",
+   "series": "note-c",
+   "name": "FMV Note C C77-L3 K0N90002JP",
+   "partNumber": "K0N90002JP",
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.111,
+   "batteryVideoHours": 18.6,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "ピンクゴールドは K0N90003JP",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087117196",
+    "https://www.edion.com/detail.html?p_cd=00087117189"
+   ],
+   "colors": [
+    "ホライゾンブルー",
+    "ピンクゴールド"
+   ],
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 2,
+    "card": null
+   }
+  },
+  {
+   "id": "fmv-note-u-ai7-edion",
+   "series": "note-u",
+   "name": "FMV Note U U77-L3 K0N60007JP",
+   "partNumber": "K0N60007JP",
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.869,
+   "batteryVideoHours": 17.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087117158"
+   ],
+   "colors": [
+    "ピクトブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "fmv-note-u-ai5-edion",
+   "series": "note-u",
+   "name": "FMV Note U U59-L3 K0N6000BJP",
+   "partNumber": "K0N6000BJP",
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.932,
+   "batteryVideoHours": 16.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087117165"
+   ],
+   "colors": [
+    "ピクトブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "fmv-note-m-edion",
+   "series": "note-m",
+   "name": "FMV Note M M55-L3 K0NA0004JP",
+   "partNumber": "K0NA0004JP",
+   "season": "2026 冬",
+   "released": "2026-11-13",
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.39,
+   "batteryVideoHours": 14.8,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087117172"
+   ],
+   "colors": [
+    "ブルーブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "card": null
+   }
+  },
+  {
+   "id": "fmv-note-u-226v-edion",
+   "series": "note-u",
+   "name": "FMV Note U FMVU59L2B6",
+   "partNumber": "FMVU59L2B6",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.908,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086077996"
+   ],
+   "colors": [
+    "ピクトブラック"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "fmv-a77-l2-y",
+   "series": "note-a",
+   "name": "FMV Note A FMVA77L2BY",
+   "partNumber": "FMVA77L2BY",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ オリジナルモデル",
+    "confirmed": true,
+    "baseModel": "FMVA77L2BA",
+    "diff": "U-NEXT ボタンと抗菌バックライトキーボード"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yamada-denkiweb.com/9427857013/"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "camera": "1080p",
+   "biometrics": "顔認証"
+  },
+  {
+   "id": "fmv-a75-l2-y",
+   "series": "note-a",
+   "name": "FMV Note A FMVA75L2LY",
+   "partNumber": "FMVA75L2LY",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ オリジナルモデル",
+    "confirmed": true,
+    "baseModel": "FMVA75L2SA",
+    "diff": "U-NEXT ボタンとオリジナル色（メタリックブルー）"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yamada-denkiweb.com/9427861010/"
+   ],
+   "colors": [
+    "メタリックブルー"
+   ],
+   "camera": "1080p",
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "fmv-a77-l3-joshin",
+   "series": "note-a",
+   "name": "FMV Note A A77-L3WZ（K0AXJR15JF）",
+   "partNumber": "K0AXJR15JF",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "ブライトブラック（A77-L3BZ・K0AXJR14JF）もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4570201589230.html",
+    "https://joshinweb.jp/pc/21178/4570201589384.html"
+   ],
+   "colors": [
+    "シルキーホワイト",
+    "ブライトブラック"
+   ]
+  },
+  {
+   "id": "fmv-a55-l3-joshin",
+   "series": "note-a",
+   "name": "FMV Note A A55-L3WZ",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4570201589438.html"
+   ],
+   "colors": [
+    "シルキーホワイト"
+   ]
+  },
+  {
+   "id": "fmv-a79-l3-joshin",
+   "series": "note-a",
+   "name": "FMV Note A A79-L3BZ（K0NF0002JP）",
+   "partNumber": "K0NF0002JP",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 450",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4570201589643.html"
+   ],
+   "colors": [
+    "コールブラック"
+   ]
+  },
+  {
+   "id": "fmv-u77-l3-joshin",
+   "series": "note-u",
+   "name": "FMV Note U U77-L3BZ（K0N60009JP）",
+   "partNumber": "K0N60009JP",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "シルバーホワイト（U77-L3WZ・K0N6000AJP）もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4570201589797.html",
+    "https://joshinweb.jp/pc/21178/4570201589742.html"
+   ],
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト"
+   ]
+  },
+  {
+   "id": "fmv-u59-l3-joshin",
+   "series": "note-u",
+   "name": "FMV Note U U59-L3BZ",
+   "partNumber": null,
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "着脱式バッテリー",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4570201589759.html"
+   ],
+   "colors": [
+    "ピクトブラック"
+   ],
+   "replaceableBattery": true
+  },
+  {
+   "id": "fmv-m55-l3-joshin",
+   "series": "note-m",
+   "name": "FMV Note M M55-L3SZ（K0NA0005JP）",
+   "partNumber": "K0NA0005JP",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "着脱式バッテリー",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4570201590120.html"
+   ],
+   "colors": [
+    "シルバー"
+   ],
+   "replaceableBattery": true
+  },
+  {
+   "id": "fmv-a53-l2-bic",
+   "series": "note-a",
+   "name": "FMV Note A A53-L2 FMVA53L2BB",
+   "partNumber": "FMVA53L2BB",
+   "season": "2026 夏",
+   "released": "2026-06",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "抗菌キーボード（店の「オリジナルポイント」）"
+   },
+   "notes": [
+    "ファインシルバーは FMVA53L2SB"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15176241/",
+    "https://www.biccamera.com/bc/c/pc/fmv/index.jsp"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "fmv-u77-l3-nojima",
+   "series": "note-u",
+   "name": "FMV Note U FMVU77L3BN",
+   "partNumber": "FMVU77L3BN",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.869,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メモリ 32 GB"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.nojima.co.jp/campaign/student_pc_2027/"
+   ],
+   "colors": [
+    "ピクトブラック"
+   ]
+  },
+  {
+   "id": "fmv-a78-l2-nojima",
+   "series": "note-a",
+   "name": "FMV Note A A78-L2 FMVA78L2LN",
+   "partNumber": "FMVA78L2LN",
+   "season": "2026 夏",
+   "released": "2026-06",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": "メモリ 32 GB"
+   },
+   "notes": [
+    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4570105182506/"
+   ],
+   "colors": [
+    "メタリックブルー"
    ]
   }
  ]

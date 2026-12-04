@@ -90,6 +90,8 @@ def check():
             if o is not None:
                 if not isinstance(o, dict) or o.get('store') not in STORES:
                     errors.append(f'{where}: original.store は {"・".join(STORES)} のどれか')
+                elif not isinstance(o.get('confirmed', True), bool):
+                    errors.append(f'{where}: original.confirmed は true か false')
                 elif not o.get('label'):
                     errors.append(f'{where}: original.label（店の呼び方）がない')
                 elif o.get('diff') is None and not any('違い' in n for n in m.get('notes', [])):

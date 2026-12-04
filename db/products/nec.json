@@ -44,6 +44,13 @@
    "kind": "desktop",
    "summary": "画面一体型デスクトップ（23.8 型・27 型）",
    "salesPoint": "置き場所が決まっていて、大きな画面で使う人に"
+  },
+  {
+   "id": "sol",
+   "name": "LAVIE SOL",
+   "kind": "mobile",
+   "summary": "13.3 型。LAVIE S13 の前のモデル",
+   "salesPoint": "毎日持ち歩く大学生に"
   }
  ],
  "models": [
@@ -454,6 +461,892 @@
    ]
   },
   {
+   "id": "nec-sol-yodobashi",
+   "series": "sol",
+   "name": "LAVIE SOL PC-S1365LAS2-YC",
+   "partNumber": "PC-S1365LAS2-YC",
+   "season": "2026 夏",
+   "released": "2026-06-04",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 1.197,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "データ復旧サービスの権利つき"
+   },
+   "notes": [
+    "フェアリーパープルは PC-S1365LAP2-YC、ムーンブラックは PC-S1365LAB2-YC"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009911638/",
+    "https://www.yodobashi.com/product/100000001009911640/",
+    "https://www.yodobashi.com/product/100000001009911639/"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "フェアリーパープル",
+    "ムーンブラック"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "nec-s1355-yodobashi",
+   "series": "s13",
+   "name": "LAVIE S13 PC-S1355NAS-YC",
+   "partNumber": "PC-S1355NAS-YC",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.088,
+   "batteryVideoHours": 22.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
+    "端子は USB-C だけ",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010269532/",
+    "https://www.yodobashi.com/product/100000001010269533/",
+    "https://www.yodobashi.com/product/100000001010269534/"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "アイシーパープル"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "nec-s1375-yodobashi",
+   "series": "s13",
+   "name": "LAVIE S13 PC-S1375NAS-YC",
+   "partNumber": "PC-S1375NAS-YC",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.088,
+   "batteryVideoHours": 22.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
+    "端子は USB-C だけ",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010269529/",
+    "https://www.yodobashi.com/product/100000001010269530/",
+    "https://www.yodobashi.com/product/100000001010269531/"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "アイシーパープル"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "nec-n1355-yodobashi",
+   "series": "n13",
+   "name": "LAVIE N13 PC-N1355NAS-YC",
+   "partNumber": "PC-N1355NAS-YC",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.177,
+   "batteryVideoHours": 15.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "セージグリーンは PC-N1355NAE-YC",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010269535/",
+    "https://www.yodobashi.com/product/100000001010269536/"
+   ],
+   "colors": [
+    "ライトシルバー",
+    "セージグリーン"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "nec-n1675-yodobashi",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1675MAL-YC",
+   "partNumber": "PC-N1675MAL-YC",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 9.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010101015/"
+   ],
+   "colors": [
+    "プルシャンブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "camera": "1080p（顔認証）",
+   "biometrics": "顔認証",
+   "ports": {
+    "usbC": 2,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "nec-n1665-yodobashi",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1665MAL-YC",
+   "partNumber": "PC-N1665MAL-YC",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 9.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "クラリスシルバー（-MAS-YC）・クラリスゴールド（-MAG-YC）もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010101017/",
+    "https://www.yodobashi.com/product/100000001010101016/",
+    "https://www.yodobashi.com/product/100000001010101018/"
+   ],
+   "colors": [
+    "プルシャンブルー",
+    "クラリスシルバー",
+    "クラリスゴールド"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "camera": "1080p",
+   "ports": {
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "nec-n1655-yodobashi",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1655MAL-YC",
+   "partNumber": "PC-N1655MAL-YC",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 230",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 7.9,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "クラリスシルバーは PC-N1655MAS-YC",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010101020/",
+    "https://www.yodobashi.com/product/100000001010101019/"
+   ],
+   "colors": [
+    "プルシャンブルー",
+    "クラリスシルバー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "camera": "720p",
+   "ports": {
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "nec-n1575-yodobashi",
+   "series": "n15",
+   "name": "LAVIE N15 PC-N1575NAS-YC",
+   "partNumber": "PC-N1575NAS-YC",
+   "season": "2026 秋冬",
+   "released": "2026-11-19",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.6,
+   "batteryVideoHours": 11.8,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "データ復旧サービスの権利つき"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010269528/"
+   ],
+   "colors": [
+    "クラリスシルバー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "nec-a23-yodobashi-32",
+   "series": "a-series",
+   "name": "LAVIE A23 PC-A2355LAB-YC",
+   "partNumber": "PC-A2355LAB-YC",
+   "season": "2026 春",
+   "released": "2026-02-12",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 9.6,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メモリ 32 GB"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009660207/"
+   ],
+   "colors": [
+    "ファインブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "nec-a23-yodobashi",
+   "series": "a-series",
+   "name": "LAVIE A23 PC-A2355LAB2-YC",
+   "partNumber": "PC-A2355LAB2-YC",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 9.6,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010101022/"
+   ],
+   "colors": [
+    "ファインブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "nec-n1655lk-ks",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1655LKL",
+   "partNumber": "PC-N1655LKL",
+   "season": "2026 春",
+   "released": "2026-02-05",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 3.6,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキオリジナルモデル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "フル HD の Web カメラ"
+   },
+   "notes": [
+    "カーキグリーンは PC-N1655LKE。-B 付き（PC-N1655LKL-B など）もある"
+   ],
+   "sources": [
+    "https://www.ksdenki.com/item?sku=4573640693797&cate=computer",
+    "https://www.ksdenki.com/item?sku=4573640714768&cate=computer",
+    "https://www.ksdenki.com/item?sku=4573640714775&cate=computer"
+   ],
+   "colors": [
+    "ネイビーブルー",
+    "カーキグリーン"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "camera": "1080p",
+   "tenkey": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true
+   }
+  },
+  {
+   "id": "nec-n1676lkb-ks",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1676LKB",
+   "partNumber": "PC-N1676LKB",
+   "season": "2026 春",
+   "released": "2026-02-05",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキオリジナルモデル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メモリ 32 GB（16 GB × 2）"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.ksdenki.com/item?sku=4573640693629&cate=computer"
+   ],
+   "colors": [
+    "パールブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true
+  },
+  {
+   "id": "nec-s1355nks-ks",
+   "series": "s13",
+   "name": "LAVIE S13 PC-S1355NKS",
+   "partNumber": "PC-S1355NKS",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.088,
+   "batteryVideoHours": 22.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキオリジナルモデル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "ケーズデンキでは「LAVIE SOL」の名前で売っている",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.ksdenki.com/item?sku=4573640741573&cate=computer"
+   ],
+   "colors": [
+    "プラチナシルバー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "camera": "1080p",
+   "ports": {
+    "usbC": 3
+   }
+  },
+  {
+   "id": "nec-n1555-edion",
+   "series": "n15",
+   "name": "LAVIE N15 PC-N1555KAL2-E6",
+   "partNumber": "PC-N1555KAL2-E6",
+   "season": "2026 秋冬",
+   "released": "2026-09-03",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 3.4,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メーカー保証 3 年"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086722650"
+   ],
+   "colors": [
+    "ネイビーブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "warranty": "メーカー 3 年"
+  },
+  {
+   "id": "nec-n1675-edion",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1675MAL-E6",
+   "partNumber": "PC-N1675MAL-E6",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 9.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メーカー保証 3 年"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086722643"
+   ],
+   "colors": [
+    "プルシャンブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "warranty": "メーカー 3 年",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "nec-n1665-edion",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1665MAS-E6",
+   "partNumber": "PC-N1665MAS-E6",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 9.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メーカー保証 3 年"
+   },
+   "notes": [
+    "クラリスゴールドは PC-N1665MAG-E6"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086722612",
+    "https://www.edion.com/detail.html?p_cd=00086722629"
+   ],
+   "colors": [
+    "クラリスシルバー",
+    "クラリスゴールド"
+   ],
+   "wifi": "Wi-Fi 7",
+   "warranty": "メーカー 3 年",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "nec-n1655-edion",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1655LAL-E6B",
+   "partNumber": "PC-N1655LAL-E6B",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メーカー保証 3 年（SSD は 256 GB）"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00085724150"
+   ],
+   "colors": [
+    "ネイビーブルー"
+   ],
+   "warranty": "メーカー 3 年"
+  },
+  {
+   "id": "nec-n1635-edion",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1635LAW-E6B",
+   "partNumber": "PC-N1635LAW-E6B",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Core i3-1315U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00085724167"
+   ],
+   "colors": [
+    "パールホワイト"
+   ]
+  },
+  {
+   "id": "nec-s1375-edion",
+   "series": "s13",
+   "name": "LAVIE S13 PC-S1375NAS-E6",
+   "partNumber": "PC-S1375NAS-E6",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.088,
+   "batteryVideoHours": 22.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087147582",
+    "https://www.edion.com/detail.html?p_cd=00087147599",
+    "https://www.edion.com/detail.html?p_cd=00087147605"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "アイシーパープル"
+   ],
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 3,
+    "card": null
+   }
+  },
+  {
+   "id": "nec-s1355-edion",
+   "series": "s13",
+   "name": "LAVIE S13 PC-S1355NAS-E6",
+   "partNumber": "PC-S1355NAS-E6",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.088,
+   "batteryVideoHours": 22.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087147612",
+    "https://www.edion.com/detail.html?p_cd=00087147629",
+    "https://www.edion.com/detail.html?p_cd=00087147636"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "アイシーパープル"
+   ],
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 3,
+    "card": null
+   }
+  },
+  {
    "id": "nec-n1655lal-y",
    "series": "n16",
    "name": "LAVIE N16 PC-N1655LAL-Y",
@@ -474,6 +1367,13 @@
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ オリジナルモデル",
+    "confirmed": true,
+    "baseModel": "PC-N1655LAL",
+    "diff": "U-NEXT ボタンと大容量バッテリー（動画再生 約 3.6 → 約 6 時間）"
+   },
    "notes": [
     "DVD ドライブとテンキー付き",
     "同じ違いの PC-N1655LAL-Y-B（2026-04-24 発売）もある"
@@ -482,16 +1382,251 @@
     "https://www.yamada-denkiweb.com/9425153018/",
     "https://www.yamada-denkiweb.com/9427040019/"
    ],
-   "original": {
-    "store": "ヤマダデンキ",
-    "label": "ヤマダデンキ オリジナルモデル",
-    "baseModel": "PC-N1655LAL",
-    "diff": "U-NEXT ボタンと大容量バッテリー（動画再生 約 3.6 → 約 6 時間）"
-   },
+   "colors": [
+    "ネイビーブルー"
+   ],
    "wifi": "Wi-Fi 6E",
    "camera": "720p",
    "biometrics": "なし",
-   "tenkey": true,
+   "tenkey": true
+  },
+  {
+   "id": "nec-n1675lae-y",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1675LAE-Y",
+   "partNumber": "PC-N1675LAE-Y",
+   "season": "2026 春",
+   "released": "2026-02-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": 7.1,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ オリジナルモデル",
+    "confirmed": true,
+    "baseModel": "PC-N1675LAE",
+    "diff": "U-NEXT ボタンと大容量バッテリー（動画再生 約 4.2 → 約 7.1 時間）"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yamada-denkiweb.com/9425157016/"
+   ],
+   "colors": [
+    "オリーブグリーン"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "camera": "720p",
+   "biometrics": "なし",
+   "tenkey": true
+  },
+  {
+   "id": "nec-n1665mal-y",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1665MAL-Y",
+   "partNumber": "PC-N1665MAL-Y",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ オリジナルモデル",
+    "confirmed": true,
+    "baseModel": "PC-N1665MAL",
+    "diff": "U-NEXT ボタンと抗菌・抗ウイルスキーボード"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yamada-denkiweb.com/9428970018/"
+   ],
+   "colors": [
+    "プルシャンブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "camera": "1080p（顔認証）",
+   "biometrics": "顔認証"
+  },
+  {
+   "id": "nec-s1376-joshin",
+   "series": "s13",
+   "name": "LAVIE S13 PC-S1376NAS-J",
+   "partNumber": "PC-S1376NAS-J",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "メモリ 32 GB"
+   },
+   "notes": [
+    "ムーンブラック（-NAB-J）・アイシーパープル（-NAP-J）もある"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4573640741504.html",
+    "https://joshinweb.jp/pc/21178/4573640741511.html",
+    "https://joshinweb.jp/pc/21178/4573640741528.html"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "アイシーパープル"
+   ]
+  },
+  {
+   "id": "nec-s1355-joshin",
+   "series": "s13",
+   "name": "LAVIE S13 PC-S1355NAS-J",
+   "partNumber": "PC-S1355NAS-J",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "ムーンブラック（-NAB-J）・アイシーパープル（-NAP-J）もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4573640741610.html",
+    "https://joshinweb.jp/pc/21178/4573640741627.html",
+    "https://joshinweb.jp/pc/21178/4573640741634.html"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "アイシーパープル"
+   ]
+  },
+  {
+   "id": "nec-n1686-joshin",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1686LAW-J-B",
+   "partNumber": "PC-N1686LAW-J-B",
+   "season": "2026 春",
+   "released": "2026-04",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "Office 付き",
+   "copilotPlus": false,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4573640714584.html"
+   ],
+   "colors": [
+    "パールホワイト"
+   ]
+  },
+  {
+   "id": "nec-n1676-joshin",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1676LAL-J-B",
+   "partNumber": "PC-N1676LAL-J-B",
+   "season": "2026 春",
+   "released": "2026-04",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "Office 付き",
+   "copilotPlus": false,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "2026 年 2 月発売の PC-N1676LAL-J もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4573640714690.html"
+   ],
    "colors": [
     "ネイビーブルー"
    ]
@@ -499,10 +1634,10 @@
   {
    "id": "nec-n1655law-j",
    "series": "n16",
-   "name": "LAVIE N16 PC-N1655LAW-J",
-   "partNumber": "PC-N1655LAW-J",
+   "name": "LAVIE N16 PC-N1655LAW-J-B",
+   "partNumber": "PC-N1655LAW-J-B",
    "season": "2026 春",
-   "released": "2026-02",
+   "released": "2026-04",
    "channel": "店頭",
    "cpu": "Core i5-1335U",
    "memoryGB": 16,
@@ -510,27 +1645,190 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "Office 付き",
+   "copilotPlus": false,
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": null
+   },
+   "notes": [
+    "2026 年 2 月発売の PC-N1655LAW-J もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/pc/21178/4573640714829.html",
+    "https://joshinweb.jp/diy/21179/4573640693865.html"
+   ],
+   "colors": [
+    "パールホワイト"
+   ]
+  },
+  {
+   "id": "nec-n1656-bic",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1656LZL-2",
+   "partNumber": "PC-N1656LZL-2",
+   "season": "2026 春",
+   "released": "2026-02-05",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 3.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": "メモリ 32 GB"
+   },
+   "notes": [
+    "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
+    "同じ構成の PC-N1656LZL-2-B（2026-04-24 発売）もある"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/14817815/",
+    "https://www.biccamera.com/bc/item/15039353/"
+   ],
+   "colors": [
+    "ネイビーブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true
+  },
+  {
+   "id": "nec-n1676-nojima",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1676MXL-32",
+   "partNumber": "PC-N1676MXL-32",
+   "season": "2026 夏",
+   "released": "2026-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
     "touch": null
    },
    "weightKg": null,
    "batteryVideoHours": null,
    "opticalDrive": true,
-   "office": "Office 付き（種類は要確認）",
-   "copilotPlus": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": "メモリ 32 GB"
+   },
    "notes": [
-    "通常モデルとの違いは出典で未確認"
+    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"
    ],
    "sources": [
-    "https://joshinweb.jp/diy/21179/4573640693865.html"
+    "https://online.nojima.co.jp/commodity/1/4573640727102/"
    ],
+   "colors": [
+    "プルシャンブルー"
+   ]
+  },
+  {
+   "id": "nec-n1675mx-nojima",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1675MXL-N",
+   "partNumber": "PC-N1675MXL-N",
+   "season": "2026 夏",
+   "released": "2026-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
    "original": {
-    "store": "ジョーシン",
-    "label": "Joshin オリジナル",
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
     "baseModel": null,
     "diff": null
    },
+   "notes": [
+    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
+    "クラリスゴールドは PC-N1675MXG-N",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4573640727089/",
+    "https://online.nojima.co.jp/commodity/1/4573640727096/"
+   ],
    "colors": [
-    "パールホワイト"
+    "プルシャンブルー",
+    "クラリスゴールド"
+   ]
+  },
+  {
+   "id": "nec-s1376-nojima",
+   "series": "s13",
+   "name": "LAVIE S13 PC-S1376NXB32",
+   "partNumber": "PC-S1376NXB32",
+   "season": "2026 秋冬",
+   "released": "2026-10",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": null,
+    "diff": "メモリ 32 GB"
+   },
+   "notes": [
+    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4573640741535/"
+   ],
+   "colors": [
+    "ムーンブラック"
    ]
   }
  ]

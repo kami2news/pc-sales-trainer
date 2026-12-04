@@ -199,8 +199,8 @@
    "released": "2026-09-22",
    "channel": "店頭",
    "cpu": "Core Ultra 5 325",
-   "memoryGB": null,
-   "storageGB": null,
+   "memoryGB": 16,
+   "storageGB": 512,
    "display": {
     "inch": 13.3,
     "resolution": "WQXGA",
@@ -211,27 +211,29 @@
    "opticalDrive": null,
    "office": null,
    "copilotPlus": null,
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ専用モデル（店頭）",
+    "confirmed": true,
+    "baseModel": null,
+    "diff": "量販店の店頭はノジマで販売。VAIO の直販サイトでも同じ機種を売る"
+   },
    "notes": [
     "画面を裏返す「マルチフリップ」で、ノート・タブレット・ビューの 3 つの形",
     "MIL-STD-810H 準拠",
-    "電池は 約 12.0～12.5 時間（構成で違う）"
+    "32 GB の構成もある"
    ],
    "sources": [
     "https://www.nojima.co.jp/news/category/press/700883/",
     "https://www.bcnretail.com/news/detail/20260925_663530.html",
-    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0020/id=158776/"
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0020/id=158776/",
+    "https://www.nojima.co.jp/campaign/student_pc_2027/"
    ],
-   "original": {
-    "store": "ノジマ",
-    "label": "ノジマ専用モデル（店頭）",
-    "baseModel": null,
-    "diff": "量販店の店頭はノジマで販売。VAIO の直販サイトでも同じ機種を売る"
-   },
-   "surface": "光沢",
    "colors": [
     "ファインレッド",
     "ファインブラック"
-   ]
+   ],
+   "surface": "光沢"
   }
  ]
 }

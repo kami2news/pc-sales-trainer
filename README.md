@@ -4,6 +4,8 @@ PC の接客を練習し、接客に必要な PC の知識を覚えるための 
 
 *A Flutter app for practicing PC sales conversations and learning the product knowledge behind them. Built on the KM1 design system.*
 
+- 開発計画進捗表：[`docs/progress.md`](docs/progress.md)
+
 ## できること / What it does
 
 | タブ | 中身 |
@@ -23,7 +25,7 @@ PC の接客を練習し、接客に必要な PC の知識を覚えるための 
 
 画面の流れを確かめる Web 試作は `web/`（[`web/README.md`](web/README.md)）。`python3 tools/build_web.py` で作り、ブラウザで開ける。
 
-量販店の 2026 年以降の機種は `db/products/`（機種 DB）に、メーカーごとに少しずつ入れている。いまは FMV・NEC・dynabook・Lenovo・VAIO の 50 機種（うち量販店オリジナル 10 機種。オリジナルは比較表に「オリジナル（店名）」と出す。価格は入れない）。中身は [`db/products/README.md`](db/products/README.md)。
+量販店の 2026 年以降の機種は `db/products/`（機種 DB）に、メーカーごとに少しずつ入れている。いまは FMV・NEC・dynabook・Lenovo・VAIO の 144 機種（うち量販店オリジナル 104 機種。オリジナルは比較表に「オリジナル（店名）」と出す。価格は入れない）。中身は [`db/products/README.md`](db/products/README.md)。
 
 アプリ側（`lib/`）はまだ選択式のロールプレイのまま。次に、当てはめの処理（`tools/matcher.py`）を Dart に移し、画面を新しいデザインに合わせる。
 

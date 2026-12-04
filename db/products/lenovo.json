@@ -1,7 +1,7 @@
 {
  "maker": "lenovo",
  "makerName": "Lenovo（レノボ・ジャパン）",
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "series": [
   {
    "id": "ideapad-slim3",
@@ -161,6 +161,47 @@
    "camera": "フル HD（IR・プライバシーシャッター付き）",
    "surface": "光沢",
    "thicknessMm": 16.9
+  },
+  {
+   "id": "len-83uq003me6-edion",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83UQ003ME6",
+   "partNumber": "83UQ003ME6",
+   "season": "2026 夏",
+   "released": "2026-06-12",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.43,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": "83UQ003MJP",
+    "diff": null
+   },
+   "notes": [
+    "CPU・メモリ・SSD は元の型番（83UQ003MJP）から",
+    "83UQ003LE6 もある",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087014945",
+    "https://www.edion.com/detail.html?p_cd=00087014938"
+   ],
+   "colors": [
+    "ルナグレー"
+   ]
   }
  ]
 }

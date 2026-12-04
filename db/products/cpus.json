@@ -211,9 +211,8 @@
    "codename": "Panther Lake",
    "arch": "x86",
    "tier": 2,
-   "npuTops": null,
-   "copilotCapable": true,
-   "note": "NPU の値は要確認"
+   "npuTops": 47,
+   "copilotCapable": true
   },
   {
    "name": "Core Ultra 5 125U",
@@ -258,6 +257,82 @@
    "npuTops": 0,
    "copilotCapable": false,
    "note": "前の世代の設計。NPU なし"
+  },
+  {
+   "name": "Core Ultra 7 155U",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ1",
+   "codename": "Meteor Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 11,
+   "copilotCapable": false,
+   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+  },
+  {
+   "name": "Core Ultra 5 225U",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ2",
+   "codename": "Arrow Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 12,
+   "copilotCapable": false,
+   "note": "NPU が要件に届かず Copilot+ PC ではない"
+  },
+  {
+   "name": "Core i7-1355U",
+   "vendor": "Intel",
+   "family": "第 13 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "NPU なし"
+  },
+  {
+   "name": "Core i7-1360P",
+   "vendor": "Intel",
+   "family": "第 13 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "NPU なし"
+  },
+  {
+   "name": "Core i3-1315U",
+   "vendor": "Intel",
+   "family": "第 13 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "NPU なし"
+  },
+  {
+   "name": "Ryzen 7 250",
+   "vendor": "AMD",
+   "family": "Ryzen 200 シリーズ",
+   "codename": "Hawk Point",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 16,
+   "copilotCapable": false,
+   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+  },
+  {
+   "name": "Ryzen AI 7 450",
+   "vendor": "AMD",
+   "family": "Ryzen AI 400 シリーズ",
+   "codename": "Gorgon Point",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": true
   }
  ]
 }
