@@ -507,7 +507,7 @@
     ],
     "baseId": "nec-sol-s1365-la2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "フェアリーパープルは PC-S1365LAP2-YC、ムーンブラックは PC-S1365LAB2-YC"
@@ -554,7 +554,7 @@
     "points": [],
     "baseId": "nec-s1355-na",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
@@ -607,7 +607,7 @@
     "points": [],
     "baseId": "nec-s13",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
@@ -660,7 +660,7 @@
     "points": [],
     "baseId": "nec-n13",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "セージグリーンは PC-N1355NAE-YC",
@@ -710,7 +710,7 @@
     "points": [],
     "baseId": "nec-n1675",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -760,7 +760,7 @@
     "points": [],
     "baseId": "nec-n1665",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "クラリスシルバー（-MAS-YC）・クラリスゴールド（-MAG-YC）もある",
@@ -813,7 +813,7 @@
     "points": [],
     "baseId": "nec-n1655",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "クラリスシルバーは PC-N1655MAS-YC",
@@ -866,7 +866,7 @@
     ],
     "baseId": "nec-n1575-nas",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [],
    "sources": [
@@ -913,7 +913,7 @@
     ],
     "baseId": "nec-a23",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [],
    "sources": [
@@ -958,7 +958,7 @@
     "points": [],
     "baseId": "nec-a23",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1007,7 +1007,7 @@
     ],
     "baseId": "nec-n1655-la",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "カーキグリーンは PC-N1655LKE。-B 付き（PC-N1655LKL-B など）もある"
@@ -1104,7 +1104,7 @@
     "points": [],
     "baseId": "nec-s1355-na",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "ケーズデンキでは「LAVIE SOL」の名前で売っている",
@@ -1154,7 +1154,7 @@
     ],
     "baseId": "nec-n1555-kal2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [],
    "sources": [
@@ -1198,7 +1198,7 @@
     ],
     "baseId": "nec-n1675",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [],
    "sources": [
@@ -1248,7 +1248,7 @@
     ],
     "baseId": "nec-n1665",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "クラリスゴールドは PC-N1665MAG-E6"
@@ -1303,7 +1303,7 @@
     ],
     "baseId": "nec-n1655-la",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [],
    "sources": [
@@ -1344,7 +1344,7 @@
     "points": [],
     "baseId": "nec-n1635-la",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1386,7 +1386,7 @@
     "points": [],
     "baseId": "nec-s13",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
@@ -1438,7 +1438,7 @@
     "points": [],
     "baseId": "nec-s1355-na",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
@@ -1493,7 +1493,7 @@
     ],
     "baseId": "nec-n1655-la",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "DVD ドライブとテンキー付き",
@@ -1544,7 +1544,7 @@
     ],
     "baseId": "nec-n1675-la",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [],
    "sources": [
@@ -1591,7 +1591,7 @@
     ],
     "baseId": "nec-n1665",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [],
    "sources": [
@@ -1687,7 +1687,7 @@
     ],
     "baseId": "nec-s1355-na",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "ムーンブラック（-NAB-J）・アイシーパープル（-NAP-J）もある"
@@ -1818,7 +1818,7 @@
     "points": [],
     "baseId": "nec-n1655-la",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "2026 年 2 月発売の PC-N1655LAW-J もある",
@@ -1954,7 +1954,7 @@
     "points": [],
     "baseId": "nec-n1675",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",

@@ -593,7 +593,7 @@
     ],
     "baseId": "fmv-a75-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [],
    "sources": [
@@ -642,7 +642,7 @@
     ],
     "baseId": "fmv-a53-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [
     "メタリックブルーは FMVA53L2LC"
@@ -695,7 +695,7 @@
     ],
     "baseId": "fmv-a55-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "ホワイトは K0AXJR19JF"
@@ -743,7 +743,7 @@
     ],
     "baseId": "fmv-a77-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [],
    "sources": [
@@ -787,7 +787,7 @@
     ],
     "baseId": "fmv-ux-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [],
    "sources": [
@@ -923,7 +923,7 @@
     ],
     "baseId": "fmv-m55-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [],
    "sources": [
@@ -968,7 +968,7 @@
     ],
     "baseId": "fmv-p75-l1",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [],
    "sources": [
@@ -1068,7 +1068,7 @@
     "points": [],
     "baseId": "fmv-a53-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [
     "ブライトブラックは FMVA53L2BK",
@@ -1122,7 +1122,7 @@
     ],
     "baseId": "fmv-a77-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [],
    "sources": [
@@ -1170,7 +1170,7 @@
     ],
     "baseId": "fmv-a75-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [
     "ファインシルバーは FMVA75L2S6"
@@ -1220,7 +1220,7 @@
     "points": [],
     "baseId": "fmv-a53-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1269,7 +1269,7 @@
     ],
     "baseId": "fmv-a55-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [],
    "sources": [
@@ -1317,7 +1317,7 @@
     ],
     "baseId": "fmv-a77-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "シルキーホワイトは K0AXJR13JF"
@@ -1367,7 +1367,7 @@
     "points": [],
     "baseId": "fmv-c77-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "ピンクゴールドは K0N90003JP",
@@ -1417,7 +1417,7 @@
     "points": [],
     "baseId": "fmv-u77-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1513,7 +1513,7 @@
     "points": [],
     "baseId": "fmv-m55-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1561,7 +1561,7 @@
     "points": [],
     "baseId": "fmv-u59-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1611,7 +1611,7 @@
     ],
     "baseId": "fmv-a77-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [],
    "sources": [
@@ -1656,7 +1656,7 @@
     ],
     "baseId": "fmv-a75-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [],
    "sources": [
@@ -1698,7 +1698,7 @@
     "points": [],
     "baseId": "fmv-a77-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "ブライトブラック（A77-L3BZ・K0AXJR14JF）もある",
@@ -1743,7 +1743,7 @@
     "points": [],
     "baseId": "fmv-a55-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
@@ -1786,7 +1786,7 @@
     "points": [],
     "baseId": "fmv-a79-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
@@ -1828,7 +1828,7 @@
     "points": [],
     "baseId": "fmv-u77-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "シルバーホワイト（U77-L3WZ・K0N6000AJP）もある",
@@ -1873,7 +1873,7 @@
     "points": [],
     "baseId": "fmv-u59-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "着脱式バッテリー",
@@ -1918,7 +1918,7 @@
     "points": [],
     "baseId": "fmv-m55-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "着脱式バッテリー",
@@ -1964,7 +1964,7 @@
     ],
     "baseId": "fmv-a53-l2",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
    },
    "notes": [
     "ファインシルバーは FMVA53L2SB"
@@ -2011,7 +2011,7 @@
     ],
     "baseId": "fmv-u77-l3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
     "品名は U77-L3BN"
@@ -2235,6 +2235,607 @@
    "biometrics": "顔認証",
    "wifi": "Wi-Fi 7",
    "thicknessMm": 19.7
+  },
+  {
+   "id": "fmv-a77-l3-nojima-ln",
+   "series": "note-a",
+   "name": "FMV Note A A77-L3LN（K0AXJR07JF）",
+   "partNumber": "K0AXJR07JF",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 26.8,
+   "colors": [
+    "メタリックブルー"
+   ],
+   "released": null,
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "K0AXJR01JF",
+    "diff": "光学ドライブをブルーレイ（BDXL）に（元モデルは DVD）・色はメタリックブルー",
+    "points": [
+     "color"
+    ],
+    "baseId": "fmv-a77-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A77-L3 の店向けの品名（A77-L3LN）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a77l3ln.html"
+   ]
+  },
+  {
+   "id": "fmv-a77-l3-ks",
+   "series": "note-a",
+   "name": "FMV Note A A77-L3BK（K0AXJR10JF）",
+   "partNumber": "K0AXJR10JF",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 26.8,
+   "colors": [
+    "ブライトブラック",
+    "シルキーホワイト"
+   ],
+   "released": null,
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "K0AXJR01JF",
+    "diff": "光学ドライブをブルーレイ（BDXL）に（元モデルは DVD）",
+    "points": [],
+    "baseId": "fmv-a77-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A77-L3 の店向けの品名（A77-L3BK）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 K）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）",
+    "色違いの型番：K0AXJR11JF"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a77l3xk.html"
+   ]
+  },
+  {
+   "id": "fmv-a55-l3-ks",
+   "series": "note-a",
+   "name": "FMV Note A A55-L3BK（K0AXJR24JF）",
+   "partNumber": "K0AXJR24JF",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 26.8,
+   "colors": [
+    "ブライトブラック",
+    "シルキーホワイト",
+    "メタリックブルー"
+   ],
+   "released": null,
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "K0AXJR03JF",
+    "diff": "富士通の仕様表では、CPU・メモリ・SSD・光学ドライブ・重さは元モデルと同じ。店の特典や保証の違いは未確認",
+    "points": [],
+    "baseId": "fmv-a55-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A55-L3 の店向けの品名（A55-L3BK）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 K）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）",
+    "色違いの型番：K0AXJR25JF、K0AXJR26JF"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a55l3xk.html"
+   ]
+  },
+  {
+   "id": "fmv-a77-l3-y",
+   "series": "note-a",
+   "name": "FMV Note A A77-L3BY（K0AXJR06JF）",
+   "partNumber": "K0AXJR06JF",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 26.8,
+   "colors": [
+    "ブライトブラック"
+   ],
+   "released": null,
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "K0AXJR01JF",
+    "diff": "富士通の仕様表では、CPU・メモリ・SSD・光学ドライブ・重さは元モデルと同じ。店の特典や保証の違いは未確認",
+    "points": [],
+    "baseId": "fmv-a77-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A77-L3 の店向けの品名（A77-L3BY）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 Y）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a77l3by.html"
+   ]
+  },
+  {
+   "id": "fmv-a55-l3-y",
+   "series": "note-a",
+   "name": "FMV Note A A55-L3LY（K0AXJR21JF）",
+   "partNumber": "K0AXJR21JF",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 26.8,
+   "colors": [
+    "メタリックブルー"
+   ],
+   "released": null,
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "K0AXJR03JF",
+    "diff": "富士通の仕様表では、CPU・メモリ・SSD・光学ドライブ・重さは元モデルと同じ。店の特典や保証の違いは未確認（色はメタリックブルーだけ）",
+    "points": [],
+    "baseId": "fmv-a55-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A55-L3 の店向けの品名（A55-L3LY）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 Y）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a55l3ly.html"
+   ]
+  },
+  {
+   "id": "fmv-a77-l3-bic",
+   "series": "note-a",
+   "name": "FMV Note A A77-L3BB（K0AXJR09JF）",
+   "partNumber": "K0AXJR09JF",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 26.8,
+   "colors": [
+    "ブライトブラック"
+   ],
+   "released": null,
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "K0AXJR01JF",
+    "diff": "富士通の仕様表では、CPU・メモリ・SSD・光学ドライブ・重さは元モデルと同じ。店の特典や保証の違いは未確認",
+    "points": [],
+    "baseId": "fmv-a77-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A77-L3 の店向けの品名（A77-L3BB）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 B）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a77l3bb.html"
+   ]
+  },
+  {
+   "id": "fmv-a55-l3-bic",
+   "series": "note-a",
+   "name": "FMV Note A A55-L3BB（K0AXJR16JF）",
+   "partNumber": "K0AXJR16JF",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素",
+   "thicknessMm": 26.8,
+   "colors": [
+    "ブライトブラック",
+    "シルキーホワイト",
+    "メタリックブルー"
+   ],
+   "released": null,
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "K0AXJR03JF",
+    "diff": "富士通の仕様表では、CPU・メモリ・SSD・光学ドライブ・重さは元モデルと同じ。店の特典や保証の違いは未確認",
+    "points": [],
+    "baseId": "fmv-a55-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A55-L3 の店向けの品名（A55-L3BB）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 B）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）",
+    "色違いの型番：K0AXJR17JF、K0AXJR18JF"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a55l3xb.html"
+   ]
+  },
+  {
+   "id": "fmv-m55-l3-bic",
+   "series": "note-m",
+   "name": "FMV Note M M55-L3BB（K0NA0003JP）",
+   "partNumber": "K0NA0003JP",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.39,
+   "batteryVideoHours": 14.8,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 19.5,
+   "colors": [
+    "ブルーブラック"
+   ],
+   "released": null,
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "K0NA0000JP",
+    "diff": "富士通の仕様表では、CPU・メモリ・SSD・光学ドライブ・重さは元モデルと同じ。店の特典や保証の違いは未確認（色はブルーブラックだけ）",
+    "points": [],
+    "baseId": "fmv-m55-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、M55-L3 の店向けの品名（M55-L3BB）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 B）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/m55l3bb.html"
+   ]
+  },
+  {
+   "id": "fmv-a78-l2-joshin",
+   "series": "note-a",
+   "name": "FMV Note A A78-L2 FMVA78L2BZ",
+   "partNumber": "FMVA78L2BZ",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "colors": [
+    "ブライトブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 26.8,
+   "released": null,
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75L2BA",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）",
+    "points": [
+     "mem"
+    ],
+    "baseId": "fmv-a75-l2",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A75-L2 の店向けの品名（A78-L2）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 Z）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2606/a78l2bz.html"
+   ]
+  },
+  {
+   "id": "fmv-a76-l2-joshin",
+   "series": "note-a",
+   "name": "FMV Note A A76-L2 FMVA76L2BZ",
+   "partNumber": "FMVA76L2BZ",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "colors": [
+    "ブライトブラック",
+    "メタリックブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 26.8,
+   "released": null,
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75L2BA",
+    "diff": "抗菌キーボード（価格.com の製品名）。CPU・メモリ・SSD は元モデルと同じ",
+    "points": [
+     "kb"
+    ],
+    "baseId": "fmv-a75-l2",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A75-L2 の店向けの品名（A76-L2）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 Z）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）",
+    "色違いの型番：FMVA76L2LZ"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2606/a76l2xz.html"
+   ]
+  },
+  {
+   "id": "fmv-a53-l2-joshin",
+   "series": "note-a",
+   "name": "FMV Note A A53-L2 FMVA53L2SZ",
+   "partNumber": "FMVA53L2SZ",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "colors": [
+    "ファインシルバー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 26.8,
+   "released": null,
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA53L2BA",
+    "diff": "富士通の仕様表では、CPU・メモリ・SSD・光学ドライブ・重さは元モデルと同じ。店の特典や保証の違いは未確認（色はファインシルバーだけ）",
+    "points": [],
+    "baseId": "fmv-a53-l2",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A53-L2 の店向けの品名（A53-L2）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 Z）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2606/a53l2sz.html"
+   ]
+  },
+  {
+   "id": "fmv-a75-l2-bic",
+   "series": "note-a",
+   "name": "FMV Note A A75-L2 FMVA75L2BB",
+   "partNumber": "FMVA75L2BB",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "colors": [
+    "ブライトブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 26.8,
+   "released": null,
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75L2BA",
+    "diff": "富士通の仕様表では、CPU・メモリ・SSD・光学ドライブ・重さは元モデルと同じ。店の特典や保証の違いは未確認（色はブライトブラックだけ）",
+    "points": [],
+    "baseId": "fmv-a75-l2",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A75-L2 の店向けの品名（A75-L2）として載っている"
+   },
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 B）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2606/a75l2bb.html"
+   ]
   }
  ]
 }

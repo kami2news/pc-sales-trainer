@@ -491,7 +491,7 @@
     ],
     "baseId": "dyn-g6-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ネビュラブラックは P1G6ADBB",
@@ -544,7 +544,7 @@
     ],
     "baseId": "dyn-g8-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ネビュラブラックは P1G8ADBB"
@@ -596,7 +596,7 @@
     ],
     "baseId": "dyn-g7-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ネビュラブラックは P1G7ADBB"
@@ -646,7 +646,7 @@
     "points": [],
     "baseId": "dyn-gs5-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -694,7 +694,7 @@
     "points": [],
     "baseId": "dyn-v6-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "画面が回る 5in1（ペン対応）",
@@ -745,7 +745,7 @@
     ],
     "baseId": "dyn-m6-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [],
    "sources": [
@@ -832,7 +832,7 @@
     "points": [],
     "baseId": "dyn-r7-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -880,7 +880,7 @@
     "points": [],
     "baseId": "dyn-x9",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ダークテックシルバーは P1X9ADBS",
@@ -931,7 +931,7 @@
     "points": [],
     "baseId": "dyn-t6",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ブルーレイドライブ",
@@ -984,7 +984,7 @@
     "points": [],
     "baseId": "dyn-t5-a3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "DVD ドライブ",
@@ -1037,7 +1037,7 @@
     "points": [],
     "baseId": "dyn-c7",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "アッシュゴールドは P1C7A3DG",
@@ -1089,7 +1089,7 @@
     "points": [],
     "baseId": "dyn-c6-a3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "アッシュゴールドは P1C6A3DG",
@@ -1193,7 +1193,7 @@
     ],
     "baseId": "dyn-t5-a3",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [],
    "sources": [
@@ -1241,7 +1241,7 @@
     ],
     "baseId": "dyn-c7",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "アッシュゴールドは P3C7A3GE"
@@ -1293,7 +1293,7 @@
     ],
     "baseId": "dyn-c5-a3",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [],
    "sources": [
@@ -1389,7 +1389,7 @@
     "points": [],
     "baseId": "dyn-t5-ab",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1438,7 +1438,7 @@
     ],
     "baseId": "dyn-g7-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ネビュラブラックは P4G7ABBE"
@@ -1490,7 +1490,7 @@
     ],
     "baseId": "dyn-m6-a2",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [],
    "sources": [
@@ -1539,7 +1539,7 @@
     ],
     "baseId": "dyn-t7-ab",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない"
@@ -1585,7 +1585,7 @@
     "points": [],
     "baseId": "dyn-t6-ab",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1630,7 +1630,7 @@
     "points": [],
     "baseId": "dyn-t7",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1676,7 +1676,7 @@
     "points": [],
     "baseId": "dyn-t6",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1765,7 +1765,7 @@
     "points": [],
     "baseId": "dyn-s6-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1899,7 +1899,7 @@
     "points": [],
     "baseId": "dyn-t6-ab",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1943,7 +1943,7 @@
     "points": [],
     "baseId": "dyn-g6-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1988,7 +1988,7 @@
     "points": [],
     "baseId": "dyn-v6-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -2259,7 +2259,7 @@
     "points": [],
     "baseId": "dyn-g7-a",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",

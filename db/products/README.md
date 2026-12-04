@@ -41,13 +41,13 @@
 - **価格は入れない。** 店頭の価格は日々変わり、比較表にも出さないため（`check_products.py` が `price` の欄を見つけたら止める）
 - 量販店で売る標準仕様（店頭モデル）を入れる。直販だけの構成は入れない
 - **量販店オリジナルは `original` で必ず明記する。** 調べる店は量販 7 社（ヨドバシカメラ・ビックカメラ〈コジマ〉・ヤマダデンキ・エディオン・ケーズデンキ・ジョーシン・ノジマ）。比較表では機種名の下に「オリジナル（店名）」と出し、「店オリジナル」で絞り込める
-- 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ）：ヨドバシカメラ 40 件、エディオン 37 件、ヤマダデンキ 13 件、ジョーシン 12 件、ノジマ 12 件、ビックカメラ 7 件、ケーズデンキ 5 件。価格は入れていない
-- FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N）。型番だけで判断したものは `confirmed: false`
+- 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ、富士通の仕様ページの店向け型番）：ヨドバシカメラ 40 件、エディオン 37 件、ヤマダデンキ 15 件、ジョーシン 15 件、ノジマ 13 件、ビックカメラ 11 件、ケーズデンキ 7 件。価格は入れていない
+- FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N。J はジャパネット、H は量販 7 社でないため入れていない）。型番だけで判断したものは `confirmed: false`
 - **どの機種にも型番を入れる。** 型番が分からない機種は入れない（`check_products.py` が止める）。色違いの型番はメモに書く
 - **店オリジナルは元モデル（通常モデル）と `baseId` で紐づける。** 元モデルはメーカーや店の資料で確かめる（FMV は富士通の仕様ページに店頭向けの品名と型名が並ぶ。dynabook は型番の 7 文字目が店の文字で、P にすると通常モデル。NEC は番号に 1 を足して店向けにする〈N1675 → N1676〉。エディオンは商品説明に「一般の市販モデル〈型番〉をベースに」と書く） 元モデルが DB になければ、通常モデルとして足してから紐づける（2026-12-04 は価格.com の仕様表から 34 機種を足した）。`baseExact: true` のときは、CPU・メモリ・SSD・タッチ・光学ドライブの違いを比較表が自動で出し、そのセルも色を付ける
 - 検査（`python3 tools/check_products.py`、`tools/check.py` からも呼ばれる）：CPU が `cpus.json` にあるか、`id` の重複、値の範囲、Copilot+ PC の食い違い（CPU が要件を満たさない・メモリ 16 GB 未満）、価格の欄がないこと、機種の出典、`baseId` が同じメーカーの通常モデルを指しているか
 
-## いま入っている機種（241 件、2026-12-04 時点） / Current models
+## いま入っている機種（253 件、2026-12-04 時点） / Current models
 
 | メーカー | 機種 | 型番 | 店 | 元モデル | 時期 | CPU | メモリ / SSD | 画面 | 重さ | Copilot+ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -100,6 +100,18 @@
 | FMV | FMV Note A A53-L2 | FMVA53L2BA |  |  | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
 | FMV | FMV Note U U59-L2 | FMVU59L2BA |  |  | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.908 kg | ○ |
 | FMV | FMV Note P P75-L1 | FMVP75L1HA |  |  | 2026 春 | Ryzen 7 250 | 16 GB / 512 GB | 16.0 型 | 1.68 kg | — |
+| FMV | FMV Note A A77-L3LN（K0AXJR07JF） | K0AXJR07JF | 専用型番（ノジマ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
+| FMV | FMV Note A A77-L3BK（K0AXJR10JF） | K0AXJR10JF | 専用型番（ケーズデンキ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
+| FMV | FMV Note A A55-L3BK（K0AXJR24JF） | K0AXJR24JF | 専用型番（ケーズデンキ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
+| FMV | FMV Note A A77-L3BY（K0AXJR06JF） | K0AXJR06JF | 専用型番（ヤマダデンキ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
+| FMV | FMV Note A A55-L3LY（K0AXJR21JF） | K0AXJR21JF | 専用型番（ヤマダデンキ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
+| FMV | FMV Note A A77-L3BB（K0AXJR09JF） | K0AXJR09JF | 専用型番（ビックカメラ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
+| FMV | FMV Note A A55-L3BB（K0AXJR16JF） | K0AXJR16JF | 専用型番（ビックカメラ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
+| FMV | FMV Note M M55-L3BB（K0NA0003JP） | K0NA0003JP | 専用型番（ビックカメラ） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg | — |
+| FMV | FMV Note A A78-L2 FMVA78L2BZ | FMVA78L2BZ | 専用型番（ジョーシン） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | 2.0 kg | — |
+| FMV | FMV Note A A76-L2 FMVA76L2BZ | FMVA76L2BZ | 専用型番（ジョーシン） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.0 kg | — |
+| FMV | FMV Note A A53-L2 FMVA53L2SZ | FMVA53L2SZ | 専用型番（ジョーシン） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
+| FMV | FMV Note A A75-L2 FMVA75L2BB | FMVA75L2BB | 専用型番（ビックカメラ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
 | NEC | LAVIE X14 | PC-X1475NAS |  |  | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 14.0 型 | 1.021 kg | ○ |
 | NEC | LAVIE S13 | PC-S1375NAS |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
 | NEC | LAVIE N13 | PC-N1355NAS |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 256 GB | 13.3 型 | 1.177 kg | — |

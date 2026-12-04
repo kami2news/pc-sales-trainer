@@ -414,7 +414,7 @@
     "points": [],
     "baseId": "dell-15-dc15250",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "プラチナシルバー"
@@ -458,7 +458,7 @@
     "points": [],
     "baseId": "dell-16-dc16250",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "プラチナシルバー"
@@ -501,7 +501,7 @@
     "points": [],
     "baseId": "dell-15-d15260-u5",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    }
   },
   {
@@ -541,7 +541,7 @@
     "points": [],
     "baseId": "dell-14plus-fnc",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    }
   },
   {
@@ -581,7 +581,7 @@
     "points": [],
     "baseId": "dell-16plus-fnc",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    }
   },
   {
@@ -621,7 +621,7 @@
     "points": [],
     "baseId": "dell-14-dc14255",
     "baseExact": true,
-    "baseWhy": "同じ品名・CPU の通常モデル"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "ports": {
     "card": "SD"
@@ -789,7 +789,7 @@
     ],
     "baseId": "dell-15-dc15250",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "プラチナシルバー"
@@ -837,7 +837,7 @@
     "points": [],
     "baseId": "dell-15-dc15250",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "カーボンブラック",
@@ -881,7 +881,7 @@
     "points": [],
     "baseId": "dell-15-d15260-u7",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "カーボンブラック",

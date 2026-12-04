@@ -558,7 +558,7 @@
     ],
     "baseId": "asus-vivo16-ai7",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "クワイエットブルー"
@@ -605,7 +605,7 @@
     ],
     "baseId": "asus-vivos14-m3407ka",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "マットグレー"
@@ -650,7 +650,7 @@
     ],
     "baseId": "asus-zen14-ux-ai5",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "アークティックブルー"
@@ -702,7 +702,7 @@
     ],
     "baseId": "asus-zen14-ux-ai7",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "アークティックブルー"
@@ -799,7 +799,7 @@
     "points": [],
     "baseId": "asus-vivo15-c5",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "クワイエットブルー"
@@ -887,7 +887,7 @@
     "points": [],
     "baseId": "asus-vivo16-m1607ka",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    }
   },
   {
@@ -929,7 +929,7 @@
     "points": [],
     "baseId": "asus-vivogo15-r3",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "ミックスブラック"
@@ -974,7 +974,7 @@
     "points": [],
     "baseId": "asus-vivogo15-r5",
     "baseExact": true,
-    "baseWhy": "型番の店の文字を除くと元モデルの型番になる"
+    "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "colors": [
     "ミックスブラック"
