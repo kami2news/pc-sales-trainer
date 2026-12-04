@@ -555,7 +555,9 @@
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "asus-vivo16-ai7",
+    "baseExact": true
    },
    "colors": [
     "クワイエットブルー"
@@ -595,11 +597,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "M3407KA-AI5165GRS",
     "diff": "メーカー保証 4 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "asus-vivos14-m3407ka",
+    "baseExact": true
    },
    "colors": [
     "マットグレー"
@@ -637,11 +641,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "UX3480KA-TAI5165BUS",
     "diff": "メーカー保証 4 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "asus-zen14-ux-ai5",
+    "baseExact": true
    },
    "colors": [
     "アークティックブルー"
@@ -690,7 +696,9 @@
     "diff": "メーカー保証 4 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "asus-zen14-ux-ai7",
+    "baseExact": true
    },
    "colors": [
     "アークティックブルー"
@@ -736,7 +744,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "asus-vivo15-c5",
+    "baseExact": false
    },
    "colors": [
     "クワイエットブルー"
@@ -779,9 +789,11 @@
     "store": "エディオン",
     "label": "エディオン オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "X1504MA-C5165SL",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "asus-vivo15-c5",
+    "baseExact": true
    },
    "colors": [
     "クワイエットブルー"
@@ -826,7 +838,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "asus-vivo15-c5",
+    "baseExact": false
    }
   },
   {
@@ -861,9 +875,11 @@
     "store": "ヤマダデンキ",
     "label": "ヤマダデンキ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "M1607KA-AI5165WS3",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "asus-vivo16-m1607ka",
+    "baseExact": true
    }
   },
   {
@@ -900,9 +916,11 @@
     "store": "エディオン",
     "label": "エディオン オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "E1504FA-R385SIWS",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "asus-vivogo15-r3",
+    "baseExact": true
    },
    "colors": [
     "ミックスブラック"
@@ -942,13 +960,145 @@
     "store": "エディオン",
     "label": "エディオン オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "E1504FA-R5165SIWS",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "asus-vivogo15-r5",
+    "baseExact": true
    },
    "colors": [
     "ミックスブラック"
    ]
+  },
+  {
+   "id": "asus-vivos14-m3407ka",
+   "series": "vivobook-s",
+   "name": "Vivobook S 14 M3407KA",
+   "partNumber": "M3407KA-AI5165GRS",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": 13.4,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001705561/spec/"
+   ],
+   "colors": [
+    "マットグレー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6",
+   "thicknessMm": 18.6
+  },
+  {
+   "id": "asus-vivo16-m1607ka",
+   "series": "vivobook",
+   "name": "Vivobook 16 M1607KA",
+   "partNumber": "M1607KA-AI5165WS3",
+   "season": "2026 春",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.88,
+   "batteryVideoHours": 6.2,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001704873/spec/"
+   ],
+   "colors": [
+    "クワイエットブルー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6",
+   "thicknessMm": 19.9
+  },
+  {
+   "id": "asus-vivogo15-r3",
+   "series": "vivobook",
+   "name": "Vivobook Go 15 E1504FA",
+   "partNumber": "E1504FA-R385SIWS",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen 3 7320U",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.63,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001704141/spec/"
+   ],
+   "colors": [
+    "クールシルバー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 17.9
+  },
+  {
+   "id": "asus-vivogo15-r5",
+   "series": "vivobook",
+   "name": "Vivobook Go 15 E1504FA",
+   "partNumber": "E1504FA-R5165SIWS",
+   "season": "2026 春",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7520U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.63,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "Office H&B 2021 付き",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001704102/spec/"
+   ],
+   "colors": [
+    "クールシルバー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 19.0
   }
  ]
 }

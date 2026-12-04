@@ -26,7 +26,8 @@ def check():
     cpus = {c['name']: c for c in load(ROOT / 'cpus.json')['cpus']}
     ids = set()
     unknown = {f: 0 for f in FIELDS}
-    total = originals = 0
+    total = originals = linked = 0
+    models = {}
     for path in sorted(ROOT.glob('*.json')):
         if path.name == 'cpus.json':
             continue
@@ -42,6 +43,7 @@ def check():
             if mid in ids:
                 errors.append(f'{where}: id が重複')
             ids.add(mid)
+            models[mid] = (tag, m)
             if m.get('series') not in series:
                 errors.append(f'{where}: series「{m.get("series")}」がない')
             if not SEASON.match(m.get('season', '')):
@@ -100,12 +102,27 @@ def check():
                 if not set(o.get('points', [])) <= POINTS:
                     errors.append(f'{where}: original.points に知らない項目がある')
                 originals += 1
+                if 'baseId' in o:
+                    linked += 1
+                    if not isinstance(o.get('baseExact'), bool):
+                        errors.append(f'{where}: original.baseExact は true（元モデル）か false（近い通常モデル）')
             if not m.get('sources') or not all(str(s).startswith('https://') for s in m['sources']):
                 errors.append(f'{where}: 出典（https）がない')
             for f in FIELDS:
                 if m.get(f) is None:
                     unknown[f] += 1
-    report.append(f'機種 {total} 件（うち量販店オリジナル {originals} 件、CPU {len(cpus)} 種）。未確認の項目：' +
+    # 元モデルへの紐づけ / links from a retailer model to its base model
+    for mid, (tag, m) in models.items():
+        b = (m.get('original') or {}).get('baseId')
+        if b is None:
+            continue
+        if b not in models:
+            errors.append(f'{tag}/{mid}: 元モデル「{b}」が DB にない')
+        elif models[b][0] != tag:
+            errors.append(f'{tag}/{mid}: 元モデル「{b}」のメーカーが違う')
+        elif models[b][1].get('original'):
+            errors.append(f'{tag}/{mid}: 元モデル「{b}」が店オリジナルになっている（通常モデルを指す）')
+    report.append(f'機種 {total} 件（うち量販店オリジナル {originals} 件・元モデルと紐づけ {linked} 件、CPU {len(cpus)} 種）。未確認の項目：' +
                   '、'.join(f'{k} {v}' for k, v in unknown.items() if v))
     return errors, report
 

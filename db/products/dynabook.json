@@ -472,11 +472,13 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1G6APEB",
     "diff": "タッチパネルを付けた",
     "points": [
      "touch"
-    ]
+    ],
+    "baseId": "dyn-g6-a",
+    "baseExact": true
    },
    "notes": [
     "ネビュラブラックは P1G6ADBB",
@@ -522,11 +524,13 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1G8APEB",
     "diff": "タッチパネルを付けた",
     "points": [
      "touch"
-    ]
+    ],
+    "baseId": "dyn-g8-a",
+    "baseExact": true
    },
    "notes": [
     "ネビュラブラックは P1G8ADBB"
@@ -571,11 +575,13 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1G7APEB",
     "diff": "タッチパネルを付けた",
     "points": [
      "touch"
-    ]
+    ],
+    "baseId": "dyn-g7-a",
+    "baseExact": true
    },
    "notes": [
     "ネビュラブラックは P1G7ADBB"
@@ -620,9 +626,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1S5APEB",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-gs5-a",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -665,9 +673,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1V6APBL",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-v6-a",
+    "baseExact": true
    },
    "notes": [
     "画面が回る 5in1（ペン対応）",
@@ -711,11 +721,13 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1M6APEL",
     "diff": "SSD を 512 GB に増やした",
     "points": [
      "ssd"
-    ]
+    ],
+    "baseId": "dyn-m6-a",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -754,7 +766,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-m6-a2",
+    "baseExact": false
    },
    "notes": [
     "2026 年 12 月中旬発売予定",
@@ -794,9 +808,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1R7APBL",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-r7-a",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -841,7 +857,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-x9",
+    "baseExact": true
    },
    "notes": [
     "ダークテックシルバーは P1X9ADBS",
@@ -889,7 +907,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t6",
+    "baseExact": true
    },
    "notes": [
     "ブルーレイドライブ",
@@ -937,9 +957,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1T5A3PL",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t5-a3",
+    "baseExact": true
    },
    "notes": [
     "DVD ドライブ",
@@ -987,9 +1009,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1C7A3PL",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-c7",
+    "baseExact": true
    },
    "notes": [
     "アッシュゴールドは P1C7A3DG",
@@ -1036,9 +1060,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1C6A3PL",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-c6-a3",
+    "baseExact": true
    },
    "notes": [
     "アッシュゴールドは P1C6A3DG",
@@ -1090,7 +1116,9 @@
     "points": [
      "mem",
      "warr"
-    ]
+    ],
+    "baseId": "dyn-t7",
+    "baseExact": false
    },
    "notes": [],
    "sources": [
@@ -1132,11 +1160,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1T5A3PL",
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "dyn-t5-a3",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1177,11 +1207,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1C7A3PL",
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "dyn-c7",
+    "baseExact": true
    },
    "notes": [
     "アッシュゴールドは P3C7A3GE"
@@ -1226,11 +1258,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1C5A3PL",
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "dyn-c5-a3",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1276,7 +1310,9 @@
     "points": [
      "mem",
      "warr"
-    ]
+    ],
+    "baseId": "dyn-t7-ab",
+    "baseExact": false
    },
    "notes": [],
    "sources": [
@@ -1318,9 +1354,11 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1T5ABPG",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t5-ab",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1362,11 +1400,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1G7APEB",
     "diff": "メーカー保証 4 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "dyn-g7-a",
+    "baseExact": true
    },
    "notes": [
     "ネビュラブラックは P4G7ABBE"
@@ -1411,11 +1451,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "P1M6A2PH",
     "diff": "メーカー保証 4 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "dyn-m6-a2",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1461,7 +1503,9 @@
     "points": [
      "mem",
      "warr"
-    ]
+    ],
+    "baseId": "dyn-t7-ab",
+    "baseExact": true
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない"
@@ -1502,9 +1546,11 @@
     "store": "ヤマダデンキ",
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "P1T6ABPG",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t6-ab",
+    "baseExact": true
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1546,7 +1592,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t7",
+    "baseExact": true
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1589,7 +1637,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t6",
+    "baseExact": true
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1632,7 +1682,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-s6-a",
+    "baseExact": false
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1670,9 +1722,11 @@
     "store": "ヤマダデンキ",
     "label": "ヤマダデンキ オリジナルモデル",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "P1S6APES",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-s6-a",
+    "baseExact": true
    },
    "notes": [
     "型番がヤマダデンキ向け（P3〇〇〇〇Y〇）。店のページに「オリジナル」の表記はない",
@@ -1715,7 +1769,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t5-ab",
+    "baseExact": false
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1756,7 +1812,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t6-ab",
+    "baseExact": false
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1795,9 +1853,11 @@
     "store": "ビックカメラ",
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "P1T6ABPG",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t6-ab",
+    "baseExact": true
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1836,9 +1896,11 @@
     "store": "ビックカメラ",
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "P1G6APEB",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-g6-a",
+    "baseExact": true
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1878,9 +1940,11 @@
     "store": "ビックカメラ",
     "label": "ビックカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "P1V6APBL",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-v6-a",
+    "baseExact": true
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1921,7 +1985,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t5-a3",
+    "baseExact": false
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -1963,7 +2029,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t6",
+    "baseExact": false
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -2005,7 +2073,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t7",
+    "baseExact": false
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -2048,7 +2118,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t6-ab",
+    "baseExact": false
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -2091,7 +2163,9 @@
     "confirmed": false,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-t5-ab",
+    "baseExact": false
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -2131,9 +2205,11 @@
     "store": "ノジマ",
     "label": "ノジマ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "P1G7APEB",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dyn-g7-a",
+    "baseExact": true
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -2150,6 +2226,499 @@
     "ネビュラブラック",
     "セレストブルー"
    ]
+  },
+  {
+   "id": "dyn-g6-a",
+   "series": "g",
+   "name": "dynabook G6",
+   "partNumber": "P1G6APEB",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 125U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.849,
+   "batteryVideoHours": 11.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000050563/spec/"
+   ],
+   "colors": [
+    "ネビュラブラック",
+    "セレストブルー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 18.7
+  },
+  {
+   "id": "dyn-g8-a",
+   "series": "g",
+   "name": "dynabook G8",
+   "partNumber": "P1G8APEB",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.849,
+   "batteryVideoHours": 11.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000050561/spec/"
+   ],
+   "colors": [
+    "ネビュラブラック",
+    "セレストブルー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 18.7
+  },
+  {
+   "id": "dyn-g7-a",
+   "series": "g",
+   "name": "dynabook G7",
+   "partNumber": "P1G7APEB",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.899,
+   "batteryVideoHours": 17.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000050562/spec/"
+   ],
+   "colors": [
+    "ネビュラブラック",
+    "セレストブルー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 18.7
+  },
+  {
+   "id": "dyn-gs5-a",
+   "series": "g",
+   "name": "dynabook GS5 P1S5APEB",
+   "partNumber": "P1S5APEB",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 125U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.849,
+   "batteryVideoHours": 11.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001786165/spec/"
+   ],
+   "colors": [
+    "ネビュラブラック"
+   ],
+   "biometrics": "指紋認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 18.7
+  },
+  {
+   "id": "dyn-v6-a",
+   "series": "v",
+   "name": "dynabook V6 P1V6APBL",
+   "partNumber": "P1V6APBL",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "フル HD",
+    "touch": true
+   },
+   "weightKg": 0.979,
+   "batteryVideoHours": 10.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001786167/spec/"
+   ],
+   "colors": [
+    "ダークブルー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 17.9
+  },
+  {
+   "id": "dyn-m6-a2",
+   "series": "m",
+   "name": "dynabook M6 P1M6A2PH",
+   "partNumber": "P1M6A2PH",
+   "season": "2026 冬",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.199,
+   "batteryVideoHours": 12.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001810990/spec/"
+   ],
+   "colors": [
+    "スターリンググレー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 19.9
+  },
+  {
+   "id": "dyn-m6-a",
+   "series": "m",
+   "name": "dynabook M6 P1M6APEL",
+   "partNumber": "P1M6APEL",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 5.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001769955/spec/"
+   ],
+   "colors": [
+    "オニキスブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.75
+  },
+  {
+   "id": "dyn-r7-a",
+   "series": "r",
+   "name": "dynabook R7 P1R7APBL",
+   "partNumber": "P1R7APBL",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.94,
+   "batteryVideoHours": 9.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001797922/spec/"
+   ],
+   "colors": [
+    "ダークテックブルー"
+   ],
+   "biometrics": "指紋認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 15.9
+  },
+  {
+   "id": "dyn-t5-a3",
+   "series": "t",
+   "name": "dynabook T5 P1T5A3PL",
+   "partNumber": "P1T5A3PL",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.99,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001796686/spec/"
+   ],
+   "colors": [
+    "アッシュブルー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 25.7
+  },
+  {
+   "id": "dyn-c6-a3",
+   "series": "c",
+   "name": "dynabook C6 P1C6A3PL",
+   "partNumber": "P1C6A3PL",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.85,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001796689/spec/"
+   ],
+   "colors": [
+    "アッシュブルー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 21.9
+  },
+  {
+   "id": "dyn-c5-a3",
+   "series": "c",
+   "name": "dynabook C5 P1C5A3PL",
+   "partNumber": "P1C5A3PL",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 3 100U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.85,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001798774/spec/"
+   ],
+   "colors": [
+    "アッシュブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 21.9
+  },
+  {
+   "id": "dyn-t5-ab",
+   "series": "t",
+   "name": "dynabook T5/AB P1T5ABPG",
+   "partNumber": "P1T5ABPG",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": 4.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001788226/spec/"
+   ],
+   "colors": [
+    "サテンゴールド"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 23.8
+  },
+  {
+   "id": "dyn-t6-ab",
+   "series": "t",
+   "name": "dynabook T6/AB P1T6ABPG",
+   "partNumber": "P1T6ABPG",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": 4.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001788225/spec/"
+   ],
+   "colors": [
+    "サテンゴールド"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 23.8
+  },
+  {
+   "id": "dyn-t7-ab",
+   "series": "t",
+   "name": "dynabook T7/AB P2T7ABPL",
+   "partNumber": "P2T7ABPL",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core i7-1360P",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": 4.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001788224/spec/"
+   ],
+   "colors": [
+    "プレシャスブルー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 23.8
+  },
+  {
+   "id": "dyn-s6-a",
+   "series": "s",
+   "name": "dynabook S6 P1S6APES",
+   "partNumber": "P1S6APES",
+   "season": "2026 春",
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.21,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001769953/spec/"
+   ],
+   "colors": [
+    "プレミアムシルバー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 15.95
   }
  ]
 }

@@ -314,7 +314,7 @@
    "batteryVideoHours": null,
    "opticalDrive": null,
    "office": null,
-   "copilotPlus": null,
+   "copilotPlus": true,
    "notes": [
     "CPU・SSD と型番の対応は記事から推定（要確認）"
    ],
@@ -485,11 +485,13 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-S1365LAS2",
     "diff": "データ復旧サービスの権利つき",
     "points": [
      "svc"
-    ]
+    ],
+    "baseId": "nec-sol-s1365-la2",
+    "baseExact": true
    },
    "notes": [
     "フェアリーパープルは PC-S1365LAP2-YC、ムーンブラックは PC-S1365LAB2-YC"
@@ -531,9 +533,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-S1355NAS",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-s1355-na",
+    "baseExact": true
    },
    "notes": [
     "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
@@ -583,7 +587,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-s13",
+    "baseExact": true
    },
    "notes": [
     "ムーンブラック（-NAB-YC）・アイシーパープル（-NAP-YC）もある",
@@ -633,7 +639,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-n13",
+    "baseExact": true
    },
    "notes": [
     "セージグリーンは PC-N1355NAE-YC",
@@ -678,9 +686,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "N1675",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-n1675",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -725,9 +735,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "N1665",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-n1665",
+    "baseExact": true
    },
    "notes": [
     "クラリスシルバー（-MAS-YC）・クラリスゴールド（-MAG-YC）もある",
@@ -775,9 +787,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "N1655",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-n1655",
+    "baseExact": true
    },
    "notes": [
     "クラリスシルバーは PC-N1655MAS-YC",
@@ -823,11 +837,13 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "N1575/NAS",
     "diff": "データ復旧サービスの権利つき",
     "points": [
      "svc"
-    ]
+    ],
+    "baseId": "nec-n1575-nas",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -871,7 +887,9 @@
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
-    ]
+    ],
+    "baseId": "nec-a23",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -913,7 +931,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-a23",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -955,11 +975,13 @@
     "store": "ケーズデンキ",
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-N1655LAL",
     "diff": "フル HD の Web カメラ",
     "points": [
      "cam"
-    ]
+    ],
+    "baseId": "nec-n1655-la",
+    "baseExact": true
    },
    "notes": [
     "カーキグリーンは PC-N1655LKE。-B 付き（PC-N1655LKL-B など）もある"
@@ -1011,7 +1033,9 @@
     "diff": "メモリ 32 GB（16 GB × 2）",
     "points": [
      "mem"
-    ]
+    ],
+    "baseId": "nec-n1675-la",
+    "baseExact": false
    },
    "notes": [],
    "sources": [
@@ -1048,9 +1072,11 @@
     "store": "ケーズデンキ",
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-S1355NAS",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-s1355-na",
+    "baseExact": true
    },
    "notes": [
     "ケーズデンキでは「LAVIE SOL」の名前で売っている",
@@ -1093,11 +1119,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-N1555KAL2",
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "nec-n1555-kal2",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1134,11 +1162,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "N1675",
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "nec-n1675",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1181,11 +1211,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "N1665",
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "nec-n1665",
+    "baseExact": true
    },
    "notes": [
     "クラリスゴールドは PC-N1665MAG-E6"
@@ -1232,12 +1264,14 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-N1655LAL",
     "diff": "メーカー保証 3 年（SSD は 256 GB）",
     "points": [
      "ssd",
      "warr"
-    ]
+    ],
+    "baseId": "nec-n1655-la",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1273,9 +1307,11 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-N1635LAW",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-n1635-la",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1314,7 +1350,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-s13",
+    "baseExact": true
    },
    "notes": [
     "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
@@ -1361,9 +1399,11 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-S1355NAS",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-s1355-na",
+    "baseExact": true
    },
    "notes": [
     "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
@@ -1415,7 +1455,9 @@
     "points": [
      "batt",
      "btn"
-    ]
+    ],
+    "baseId": "nec-n1655-la",
+    "baseExact": true
    },
    "notes": [
     "DVD ドライブとテンキー付き",
@@ -1463,7 +1505,9 @@
     "points": [
      "batt",
      "btn"
-    ]
+    ],
+    "baseId": "nec-n1675-la",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1507,7 +1551,9 @@
     "points": [
      "kb",
      "btn"
-    ]
+    ],
+    "baseId": "nec-n1665",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1551,7 +1597,9 @@
      "mem",
      "kb",
      "svc"
-    ]
+    ],
+    "baseId": "nec-s13",
+    "baseExact": false
    },
    "notes": [
     "ムーンブラック（-NAB-J）・アイシーパープル（-NAP-J）もある"
@@ -1592,12 +1640,14 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-S1355NAS",
     "diff": "キーボードとタッチパッドの抗菌・抗ウイルス塗装・録画番組を見るアプリ（店の「Joshin オリジナル仕様」）",
     "points": [
      "kb",
      "svc"
-    ]
+    ],
+    "baseId": "nec-s1355-na",
+    "baseExact": true
    },
    "notes": [
     "ムーンブラック（-NAB-J）・アイシーパープル（-NAP-J）もある"
@@ -1640,7 +1690,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-n1685-l",
+    "baseExact": false
    },
    "notes": [
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
@@ -1679,7 +1731,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-n1675-la",
+    "baseExact": false
    },
    "notes": [
     "2026 年 2 月発売の PC-N1676LAL-J もある",
@@ -1717,9 +1771,11 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-N1655LAL",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-n1655-la",
+    "baseExact": true
    },
    "notes": [
     "2026 年 2 月発売の PC-N1655LAW-J もある",
@@ -1762,7 +1818,9 @@
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
-    ]
+    ],
+    "baseId": "nec-n1655-la",
+    "baseExact": false
    },
    "notes": [
     "ビックカメラ・ソフマップで扱う専用型番。店のページに「オリジナル」の表記はない",
@@ -1807,7 +1865,9 @@
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
-    ]
+    ],
+    "baseId": "nec-n1675",
+    "baseExact": false
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"
@@ -1844,9 +1904,11 @@
     "store": "ノジマ",
     "label": "ノジマ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "N1675",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "nec-n1675",
+    "baseExact": true
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
@@ -1891,7 +1953,9 @@
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
-    ]
+    ],
+    "baseId": "nec-s13",
+    "baseExact": false
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"
@@ -1902,6 +1966,208 @@
    "colors": [
     "ムーンブラック"
    ]
+  },
+  {
+   "id": "nec-s1355-na",
+   "series": "s13",
+   "name": "LAVIE S13 S1355/NA",
+   "partNumber": "PC-S1355NAS",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.088,
+   "batteryVideoHours": 22.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000051780/spec/"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "アイシーパープル",
+    "ムーンブラック"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 12.9
+  },
+  {
+   "id": "nec-sol-s1365-la2",
+   "series": "sol",
+   "name": "LAVIE SOL S1365/LA2",
+   "partNumber": "PC-S1365LAS2",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.197,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000050693/spec/"
+   ],
+   "colors": [
+    "フェアリーパープル",
+    "プラチナシルバー",
+    "ムーンブラック"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 14.3
+  },
+  {
+   "id": "nec-n1655-la",
+   "series": "n16",
+   "name": "LAVIE N16 N1655/LA",
+   "partNumber": "PC-N1655LAL",
+   "season": "2026 春",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 3.6,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000049859/spec/"
+   ],
+   "colors": [
+    "パールホワイト",
+    "ネイビーブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 24.6
+  },
+  {
+   "id": "nec-n1635-la",
+   "series": "n16",
+   "name": "LAVIE N16 N1635/LA",
+   "partNumber": "PC-N1635LAW",
+   "season": "2026 春",
+   "channel": "店頭",
+   "cpu": "Core i3-1315U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 3.6,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000049860/spec/"
+   ],
+   "colors": [
+    "パールホワイト",
+    "ネイビーブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 24.6
+  },
+  {
+   "id": "nec-n1675-la",
+   "series": "n16",
+   "name": "LAVIE N16 N1675/LA",
+   "partNumber": "PC-N1675LAL",
+   "season": "2026 春",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 4.2,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000049858/spec/"
+   ],
+   "colors": [
+    "パールホワイト",
+    "ネイビーブルー",
+    "オリーブグリーン"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 24.6
+  },
+  {
+   "id": "nec-n1555-kal2",
+   "series": "n15",
+   "name": "LAVIE N15 N1555/KAL2",
+   "partNumber": "PC-N1555KAL2",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 3.4,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001801548/spec/"
+   ],
+   "colors": [
+    "ネイビーブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 22.8
   }
  ]
 }

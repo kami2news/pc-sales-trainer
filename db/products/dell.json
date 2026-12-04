@@ -409,9 +409,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "ND55-GWM3SC",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-15-dc15250",
+    "baseExact": true
    },
    "colors": [
     "プラチナシルバー"
@@ -450,9 +452,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "DC16250",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-16-dc16250",
+    "baseExact": true
    },
    "colors": [
     "プラチナシルバー"
@@ -490,9 +494,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "ND65-GWM3SC",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-15-d15260-u5",
+    "baseExact": true
    }
   },
   {
@@ -527,9 +533,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "MCL54-FNC",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-14plus-fnc",
+    "baseExact": true
    }
   },
   {
@@ -564,9 +572,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "NCL56-FNC",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-16plus-fnc",
+    "baseExact": true
    }
   },
   {
@@ -601,9 +611,11 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "DC14255",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-14-dc14255",
+    "baseExact": true
    },
    "ports": {
     "card": "SD"
@@ -755,11 +767,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "ND55-GWM3SC",
     "diff": "オリジナル保証つき",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "dell-15-dc15250",
+    "baseExact": true
    },
    "colors": [
     "プラチナシルバー"
@@ -802,9 +816,11 @@
     "store": "ヤマダデンキ",
     "label": "ヤマダデンキ 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "ND55-GWM3SC",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-15-dc15250",
+    "baseExact": true
    },
    "colors": [
     "カーボンブラック",
@@ -843,15 +859,148 @@
     "store": "ジョーシン",
     "label": "ジョーシン 専用型番",
     "confirmed": false,
-    "baseModel": null,
+    "baseModel": "ND85-GWM3SC",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "dell-15-d15260-u7",
+    "baseExact": true
    },
    "colors": [
     "カーボンブラック",
     "プラチナシルバー"
    ],
    "surface": "非光沢"
+  },
+  {
+   "id": "dell-14plus-fnc",
+   "series": "dell-plus",
+   "name": "Dell 14 Plus MCL54-FNC",
+   "partNumber": "MCL54-FNC",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 340",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.52,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001701644/spec/"
+   ],
+   "colors": [
+    "アイスブルー"
+   ],
+   "biometrics": "指紋認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 16.95
+  },
+  {
+   "id": "dell-16plus-fnc",
+   "series": "dell-plus",
+   "name": "Dell 16 Plus NCL56-FNC",
+   "partNumber": "NCL56-FNC",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 340",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.83,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001701636/spec/"
+   ],
+   "colors": [
+    "アイスブルー"
+   ],
+   "biometrics": "指紋認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 16.99
+  },
+  {
+   "id": "dell-16-dc16250",
+   "series": "dell-16",
+   "name": "Dell 16 DC16250（直販）",
+   "partNumber": "DC16250",
+   "season": "2026 春",
+   "channel": "直販",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001807920/spec/"
+   ],
+   "colors": [
+    "プラチナシルバー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "thicknessMm": 19.9
+  },
+  {
+   "id": "dell-14-dc14255",
+   "series": "dell-14",
+   "name": "Dell 14 DC14255",
+   "partNumber": "DC14255",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000049972/spec/"
+   ],
+   "colors": [
+    "ミッドナイトブルー",
+    "プラチナシルバー"
+   ],
+   "biometrics": "指紋認証",
+   "wifi": "Wi-Fi 6E"
   }
  ]
 }

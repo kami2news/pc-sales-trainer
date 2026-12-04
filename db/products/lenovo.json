@@ -189,7 +189,9 @@
     "confirmed": true,
     "baseModel": "83UQ003MJP",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "len-83uq003mjp",
+    "baseExact": true
    },
    "notes": [
     "CPU・メモリ・SSD は元の型番（83UQ003MJP）から",

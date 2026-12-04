@@ -25,7 +25,7 @@ PC の接客を練習し、接客に必要な PC の知識を覚えるための 
 
 画面の流れを確かめる Web 試作は `web/`（[`web/README.md`](web/README.md)）。`python3 tools/build_web.py` で作り、ブラウザで開ける。
 
-量販店の 2026 年以降の機種は `db/products/`（機種 DB）に、メーカーごとに少しずつ入れている。いまは FMV・NEC・dynabook・Lenovo・VAIO・Dell・ASUS・HP の 200 機種（うち量販店オリジナル 126 機種。オリジナルは比較表に「オリジナル（店名）」と出し、通常モデルと違うセルを色で示す。価格は入れない）。中身は [`db/products/README.md`](db/products/README.md)。
+量販店の 2026 年以降の機種は `db/products/`（機種 DB）に、メーカーごとに少しずつ入れている。いまは FMV・NEC・dynabook・Lenovo・VAIO・Dell・ASUS・HP の 234 機種（うち量販店オリジナル 126 機種。オリジナルは比較表に「オリジナル（店名）」と出し、通常モデルと違うセルを色で示す。122 機種は元モデル〈通常モデル〉と紐づけ、「元モデルと並べる」で横に並べて比べられる。価格は入れない）。中身は [`db/products/README.md`](db/products/README.md)。
 
 アプリ側（`lib/`）はまだ選択式のロールプレイのまま。次に、当てはめの処理（`tools/matcher.py`）を Dart に移し、画面を新しいデザインに合わせる。
 

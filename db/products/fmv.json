@@ -271,7 +271,7 @@
    "batteryVideoHours": 18.6,
    "opticalDrive": false,
    "office": null,
-   "copilotPlus": null,
+   "copilotPlus": true,
    "notes": [
     "Office と Copilot+ PC かどうかは記事に記載なし（要確認）"
    ],
@@ -561,12 +561,14 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVA75L2BA",
     "diff": "フルフラットの画面と顔認証",
     "points": [
      "bio",
      "surface"
-    ]
+    ],
+    "baseId": "fmv-a75-l2",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -607,12 +609,14 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVA53L2BA",
     "diff": "フルフラットの画面と顔認証",
     "points": [
      "bio",
      "surface"
-    ]
+    ],
+    "baseId": "fmv-a53-l2",
+    "baseExact": true
    },
    "notes": [
     "メタリックブルーは FMVA53L2LC"
@@ -662,7 +666,9 @@
     "points": [
      "surface",
      "made"
-    ]
+    ],
+    "baseId": "fmv-a55-l3",
+    "baseExact": true
    },
    "notes": [
     "ホワイトは K0AXJR19JF"
@@ -707,7 +713,9 @@
     "points": [
      "surface",
      "made"
-    ]
+    ],
+    "baseId": "fmv-a77-l3",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -748,7 +756,9 @@
     "points": [
      "bio",
      "os"
-    ]
+    ],
+    "baseId": "fmv-ux-l3",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -788,7 +798,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-ux-l3",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -829,7 +841,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-ux-l3",
+    "baseExact": false
    },
    "notes": [
     "ホワイトは K0N7000CJP（約 0.947 kg）",
@@ -875,7 +889,9 @@
     "diff": "顔認証と指紋認証の両方",
     "points": [
      "bio"
-    ]
+    ],
+    "baseId": "fmv-m55-l3",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -913,11 +929,13 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVP75L1HA",
     "diff": "抗菌加工のバックライト付きキーボード",
     "points": [
      "kb"
-    ]
+    ],
+    "baseId": "fmv-p75-l1",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -961,7 +979,9 @@
     "diff": "メモリ 32 GB（16 GB × 2）",
     "points": [
      "mem"
-    ]
+    ],
+    "baseId": "fmv-a75-l2",
+    "baseExact": false
    },
    "notes": [
     "ブライトブラックは FMVA76L2BK",
@@ -1009,9 +1029,11 @@
     "store": "ケーズデンキ",
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVA53L2BA",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-a53-l2",
+    "baseExact": true
    },
    "notes": [
     "ブライトブラックは FMVA53L2BK",
@@ -1057,12 +1079,14 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVA77L2BA",
     "diff": "メモリ 32 GB・メーカー保証 3 年",
     "points": [
      "mem",
      "warr"
-    ]
+    ],
+    "baseId": "fmv-a77-l2",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1103,11 +1127,13 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVA75L2BA",
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "fmv-a75-l2",
+    "baseExact": true
    },
    "notes": [
     "ファインシルバーは FMVA75L2S6"
@@ -1152,9 +1178,11 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVA53L2BA",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-a53-l2",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1200,7 +1228,9 @@
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "fmv-a55-l3",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1245,7 +1275,9 @@
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
-    ]
+    ],
+    "baseId": "fmv-a77-l3",
+    "baseExact": true
    },
    "notes": [
     "シルキーホワイトは K0AXJR13JF"
@@ -1292,7 +1324,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-c77-l3",
+    "baseExact": true
    },
    "notes": [
     "ピンクゴールドは K0N90003JP",
@@ -1339,7 +1373,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-u77-l3",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1384,7 +1420,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-u55-l3",
+    "baseExact": false
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1429,7 +1467,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-m55-l3",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1472,9 +1512,11 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVU59L2BA",
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-u59-l2",
+    "baseExact": true
    },
    "notes": [
     "通常モデルとの違いは出典で未確認"
@@ -1521,7 +1563,9 @@
     "points": [
      "kb",
      "btn"
-    ]
+    ],
+    "baseId": "fmv-a77-l2",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1563,7 +1607,9 @@
     "points": [
      "color",
      "btn"
-    ]
+    ],
+    "baseId": "fmv-a75-l2",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1602,7 +1648,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-a77-l3",
+    "baseExact": true
    },
    "notes": [
     "ブライトブラック（A77-L3BZ・K0AXJR14JF）もある",
@@ -1644,7 +1692,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-a55-l3",
+    "baseExact": true
    },
    "notes": [
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
@@ -1683,7 +1733,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-a79-l3",
+    "baseExact": true
    },
    "notes": [
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
@@ -1722,7 +1774,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-u77-l3",
+    "baseExact": true
    },
    "notes": [
     "シルバーホワイト（U77-L3WZ・K0N6000AJP）もある",
@@ -1764,7 +1818,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-u59-l3",
+    "baseExact": true
    },
    "notes": [
     "着脱式バッテリー",
@@ -1805,7 +1861,9 @@
     "confirmed": true,
     "baseModel": null,
     "diff": null,
-    "points": []
+    "points": [],
+    "baseId": "fmv-m55-l3",
+    "baseExact": true
    },
    "notes": [
     "着脱式バッテリー",
@@ -1844,11 +1902,13 @@
     "store": "ビックカメラ",
     "label": "ビックカメラ オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "FMVA53L2BA",
     "diff": "抗菌キーボード（店の「オリジナルポイント」）",
     "points": [
      "kb"
-    ]
+    ],
+    "baseId": "fmv-a53-l2",
+    "baseExact": true
    },
    "notes": [
     "ファインシルバーは FMVA53L2SB"
@@ -1892,7 +1952,9 @@
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
-    ]
+    ],
+    "baseId": "fmv-u77-l3",
+    "baseExact": true
    },
    "notes": [],
    "sources": [
@@ -1931,7 +1993,9 @@
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
-    ]
+    ],
+    "baseId": "fmv-a75-l2",
+    "baseExact": false
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"
@@ -1942,6 +2006,174 @@
    "colors": [
     "メタリックブルー"
    ]
+  },
+  {
+   "id": "fmv-a77-l2",
+   "series": "note-a",
+   "name": "FMV Note A A77-L2",
+   "partNumber": "FMVA77L2BA",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000050671/spec/"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー",
+    "ベージュゴールド"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 26.8
+  },
+  {
+   "id": "fmv-a75-l2",
+   "series": "note-a",
+   "name": "FMV Note A A75-L2",
+   "partNumber": "FMVA75L2BA",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000050672/spec/"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー",
+    "ベージュゴールド"
+   ],
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 26.8
+  },
+  {
+   "id": "fmv-a53-l2",
+   "series": "note-a",
+   "name": "FMV Note A A53-L2",
+   "partNumber": "FMVA53L2BA",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000050673/spec/"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 26.8
+  },
+  {
+   "id": "fmv-u59-l2",
+   "series": "note-u",
+   "name": "FMV Note U U59-L2",
+   "partNumber": "FMVU59L2BA",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.908,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001787981/spec/"
+   ],
+   "colors": [
+    "ピクトブラック"
+   ],
+   "biometrics": "指紋・顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 17.3
+  },
+  {
+   "id": "fmv-p75-l1",
+   "series": "note-p",
+   "name": "FMV Note P P75-L1",
+   "partNumber": "FMVP75L1HA",
+   "season": "2026 春",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 250",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": 12.3,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001764198/spec/"
+   ],
+   "colors": [
+    "ストームグレー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 19.7
   }
  ]
 }
