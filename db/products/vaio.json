@@ -1,7 +1,7 @@
 {
  "maker": "vaio",
  "makerName": "VAIO",
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "series": [
   {
    "id": "s13",
@@ -23,6 +23,13 @@
    "kind": "mobile",
    "summary": "VAIO の最上位。14 型・1 kg 切り、VAIO 初の Copilot+ PC",
    "salesPoint": "性能・軽さ・電池のすべてを求める人に"
+  },
+  {
+   "id": "t",
+   "name": "VAIO T",
+   "kind": "mobile",
+   "summary": "13.3 型。画面を裏返してタブレット・ビュー（対面）でも使える",
+   "salesPoint": "画面を相手に見せたり、タッチで使ったりする人に"
   }
  ],
  "models": [
@@ -181,6 +188,49 @@
     "ファインブラック",
     "ブライトシルバー",
     "ファインレッド"
+   ]
+  },
+  {
+   "id": "vaio-t-2026",
+   "series": "t",
+   "name": "VAIO T（2026 年 9 月）",
+   "partNumber": "VCTNN1",
+   "season": "2026 秋冬",
+   "released": "2026-09-22",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": null,
+   "storageGB": null,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.262,
+   "batteryVideoHours": 12.0,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": null,
+   "notes": [
+    "画面を裏返す「マルチフリップ」で、ノート・タブレット・ビューの 3 つの形",
+    "MIL-STD-810H 準拠",
+    "電池は 約 12.0～12.5 時間（構成で違う）"
+   ],
+   "sources": [
+    "https://www.nojima.co.jp/news/category/press/700883/",
+    "https://www.bcnretail.com/news/detail/20260925_663530.html",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0020/id=158776/"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ専用モデル（店頭）",
+    "baseModel": null,
+    "diff": "量販店の店頭はノジマで販売。VAIO の直販サイトでも同じ機種を売る"
+   },
+   "surface": "光沢",
+   "colors": [
+    "ファインレッド",
+    "ファインブラック"
    ]
   }
  ]

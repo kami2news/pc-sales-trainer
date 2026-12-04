@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "note": "CPU の一覧。tier は 1 入門・2 標準・3 上位。npuTops と copilotCapable は出典で確かめたもの、分からないものは null",
  "cpus": [
   {
@@ -203,6 +203,61 @@
    "npuTops": 45,
    "copilotCapable": true,
    "note": "Arm。古いドライバや一部のソフトは動作確認が要る"
+  },
+  {
+   "name": "Core Ultra 5 325",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ3",
+   "codename": "Panther Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": null,
+   "copilotCapable": true,
+   "note": "NPU の値は要確認"
+  },
+  {
+   "name": "Core Ultra 5 125U",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ1",
+   "codename": "Meteor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 11,
+   "copilotCapable": false,
+   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+  },
+  {
+   "name": "Core 5 120U",
+   "vendor": "Intel",
+   "family": "Core シリーズ1",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "前の世代の設計。NPU なし"
+  },
+  {
+   "name": "Core i5-1334U",
+   "vendor": "Intel",
+   "family": "第 13 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "NPU なし"
+  },
+  {
+   "name": "Ryzen 5 7535U",
+   "vendor": "AMD",
+   "family": "Ryzen 7035 シリーズ",
+   "codename": "Rembrandt-R",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "前の世代の設計。NPU なし"
   }
  ]
 }

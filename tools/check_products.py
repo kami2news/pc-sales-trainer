@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent / 'db' / 'products'
 SEASON = re.compile(r'^20\d\d (春|夏|秋|秋冬|冬)$')
 DATE = re.compile(r'^20\d\d-\d\d(-\d\d)?$')
 MEMORY = {4, 8, 12, 16, 24, 32, 48, 64, 96, 128}
+# 量販 7 社（ビックカメラとコジマは同じグループ） / the seven retail chains
+STORES = ['ヨドバシカメラ', 'ビックカメラ', 'コジマ', 'ヤマダデンキ', 'エディオン', 'ケーズデンキ', 'ジョーシン', 'ノジマ']
 FIELDS = ['partNumber', 'released', 'memoryGB', 'storageGB', 'weightKg', 'batteryVideoHours', 'opticalDrive', 'office', 'copilotPlus']
 
 
@@ -23,7 +25,7 @@ def check():
     cpus = {c['name']: c for c in load(ROOT / 'cpus.json')['cpus']}
     ids = set()
     unknown = {f: 0 for f in FIELDS}
-    total = 0
+    total = originals = 0
     for path in sorted(ROOT.glob('*.json')):
         if path.name == 'cpus.json':
             continue
@@ -83,12 +85,22 @@ def check():
                 errors.append(f'{where}: 厚さ {t} mm が不自然')
             if m.get('surface') not in (None, '光沢', '非光沢'):
                 errors.append(f'{where}: 画面の表面は 光沢 か 非光沢')
+            # 量販店オリジナル / retailer-exclusive models
+            o = m.get('original')
+            if o is not None:
+                if not isinstance(o, dict) or o.get('store') not in STORES:
+                    errors.append(f'{where}: original.store は {"・".join(STORES)} のどれか')
+                elif not o.get('label'):
+                    errors.append(f'{where}: original.label（店の呼び方）がない')
+                elif o.get('diff') is None and not any('違い' in n for n in m.get('notes', [])):
+                    errors.append(f'{where}: 通常モデルとの違いが分からないなら notes に書く')
+                originals += 1
             if not m.get('sources') or not all(str(s).startswith('https://') for s in m['sources']):
                 errors.append(f'{where}: 出典（https）がない')
             for f in FIELDS:
                 if m.get(f) is None:
                     unknown[f] += 1
-    report.append(f'機種 {total} 件（CPU {len(cpus)} 種）。未確認の項目：' +
+    report.append(f'機種 {total} 件（うち量販店オリジナル {originals} 件、CPU {len(cpus)} 種）。未確認の項目：' +
                   '、'.join(f'{k} {v}' for k, v in unknown.items() if v))
     return errors, report
 

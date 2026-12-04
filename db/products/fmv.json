@@ -1,7 +1,7 @@
 {
  "maker": "fmv",
  "makerName": "FMV（富士通クライアントコンピューティング）",
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "series": [
   {
    "id": "note-u",
@@ -527,6 +527,90 @@
    "thicknessMm": 17.3,
    "colors": [
     "ピクトブラック"
+   ]
+  },
+  {
+   "id": "fmv-a76-l2-ks",
+   "series": "note-a",
+   "name": "FMV Note A A76-L2 FMVA76L2SK",
+   "partNumber": "FMVA76L2SK",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "メモリは最大 64 GB まで増やせる",
+    "ブライトブラックは FMVA76L2BK"
+   ],
+   "sources": [
+    "https://www.ksdenki.com/shop/g/g4570105182551/",
+    "https://www.ksdenki.com/categoryList?cate=computer&page=3"
+   ],
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキオリジナルモデル",
+    "baseModel": null,
+    "diff": "メモリ 32 GB（16 GB × 2）"
+   },
+   "ports": {
+    "hdmi": true
+   },
+   "colors": [
+    "ファインシルバー",
+    "ブライトブラック"
+   ]
+  },
+  {
+   "id": "fmv-a53-l2-ks",
+   "series": "note-a",
+   "name": "FMV Note A A53-L2 FMVA53L2SK",
+   "partNumber": "FMVA53L2SK",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.ksdenki.com/shop/g/g4570105182575/"
+   ],
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキオリジナルモデル",
+    "baseModel": null,
+    "diff": null
+   },
+   "ports": {
+    "hdmi": true
+   },
+   "thicknessMm": 26.8,
+   "colors": [
+    "ファインシルバー"
    ]
   }
  ]

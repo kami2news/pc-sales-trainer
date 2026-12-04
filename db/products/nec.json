@@ -1,7 +1,7 @@
 {
  "maker": "nec",
  "makerName": "NEC（NEC パーソナルコンピュータ）",
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "series": [
   {
    "id": "x14",
@@ -266,7 +266,7 @@
     "touch": null
    },
    "weightKg": 2.0,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 9.7,
    "opticalDrive": null,
    "office": null,
    "copilotPlus": true,
@@ -276,7 +276,8 @@
    ],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/",
-    "https://news.mynavi.jp/article/20260203-4074596/"
+    "https://news.mynavi.jp/article/20260203-4074596/",
+    "https://www.ksdenki.com/shop/g/g4573640726990/"
    ],
    "wifi": "Wi-Fi 6E",
    "tenkey": true,
@@ -424,11 +425,11 @@
    "name": "LAVIE N16 N1685/L",
    "partNumber": "N1685/L",
    "season": "2026 春",
-   "released": null,
+   "released": "2026-02-05",
    "channel": "店頭",
    "cpu": "Ryzen 7 7735U",
    "memoryGB": 32,
-   "storageGB": null,
+   "storageGB": 1024,
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
@@ -440,16 +441,96 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
-    "光学ドライブとテンキー付き",
-    "SSD 容量は 512 GB 以上（要確認）"
+    "光学ドライブとテンキー付き"
    ],
    "sources": [
-    "https://news.mynavi.jp/article/20260203-4074596/"
+    "https://news.mynavi.jp/article/20260203-4074596/",
+    "https://www.yamada-denkiweb.com/9425158013/"
    ],
    "wifi": "Wi-Fi 6E",
    "tenkey": true,
    "colors": [
     "ネイビーブルー"
+   ]
+  },
+  {
+   "id": "nec-n1655lal-y",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1655LAL-Y",
+   "partNumber": "PC-N1655LAL-Y",
+   "season": "2026 春",
+   "released": "2026-02-05",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": 6.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブとテンキー付き",
+    "同じ違いの PC-N1655LAL-Y-B（2026-04-24 発売）もある"
+   ],
+   "sources": [
+    "https://www.yamada-denkiweb.com/9425153018/",
+    "https://www.yamada-denkiweb.com/9427040019/"
+   ],
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ オリジナルモデル",
+    "baseModel": "PC-N1655LAL",
+    "diff": "U-NEXT ボタンと大容量バッテリー（動画再生 約 3.6 → 約 6 時間）"
+   },
+   "wifi": "Wi-Fi 6E",
+   "camera": "720p",
+   "biometrics": "なし",
+   "tenkey": true,
+   "colors": [
+    "ネイビーブルー"
+   ]
+  },
+  {
+   "id": "nec-n1655law-j",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1655LAW-J",
+   "partNumber": "PC-N1655LAW-J",
+   "season": "2026 春",
+   "released": "2026-02",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "Office 付き（種類は要確認）",
+   "copilotPlus": false,
+   "notes": [
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://joshinweb.jp/diy/21179/4573640693865.html"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "baseModel": null,
+    "diff": null
+   },
+   "colors": [
+    "パールホワイト"
    ]
   }
  ]

@@ -108,7 +108,7 @@ const recs=b=>ST.records.filter(r=>r.base===b);
 const best=b=>{const r=recs(b);return r.length?Math.max(...r.map(x=>x.score)):null};
 
 /* ===== 画面の切り替え ===== */
-const S={view:'home',base:null,kcat:null,kcard:null,kq:'',pf:{maker:'all',cp:false,light:false,odd:false},quiz:null,msel:[],msort:'new',mkind:'mobile',mq:'',mopen:null,mcmp:false,mdiff:false,mcmpB:null};
+const S={view:'home',base:null,kcat:null,kcard:null,kq:'',pf:{maker:'all',cp:false,light:false,odd:false,orig:false},quiz:null,msel:[],msort:'new',mkind:'mobile',mq:'',mopen:null,mcmp:false,mdiff:false,mcmpB:null};
 let R=null;
 const NAV=[['home','home','ホーム'],['learn','book','知識'],['play','chat','ロールプレイ'],['quiz','task-list','クイズ'],['models','product','機種']];
 function navHtml(){const cur=S.view==='scenes'?'play':S.view;
@@ -391,7 +391,7 @@ function mrowsSave(){try{localStorage.setItem('pst1.mrows',JSON.stringify(S.mrow
 function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMedia('(max-width:899px)').matches;
  const kindOf=x=>x.display.inch<15?'mobile':x.display.inch<20?'note':'desk';
  const KINDS=[['mobile','モバイル','13・14 型'],['note','ノート','15・16 型'],['desk','一体型','23・27 型']].filter(([k])=>allModels().some(x=>kindOf(x)===k));
- let L=allModels().filter(x=>kindOf(x)===S.mkind&&(f.maker==='all'||x.maker===f.maker)&&(!f.cp||x.copilotPlus===true)&&(!f.light||(x.weightKg&&x.weightKg<1))&&(!f.odd||x.opticalDrive===true)&&(!q||(x.name+x.cpu+x.mk).toLowerCase().includes(q))&&(!S.monly||S.msel.includes(x.id)));
+ let L=allModels().filter(x=>kindOf(x)===S.mkind&&(f.maker==='all'||x.maker===f.maker)&&(!f.cp||x.copilotPlus===true)&&(!f.light||(x.weightKg&&x.weightKg<1))&&(!f.odd||x.opticalDrive===true)&&(!f.orig||!!x.original)&&(!q||(x.name+x.cpu+x.mk+(x.original?'オリジナル'+x.original.store+x.original.label:'')).toLowerCase().includes(q))&&(!S.monly||S.msel.includes(x.id)));
  L.sort((a,b)=>MSORT[S.msort][1](a)-MSORT[S.msort][1](b));
  // 選んだ機種を左に寄せる / checked models come first
  L=[...L.filter(x=>S.msel.includes(x.id)),...L.filter(x=>!S.msel.includes(x.id))];
@@ -425,6 +425,7 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
   ['tenkey','その他','テンキー',x=>`<b>${yn(x.tenkey)}</b>`,x=>x.tenkey??null,0,''],
   ['office','その他','Office',x=>`<span class="sm2">${esc(x.office||unk)}</span>`,x=>x.office,0,''],
   ['color','その他','色',x=>`<span class="sm2">${x.colors?.length?x.colors.map(esc).join('・'):unk}</span>`,x=>x.colors?.join()??null,0,''],
+  ['orig','その他','店オリジナル',x=>x.original?`<b>${esc(x.original.label)}</b><div class="note">${esc(x.original.diff||'通常モデルとの違いは未確認')}${x.original.baseModel?`（元の型番：${esc(x.original.baseModel)}）`:''}</div>`:`<span class="sm2">通常モデル</span>`,x=>x.original?.store??null,0,''],
   ['warr','その他','保証',x=>`<span class="sm2">${esc(x.warranty||unk)}</span>`,x=>x.warranty??null,0,''],
   ['season','その他','発売',x=>`<b>${esc(x.season)}</b>${x.released?`<div class="note">${esc(x.released)}</div>`:''}`,x=>x.season,0,''],
  ];
@@ -442,15 +443,15 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
  const rowsBtn=`<button class="km1-btn" id="mrowsBtn" aria-expanded="${!!S.mrowsOpen}" style="min-height:36px">${ic('list')}${narrow&&show?'項目':'項目を選ぶ'}（${pick.size}）</button>`;
  const rows=ROWS.filter(([l,,v,,,st])=>!S.mdiff||st||new Set(L.map(x=>String(v(x)))).size>1).map(([l,html,v,dir,lab,st])=>{const bv=dir&&L.length>1?best(L.map(v),dir):null;
   return `<tr class="${st?'staffrow':''}"><th scope="row">${l}</th>${L.map(x=>`<td class="${!show&&S.msel.includes(x.id)?'sel':''}">${html(x)}${bv!=null&&v(x)===bv?`<div class="bestm">${ic('status-success',1)}${lab}</div>`:''}</td>`).join('')}</tr>`}).join('');
- const head=`<tr><th class="corner" scope="col"><span>${L.length} 台</span></th>${L.map(x=>{const on=S.msel.includes(x.id),c=mcpu(x.cpu);return `<th scope="col" class="${!show&&on?'sel':''}">${show?'':`<div class="mh"><button class="mck${on?' on':''}" data-msel="${x.id}" aria-pressed="${on}" aria-label="${esc(x.name)} を選ぶ">${on?ic('check'):''}</button><span class="mk">${esc(x.mk)}</span></div>`}${show?`<div class="mk">${esc(x.mk)}</div>`:''}<div class="mnm">${esc(x.name)}</div>${staff?`<div class="mtags">${c.arch==='Arm'?'<span class="qb weak sm">Arm</span>':''}</div>`:''}</th>`}).join('')}</tr>`;
+ const head=`<tr><th class="corner" scope="col"><span>${L.length} 台</span></th>${L.map(x=>{const on=S.msel.includes(x.id),c=mcpu(x.cpu);return `<th scope="col" class="${!show&&on?'sel':''}">${show?'':`<div class="mh"><button class="mck${on?' on':''}" data-msel="${x.id}" aria-pressed="${on}" aria-label="${esc(x.name)} を選ぶ">${on?ic('check'):''}</button><span class="mk">${esc(x.mk)}</span></div>`}${show?`<div class="mk">${esc(x.mk)}</div>`:''}<div class="mnm">${esc(x.name)}</div>${x.original?`<div class="obadge">${ic('store')}オリジナル（${esc(x.original.store)}）</div>`:''}${staff?`<div class="mtags">${c.arch==='Arm'?'<span class="qb weak sm">Arm</span>':''}</div>`:''}</th>`}).join('')}</tr>`;
  const table=L.length?`<div class="mtab card${show?' show':''}"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`:'<p class="empty">条件に合う機種はありません。</p>';
  if(show)return `<div class="page full"><header class="bar"><button class="iconbtn" id="mshowOff" aria-label="店員の画面に戻る">${ic('arrow-left')}</button><h1>${narrow?'比較':'パソコンを比べる'}<span class="sub">${L.length} 台</span></h1><span style="display:flex;gap:14px;align-items:center">${rowsBtn}<button class="tg" id="mdiff" aria-pressed="${!!S.mdiff}"><i></i>${narrow?'違いだけ':'違いがある行だけ'}</button></span></header>
   <div class="scroll">${picker}${table}<div class="legend" style="color:var(--success-ink)">${ic('status-success',1)}<span style="font-weight:400;color:var(--ink-secondary)">は、この中で 1 台だけがいちばんの値です。バッテリーは動画再生時の目安です。</span></div></div></div>`;
  return `<div class="page"><div class="scroll"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px"><h1 class="h1" style="margin:0">機種</h1><span style="display:flex;gap:16px;align-items:center"><button class="tg" id="mstaff" aria-pressed="${staff}"><i></i>店員メモ</button><button class="km1-btn km1-btn--primary" id="mshowOn" style="min-height:40px;font-weight:700">お客様に見せる${S.msel.length?`（${S.msel.length} 台）`:''}</button></span></div>
  <div class="km1-tablist mkinds" role="tablist" aria-label="機種の種類">${KINDS.map(([k,l,sz])=>`<button class="km1-tab" role="tab" aria-selected="${S.mkind===k}" data-mkind="${k}">${l}<span class="mks">${sz}・${allModels().filter(x=>kindOf(x)===k).length}</span></button>`).join('')}</div>
- <div class="search">${ic('search')}<input id="mq" type="search" placeholder="機種名・CPU で探す" value="${esc(S.mq||'')}" aria-label="機種を探す"></div>
+ <div class="search">${ic('search')}<input id="mq" type="search" placeholder="機種名・CPU・店名で探す" value="${esc(S.mq||'')}" aria-label="機種を探す"></div>
  <div class="chips">${chip('maker','all','すべて')}${D.makers.map(m=>chip('maker',m.maker,m.makerName.split('（')[0])).join('')}</div>
- <div class="chips" style="align-items:center">${chip('cp',1,'Copilot+ PC')}${chip('light',1,'1 kg 未満')}${chip('odd',1,'DVD・CD')}
+ <div class="chips" style="align-items:center">${chip('cp',1,'Copilot+ PC')}${chip('light',1,'1 kg 未満')}${chip('odd',1,'DVD・CD')}${chip('orig',1,'店オリジナル')}
   <span style="margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="tg" id="monly" aria-pressed="${!!S.monly}"><i></i>選んだ機種だけ（${S.msel.length}）</button><button class="tg" id="mdiff" aria-pressed="${!!S.mdiff}"><i></i>違いがある行だけ</button>${rowsBtn}
   <select class="km1-input" id="msortSel" style="min-height:36px" aria-label="並べ順">${Object.entries(MSORT).map(([k,[l]])=>`<option value="${k}"${S.msort===k?' selected':''}>${l}</option>`).join('')}</select></span></div>
  <p class="date" style="font-size:12px;margin:4px 0 10px">お客様に見せる前提の表です（仕様をそのまま並べます）。型番・メモ・出典は「店員メモ」で出します。チェックした機種は左に寄り、「お客様に見せる」で大きく表示します。</p>

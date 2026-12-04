@@ -1,7 +1,7 @@
 {
  "maker": "dynabook",
  "makerName": "dynabook（Dynabook）",
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "series": [
   {
    "id": "xp",
@@ -37,6 +37,13 @@
    "kind": "standard",
    "summary": "16 型のスタンダード。光学ドライブなし",
    "salesPoint": "大きな画面で、DVD は使わない人に"
+  },
+  {
+   "id": "m",
+   "name": "dynabook M",
+   "kind": "mobile",
+   "summary": "14 型のホームモバイル。家の中で持ち運ぶ 1 台",
+   "salesPoint": "家の中であちこちに持って行く人に"
   }
  ],
  "models": [
@@ -404,6 +411,210 @@
    ],
    "surface": "非光沢",
    "thicknessMm": 25.7
+  },
+  {
+   "id": "dyn-g6-yodobashi",
+   "series": "g",
+   "name": "dynabook G6 P1G6ADBL",
+   "partNumber": "P1G6ADBL",
+   "season": "2026 夏",
+   "released": "2026-05-22",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 125U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.927,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "メモリは CPU と一体で増やせない",
+    "色違いのネビュラブラック（P1G6ADBB）もある"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009907659/",
+    "https://www.yodobashi.com/product/100000001009907660/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "baseModel": null,
+    "diff": "タッチパネルを付けた"
+   },
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "colors": [
+    "セレストブルー",
+    "ネビュラブラック"
+   ]
+  },
+  {
+   "id": "dyn-c6-yodobashi",
+   "series": "c",
+   "name": "dynabook C6 P1C6ABDL",
+   "partNumber": "P1C6ABDL",
+   "season": "2026 夏",
+   "released": "2026-05-22",
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "通常モデルとの違いは出典で未確認",
+    "同じ限定の C7（Core i7-1355U・P1C7ABDL）もある"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009907648/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "baseModel": null,
+    "diff": null
+   },
+   "surface": "非光沢",
+   "colors": [
+    "プレシャスブルー"
+   ]
+  },
+  {
+   "id": "dyn-t8-edion",
+   "series": "t",
+   "name": "dynabook T8 P3T8ALBE",
+   "partNumber": "P3T8ALBE",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.99,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "時期はカタログから推定（要確認）",
+    "Thunderbolt 4・顔認証・抗菌キーボード"
+   ],
+   "sources": [
+    "https://www.edion.com/download/4571588165574.pdf"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "baseModel": null,
+    "diff": "メモリ 32 GB・メーカー保証 3 年"
+   },
+   "biometrics": "顔認証",
+   "warranty": "メーカー 3 年",
+   "colors": [
+    "アッシュブルー"
+   ]
+  },
+  {
+   "id": "dyn-c7-edion",
+   "series": "c",
+   "name": "dynabook C7 P3C7ALEE",
+   "partNumber": "P3C7ALEE",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.85,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "時期はカタログから推定（要確認）",
+    "アッシュゴールドは P3C7AGEE"
+   ],
+   "sources": [
+    "https://www.edion.com/download/4571588165574.pdf"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "baseModel": null,
+    "diff": "メーカー保証 3 年"
+   },
+   "warranty": "メーカー 3 年",
+   "colors": [
+    "アッシュブルー",
+    "アッシュゴールド"
+   ]
+  },
+  {
+   "id": "dyn-m6-edion",
+   "series": "m",
+   "name": "dynabook M6 P4M6ALEE",
+   "partNumber": "P4M6ALEE",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 5.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "時期と CPU はカタログから推定（要確認）"
+   ],
+   "sources": [
+    "https://www.edion.com/download/4571588165574.pdf"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "baseModel": null,
+    "diff": "メーカー保証 4 年"
+   },
+   "warranty": "メーカー 4 年",
+   "colors": [
+    "オニキスブルー"
+   ]
   }
  ]
 }
