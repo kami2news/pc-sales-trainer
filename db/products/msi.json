@@ -89,13 +89,14 @@
     "touch": null
    },
    "weightKg": 1.98,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 5,
    "opticalDrive": null,
    "office": "なし",
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010195217/"
+    "https://www.yodobashi.com/product/100000001010195217/",
+    "https://kakaku.com/item/K0001802072/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "wifi": "Wi-Fi 6E",
@@ -177,13 +178,14 @@
     "touch": null
    },
    "weightKg": 2.6,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 5,
    "opticalDrive": null,
-   "office": null,
+   "office": "なし",
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010195218/"
+    "https://www.yodobashi.com/product/100000001010195218/",
+    "https://kakaku.com/item/K0001803661/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 6E",
@@ -306,13 +308,14 @@
     "touch": null
    },
    "weightKg": 2.3,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 9,
    "opticalDrive": null,
-   "office": null,
+   "office": "なし",
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009917958/"
+    "https://www.yodobashi.com/product/100000001009917958/",
+    "https://kakaku.com/item/K0001788362/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 7",
@@ -370,13 +373,14 @@
     "touch": null
    },
    "weightKg": 1.99,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 10,
    "opticalDrive": null,
-   "office": null,
+   "office": "なし",
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009917959/"
+    "https://www.yodobashi.com/product/100000001009917959/",
+    "https://kakaku.com/item/K0001788364/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "wifi": "Wi-Fi 7",
@@ -500,13 +504,14 @@
     "touch": false
    },
    "weightKg": 1.75,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 10,
    "opticalDrive": false,
    "office": "なし",
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009944778/"
+    "https://www.yodobashi.com/product/100000001009944778/",
+    "https://kakaku.com/item/K0001790812/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",

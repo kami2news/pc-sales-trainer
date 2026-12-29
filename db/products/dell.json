@@ -90,7 +90,7 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
-    "型番は店ごとに末尾が違う（ヨドバシは …C）"
+    "末尾の文字は仕入れ先や店で違う（C：ヨドバシ・ビックなど、D：ノジマなど、文字なし：ヤマダ・ツクモ）。D はエディオンが「一般の市販モデル」と説明しており、店専用とは言えない"
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010020047/"
@@ -105,6 +105,39 @@
     "card": "SD"
    },
    "tenkey": true
+  },
+  {
+   "id": "dell-15-gnm3sc",
+   "series": "dell-15",
+   "name": "Dell 15 DC15250（Core i5、春夏）",
+   "partNumber": "ND55-GNM3SC",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "カーボンブラックは ND55-GNM3BC",
+    "8 月に出た後継の型番は ND55-GWM3SC"
+   ],
+   "sources": [
+    "https://www.sofmap.com/product_detail.aspx?sku=102025442"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "カーボンブラック"
+   ]
   },
   {
    "id": "dell-15-d15260-u5",
@@ -198,13 +231,18 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010020061/"
+    "https://www.yodobashi.com/product/100000001010020061/",
+    "https://kakaku.com/item/K0001811315/spec/"
    ],
    "colors": [
     "セレスティアルブルー"
    ],
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "batteryOther": {
+    "hours": 29,
+    "how": "測定方法の記載なし"
+   }
   },
   {
    "id": "dell-14s-ai7",
@@ -231,13 +269,18 @@
     "32 GB・1 TB の MCS94T もある"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010020063/"
+    "https://www.yodobashi.com/product/100000001010020063/",
+    "https://kakaku.com/item/K0001811316/spec/"
    ],
    "colors": [
     "セレスティアルブルー"
    ],
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "batteryOther": {
+    "hours": 34,
+    "how": "測定方法の記載なし"
+   }
   },
   {
    "id": "dell-16s-ai5",
@@ -262,14 +305,19 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010020067/"
+    "https://www.yodobashi.com/product/100000001010020067/",
+    "https://kakaku.com/item/K0001811319/spec/"
    ],
    "colors": [
     "セレスティアルブルー"
    ],
    "wifi": "Wi-Fi 7",
    "surface": "光沢",
-   "tenkey": true
+   "tenkey": true,
+   "batteryOther": {
+    "hours": 24,
+    "how": "測定方法の記載なし"
+   }
   },
   {
    "id": "dell-16s-ai7",
@@ -294,14 +342,19 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010020069/"
+    "https://www.yodobashi.com/product/100000001010020069/",
+    "https://kakaku.com/item/K0001811320/spec/"
    ],
    "colors": [
     "セレスティアルブルー"
    ],
    "wifi": "Wi-Fi 7",
    "surface": "光沢",
-   "tenkey": true
+   "tenkey": true,
+   "batteryOther": {
+    "hours": 28,
+    "how": "測定方法の記載なし"
+   }
   },
   {
    "id": "dell-14s-ds14270",
@@ -411,7 +464,7 @@
    "storageGB": 512,
    "display": {
     "inch": 15.6,
-    "resolution": "WUXGA",
+    "resolution": "フル HD",
     "touch": null
    },
    "weightKg": 1.62,
@@ -420,21 +473,22 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
-    "通常モデルとの違いは出典で未確認"
+    "店の仕様欄は 1920×1200 だが、Dell の資料では 1920×1080（フル HD）"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009840947/"
+    "https://www.yodobashi.com/product/100000001009840947/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-15-dc15250-laptop-bic-1pager.pdf"
    ],
    "original": {
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": "ND55-GWM3SC",
-    "diff": null,
+    "baseModel": "ND55-GNM3SC",
+    "diff": "仕様表の範囲では元モデルと同じ",
     "points": [],
-    "baseId": "dell-15-dc15250",
+    "baseId": "dell-15-gnm3sc",
     "baseExact": true,
-    "baseWhy": "型番の末尾に店の記号を付けたもの"
+    "baseWhy": "型番 ND55-GNM3SC の末尾にヨドバシの YD を付けたもの"
    },
    "colors": [
     "プラチナシルバー"
@@ -463,9 +517,7 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "notes": [
-    "通常モデルとの違いは出典で未確認"
-   ],
+   "notes": [],
    "sources": [
     "https://www.yodobashi.com/community/product/100000001009840950/question.html"
    ],
@@ -473,18 +525,70 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": "DC16250",
-    "diff": null,
-    "points": [],
+    "baseModel": "ND56-GNM3SC",
+    "diff": "1 年間のアクシデンタルダメージ サービス付き（事故による破損の修理）。メモリは 8 GB（元モデルは 16 GB）",
+    "points": [
+     "warr",
+     "mem"
+    ],
     "baseId": "dell-16-dc16250",
     "baseExact": true,
-    "baseWhy": "型番の末尾に店の記号を付けたもの"
+    "baseWhy": "同じ Dell 16 DC16250・Core 5 120U。型番の数字（46 / 56）がメモリ量の違い"
    },
    "colors": [
     "プラチナシルバー"
    ],
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "warranty": "1 年間のアクシデンタルダメージ サービス付き（事故による破損の修理）"
+  },
+  {
+   "id": "dell-16-yodobashi-16",
+   "series": "dell-16",
+   "name": "Dell 16 DC16250 ND56-GNM3SCYD",
+   "partNumber": "ND56-GNM3SCYD",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "カーボンブラックは ND56-GNM3BCYD。シルバーは販売終了（店のページ）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009840952/",
+    "https://www.yodobashi.com/product/100000001009840953/"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "ND56-GNM3SC",
+    "diff": "1 年間のアクシデンタルダメージ サービス付き（事故による破損の修理）",
+    "points": [
+     "warr"
+    ],
+    "baseId": "dell-16-dc16250",
+    "baseExact": true,
+    "baseWhy": "型番 ND56-GNM3SC の末尾にヨドバシの YD を付けたもの"
+   },
+   "colors": [
+    "プラチナシルバー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "warranty": "1 年間のアクシデンタルダメージ サービス付き（事故による破損の修理）"
   },
   {
    "id": "dell-15-u5-yd",
@@ -837,7 +941,7 @@
    "name": "Dell 15 ND55-GNM3B",
    "partNumber": "ND55-GNM3B",
    "season": "2026 夏",
-   "released": null,
+   "released": "2026-05",
    "channel": "店頭",
    "cpu": "Core i5-1334U",
    "memoryGB": 16,
@@ -853,24 +957,24 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
-    "ヤマダデンキ向けの型番（Dell の「ヤマダデンキモデル」カタログがある）。CPU は Dell 15 DC15250 と同じとみなした（要確認）",
-    "シルバーは ND55-GNM3S",
-    "通常モデルとの違いは出典で未確認"
+    "ヤマダのグループ（ヤマダデンキ・ツクモ）で売られている型番。Dell の「ヤマダデンキモデル」カタログがある",
+    "シルバーは ND55-GNM3S。8 月からの後継は ND55-GWM3B・ND55-GWM3S"
    ],
    "sources": [
     "https://www.yamada-denkiweb.com/category/207/001/001/",
-    "https://i.dell.com/assetlink/doc/ja/yamada-general-catalog-dl12t731-yamada.pdf"
+    "https://i.dell.com/assetlink/doc/ja/yamada-general-catalog-dl12t731-yamada.pdf",
+    "https://shop.tsukumo.co.jp/goods/4573661279857/"
    ],
    "original": {
     "store": "ヤマダデンキ",
     "label": "ヤマダデンキ 専用型番",
     "confirmed": false,
-    "baseModel": "ND55-GWM3SC",
-    "diff": null,
+    "baseModel": "ND55-GNM3SC",
+    "diff": "仕様表の範囲では元モデルと同じ",
     "points": [],
-    "baseId": "dell-15-dc15250",
+    "baseId": "dell-15-gnm3sc",
     "baseExact": true,
-    "baseWhy": "型番の末尾に店の記号を付けたもの"
+    "baseWhy": "型番 ND55-GNM3BC（黒）から末尾の C を除いたもの。CPU・メモリ・SSD・画面が同じ"
    },
    "colors": [
     "カーボンブラック",
@@ -953,7 +1057,11 @@
    ],
    "biometrics": "指紋認証",
    "wifi": "Wi-Fi 7",
-   "thicknessMm": 16.95
+   "thicknessMm": 16.95,
+   "batteryOther": {
+    "hours": 20,
+    "how": "測定方法の記載なし"
+   }
   },
   {
    "id": "dell-16plus-fnc",
@@ -986,13 +1094,17 @@
    ],
    "biometrics": "指紋認証",
    "wifi": "Wi-Fi 7",
-   "thicknessMm": 16.99
+   "thicknessMm": 16.99,
+   "batteryOther": {
+    "hours": 21,
+    "how": "測定方法の記載なし"
+   }
   },
   {
    "id": "dell-16-dc16250",
    "series": "dell-16",
    "name": "Dell 16 DC16250（直販）",
-   "partNumber": "DC16250",
+   "partNumber": "ND56-GNM3SC",
    "season": "2026 春",
    "channel": "直販",
    "cpu": "Core 5 120U",
@@ -1009,22 +1121,25 @@
    "office": "なし",
    "copilotPlus": false,
    "notes": [
-    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）",
+    "カーボンブラックもある"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001807920/spec/"
+    "https://kakaku.com/item/K0001807920/spec/",
+    "https://www.sofmap.com/product_detail.aspx?sku=415518970"
    ],
    "colors": [
     "プラチナシルバー"
    ],
    "wifi": "Wi-Fi 6",
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "released": "2026-05-30"
   },
   {
    "id": "dell-14-dc14255",
    "series": "dell-14",
    "name": "Dell 14 DC14255",
-   "partNumber": "DC14255",
+   "partNumber": "MCD44-FWM3SC",
    "season": "2026 夏",
    "channel": "店頭",
    "cpu": "Ryzen AI 5 330",
@@ -1041,10 +1156,12 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）",
+    "Dell の量販店モデルの資料（2025 年 10 月）にある型番。ミッドナイトブルーは MCD44-FWM3MC"
    ],
    "sources": [
-    "https://kakaku.com/item/J0000049972/spec/"
+    "https://kakaku.com/item/J0000049972/spec/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-14-dc14255-laptop-bic-1pager.pdf"
    ],
    "colors": [
     "ミッドナイトブルー",
@@ -1239,6 +1356,48 @@
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢"
+  },
+  {
+   "id": "dell-15-nojima",
+   "series": "dell-15",
+   "name": "Dell 15 ND55-GWM3BN",
+   "partNumber": "ND55-GWM3BN",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "型番の末尾 N から判断。店のページに「限定」の表記と仕様表はなく、CPU などは型番の前半（ND55-GWM3B）から"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4580887773267/"
+   ],
+   "colors": [
+    "カーボンブラック"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "ND55-GWM3SC",
+    "diff": "店の説明に違いの記載はない",
+    "points": [],
+    "baseId": "dell-15-dc15250",
+    "baseExact": true,
+    "baseWhy": "型番の前半（ND55-GWM3B、黒の Core i5・16 GB・512 GB）が元モデルの色違いと同じ"
+   }
   }
  ]
 }

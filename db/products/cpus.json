@@ -544,8 +544,9 @@
    "codename": "Hawk Point",
    "arch": "x86",
    "tier": 2,
-   "npuTops": null,
-   "copilotCapable": false
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "NPU なし（富士通の仕様表）"
   },
   {
    "name": "Core Ultra 9 290HX Plus",
@@ -743,6 +744,16 @@
    "npuTops": null,
    "copilotCapable": false,
    "note": "Mac 用。Windows のソフトは、そのままでは動かない"
+  },
+  {
+   "name": "Ryzen AI 7 350",
+   "vendor": "AMD",
+   "family": "Ryzen AI 300 シリーズ",
+   "codename": "Krackan Point",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 50,
+   "copilotCapable": true
   }
  ]
 }

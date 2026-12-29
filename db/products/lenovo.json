@@ -832,6 +832,139 @@
    "gpu": "RTX（N1X に内蔵・6144 コア）",
    "wifi": "Wi-Fi 7",
    "surface": "光沢"
+  },
+  {
+   "id": "leno-83xk0058jp-yamada",
+   "series": "ideapad-vibe",
+   "name": "IdeaPad Vibe Gen 12 14 型（ヤマダ・Ryzen AI 5 430）",
+   "partNumber": "83XK0058JP",
+   "season": "2026 冬",
+   "released": "2026-12-18",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "7 色あり、型番は色ごとに違う（この型番はグレー系）",
+    "画面・大きさは元モデルと同じ系列。重さは店の仕様に記載なし"
+   ],
+   "sources": [
+    "https://www.yamada-denkiweb.com/4920875014/"
+   ],
+   "warranty": "メーカー保証 3 年（ヤマダ限定。標準は 1 年）",
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダオリジナルモデル",
+    "confirmed": true,
+    "baseModel": "83XK0019JP",
+    "diff": "メーカー保証が 3 年。CPU は Ryzen AI 5 430（元モデルは Ryzen AI 7 445）",
+    "points": [
+     "warr"
+    ],
+    "baseId": "leno-83xk0019jp",
+    "baseExact": true,
+    "baseWhy": "型番の先頭（機種番号）が元モデルと同じ 83XK。CPU と保証を店向けに変えたもの"
+   }
+  },
+  {
+   "id": "leno-83xl004ejp-yamada",
+   "series": "ideapad-vibe",
+   "name": "IdeaPad Vibe Gen 12 15.3 型（ヤマダ・Ryzen AI 5 430）",
+   "partNumber": "83XL004EJP",
+   "season": "2026 冬",
+   "released": "2026-12-18",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "7 色あり、型番は色ごとに違う（この型番はグレー系）",
+    "画面・大きさは元モデルと同じ系列。重さは店の仕様に記載なし"
+   ],
+   "sources": [
+    "https://www.yamada-denkiweb.com/4920878015/"
+   ],
+   "warranty": "メーカー保証 3 年（ヤマダ限定。標準は 1 年）",
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダオリジナルモデル",
+    "confirmed": true,
+    "baseModel": "83XL0012JP",
+    "diff": "メーカー保証が 3 年。CPU は Ryzen AI 5 430（元モデルは Ryzen AI 7 445）",
+    "points": [
+     "warr"
+    ],
+    "baseId": "leno-83xl0012jp",
+    "baseExact": true,
+    "baseWhy": "型番の先頭（機種番号）が元モデルと同じ 83XL。CPU と保証を店向けに変えたもの"
+   }
+  },
+  {
+   "id": "leno-83lj22gwyc-yodobashi",
+   "series": "loq",
+   "name": "LOQ 17IRX10（ヨドバシ向け型番）",
+   "partNumber": "83LJ22GWYC",
+   "season": "2026 冬",
+   "released": "2026-12-11",
+   "channel": "店頭",
+   "cpu": "Core i7-14700HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 17.3,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 2.9,
+   "batteryVideoHours": 4.4,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "仕様は元モデルと同じ。店の「限定」表記はなく、型番の末尾（YC）から判断"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010357956/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true,
+    "card": null
+   },
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "83JH00EUJP",
+    "diff": "仕様表の範囲では元モデルと同じ",
+    "points": [],
+    "baseId": "leno-83jh00eujp",
+    "baseExact": true,
+    "baseWhy": "同じ LOQ 17IRX10 で、CPU・GPU・メモリ・SSD・画面・重さが元モデルと同じ"
+   }
   }
  ]
 }

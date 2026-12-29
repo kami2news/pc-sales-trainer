@@ -2868,7 +2868,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009607592/"
+    "https://www.yodobashi.com/product/100000001009607592/",
+    "https://www.fmworld.net/fmv/desktop_f/2601/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "ports": {
@@ -2898,11 +2899,313 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009607591/"
+    "https://www.yodobashi.com/product/100000001009607591/",
+    "https://www.fmworld.net/fmv/desktop_f/2601/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "ports": {
     "card": "SD"
+   }
+  },
+  {
+   "id": "fmv-fmvf77l1ba",
+   "series": "desktop-f",
+   "name": "FMV Desktop F F77-L1",
+   "partNumber": "FMVF77L1BA",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 350",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 27.0,
+    "resolution": "2560×1440",
+    "touch": false
+   },
+   "weightKg": 8.0,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "ブルーレイドライブ"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/compare/desktop/",
+    "https://pc.watch.impress.co.jp/docs/news/2077000.html"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6E"
+  },
+  {
+   "id": "fmv-fmvf76l1bc",
+   "series": "desktop-f",
+   "name": "FMV Desktop F F76-L1（ヨドバシ）",
+   "partNumber": "FMVF76L1BC",
+   "season": "2026 春",
+   "released": "2026-01-16",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 6.2,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/f76l1bc.html",
+    "https://www.yodobashi.com/product/100000001009607585/"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "FMVF75L1BA",
+    "diff": "CPU が Ryzen AI 7 350 で、Copilot+ PC に対応（元モデルは Ryzen 7 250）",
+    "points": [],
+    "baseId": "fmv-fmvf75l1ba",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページで、23.8 型の筐体・画面・メモリの枠が F75-L1 と同じ。CPU を AI 向けに替えたもの"
+   }
+  },
+  {
+   "id": "fmv-fmvf76l1wn",
+   "series": "desktop-f",
+   "name": "FMV Desktop F F76-L1（ノジマ）",
+   "partNumber": "FMVF76L1WN",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 6.2,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）。店の商品ページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/f76l1wn.html"
+   ],
+   "colors": [
+    "ホワイト"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVF75L1BA",
+    "diff": "CPU が Ryzen AI 7 350 で、Copilot+ PC に対応（元モデルは Ryzen 7 250）。色はホワイト",
+    "points": [
+     "color"
+    ],
+    "baseId": "fmv-fmvf75l1ba",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページで、23.8 型の筐体・画面・メモリの枠が F75-L1 と同じ。CPU を AI 向けに替えたもの"
+   }
+  },
+  {
+   "id": "fmv-fmvf76l1bz",
+   "series": "desktop-f",
+   "name": "FMV Desktop F F76-L1（ジョーシン）",
+   "partNumber": "FMVF76L1BZ",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 250",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 6.2,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 Z）。店の商品ページでの「オリジナル」表記は未確認",
+    "同じ F76-L1 でも、ヨドバシ・ノジマ向けとは CPU が違う"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/f76l1bz.html"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVF75L1BA",
+    "diff": "メモリ 32 GB・SSD 1 TB（元モデルは 16 GB・512 GB）",
+    "points": [
+     "mem",
+     "ssd"
+    ],
+    "baseId": "fmv-fmvf75l1ba",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページで、23.8 型の筐体・画面・メモリの枠が F75-L1 と同じ。CPU も同じ Ryzen 7 250"
+   }
+  },
+  {
+   "id": "fmv-fmvf75l1b6",
+   "series": "desktop-f",
+   "name": "FMV Desktop F F75-L1（エディオン）",
+   "partNumber": "FMVF75L1B6",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 250",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 6.2,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 6）。店の商品ページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/f75l1b6.html"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVF75L1BA",
+    "diff": "富士通の仕様表では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "fmv-fmvf75l1ba",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、同じ品名（F75-L1）の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvf55l1b6",
+   "series": "desktop-f",
+   "name": "FMV Desktop F F55-L1（エディオン）",
+   "partNumber": "FMVF55L1B6",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 220",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 6.2,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 6）。店の商品ページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/f55l1b6.html"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVF55L1WA",
+    "diff": "色がブラック（元モデルはホワイト）。CPU・メモリ・SSD は同じ",
+    "points": [
+     "color"
+    ],
+    "baseId": "fmv-fmvf55l1wa",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、同じ品名（F55-L1）の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvf56l1bz",
+   "series": "desktop-f",
+   "name": "FMV Desktop F F56-L1（ジョーシン）",
+   "partNumber": "FMVF56L1BZ",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 220",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 6.2,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 Z）。店の商品ページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/f56l1bz.html"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVF55L1WA",
+    "diff": "SSD 1 TB（元モデルは 512 GB）。色はブラック",
+    "points": [
+     "ssd",
+     "color"
+    ],
+    "baseId": "fmv-fmvf55l1wa",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページで、同じ Ryzen 5 220・23.8 型。SSD を増やしたもの"
    }
   }
  ]
