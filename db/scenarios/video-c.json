@@ -469,6 +469,59 @@
     "え、店員さんも動画やるんですか？何のソフト使ってます？"
    ],
    "reveals": []
+  },
+  "show_task": {
+   "text": [
+    "編集ソフトを開くと、ここが一気に上がるんですよね。やっぱり多めがいいな。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "編集での使い方と、必要な量が結びつきました。"
+  },
+  "show_screen": {
+   "text": [
+    "色の出方、けっこう違いますね。編集するなら、こっちかな。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "編集では、色の見え方が選ぶ材料になります。"
+  },
+  "show_touch": {
+   "text": [
+    "ショートカットをよく使うので、打ちやすいのはうれしいです。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "作業のしかたが見えてきました。"
+  },
+  "show_weight": {
+   "text": [
+    "性能がいいのは、やっぱり重いんですね。どこで編集するかによるな…。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good",
+   "feedback": "編集する場所の話に進めます。"
+  },
+  "show_tag": {
+   "text": [
+    "GPU ってここに書いてあるんですね。そこを見て選べばいいのか。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "見る場所が分かると、自分で比べられます。"
+  },
+  "chat_family": {
+   "text": [
+    "一人暮らしです。だから、編集してると夜中になっちゃって（笑）"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good"
   }
  },
  "customerAsks": [
@@ -674,6 +727,15 @@
   }
  ],
  "proposal": {
+  "rules": {
+   "minMem": 16,
+   "minSsd": 512,
+   "minTier": 3,
+   "maxWeight": 1.7,
+   "needMonitor": true,
+   "budget": 25,
+   "office": "none"
+  },
   "conditions": [
    {
     "key": "mem",

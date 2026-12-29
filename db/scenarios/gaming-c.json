@@ -492,6 +492,62 @@
     "え、店員さんも PC でゲームするんですか？何やってます？"
    ],
    "reveals": []
+  },
+  "show_task": {
+   "text": [
+    "ゲームしながら配信したら、ここ全部埋まりそうですね。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "遊び方と、必要な量が結びつきました。"
+  },
+  "show_screen": {
+   "text": [
+    "うわ、動きのなめらかさが全然違う。これは欲しくなる…！"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "画面の動きは、見てもらうのがいちばんです。"
+  },
+  "show_touch": {
+   "text": [
+    "キーの感じ、いいですね。長くやっても疲れなさそう。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "長く遊ぶ場面を思い浮かべてもらえました。"
+  },
+  "show_weight": {
+   "text": [
+    "重っ（笑）。でも、部屋に置きっぱなしなら関係ないか。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good",
+   "feedback": "置き場所の話につながりました。"
+  },
+  "show_tag": {
+   "text": [
+    "GPU の数字って、ここを見ればいいんですね。友だちのと比べてみます。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "ゲームでは、GPU の見方が選ぶ決め手になります。"
+  },
+  "chat_family": {
+   "text": [
+    "妹がいます。リビングでやってると、うるさいって言われます（笑）"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good",
+   "feedback": "家族の話から、置き場所の事情が見えてきました。"
   }
  },
  "customerAsks": [
@@ -717,6 +773,14 @@
   }
  ],
  "proposal": {
+  "rules": {
+   "needGpu": true,
+   "minMem": 32,
+   "minSsd": 1000,
+   "needMonitor": true,
+   "budget": 35,
+   "office": "none"
+  },
   "conditions": [
    {
     "key": "gpu",

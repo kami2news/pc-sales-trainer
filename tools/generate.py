@@ -426,7 +426,7 @@ def build(t, var):
                      patience=patience, cues=render(t['cues'], ctx)),
         opening=opening,
         needs=needs, responses=responses, customerAsks=asks,
-        proposal=dict(conditions=conditions_of(keys, k, ctx), candidates=candidates, talkPoints=talk),
+        proposal=dict(rules=k, conditions=conditions_of(keys, k, ctx), candidates=candidates, talkPoints=talk),
         concern=concern, modelFlow=flow, remember=remember,
     )
 

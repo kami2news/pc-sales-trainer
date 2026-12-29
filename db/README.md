@@ -4,7 +4,7 @@
 
 *The role-play customer answers only with fixed lines from this DB. Free-text staff input is matched to an "intent", and the scenario's line for that intent is returned.*
 
-いまの量：聞きたいこと 52 件・言い方の例 726 件、場面の型 9 件から作った場面 57 件、お客様からの逆質問 230 問、当てはめの検査の文 615 件。
+いまの量：聞きたいこと 58 件・言い方の例 957 件、場面の型 9 件から作った場面 57 件、お客様からの逆質問 230 問、当てはめの検査の文 812 件。
 
 ## ファイル / Files
 
@@ -127,6 +127,7 @@
 
 - `topic: true`：話しかけでも本題として数える（雑談の続きすぎに数えない）
 - `explains: true`：言い換えて話しているので、「専門用語で聞いた」とは数えない
+- `action: true`：見せる・触ってもらう動き（`show_task` など 5 件）。場面ごとの反応は `templates_src/show.py` に書く
 - `priority: "sentence"`：文の中では先に当てる。説明のあとに質問が続けば、質問にも答える
 
 ### 雑談と打ち解け度 / Small talk and rapport

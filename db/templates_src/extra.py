@@ -1,5 +1,6 @@
 """型ごとの追加の答え・逆質問・性格用の文。各型の .py から読み込む。"""
 from common import R
+import show
 from chat import CHAT, ASIDE, STORY, CUES
 from extra_ask import SERVICE_ASKS, WARRANTY_ASKS
 
@@ -393,6 +394,7 @@ def apply(t):
     # 雑談（chat.py）/ small talk
     for k, v in CHAT.get(name, {}).items():
         t['responses'][k] = v
+    show.add(t)  # 見せる・触ってもらう接客と、家族の雑談（show.py）
     t['customerAsks'] = ASKS.get(name, []) + ([SERVICE_ASKS[name]] if name in SERVICE_ASKS else []) + ([WARRANTY_ASKS[name]] if name in WARRANTY_ASKS else [])
     t['asides'] = ASIDE.get(name, [])
     t['story'] = STORY.get(name)

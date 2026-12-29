@@ -481,6 +481,55 @@
     "え、店員さんも大学生なんですか？"
    ],
    "reveals": []
+  },
+  "show_task": {
+   "text": [
+    "へえ…"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "レポートや授業の場面と結びつきました。必要な量の話につなげましょう。"
+  },
+  "show_screen": {
+   "text": [
+    "並べると分かりますね。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "見やすさと持ち運びの、どちらを優先するかを一緒に決めましょう。"
+  },
+  "show_touch": {
+   "text": [
+    "打ちやすいです。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "使う場面を思い浮かべてもらえました。"
+  },
+  "show_weight": {
+   "text": [
+    "えっ、軽い！"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good",
+   "feedback": "持ってもらうと、数字の何倍も早く重さが伝わります。"
+  },
+  "show_tag": {
+   "text": [
+    "あ、この順番で見ればいいんですね。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "大学の案内と値札を並べると、条件に合うかを自分で確かめられます。"
+  },
+  "chat_family": {
+   "text": [
+    "え、家族ですか？"
+   ],
+   "reveals": [],
+   "quality": "good"
   }
  },
  "customerAsks": [
@@ -753,6 +802,13 @@
   }
  ],
  "proposal": {
+  "rules": {
+   "maxWeight": 1.35,
+   "office": "none",
+   "minMem": 16,
+   "budget": 18,
+   "minTier": 2
+  },
   "conditions": [
    {
     "key": "weight",

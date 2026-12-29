@@ -514,6 +514,55 @@
     "え、店員さんも大学生なんですか？パソコン、何使ってます？"
    ],
    "reveals": []
+  },
+  "show_task": {
+   "text": [
+    "へえ…何も開いてないのに、もう半分くらい使ってる。授業でいろいろ開いたら足りなくなりそうですね。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "レポートや授業の場面と結びつきました。必要な量の話につなげましょう。"
+  },
+  "show_screen": {
+   "text": [
+    "並べると分かりますね。大きい方が見やすいけど、カバンに入るかな…。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "見やすさと持ち運びの、どちらを優先するかを一緒に決めましょう。"
+  },
+  "show_touch": {
+   "text": [
+    "打ちやすいです。レポート書くなら、キーボードって大事ですね。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "使う場面を思い浮かべてもらえました。"
+  },
+  "show_weight": {
+   "text": [
+    "えっ、軽い！こっちは…けっこうずっしりきますね。毎日だと、この差は大きいかも。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good",
+   "feedback": "持ってもらうと、数字の何倍も早く重さが伝わります。"
+  },
+  "show_tag": {
+   "text": [
+    "あ、この順番で見ればいいんですね。大学の案内と見比べてみます。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "大学の案内と値札を並べると、条件に合うかを自分で確かめられます。"
+  },
+  "chat_family": {
+   "text": [
+    "え、家族ですか？4 人で、弟が一人います。パソコンは、弟に取られそうで…（笑）"
+   ],
+   "reveals": [],
+   "quality": "good"
   }
  },
  "customerAsks": [
@@ -786,6 +835,13 @@
   }
  ],
  "proposal": {
+  "rules": {
+   "maxWeight": 1.5,
+   "office": "none",
+   "minMem": 16,
+   "minTier": 3,
+   "budget": 25
+  },
   "conditions": [
    {
     "key": "weight",

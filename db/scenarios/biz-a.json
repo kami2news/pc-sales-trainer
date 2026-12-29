@@ -466,6 +466,63 @@
    ],
    "reveals": [],
    "quality": "good"
+  },
+  "show_task": {
+   "text": [
+    "会計ソフトと Excel を両方開いても、余裕があるってことですね。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "毎日の仕事の場面と結びつきました。"
+  },
+  "show_screen": {
+   "text": [
+    "伝票を見ながら入力するので、大きい方が助かりますね。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "仕事のしかたが見えてきました。"
+  },
+  "show_touch": {
+   "text": [
+    "あ、右側に数字のキーがあるのは絶対ですね。毎日入力するので。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "触ってもらうと、数字キーのような大事な条件が出てきます。"
+  },
+  "show_weight": {
+   "text": [
+    "持ち歩く人が使うなら、軽い方がいいですよね。"
+   ],
+   "reveals": [
+    "who"
+   ],
+   "quality": "good",
+   "feedback": "使う人の話につながりました。"
+  },
+  "show_tag": {
+   "text": [
+    "会社で買うので、この仕様、あとで社長に見せられるように紙でもらえますか？"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "決める人が別にいるお客様です。仕様と理由を紙にして渡しましょう。"
+  },
+  "chat_family": {
+   "text": [
+    "社長が主人なんです。家でも仕事の話ばっかりですよ（笑）"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good"
   }
  },
  "customerAsks": [
@@ -626,6 +683,13 @@
   }
  ],
  "proposal": {
+  "rules": {
+   "needPro": true,
+   "budget": 20,
+   "office": "hb",
+   "minMem": 16,
+   "minTier": 2
+  },
   "conditions": [
    {
     "key": "pro",

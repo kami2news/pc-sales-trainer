@@ -471,6 +471,64 @@
    ],
    "quality": "good",
    "feedback": "自分の体験を話して共感すると、お客様が一番の心配ごとを話してくれました。"
+  },
+  "show_task": {
+   "text": [
+    "分かりました、足りてるなら大丈夫です。今日持って帰れるのはどれですか？"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "good",
+   "feedback": "急いでいるお客様には、見せるのも短く。在庫の話を先にしましょう。"
+  },
+  "show_screen": {
+   "text": [
+    "こっちで十分です。早く決めたいので。"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "good",
+   "feedback": "見比べるのは 2 台までにして、すぐ決められるようにしましょう。"
+  },
+  "show_touch": {
+   "text": [
+    "大丈夫そうです。これ、在庫ありますか？"
+   ],
+   "reveals": [
+    "urgent"
+   ],
+   "quality": "good",
+   "feedback": "触った流れで在庫の質問が出ました。すぐ答えましょう。"
+  },
+  "show_weight": {
+   "text": [
+    "このくらいなら問題ないです。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good",
+   "feedback": "重さは問題ないと分かりました。"
+  },
+  "show_tag": {
+   "text": [
+    "値札は見ました。仕事で使えるのがどれかだけ、教えてください。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "急いでいるお客様には、読み方より結論を先に伝えます。"
+  },
+  "chat_family": {
+   "text": [
+    "ええ、まあ…。すみません、今日は急いでまして。"
+   ],
+   "reveals": [],
+   "quality": "weak",
+   "feedback": "急いでいるお客様に家族の話は向きません。用件を先に聞きましょう。"
   }
  },
  "customerAsks": [
@@ -683,6 +741,12 @@
   }
  ],
  "proposal": {
+  "rules": {
+   "needStock": true,
+   "office": "hb",
+   "budget": 18,
+   "minMem": 16
+  },
   "conditions": [
    {
     "key": "stock",

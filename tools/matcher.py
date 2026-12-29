@@ -201,6 +201,14 @@ def spend(sc, st, cost, lines, notes):
             st['aside'] = -1
 
 
+def is_question(text):
+    """質問の形か。質問でない説明は、分からなくても聞き返さない / a statement is never met with a request to repeat"""
+    if '?' in text or '？' in text:
+        return True
+    s = _PUNCT.sub('', unicodedata.normalize('NFKC', text))
+    return bool(re.search(r'(か|かね|かな|でしょう)$', s)) or len(s) <= 4
+
+
 def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     """お客様の返事と評価を、DB の決まった文から組み立てる。
     asked：これまでに当たった聞きたいこと、revealed：聞き出せた要望、turn：何回目のやりとりか（1 から）、
@@ -228,6 +236,11 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
         else:
             notes.append(dict(intent=None, quality='tip', feedback=chat['notes']['asideIgnored']))
         st['aside'] = -1
+    if not hits and not lines and not is_question(text):
+        lines = [dict(speaker=who, text=COMMON['heard'][0])]
+        notes.append(dict(intent=None, quality='info', feedback=COMMON['heardFeedback']))
+        spend(sc, st, COMMON['patience']['cost']['chat'], lines, notes)
+        return dict(intents=[], lines=lines, reveals=[], notes=notes, state=st)
     if not hits and not lines:
         lines, notes = [dict(speaker=who, text=COMMON['fallback'][0])], notes + [dict(intent=None, quality='miss', feedback=COMMON['missFeedback'])]
         spend(sc, st, COMMON['patience']['cost']['miss'], lines, notes)

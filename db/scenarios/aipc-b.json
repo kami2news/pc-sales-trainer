@@ -457,6 +457,66 @@
     "お、店員さんも使ってるんですか。実際どうです？"
    ],
    "reveals": []
+  },
+  "show_task": {
+   "text": [
+    "へえ、NPU っていう項目もあるんですね。これが AI の部分ですか？"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good",
+   "feedback": "実物で見せると、AI の話が具体的になります。"
+  },
+  "show_screen": {
+   "text": [
+    "字幕がこう出るのか…。画面はこのくらいあった方がいいですね。"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good",
+   "feedback": "使う場面を画面で見てもらえました。"
+  },
+  "show_touch": {
+   "text": [
+    "打ちやすいですね。会議のメモを取るので、ここは大事です。"
+   ],
+   "reveals": [
+    "use"
+   ],
+   "quality": "good",
+   "feedback": "仕事での使い方が見えてきました。"
+  },
+  "show_weight": {
+   "text": [
+    "軽いですね。出張のときに、この差は効きそうです。"
+   ],
+   "reveals": [
+    "carry"
+   ],
+   "quality": "good",
+   "feedback": "持ち歩く場面と結びつきました。"
+  },
+  "show_tag": {
+   "text": [
+    "Copilot+ って、ここのマークで見分けるんですね。"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good",
+   "feedback": "見分け方が分かると、お客様は安心して比べられます。"
+  },
+  "chat_family": {
+   "text": [
+    "子どもの方が AI に詳しいくらいで（笑）。負けてられないなと思って。"
+   ],
+   "reveals": [
+    "interest"
+   ],
+   "quality": "good",
+   "feedback": "家族の話から、AI に興味を持った理由が見えてきました。"
   }
  },
  "customerAsks": [
@@ -675,6 +735,13 @@
   }
  ],
  "proposal": {
+  "rules": {
+   "needCopilot": true,
+   "needIntel": true,
+   "budget": 22,
+   "minMem": 16,
+   "minTier": 2
+  },
   "conditions": [
    {
     "key": "copilot",

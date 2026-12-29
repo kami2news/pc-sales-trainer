@@ -468,6 +468,60 @@
     "え、店員さんのところもですか？どこもそうなんですね（笑）"
    ],
    "reveals": []
+  },
+  "show_task": {
+   "text": [
+    "これって、子どもがいろいろ開きっぱなしにしてても大丈夫ってことですか？"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "家族で使う場面に置き換えてくれました。"
+  },
+  "show_screen": {
+   "text": [
+    "大きい方が、子どもと一緒に見やすいですね。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "家族で並んで見る場面が見えてきました。"
+  },
+  "show_touch": {
+   "text": [
+    "子どもが乱暴に使っても平気かな…。しっかりしてますね。"
+   ],
+   "reveals": [
+    "kids"
+   ],
+   "quality": "good",
+   "feedback": "丈夫さへの心配が出てきました。保証の話につなげられます。"
+  },
+  "show_weight": {
+   "text": [
+    "これなら、リビングと子ども部屋を行ったり来たりしても大丈夫そう。"
+   ],
+   "reveals": [
+    "place"
+   ],
+   "quality": "good",
+   "feedback": "家の中での使い方が分かりました。"
+  },
+  "show_tag": {
+   "text": [
+    "なるほど、ここが保存できる量なんですね。写真が多いので、そこは見ておきたいです。"
+   ],
+   "reveals": [],
+   "quality": "good",
+   "feedback": "お客様の気になるところに、値札の項目が結びつきました。"
+  },
+  "chat_family": {
+   "text": [
+    "上の子がパソコンを使いたがる年ごろで。下の子も、すぐまねするんですよ。"
+   ],
+   "reveals": [
+    "kids"
+   ],
+   "quality": "good",
+   "feedback": "お子さんの話から、使い方の心配が見えてきます。"
   }
  },
  "customerAsks": [
@@ -732,6 +786,12 @@
   }
  ],
  "proposal": {
+  "rules": {
+   "office": "none",
+   "budget": 10,
+   "minMem": 16,
+   "minTier": 2
+  },
   "conditions": [
    {
     "key": "office",
