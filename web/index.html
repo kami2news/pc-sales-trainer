@@ -334,6 +334,8 @@ function scoreAll(t){const n=norm(t),full=norm(t,false),w=D.dict.match,out=[];
   const kw=hit?Math.min(1,.85+.05*hit):0;let s=Math.max(w.exampleWeight*ex+w.keywordWeight*kw,w.exampleOnlyWeight*ex);if(ex===1)s=1;out.push({s,id:it.id,ex,kw})}
  out.sort((a,b)=>(b.s-a.s)||(a.id<b.id?1:a.id>b.id?-1:0)||(b.ex-a.ex)||(b.kw-a.kw));return out}
 const kindOfI=id=>(D.intents.find(i=>i.id===id)||{}).kind||'ask';
+// 言い換えて説明している回は「専門用語で聞いた」と数えない（tools/matcher.py と同じ）
+const isExp=h=>!!D.intents.find(i=>i.id===h)?.explains,noJ=hs=>hs.some(isExp)?hs.filter(h=>h!=='spec_jargon'):hs;
 function matchOne(t){const w=D.dict.match;let sc=scoreAll(t);const hits=[];const prio=new Set(D.intents.filter(i=>i.priority).map(i=>i.id));
  const k=sc.findIndex(r=>prio.has(r.id)&&r.kw>0&&r.s>=w.threshold);if(k>0)sc=[sc[k],...sc.slice(0,k),...sc.slice(k+1)];
  if(sc.length&&sc[0].s>=w.threshold){hits.push(sc[0].id);for(const r of sc.slice(1,3))if(r.s>=w.secondaryThreshold&&r.kw&&!(kindOfI(r.id)==='chat'&&kindOfI(hits[0])!=='chat'))hits.push(r.id)}return hits}
@@ -342,8 +344,8 @@ function matchOne(t){const w=D.dict.match;let sc=scoreAll(t);const hits=[];const
 const isEcho=(t,mark='')=>{if(/[?？]/.test(mark))return false;const s=t.normalize('NFKC').replace(PUNCT,'');return /(ね|よね|ねえ)$/.test(s)&&!/(か|かな|かね|でしょう|でしょうか|ですかね)$/.test(s)&&!/(くださいね|下さいね)$/.test(s)};
 const demote=(h,t,mark)=>(!h.length||(D.intents.find(i=>i.id===h[0])||{}).echo)&&isEcho(t,mark)?['acknowledge']:h;
 function match(t){const bits=t.split(/([。！？!?\n]+)/),parts=[];for(let i=0;i<bits.length;i+=2)if(norm(bits[i]))parts.push([bits[i],bits[i+1]||'']);const whole=matchOne(t);
- if(parts.length<=1||(whole.length&&D.intents.find(i=>i.id===whole[0]).priority))return demote(whole,t,parts.length?parts[parts.length-1][1]:'');
- const hits=[];for(const [p,m] of parts)for(const h of demote(matchOne(p),p,m).slice(0,1))if(!hits.includes(h))hits.push(h);return hits.slice(0,3)}
+ if(parts.length<=1||(whole.length&&D.intents.find(i=>i.id===whole[0]).priority===true))return demote(noJ(whole),t,parts.length?parts[parts.length-1][1]:'');
+ const hits=[];for(const [p,m] of parts)for(const h of demote(matchOne(p),p,m).slice(0,1))if(!hits.includes(h))hits.push(h);return noJ(hits).slice(0,3)}
 const casual=t=>{const s=t.normalize('NFKC').replace(PUNCT,'');return D.dict.casualEndings.some(e=>s.endsWith(e))};
 const jargon=t=>{const s=t.normalize('NFKC').toLowerCase();return D.dict.jargon.filter(j=>s.includes(j.toLowerCase()))};
 const coverage=(sc,rev)=>{const tot=sc.needs.reduce((a,n)=>a+n.weight,0)||1;return sc.needs.filter(n=>rev.has(n.id)).reduce((a,n)=>a+n.weight,0)/tot};
@@ -356,7 +358,7 @@ function spend(sc,st,cost,lines,notes){const pe=sc.persona,P=D.dict.patience;if(
   if(key==='over')notes.push({intent:null,quality:'tip',feedback:P.notes[key]});st.stage=stage;if(stage===3){st.over=true;st.aside=-1}}}
 // お客様の返事（tools/matcher.py の reply と同じ手順。言い回しはランダムに選ぶ）
 function reply(sc,text,asked,rev,turn,state){const st={...(state||newState())},pe=sc.persona,C=D.dict.chat,who=pe.defaultSpeaker;
- const prio=new Set(D.intents.filter(i=>i.priority).map(i=>i.id));let hits=match(text);
+ const prio=new Set(D.intents.filter(i=>i.priority||i.topic).map(i=>i.id));let hits=match(text);
  const biz=hits.filter(h=>!['talk','chat'].includes(kindOfI(h))||prio.has(h));const lines=[],reveals=[],notes=[];
  if(st.aside>=0){const n=norm(text,false),cue=C.cues.some(c=>n.includes(norm(c,false)));
   const got=cue||!biz.length||hits.some(h=>kindOfI(h)==='chat'||h==='acknowledge');
@@ -386,7 +388,7 @@ function reply(sc,text,asked,rev,turn,state){const st={...(state||newState())},p
  if(ex)lines.push(ex);
  if(casual(text))notes.push({intent:null,quality:'tip',feedback:D.dict.casualTip});
  const j=jargon(text).filter(x=>!(pe.knownTerms||[]).includes(x));
- if(j.length&&!hits.includes('spec_jargon'))notes.push({intent:null,quality:'tip',feedback:`「${j[0]}」はお客様の言葉に言い換えると伝わります。`});
+ if(j.length&&!hits.includes('spec_jargon')&&!hits.some(isExp))notes.push({intent:null,quality:'tip',feedback:`「${j[0]}」はお客様の言葉に言い換えると伝わります。`});
  const c=D.dict.patience.cost;let cost=biz.length?c.ask:(pe.mood.id==='hurried'?c.chatHurried:c.chat);
  if(notes.some(x=>x.quality==='weak'||x.quality==='tip'))cost+=c.weak;if(repeat)cost+=c.repeat;if(ex&&ex.kind==='nudge')cost+=c.nudge;if(st.rapport>=2)cost-=c.rapportBonus;
  spend(sc,st,cost,lines,notes);
@@ -407,14 +409,14 @@ const save=()=>{try{localStorage.setItem('pst1',JSON.stringify(ST))}catch(e){}};
 const keepScroll=f=>{const els=[...document.querySelectorAll('.kdet,.scroll')],tops=els.map(e=>e.scrollTop),y=window.scrollY;f();[...document.querySelectorAll('.kdet,.scroll')].forEach((e,i)=>{if(tops[i]!=null)e.scrollTop=tops[i]});window.scrollTo(0,y)};
 
 /* ===== 見た目の部品 ===== */
-const BASE={student:['#038387','people'],senior:['#ca5010','person'],video:['#4f6bed','person'],family:['#c239b3','people'],aipc:['#8764b8','person'],urgent:['#8e562e','person'],gaming:['#107c10','people'],biz:['#005b70','person']};
+const BASE={student:['#038387','people'],senior:['#ca5010','person'],video:['#4f6bed','person'],family:['#c239b3','people'],aipc:['#8764b8','person'],urgent:['#8e562e','person'],gaming:['#107c10','people'],biz:['#005b70','person'],photo:['#986f0b','person']};
 const DIFF=['','やさしい','ふつう','むずかしい'];
-const NEED={use:'使い道',carry:'持ち運び',school:'大学の案内',years:'使う年数',budget:'予算',first:'パソコンの経験',place:'置き場所',eyes:'困っていること',printer:'プリンター',data:'写真やメール',support:'設定の手助け',office:'Office',users:'使う人',kids:'子どものこと',current:'今のパソコン',urgent:'いつまでに',setup:'設定',monitor:'モニター',storage:'保存する量',software:'使うソフト',interest:'AI への関心',apps:'仕事のソフトと機器',reason:'買い替えの理由',story:'打ち解けると聞ける話'};
+const NEED={use:'使い道',carry:'持ち運び',school:'大学の案内',years:'使う年数',budget:'予算',first:'パソコンの経験',place:'置き場所',eyes:'困っていること',printer:'プリンター',data:'写真やメール',disc:'CD・DVD',call:'ビデオ通話',support:'設定の手助け',office:'Office',users:'使う人',kids:'子どものこと',current:'今のパソコン',urgent:'いつまでに',setup:'設定',monitor:'モニター',storage:'保存する量',software:'使うソフト',interest:'AI への関心',apps:'仕事のソフトと機器',reason:'買い替えの理由',story:'打ち解けると聞ける話'};
 const av=(b,size=40)=>{const [c,i]=BASE[b]||['#7a7574','person'];return `<span class="av" style="width:${size}px;height:${size}px;background:color-mix(in srgb,${c} 16%,var(--surface));border-color:color-mix(in srgb,${c} 45%,transparent);--is:${Math.round(size*.46)}px">${ic(i)}</span>`};
 function ring(v,size=40,sw=4,col){const r=(size-sw)/2,c=2*Math.PI*r,p=Math.max(0,Math.min(1,(v||0)/100));col=col||(v>=80?'var(--brand)':v>=60?'var(--brand)':'var(--warning-ink)');
  return `<span class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-pressed)" stroke-width="${sw}"/>${v==null?'':`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c*p} ${c}"/>`}</svg><b class="num" style="font-size:${Math.round(size*.3)}px">${v==null?'':Math.round(v)}</b></span>`}
 const meter=(v,cls='')=>`<div class="meter ${cls}"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
-const ORDER=['student','senior','video','family','aipc','urgent','gaming','biz'];
+const ORDER=['student','senior','video','family','aipc','urgent','gaming','biz','photo'];
 const bases=()=>ORDER.map(b=>D.scenarios.find(s=>s.id===b+'-a')).filter(Boolean);
 const recs=b=>ST.records.filter(r=>r.base===b);
 const best=b=>{const r=recs(b);return r.length?Math.max(...r.map(x=>x.score)):null};

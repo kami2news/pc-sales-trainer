@@ -59,6 +59,9 @@ def dice(a, b):
 
 _PREP = None
 PRIO = {i['id'] for i in INTENTS if i.get('priority')}
+WHOLE = {i['id'] for i in INTENTS if i.get('priority') is True}  # 文が分かれていても全体で 1 つに当てる / matched on the whole text
+TOPIC = PRIO | {i['id'] for i in INTENTS if i.get('topic')}  # 話しかけでも本題として数える / counts as on-topic
+EXPLAINS = {i['id'] for i in INTENTS if i.get('explains')}  # 言い換えて話しているので用語の注意を出さない / no jargon tip
 def _prepared():
     global _PREP
     if _PREP is None:
@@ -115,6 +118,11 @@ def _demote(hits, sentence, mark=''):
     return hits
 
 
+def _no_jargon(hits):
+    """言い換えて説明している回は、「専門用語で聞いた」と数えない / explaining is not asking in jargon"""
+    return [h for h in hits if h != 'spec_jargon'] if EXPLAINS & set(hits) else hits
+
+
 def match(text):
     """当てはまった聞きたいことの id の並び（多くて 3 つ）。無ければ空。
     「寒いですね。今日はどんなパソコンを…」のように文が分かれていれば、文ごとに当てはめてつなぐ。
@@ -124,14 +132,14 @@ def match(text):
     parts = [(bits[i], bits[i + 1] if i + 1 < len(bits) else '') for i in range(0, len(bits), 2)]
     parts = [(p, m) for p, m in parts if normalize(p)]
     whole = match_one(text)
-    if len(parts) <= 1 or (whole and whole[0] in PRIO):
-        return _demote(whole, text, parts[-1][1] if parts else '')
+    if len(parts) <= 1 or (whole and whole[0] in WHOLE):
+        return _demote(_no_jargon(whole), text, parts[-1][1] if parts else '')
     hits = []
     for p, m in parts:
         for h in _demote(match_one(p), p, m)[:1]:
             if h not in hits:
                 hits.append(h)
-    return hits[:3]
+    return _no_jargon(hits)[:3]
 
 
 def match_one(text):
@@ -203,7 +211,7 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     who = pe['defaultSpeaker']
     asked = set(asked)
     hits = match(text)
-    biz = [h for h in hits if KIND[h] not in ('talk', 'chat') or h in PRIO]
+    biz = [h for h in hits if KIND[h] not in ('talk', 'chat') or h in TOPIC]
     lines, reveals, notes = [], [], []
 
     # お客様の雑談への返し / reacting to the customer's small talk
@@ -236,7 +244,7 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
             continue  # 2 番目以降が聞き済みなら、くり返さない / don't repeat an already-answered secondary hit
         if lines and not biz:
             continue  # 雑談を受け止めただけの回は、お客様の返しで足りる / the follow line is the answer
-        if biz and KIND[iid] == 'talk' and iid not in PRIO:
+        if biz and KIND[iid] == 'talk' and iid not in TOPIC:
             answered.append(iid)
             continue  # 本題があれば、相づちやお礼には答えない / no reply to a bare cue when there is a question
         base = next(i for i in INTENTS if i['id'] == iid)
@@ -292,7 +300,7 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     if casual(text):
         notes.append(dict(intent=None, quality='tip', feedback=COMMON['casualTip']))
     j = [x for x in jargon(text) if x not in pe.get('knownTerms', [])]
-    if j and 'spec_jargon' not in hits:
+    if j and 'spec_jargon' not in hits and not EXPLAINS & set(hits):
         notes.append(dict(intent=None, quality='tip', feedback=f'「{j[0]}」はお客様の言葉に言い換えると伝わります。'))
     # 持ち時間：本題の質問 1 回で ask、雑談は軽め。まずい聞き方・くり返し・雑談のしすぎで多く減る
     c = COMMON['patience']['cost']

@@ -8,6 +8,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-for name in ['student', 'senior', 'family', 'video', 'urgent', 'aipc', 'gaming', 'biz']:
+for name in ['student', 'senior', 'family', 'video', 'urgent', 'aipc', 'gaming', 'biz', 'photo']:
     runpy.run_path(str(HERE / f'{name}.py'), run_name='__main__')
     print(f'templates/{name}.json')

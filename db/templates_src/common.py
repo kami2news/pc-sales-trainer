@@ -6,6 +6,7 @@ DEFAULTS = dict(carryShort='持ち運び', memReasonShort='使い方に合う量
   sizeReasonShort='見やすさ', placeShort='置き場所', deadlineShort='必要な日', appsShort='使うソフトや機器', batteryReasonShort='外での作業',
   aiShort='AI', touchReasonShort='手書きの学習',
   gpuReasonShort='4K 動画の編集', gpuGoodShort=' 4K 編集もなめらか', gpuPointShort='4K 動画のプレビューと書き出しがなめらか',
+  discReasonShort='CD や DVD',
   proReasonShort='会社のネットワークへの参加', officeHomeIssue='Outlook が入っておらず')
 def R(text, reveals=(), quality=None, feedback=None, speaker=None, when=None):
     d = dict(text=text, reveals=list(reveals))

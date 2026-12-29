@@ -259,6 +259,7 @@
   "gpuReasonShort": "4K 動画の編集",
   "gpuGoodShort": " 4K 編集もなめらか",
   "gpuPointShort": "4K 動画のプレビューと書き出しがなめらか",
+  "discReasonShort": "CD や DVD",
   "proReasonShort": "会社のネットワークへの参加",
   "officeHomeIssue": "Outlook が入っておらず",
   "schoolKnow": "メモリ {memReq} GB 以上。{schoolKnowOffice}"
