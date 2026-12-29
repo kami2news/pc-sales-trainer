@@ -25,6 +25,8 @@ def _kata_to_hira(s):
 def normalize(text, strip_endings=True):
     """1 NFKC  2 同義語をそろえる  3 小文字  4 カタカナ→ひらがな  5 記号と空白を消す  6 語尾を落とす"""
     s = unicodedata.normalize('NFKC', text)
+    for a, b in COMMON.get('polite', []):  # ていねい語・くだけた語をふつうの形に / flatten polite and casual forms
+        s = s.replace(a, b)
     for a, b in COMMON['synonyms']:
         s = re.sub(re.escape(unicodedata.normalize('NFKC', a)), b, s, flags=re.IGNORECASE)
     s = s.lower()
@@ -47,6 +49,13 @@ def normalize(text, strip_endings=True):
                 s = s[: -len(e2)]
                 break
     return s
+
+def _flat(text):
+    s = unicodedata.normalize('NFKC', text)
+    for a, b in COMMON.get('polite', []):
+        s = s.replace(a, b)
+    return s
+
 
 def bigrams(s):
     return {s[i:i + 2] for i in range(len(s) - 1)} if len(s) > 1 else {s}
@@ -123,29 +132,121 @@ def _no_jargon(hits):
     return [h for h in hits if h != 'spec_jargon'] if EXPLAINS & set(hits) else hits
 
 
-def match(text):
-    """当てはまった聞きたいことの id の並び（多くて 3 つ）。無ければ空。
-    「寒いですね。今日はどんなパソコンを…」のように文が分かれていれば、文ごとに当てはめてつなぐ。
-    「動画編集ですね」のような聞き返しは、質問ではなく相づちとして扱う。
-    Split into sentences and match each; a repeat-back ending in ね counts as acknowledgement."""
+ACTION = {i['id'] for i in INTENTS if i.get('action')}  # 見せる・触ってもらう動作
+SOCIAL = {'greet', 'acknowledge', 'thanks', 'wait'}  # 受け止めや声かけだけのもの / courtesies that carry no question
+_ASKEND2 = re.compile(r'(か|かね|かな|でしょう|っけ|かしら)$')
+_TELLEND = re.compile(r'(です|ます|ました|ません|でした|ですよ|ますよ|ですよね|ますよね|ですね|ますね|んで|ので|から)$')
+_TAIL = re.compile(r'.*(?:けど|けれど|ので|んで|が|から)、')
+
+
+def asks(sentence, mark=''):
+    """質問や、聞かせてほしいと頼む文か。 / Is this sentence a question or a request to be told?"""
+    if '？' in mark or '?' in mark:
+        return True
+    s = normalize(sentence, strip_endings=False)
+    return bool(_ASKEND2.search(s)) or any(normalize(w, strip_endings=False) in s for w in COMMON['askWords'])
+
+
+def split_parts(text):
+    """文と、その終わりの記号の組。「あれ？」のような引用の中の？は、質問の印にしない。"""
     bits = _SENTK.split(text)
-    parts = [(bits[i], bits[i + 1] if i + 1 < len(bits) else '') for i in range(0, len(bits), 2)]
-    parts = [(p, m) for p, m in parts if normalize(p)]
+    out = []
+    for i in range(0, len(bits), 2):
+        mark = bits[i + 1] if i + 1 < len(bits) else ''
+        if i + 2 < len(bits) and bits[i + 2][:1] in ('」', '』'):
+            mark = ''
+        if normalize(bits[i]):
+            out.append((bits[i], mark))
+    return out
+
+
+def ask_part(text):
+    """質問の文だけを取り出す（お客様の質問に答えたあと、続けて聞いた分）。 / Only the sentences that ask something."""
+    return ''.join(p + (m or '。') for p, m in split_parts(text) if asks(p, m))
+
+
+def _is_ask(iid):
+    return KIND[iid] == 'ask' and iid not in SOCIAL
+
+
+def _ask_hits(sentence):
+    """質問の文の当てはめ。前置き（〜けど、）のあとを先に見る。 / Match the part after a lead-in first."""
+    tail = _TAIL.sub('', sentence)
+    for t in ([tail] if tail != sentence and len(normalize(tail)) >= 4 else []) + [sentence]:
+        h = match_one(t, _is_ask)
+        if h:
+            return h
+    return []
+
+
+# お客様から聞き出すための話題。説明や共感の文に言葉が出ただけでは、聞いたことにしない
+# Topics that only make sense as questions: a statement that mentions them does not count as asking
+HEARING = {'purpose', 'purpose_more', 'carry', 'place', 'current_pc', 'pain', 'user', 'budget', 'deadline', 'years', 'data',
+           'peripherals', 'software', 'screen', 'experience', 'preference', 'worry', 'internet', 'game'}
+_TELLS = re.compile(r'(ます|です|ました|でした|ません|ですね|ますね|ましたね|ですよ|ますよ|ですよね|ますよね|ください|くださいね)$')
+
+
+def is_telling(text):
+    """質問が 1 つもなく、どの文も言い切っているか。 / Every sentence is a plain statement"""
+    parts = split_parts(text)
+    return bool(parts) and all(not asks(p, m) and _TELLS.search(_PUNCT.sub('', _flat(p))) for p, m in parts)
+
+
+def match(text):
+    """聞きたいことの id の並び。言い切りの文だけなら、聞き出す話題は外す。"""
+    h = match_all(text)
+    if h and is_telling(text):
+        h = [x for x in h if x not in HEARING] or match_one(text, lambda i: i not in HEARING)[:1]
+    return h
+
+
+def match_all(text):
+    """当てはまった聞きたいことの id の並び（多くて 3 つ）。無ければ空。
+    文ごとに分け、質問の文があればそこを優先する。説明や雑談に出てきた言葉は、質問とは受け取らない。
+    「動画編集ですね」のような聞き返しは、質問ではなく相づちとして扱う。
+    Split into sentences; when one of them asks something, only that sentence decides what was asked."""
+    parts = split_parts(text)
     whole = match_one(text)
-    if len(parts) <= 1 or (whole and whole[0] in WHOLE):
-        return _demote(_no_jargon(whole), text, parts[-1][1] if parts else '')
-    hits = []
+    one = _demote(_no_jargon(whole), text, parts[-1][1] if parts else '')
+    if len(parts) <= 1:
+        # 1 文なら全体で当てる。前置き（〜けど、）があるときだけ、そのあとの質問を先に見る
+        if parts and _TAIL.match(text) and asks(*parts[0]) and not (whole and whole[0] in WHOLE):
+            return _no_jargon((_ask_hits(parts[0][0])[:1] + [h for h in one if not _is_ask(h)])[:3]) or one
+        return one
+    qs = [(p, m) for p, m in parts if asks(p, m)]
+    got = []
+    for p, m in qs:
+        for h in _ask_hits(p)[:1]:
+            if h not in got:
+                got.append(h)
+    if qs and not got:
+        # 「表計算のソフトで値段が変わります。そのへん、使います？」は、直前の文とあわせて受け取る / resolve "that" from the sentence before
+        i = parts.index(qs[-1])
+        if i and not match_one(qs[-1][0]):
+            got = _ask_hits(parts[i - 1][0] + '。' + qs[-1][0])[:1]
+    if whole and whole[0] in WHOLE and not got:
+        return one
+    other = []
     for p, m in parts:
         for h in _demote(match_one(p), p, m)[:1]:
-            if h not in hits:
-                hits.append(h)
-    return _no_jargon(hits)[:3]
+            if h in ACTION and _ECHOEND.search(_PUNCT.sub('', p)):
+                continue  # 「値札を見て固まりましたよね」は、見せる動作ではない / a remark, not an action
+            if h not in other + got and (not qs or not _is_ask(h)):
+                other.append(h)
+    if whole and whole[0] in WHOLE and whole[0] != 'summarize' and whole[0] not in other:
+        other.insert(0, whole[0])
+    if qs and not got and set(other) <= SOCIAL:
+        return [h for h in other if h == 'greet'][:1]  # 質問が分からないまま、相づちだけ返さない / never answer an unread question with a nod
+    lead = [h for h in other if h in PRIO][:1]  # 説明のひと言は先に、質問の答えはそのあとに / a cue phrase first, then the question
+    return _no_jargon((lead + got + [h for h in other if h not in lead])[:3])
 
 
-def match_one(text):
+def match_one(text, only=None):
     """1 つの文の当てはめ（多くて 2 つ）。無ければ空。"""
     w = COMMON['match']
     n, scored = score_all(text)
+    if only:
+        scored = [x for x in scored if only(x[1])]  # 質問の文は、質問どうしだけで比べる / questions compete with questions only
     hits = []
     # まとめ・説明は話題の言葉を含みやすいので、決め手の言葉があれば先に置く
     # summarize / explain contain topic words, so their cue words take priority
@@ -227,6 +328,8 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     if aside_open:
         n = normalize(text, strip_endings=False)
         cue = any(normalize(c, strip_endings=False) in n for c in chat['cues'])
+        told = normalize(''.join(p + '。' for p, m in split_parts(text) if not asks(p, m)), strip_endings=False)
+        cue = cue and (not biz or any(normalize(c, strip_endings=False) in told for c in chat['cues']))  # 質問の中の言葉は、受け止めに数えない
         received = cue or not biz or any(KIND[h] == 'chat' or h == 'acknowledge' for h in hits)
         if received:
             st['rapport'] += 1
@@ -253,7 +356,7 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     hits = [h for h in hits if KIND[h] == 'chat'] + [h for h in hits if KIND[h] != 'chat']
     answered, repeat = [], False
     for iid in list(hits):
-        if answered and iid in asked:
+        if iid in asked and (answered or (biz and KIND[iid] == 'chat')):
             continue  # 2 番目以降が聞き済みなら、くり返さない / don't repeat an already-answered secondary hit
         if lines and not biz:
             continue  # 雑談を受け止めただけの回は、お客様の返しで足りる / the follow line is the answer
@@ -310,7 +413,8 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
         st['shown'] += 1
     if extra:
         lines.append(extra)
-    if casual(text):
+    if casual(text) and not st.get('casual'):
+        st['casual'] = True  # 話し方の注意は、1 つの会話で 1 回だけ / say it once per conversation
         notes.append(dict(intent=None, quality='tip', feedback=COMMON['casualTip']))
     j = [x for x in jargon(text) if x not in pe.get('knownTerms', [])]
     if j and 'spec_jargon' not in hits and not EXPLAINS & set(hits):
@@ -345,10 +449,15 @@ def next_ask(sc, turn, last_intents=(), done=()):
 def judge_ask(ask, answer):
     """逆質問への店員の答えを採点する。ng に当たれば 0 点。points の当たりが need 以上で 2 点、1 つ以上で 1 点。"""
     n = normalize(answer, strip_endings=False)
+
+    def has(k):  # そろえて空になった言葉は、当たりにしない / a keyword that normalizes to nothing never matches
+        k = normalize(k, strip_endings=False)
+        return bool(k) and k in n
+
     for g in ask.get('ng', []):
-        if any(normalize(k, strip_endings=False) in n for k in g['keywords']):
+        if any(has(k) for k in g['keywords']):
             return dict(score=0, covered=[], missing=[p['label'] for p in ask['points']], feedback=g['feedback'], model=ask['model'])
-    covered = [p['label'] for p in ask['points'] if any(normalize(k, strip_endings=False) in n for k in p['keywords'])]
+    covered = [p['label'] for p in ask['points'] if any(has(k) for k in p['keywords'])]
     missing = [p['label'] for p in ask['points'] if p['label'] not in covered]
     need = min(ask.get('need', 2), len(ask['points']))
     score = 2 if len(covered) >= need else (1 if covered else 0)

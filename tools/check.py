@@ -4,6 +4,7 @@
 2. 当てはめの検査：db/tests/match_cases.json の正解率（下限 MIN_ACCURACY）
 3. 言い方の例の一人抜き検査（参考の数字）
 """
+import unicodedata
 import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -41,7 +42,7 @@ for it in m.INTENTS:
     if len(it.get('examples', [])) < 5: errors.append(f'intents/{it["id"]}: 言い方の例が 5 個未満')
     if not it['model'].startswith('（'):
         h = m.match(it['model'])
-        if not h or h[0] != it['id']: errors.append(f'intents/{it["id"]}: 手本の言い方が自分に当たらない（{h}）')
+        if not h or it['id'] not in (h[:2] if it['id'] in m.SOCIAL else h[:1]): errors.append(f'intents/{it["id"]}: 手本の言い方が自分に当たらない（{h}）')
 
 index = m.load_json(ROOT / 'scenarios' / 'index.json')
 for e in index['scenarios']:
@@ -103,10 +104,24 @@ for t, i, s, g in _cok:
     if s != g: print(f'  締め「{t}」（{i}） 期待 {s} → 結果 {g}')
 if sum(s == g for *_, s, g in _cok) < 0.85 * len(_cok): errors.append('締めの採点の一致が 85% を下回った')
 
+# 自然な発言：前置きや雑談が混ざった長めの発言から、聞いたことを受け取れるか
+_nat = m.load_json(ROOT / 'tests' / 'natural_cases.json')['sets']
+for _name, _cs in _nat.items():
+    _ng = []
+    for t, e in _cs:
+        h = [x for x in m.match(t) if x in m.HEARING | {'office', 'setup', 'school_info', 'battery'}]
+        if not (set(e.split('|')) & set(h) if e else not h): _ng.append((t, e, h))
+    print(f'自然な発言（{_name}） {len(_cs) - len(_ng)} / {len(_cs)}')
+    if '-v' in sys.argv:
+        for t, e, h in _ng: print(f'  「{t[-50:]}」 期待 {e or "質問なし"} → 結果 {h or "なし"}')
+    if len(_ng) > 0.15 * len(_cs): errors.append(f'自然な発言（{_name}）の当たりが 85% を下回った')
+
 cases = m.load_json(ROOT / 'tests' / 'match_cases.json')['cases']
-_ex = {m.normalize(e) for i in m.INTENTS for e in i['examples']}
+# ていねい語をそろえる前の文で比べる（「お使いになる予定ですか」と「使う予定ですか」は別の文）
+_raw = lambda t: m._PUNCT.sub('', unicodedata.normalize('NFKC', t))
+_ex = {_raw(e) for i in m.INTENTS for e in i['examples']}
 for text, _ in cases:
-    if m.normalize(text) in _ex: errors.append(f'検査の文「{text}」が言い方の例と同じ（言い方の例に入れたら、検査の文は別の言い方に替える）')
+    if _raw(text) in _ex: errors.append(f'検査の文「{text}」が言い方の例と同じ（言い方の例に入れたら、検査の文は別の言い方に替える）')
 ok, misses = 0, []
 for text, expect in cases:
     hits = m.match(text)

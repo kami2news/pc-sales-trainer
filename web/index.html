@@ -109,7 +109,7 @@ svg.i{width:20px;height:20px;flex:none}
 .lr.sys .say{font-size:13px;color:var(--ink-secondary)}
 .acts{display:flex;gap:8px;overflow-x:auto;margin:0 -2px 10px;padding:2px;scrollbar-width:thin}
 .act{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--stroke);border-radius:4px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}.act:hover{background:var(--surface-subtle)}.act.did{border-style:dashed;color:var(--ink-secondary)}
-.lr.actd .say{color:var(--ink-secondary)}.wrong{margin-top:4px;font-size:12px;color:var(--ink-secondary)}.wrong button{border:0;background:none;padding:6px 0;color:var(--ink-secondary);font-size:12px;text-decoration:underline;cursor:pointer}
+.lr.actd .say{color:var(--ink-secondary)}.cond.off{border-style:dashed;border-color:var(--warning-ink);color:var(--warning-ink)}.wrong .fix{margin-top:8px;text-align:left}.wrong .fix b{display:block;color:var(--ink);font-size:13px;margin-bottom:6px}.wrong .fix .acts{flex-wrap:wrap;overflow:visible;padding:0}.wrong>button+button{margin-left:16px}.wrong{margin-top:4px;font-size:12px;color:var(--ink-secondary)}.wrong>button{border:0;background:none;padding:6px 0;color:var(--ink-secondary);font-size:12px;text-decoration:underline;cursor:pointer}
 .words ul{margin:8px 0;padding:0;list-style:none;font-size:14px;line-height:22px}.words li span{display:block;font-size:12px;color:var(--ink-secondary)}.words p{margin:0 0 12px;font-size:13px;line-height:20px;color:var(--ink-secondary)}
 .rres+.card{margin-top:12px}.comp .km1-btn--primary{min-height:44px}
 .cpt{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:6px;font-size:14px;color:var(--ink-secondary)}.cpt li{display:flex;gap:8px;align-items:center}.cpt li.on{color:var(--ink)}.cpt svg{width:18px;height:18px;flex:none}.cpt li.on svg{color:var(--success-ink)}
@@ -173,7 +173,7 @@ svg.i{width:20px;height:20px;flex:none}
 .hc .pr{font:700 24px/32px var(--font-sans);margin-top:4px}
 .hc .ft{font-size:12px;color:var(--ink-secondary)}
 .sg{display:flex;gap:4px;margin-top:4px}.sg i{flex:1;height:4px;border-radius:2px;background:var(--surface-pressed)}.sg i.on{background:var(--success-ink)}
-.honmei{margin-left:auto;background:var(--brand);color:var(--on-brand);border-radius:10px;padding:0 8px;font-size:12px;line-height:20px}
+.honmei{margin-left:auto;flex:none;white-space:nowrap;background:var(--brand);color:var(--on-brand);border-radius:10px;padding:0 8px;font-size:12px;line-height:20px}
 .legend{display:flex;gap:14px;font-size:12px;font-weight:700;margin-top:10px}
 .legend span{display:inline-flex;gap:4px;align-items:center}.legend svg{width:14px;height:14px}
 .tg{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;background:none;border:0}
@@ -338,6 +338,7 @@ const PUNCT=/[\s、。,.!！?？「」『』（）()・…〜~ー\-]+/g;
 const k2h=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function norm(t,strip=true){let s=t.normalize('NFKC');
+ for(const [a,b] of D.dict.polite||[])s=s.replaceAll(a,b);
  for(const [a,b] of D.dict.synonyms)s=s.replace(new RegExp(reEsc(a.normalize('NFKC')),'gi'),()=>b);
  s=k2h(s.toLowerCase()).replace(PUNCT,'');
  if(strip){let ch=true;while(ch){ch=false;for(const f of D.dict.fillers||[]){const f2=k2h(f);if(s.startsWith(f2)&&s.length>f2.length+3){s=s.slice(f2.length);ch=true}}}}
@@ -352,16 +353,43 @@ function scoreAll(t){const n=norm(t),full=norm(t,false),w=D.dict.match,out=[];
 const kindOfI=id=>(D.intents.find(i=>i.id===id)||{}).kind||'ask';
 // 言い換えて説明している回は「専門用語で聞いた」と数えない（tools/matcher.py と同じ）
 const isExp=h=>!!D.intents.find(i=>i.id===h)?.explains,noJ=hs=>hs.some(isExp)?hs.filter(h=>h!=='spec_jargon'):hs;
-function matchOne(t){const w=D.dict.match;let sc=scoreAll(t);const hits=[];const prio=new Set(D.intents.filter(i=>i.priority).map(i=>i.id));
+function matchOne(t,only){const w=D.dict.match;let sc=scoreAll(t);if(only)sc=sc.filter(r=>only(r.id));const hits=[];const prio=new Set(D.intents.filter(i=>i.priority).map(i=>i.id));
  const k=sc.findIndex(r=>prio.has(r.id)&&r.kw>0&&r.s>=w.threshold);if(k>0)sc=[sc[k],...sc.slice(0,k),...sc.slice(k+1)];
  if(sc.length&&sc[0].s>=w.threshold){hits.push(sc[0].id);for(const r of sc.slice(1,3))if(r.s>=w.secondaryThreshold&&r.kw&&!(kindOfI(r.id)==='chat'&&kindOfI(hits[0])!=='chat'))hits.push(r.id)}return hits}
 // 文が分かれていれば文ごとに当てはめてつなぐ（tools/matcher.py の match と同じ）
 // 「動画編集ですね」のような聞き返し（復唱）は、質問ではなく相づち（tools/matcher.py の is_echo と同じ）
 const isEcho=(t,mark='')=>{if(/[?？]/.test(mark))return false;const s=t.normalize('NFKC').replace(PUNCT,'');return /(ね|よね|ねえ)$/.test(s)&&!/(か|かな|かね|でしょう|でしょうか|ですかね)$/.test(s)&&!/(くださいね|下さいね)$/.test(s)};
 const demote=(h,t,mark)=>(!h.length||(D.intents.find(i=>i.id===h[0])||{}).echo)&&isEcho(t,mark)?['acknowledge']:h;
-function match(t){const bits=t.split(/([。！？!?\n]+)/),parts=[];for(let i=0;i<bits.length;i+=2)if(norm(bits[i]))parts.push([bits[i],bits[i+1]||'']);const whole=matchOne(t);
- if(parts.length<=1||(whole.length&&D.intents.find(i=>i.id===whole[0]).priority===true))return demote(noJ(whole),t,parts.length?parts[parts.length-1][1]:'');
- const hits=[];for(const [p,m] of parts)for(const h of demote(matchOne(p),p,m).slice(0,1))if(!hits.includes(h))hits.push(h);return noJ(hits).slice(0,3)}
+const idSet=f=>new Set(D.intents.filter(f).map(i=>i.id));
+const SOCIAL=new Set(['greet','acknowledge','thanks','wait']),isAskI=id=>kindOfI(id)==='ask'&&!SOCIAL.has(id);
+// 「あれ？」のような引用の中の？は、質問の印にしない（tools/matcher.py の split_parts と同じ）
+function splitParts(t){const bits=t.split(/([。！？!?\n]+)/),out=[];for(let i=0;i<bits.length;i+=2){let m=bits[i+1]||'';if(i+2<bits.length&&/^[」』]/.test(bits[i+2]))m='';if(norm(bits[i]))out.push([bits[i],m])}return out}
+const isAskS=(t,m='')=>{if(/[?？]/.test(m))return true;const s=norm(t,false);return /(か|かね|かな|でしょう|っけ|かしら)$/.test(s)||D.dict.askWords.some(w=>s.includes(norm(w,false)))};
+// 聞き取りが外れたとき、言いたかったことを選び直す。会話はそこからやり直し、言葉は「伝わらなかった言葉」に残す
+// When a line is misread, pick what was meant: the turn is replayed with that topic and the phrase is kept
+const CHOICES=['purpose','purpose_more','user','carry','place','budget','deadline','years','current_pc','pain','experience','data','setup','peripherals','software','office','game','screen','battery','preference','school_info','internet','worry','warranty','security'];
+const chooseHtml=()=>`<div class="fix" role="group" aria-label="言いたかったことを選ぶ"><b>何を聞きましたか</b><div class="acts">${CHOICES.map(c=>`<button type="button" class="act" data-fix="${c}">${esc(lab(c))}</button>`).join('')}</div></div>`;
+function fixAs(id){const m=R.log.filter(m=>m.t==='me').pop(),text=m.text,got=m.got&&m.got.length?m.got.map(lab).join('・'):'聞き取れず';Object.assign(R,R.back);send(text,id);keepWord(text,`「${got}」→ 正しくは「${lab(id)}」`);R.log.filter(m=>m.t==='me').pop().fixed=true;render()}
+const askPart=t=>splitParts(t).filter(([p,m])=>isAskS(p,m)).map(([p,m])=>p+(m||'。')).join('');
+const TAIL=/^.*(?:けど|けれど|ので|んで|が|から)、/;
+function askHits(p){const tail=p.replace(TAIL,'');for(const t of [...(tail!==p&&[...norm(tail)].length>=4?[tail]:[]),p]){const h=matchOne(t,isAskI);if(h.length)return h}return[]}
+// 質問の文があれば、そこだけで聞きたいことを決める（tools/matcher.py の match と同じ）
+const HEARING=new Set(['purpose','purpose_more','carry','place','current_pc','pain','user','budget','deadline','years','data','peripherals','software','screen','experience','preference','worry','internet','game']);
+const flat=t=>{let s=t.normalize('NFKC');for(const [a,b] of D.dict.polite||[])s=s.replaceAll(a,b);return s};
+const TELLS=/(ます|です|ました|でした|ません|ですね|ますね|ましたね|ですよ|ますよ|ですよね|ますよね|ください|くださいね)$/;
+const isTelling=t=>{const P=splitParts(t);return P.length>0&&P.every(([p,m])=>!isAskS(p,m)&&TELLS.test(flat(p).replace(PUNCT,'')))};
+// 言い切りの文だけなら、聞き出す話題は外す（tools/matcher.py と同じ） / a plain statement never counts as asking
+function match(t){const h=matchAll(t);if(!h.length||!isTelling(t))return h;const k=h.filter(x=>!HEARING.has(x));return k.length?k:matchOne(t,i=>!HEARING.has(i)).slice(0,1)}
+function matchAll(t){const parts=splitParts(t),whole=matchOne(t),WH=idSet(i=>i.priority===true),PR=idSet(i=>i.priority),AC=idSet(i=>i.action);
+ const one=demote(noJ(whole),t,parts.length?parts[parts.length-1][1]:''),w0=whole.length&&WH.has(whole[0]);
+ if(parts.length<=1){if(parts.length&&TAIL.test(t)&&isAskS(...parts[0])&&!w0){const h=noJ([...askHits(parts[0][0]).slice(0,1),...one.filter(x=>!isAskI(x))].slice(0,3));return h.length?h:one}return one}
+ const qs=parts.filter(([p,m])=>isAskS(p,m)),got=[];for(const [p] of qs)for(const h of askHits(p).slice(0,1))if(!got.includes(h))got.push(h);
+ if(qs.length&&!got.length){const q=qs[qs.length-1],i=parts.findIndex(x=>x[0]===q[0]&&x[1]===q[1]);if(i&&!matchOne(q[0]).length)got.push(...askHits(parts[i-1][0]+'。'+q[0]).slice(0,1))}
+ if(w0&&!got.length)return one;
+ const other=[];for(const [p,m] of parts)for(const h of demote(matchOne(p),p,m).slice(0,1)){if(AC.has(h)&&/(ね|よね|ねえ)$/.test(p.normalize('NFKC').replace(PUNCT,'')))continue;if(!other.includes(h)&&!got.includes(h)&&(!qs.length||!isAskI(h)))other.push(h)}
+ if(w0&&whole[0]!=='summarize'&&!other.includes(whole[0]))other.unshift(whole[0]);
+ if(qs.length&&!got.length&&other.every(h=>SOCIAL.has(h)))return other.filter(h=>h==='greet').slice(0,1);
+ const lead=other.filter(h=>PR.has(h)).slice(0,1);return noJ([...lead,...got,...other.filter(h=>!lead.includes(h))].slice(0,3))}
 const casual=t=>{const s=t.normalize('NFKC').replace(PUNCT,'');return D.dict.casualEndings.some(e=>s.endsWith(e))};
 const jargon=t=>{const s=t.normalize('NFKC').toLowerCase();return D.dict.jargon.filter(j=>s.includes(j.toLowerCase()))};
 const coverage=(sc,rev)=>{const tot=sc.needs.reduce((a,n)=>a+n.weight,0)||1;return sc.needs.filter(n=>rev.has(n.id)).reduce((a,n)=>a+n.weight,0)/tot};
@@ -375,10 +403,10 @@ function spend(sc,st,cost,lines,notes){const pe=sc.persona,P=D.dict.patience;if(
 // 質問の形か。質問でない説明は、分からなくても聞き返さない（tools/matcher.py の is_question と同じ）
 const isQuestion=t=>{if(/[?？]/.test(t))return true;const s=t.normalize('NFKC').replace(PUNCT,'');return /(か|かね|かな|でしょう)$/.test(s)||s.length<=4};
 // お客様の返事（tools/matcher.py の reply と同じ手順。言い回しはランダムに選ぶ）
-function reply(sc,text,asked,rev,turn,state){const st={...(state||newState())},pe=sc.persona,C=D.dict.chat,who=pe.defaultSpeaker;
- const prio=new Set(D.intents.filter(i=>i.priority||i.topic).map(i=>i.id));let hits=match(text);
+function reply(sc,text,asked,rev,turn,state,force){const st={...(state||newState())},pe=sc.persona,C=D.dict.chat,who=pe.defaultSpeaker;
+ const prio=new Set(D.intents.filter(i=>i.priority||i.topic).map(i=>i.id));let hits=force?[force]:match(text);
  const biz=hits.filter(h=>!['talk','chat'].includes(kindOfI(h))||prio.has(h));const lines=[],reveals=[],notes=[];
- if(st.aside>=0){const n=norm(text,false),cue=C.cues.some(c=>n.includes(norm(c,false)));
+ if(st.aside>=0){const n=norm(text,false),told=norm(splitParts(text).filter(([p,m])=>!isAskS(p,m)).map(([p])=>p+'。').join(''),false),cue=C.cues.some(c=>n.includes(norm(c,false)))&&(!biz.length||C.cues.some(c=>told.includes(norm(c,false))));
   const got=cue||!biz.length||hits.some(h=>kindOfI(h)==='chat'||h==='acknowledge');
   if(got){st.rapport++;notes.push({intent:null,quality:'good',feedback:C.notes[biz.length?'asideBack':'asideOnly']});if(!biz.length)lines.push({speaker:who,text:pe.asides[st.aside].follow,kind:'follow'})}
   else notes.push({intent:null,quality:'tip',feedback:C.notes.asideIgnored});st.aside=-1}
@@ -389,7 +417,7 @@ function reply(sc,text,asked,rev,turn,state){const st={...(state||newState())},p
  if(hits.length>1&&asked.has(hits[0])&&!asked.has(hits[1]))hits=[hits[1],hits[0],...hits.slice(2)];
  hits=[...hits.filter(h=>kindOfI(h)==='chat'),...hits.filter(h=>kindOfI(h)!=='chat')];
  const answered=[];let repeat=false;
- for(let iid of hits){if(answered.length&&asked.has(iid))continue;if(lines.length&&!biz.length)continue;
+ for(let iid of hits){if(asked.has(iid)&&(answered.length||(biz.length&&kindOfI(iid)==='chat')))continue;if(lines.length&&!biz.length)continue;
   if(biz.length&&kindOfI(iid)==='talk'&&!prio.has(iid)){answered.push(iid);continue}
   const base=D.intents.find(i=>i.id===iid);let r=sc.responses[iid],q=null,fb=null;const af=base.afterHearing;
   if(af&&coverage(sc,rev)>=af.minCoverage){r=sc.responses[af.answerKey]||{text:[af.genericAnswer],reveals:[]};q=af.quality;fb=r.feedback||af.feedback;iid=af.answerKey}
@@ -406,7 +434,7 @@ function reply(sc,text,asked,rev,turn,state){const st={...(state||newState())},p
  else if(pe.confide&&!st.confided&&turn>=2&&st.rapport>=(pe.confideAt||2)){ex={speaker:who,text:pe.confide,kind:'confide'};reveals.push('story');notes.push({intent:null,quality:'key',feedback:C.notes.confide});st.confided=true}
  else if(st.shown<(pe.asides||[]).length&&(pe.asideTurns||[]).includes(turn)){ex={speaker:who,text:pe.asides[st.shown].text,kind:'aside'};st.aside=st.shown;st.shown++}
  if(ex)lines.push(ex);
- if(casual(text))notes.push({intent:null,quality:'tip',feedback:D.dict.casualTip});
+ if(casual(text)&&!st.casual&&(st.casual=true))notes.push({intent:null,quality:'tip',feedback:D.dict.casualTip});
  const j=jargon(text).filter(x=>!(pe.knownTerms||[]).includes(x));
  if(j.length&&!hits.includes('spec_jargon')&&!hits.some(isExp))notes.push({intent:null,quality:'tip',feedback:`「${j[0]}」はお客様の言葉に言い換えると伝わります。`});
  const c=D.dict.patience.cost;let cost=biz.length?c.ask:(pe.mood.id==='hurried'?c.chatHurried:c.chat);
@@ -415,8 +443,8 @@ function reply(sc,text,asked,rev,turn,state){const st={...(state||newState())},p
  return{intents:hits,lines,reveals:[...new Set(reveals)].sort(),notes,state:st}}
 function nextAsk(sc,turn,last,done){const A=sc.customerAsks||[];
  return A.find(a=>!done.has(a.id)&&last.includes(a.trigger.afterIntent))||A.find(a=>!done.has(a.id)&&a.trigger.afterTurn!=null&&turn>=a.trigger.afterTurn)||null}
-function judge(a,ans){const n=norm(ans,false),has=k=>n.includes(norm(k,false));
- for(const g of a.ng||[])if(g.keywords.some(has))return{score:0,feedback:g.feedback};
+function judge(a,ans){const n=norm(ans,false),has=k=>{const x=norm(k,false);return!!x&&n.includes(x)};
+ for(const g of a.ng||[])if(g.keywords.some(has))return{score:0,ng:true,feedback:g.feedback};
  const cov=a.points.filter(p=>p.keywords.some(has)).map(p=>p.label),mis=a.points.map(p=>p.label).filter(l=>!cov.includes(l));
  const need=Math.min(a.need||2,a.points.length),score=cov.length>=need?2:cov.length?1:0;
  return{score,feedback:score===2?'大事なところを押さえて答えられています。'+(mis.length?`「${mis[0]}」も添えるとさらに安心です。`:''):score===1?`「${cov[0]}」はできています。「${mis[0]}」も添えましょう。`:`お客様の聞きたいことに届いていません。「${mis[0]}」から答えましょう。`}}
@@ -431,7 +459,7 @@ const keepScroll=f=>{const els=[...document.querySelectorAll('.kdet,.scroll')],t
 /* ===== 見た目の部品 ===== */
 const BASE={student:['#038387','people'],senior:['#ca5010','person'],video:['#4f6bed','person'],family:['#c239b3','people'],aipc:['#8764b8','person'],urgent:['#8e562e','person'],gaming:['#107c10','people'],biz:['#005b70','person'],photo:['#986f0b','person']};
 const DIFF=['','やさしい','ふつう','むずかしい'];
-const NEED={use:'使い道',carry:'持ち運び',school:'大学の案内',years:'使う年数',budget:'予算',first:'パソコンの経験',place:'置き場所',eyes:'困っていること',printer:'プリンター',data:'写真やメール',disc:'CD・DVD',call:'ビデオ通話',support:'設定の手助け',office:'Office',users:'使う人',kids:'子どものこと',current:'今のパソコン',urgent:'いつまでに',setup:'設定',monitor:'モニター',storage:'保存する量',software:'使うソフト',interest:'AI への関心',apps:'仕事のソフトと機器',reason:'買い替えの理由',story:'打ち解けると聞ける話'};
+const NEED={use:'使い道',carry:'持ち運び',school:'大学の案内',years:'使う年数',budget:'予算',first:'パソコンの経験',place:'置き場所',eyes:'困っていること',printer:'プリンター',data:'写真やメール',disc:'CD・DVD',call:'ビデオ通話',support:'設定の手助け',office:'Office',users:'使う人',kids:'子どものこと',current:'今のパソコン',urgent:'いつまでに',setup:'設定',monitor:'モニター',storage:'保存する量',software:'使うソフト',interest:'AI への関心',apps:'仕事のソフトと機器',reason:'買い替えの理由',story:'打ち解けると聞ける話',who:'使う人',network:'会社のネットワーク',deadline:'必要な日',receipt:'領収書',parent:'親御さんの心配',study:'勉強での使い方'};
 const av=(b,size=40)=>{const [c,i]=BASE[b]||['#7a7574','person'];return `<span class="av" style="width:${size}px;height:${size}px;background:color-mix(in srgb,${c} 16%,var(--surface));border-color:color-mix(in srgb,${c} 45%,transparent);--is:${Math.round(size*.46)}px">${ic(i)}</span>`};
 function ring(v,size=40,sw=4,col){const r=(size-sw)/2,c=2*Math.PI*r,p=Math.max(0,Math.min(1,(v||0)/100));col=col||(v>=80?'var(--brand)':v>=60?'var(--brand)':'var(--warning-ink)');
  return `<span class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-pressed)" stroke-width="${sw}"/>${v==null?'':`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c*p} ${c}"/>`}</svg><b class="num" style="font-size:${Math.round(size*.3)}px">${v==null?'':Math.round(v)}</b></span>`}
@@ -491,7 +519,7 @@ function scenes(){const b=S.base||bases()[0].base,L=D.scenarios.filter(s=>s.base
 const STEPS=['ヒアリング','機種の提案','説明の順番','不安への対応','締め'];
 const STAGE_I={hear:0,compare:1,explain:2,concern:3,close:4};
 function start(id){const sc=D.scenarios.find(s=>s.id===id);
- R={sc,stage:'hear',turn:0,st:newState(),asked:new Set,rev:new Set,log:[],utt:[],asks:[],done:new Set,pending:null,pickId:null,order:[],concern:null,memo:false,diffOnly:false,staffMemo:false,cmpB:null,hints:0};
+ R={sc,stage:'hear',turn:0,st:newState(),asked:new Set,rev:new Set,log:[],utt:[],asks:[],done:new Set,dodged:new Set,back:null,pending:null,pickId:null,order:[],concern:null,memo:false,diffOnly:false,staffMemo:false,cmpB:null,hints:0};
  R.log.push({t:'cu',who:sc.persona.defaultSpeaker,text:pick(sc.opening)});
  if(sc.persona.mood.id!=='normal')R.log.push({t:'sys',text:`お客様の様子（${sc.persona.mood.label}）：${sc.persona.mood.note}`});
  if(location.hash!=='#play')location.hash='play';else render()}
@@ -503,9 +531,11 @@ function playBar(title,extra='',noSteps=false){const k=STAGE_I[R.stage];
 function memoHtml(){const sc=R.sc,got=sc.needs.filter(n=>R.rev.has(n.id)).length;
  return `<ul>${sc.needs.map(n=>R.rev.has(n.id)?`<li><span class="okc">${ic('status-success',1)}</span><span>${esc(n.label)}</span></li>`:`<li class="off"><span class="dash"></span><span>${esc(NEED[n.id]||'まだ聞けていないこと')}</span></li>`).join('')}</ul>`}
 function fbHtml(fbs){return (fbs||[]).map(f=>`<div class="fb ${f.k}">${ic(f.k==='ok'?'status-success':f.k==='ng'?'status-error':f.k==='wa'?'status-warning':'sparkle',f.k!=='in')}<span>${esc(f.text)}</span></div>`).join('')}
+function wrongHtml(m,i){const last=R.back&&!R.log.slice(i+1).some(x=>x.t==='me');if(m.fixed)return `<div class="wrong"><span>選び直しました。この言い方は「伝わらなかった言葉」に残しました</span></div>`;
+ return `<div class="wrong">${last?`<button type="button" id="fixT" aria-expanded="${!!m.pick}">意味が違って伝わった</button><button type="button" id="takeBack">取り消して言い直す</button>${m.pick?chooseHtml():''}`:m.kept?'<span>伝わらなかった言葉に残しました</span>':`<button type="button" data-wrong="${i}">意味が違って伝わった</button>`}</div>`}
 function logHtml(){return R.log.map((m,i)=>{
  if(m.t==='sys')return `<div class="lr sys"><span class="who"></span><div class="say">${esc(m.text)}</div></div>`;
- if(m.t==='me')return `<div class="lr me${m.act?' actd':''}"><span class="who">あなた</span><div><div class="say">${esc(m.text)}</div>${fbHtml(m.fbs)}${m.got&&!m.act?`<div class="wrong">${m.kept?'<span>伝わらなかった言葉に残しました</span>':`<button type="button" data-wrong="${i}">意味が違って伝わった</button>`}</div>`:''}</div></div>`;
+ if(m.t==='me')return `<div class="lr me${m.act?' actd':''}"><span class="who">あなた</span><div><div class="say">${esc(m.text)}</div>${fbHtml(m.fbs)}${m.got&&!m.act?wrongHtml(m,i):''}</div></div>`;
  if(m.kind==='act')return `<div class="lr act"><span class="who"></span><div class="say">${esc(m.text)}</div></div>`;
  const tag={aside:'雑談',confide:'打ち明け話'}[m.kind];
  return `<div class="lr cu${m.ask?' ask':''}${m.kind?' '+m.kind:''}"><span class="who">${esc(m.who)}</span><div class="say">${tag?`<span class="ltag">${tag}</span>`:''}${esc(m.text)}</div></div>`}).join('')}
@@ -513,7 +543,7 @@ function logHtml(){return R.log.map((m,i)=>{
 function demeanor(){const st=R.st,M=D.dict.patience.moods;if(st.over)return[M.over,2];if(st.stage>=2)return[M.wrap,2];if(st.stage===1)return[M.act,1];
  if(st.rapport>=2)return[M.warm2,0];if(st.rapport===1)return[M.warm1,0];if(R.sc.persona.mood.id==='hurried')return[M.hurried,1];return[R.turn===0?M.tense:M.normal,0]}
 function rapHtml(){const [t,lv]=demeanor();return `<span class="rap lv${lv}" aria-live="polite"><span>お客様の様子</span><b>${esc(t)}</b></span>`}
-function knowCards(){const ids=(R.sc.remember||[]).map(r=>r.knowledgeId);return ids.map(id=>D.knowledge.items.find(k=>k.id===id)).filter(Boolean)}
+function knowCards(){const ids=(R.sc.remember||[]).map(r=>r.knowledgeId);return [...new Set(ids)].map(id=>D.knowledge.items.find(k=>k.id===id)).filter(Boolean)}
 function hear(){const sc=R.sc,left=!R.st.over,got=sc.needs.filter(n=>R.rev.has(n.id)).length,kc=knowCards();
  const comp=R.pending?`<form class="comp" id="f"><div class="top"><span>お客様の質問に答えてください</span></div><div class="box"><div class="field"><label for="in">お客様への答え</label><textarea id="in" rows="2" placeholder="例：大学の案内を一緒に確認しましょう"></textarea></div><button class="say-btn" type="submit">${ic('send',1)}答える</button></div></form>`
   :`<form class="comp" id="f"><div class="top"><button class="hint" type="button" id="hint">${ic('sparkle')}ヒント</button>${rapHtml()}<span style="flex:1"></span><button class="lk" type="button" id="toCmp">提案に進む</button></div>
@@ -525,19 +555,31 @@ function hear(){const sc=R.sc,left=!R.st.over,got=sc.needs.filter(n=>R.rev.has(n
   <aside class="hside"><div class="memo"><h2>お客様メモ <span class="num" style="font-size:14px;font-weight:400;color:var(--ink-secondary)"><b style="font-size:18px;color:var(--ink)">${got}</b> / ${sc.needs.length} 件</span></h2><div style="margin-top:8px">${meter(100*got/sc.needs.length,'g')}</div>${memoHtml()}</div>
   <h2 style="margin-top:28px;margin-bottom:8px">この場面で使う知識 <span style="font-size:12px;font-weight:400;color:var(--ink-secondary)">${kc.length} 枚</span></h2>
   ${kc.map(k=>`<button class="kn" data-kcard="${k.id}">${ic('book')}<span style="flex:1"><b>${esc(k.title)}</b><span>${esc(k.summary.slice(0,34))}${k.summary.length>34?'…':''}</span></span>${ic('chevron-right')}</button>`).join('')}</aside></div></div>`}
-function send(text){const sc=R.sc;
- if(R.pending){const a=R.pending,j=judge(a,text);R.asks.push({a,j,text});R.done.add(a.id);R.pending=null;
-  R.log.push({t:'me',text,fbs:[{k:['ng','wa','ok'][j.score],text:j.feedback}]});R.log.push({t:'sys',text:'お手本：'+a.model});
-  if(R.stage==='explain')return render();render();return}
- R.turn++;const r=reply(sc,text,R.asked,R.rev,R.turn,R.st),newly=r.reveals.filter(x=>!R.rev.has(x)&&sc.needs.some(n=>n.id===x));
+// 直前のひと言を取り消せるように、話す前の状態を残す / keep the state before each line so it can be taken back
+const SNAP=['turn','st','asked','rev','log','utt','asks','done','pending','dodged'];
+const copyV=v=>v instanceof Set?new Set(v):Array.isArray(v)?[...v]:v&&typeof v==='object'?{...v}:v;
+function snap(){R.back=Object.fromEntries(SNAP.map(k=>[k,k==='pending'?R[k]:copyV(R[k])]))}
+function takeBack(){if(!R.back)return;const last=R.log.filter(m=>m.t==='me').pop();Object.assign(R,R.back);R.back=null;render();const f=$('#in');if(f){f.value=last?last.text:'';f.focus()}}
+function send(text,force){const sc=R.sc;snap();let say=text,head=null,dodge=false;
+ // お客様の質問に答える番。答えに続けて質問したら、その質問も聞き取る。答えずに質問だけ返したら、お客様が一度だけ聞き直す
+ // Answering the customer: a follow-up question in the same line is heard too; a dodged question is asked once more
+ if(R.pending){const a=R.pending,j=judge(a,text),q=R.stage==='explain'?'':askPart(text),qi=force?[force]:q?match(q).filter(isAskI):[];
+  dodge=!j.score&&!j.ng&&qi.length>0&&!R.dodged.has(a.id);
+  if(dodge){R.dodged.add(a.id);head={fb:{k:'wa',text:'お客様の質問にまだ答えていません。先に答えてから聞くと、話がかみ合います。'}}}
+  else{R.asks.push({a,j,text});R.done.add(a.id);R.pending=null;head={fb:{k:['ng','wa','ok'][j.score],text:j.feedback},model:a.model};
+   if(!qi.length){R.log.push({t:'me',text,fbs:[head.fb]});R.log.push({t:'sys',text:'お手本：'+a.model,ex:R.stage==='explain'});return render()}}
+  say=q||text}
+ R.turn++;const r=reply(sc,say,R.asked,R.rev,R.turn,R.st,force),newly=r.reveals.filter(x=>!R.rev.has(x)&&sc.needs.some(n=>n.id===x)),again=r.intents.some(i=>isAskI(i)&&R.asked.has(i));
  r.intents.forEach(i=>R.asked.add(i));r.reveals.forEach(x=>R.rev.add(x));R.st=r.state;
- const fbs=[...new Set(newly)].filter(x=>x!=='story').map(x=>({k:'ok',text:`${NEED[x]||'要望'}を聞けました`}));
+ const fbs=[...(head?[head.fb]:[]),...[...new Set(newly)].filter(x=>x!=='story').map(x=>({k:'ok',text:`${NEED[x]||'要望'}を聞けました`}))];
  r.notes.forEach(n=>{if(n.quality==='weak'||n.quality==='tip')fbs.push({k:'wa',text:n.feedback});else if(n.quality==='miss')fbs.push({k:'ng',text:n.feedback});else if(n.quality==='info')fbs.push({k:'in',text:n.feedback});else if(!n.intent&&n.feedback)fbs.push({k:'ok',text:n.feedback});else if(!newly.length&&n.feedback&&n.intent)fbs.push({k:'in',text:n.feedback})});
- R.utt.push({text,intents:r.intents,notes:r.notes,newly});
- const lost=!r.intents.length;if(lost)keepWord(text,'（聞き取れず）');
- R.log.push({t:'me',text,fbs,got:r.intents,kept:lost,act:/^（.*）$/.test(text)});r.lines.forEach(l=>R.log.push({t:'cu',who:l.speaker,text:l.text,kind:l.kind}));
+ R.utt.push({text:say,intents:r.intents,notes:r.notes,newly,again});
+ const lost=!r.intents.length&&!force;if(lost)keepWord(say,'（聞き取れず）');
+ R.log.push({t:'me',text,fbs,got:r.intents,kept:lost,act:/^（.*）$/.test(text)});if(head?.model)R.log.push({t:'sys',text:'お手本：'+head.model});r.lines.forEach(l=>R.log.push({t:'cu',who:l.speaker,text:l.text,kind:l.kind}));
  // お客様が雑談や打ち明け話をした回は、逆質問を次に回す / hold the customer's question while they chat
- const a=r.lines.some(l=>l.kind&&l.kind!=='follow')||R.st.over?null:nextAsk(sc,R.turn,r.intents,R.done);if(a&&R.turn>=2){R.pending=a;R.log.push({t:'cu',who:a.speaker||sc.persona.defaultSpeaker,text:a.line,ask:true})}
+ if(dodge&&!R.st.over){R.log.push({t:'cu',who:R.pending.speaker||sc.persona.defaultSpeaker,text:'それで、さっきの質問なんですけど…。'+R.pending.line,ask:true});return render()}
+ if(dodge)R.pending=null;
+ const a=head||r.lines.some(l=>l.kind&&l.kind!=='follow')||R.st.over?null:nextAsk(sc,R.turn,r.intents,R.done);if(a&&R.turn>=2){R.pending=a;R.log.push({t:'cu',who:a.speaker||sc.persona.defaultSpeaker,text:a.line,ask:true})}
  render()}
 function hint(){const sc=R.sc,need=sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight)[0];
  if(R.st.aside>=0){R.hints++;R.log.push({t:'sys',text:'ヒント：お客様が雑談をしています。「そうなんですね」「いいですね」とひと言受け止めてから、本題に戻りましょう。'});return render()}
@@ -587,7 +629,7 @@ function realNew(){const P=realPool(),g=some(P.filter(x=>x.fit===2),2),near=some
 const STL={ok:['status-success','合う'],ng:['status-error','合わない'],unk:['status-warning','要確認']};
 function real(){const sc=R.sc,z=R.real,P=realPool(),good=P.filter(x=>x.fit===2),done=z.pick!=null,x=done?z.L[z.pick]:null,V={2:['status-success','条件に合います','ok'],1:['status-warning','ひとつ惜しいところがあります','wa'],0:['status-error','このお客様には合いません','ng']};
  const stores=[...new Set(allModels().map(m=>m.original?.store).filter(Boolean))];
- return `<div class="page full"><header class="bar"><button class="iconbtn" id="realBack" aria-label="結果に戻る">${ic('arrow-left')}</button><h1>売り場の機種で選ぶ</h1></header><div class="scroll"><div class="rcond"><b>お客様の条件</b><div class="conds">${(sc.proposal.conditions||[]).filter(c=>c.key!=='budget'&&c.key!=='stock').map(c=>`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`).join('')}</div>
+ return `<div class="page full"><header class="bar"><button class="iconbtn" id="realBack" aria-label="結果に戻る">${ic('arrow-left')}</button><h1>売り場の機種で選ぶ</h1></header><div class="scroll"><div class="rcond"><b>お客様の条件</b><div class="conds">${(sc.proposal.conditions||[]).filter(c=>c.key!=='budget'&&c.key!=='stock').map(condChip).join('')}</div>
   <label class="rsel">扱う機種 <select id="shopSel"><option value="all">通常モデルだけ</option>${stores.map(s=>`<option${ST.shop===s?' selected':''} value="${esc(s)}">通常モデルと ${esc(s)} のオリジナル</option>`).join('')}</select></label></div>
   ${x?`<div class="card pad rres ${V[x.fit][2]}" aria-live="polite">${ic(V[x.fit][0],1)}<div><b>${esc(x.m.name)}：${V[x.fit][1]}</b><p>${x.fit===2?'価格と在庫は DB にないので、値札と在庫を確かめてからすすめます。':(x.fit===1?'気になるところは「':'合わない理由は「')+x.o.filter(y=>y.st==='ng'||(x.fit===1&&y.key==='needDisc'&&y.st==='unk')).map(y=>`${y.l}：${y.t}`).join('」「')+'」です。'}${x.unk?' 「要確認」の項目は、実機か仕様表で確かめましょう。':''}</p></div></div>`:'<p class="date" style="margin:0 0 14px;font-size:15px">この 6 台から、最初にお見せする 1 台を選んでください。</p>'}
   <div class="rgrid">${z.L.map((y,i)=>{const m=y.m;return `<button class="card rcard${z.pick===i?' on':''}" data-real="${i}"${done?' disabled':''}><span class="date">${esc(m.mk)}</span><b>${esc(m.name)}</b><span class="rpn">${esc(m.partNumber||'')}${m.original?` ・ ${esc(m.original.store)}${m.original.confirmed===false?'の専用型番':'オリジナル'}`:''}</span>
@@ -596,6 +638,12 @@ function real(){const sc=R.sc,z=R.real,P=realPool(),good=P.filter(x=>x.fit===2),
   <div class="foot"><span class="msg">${done?`機種 DB の中で条件に合うのは <b>${good.length}</b> 機種`:''}</span>${done&&good.length?`<button class="km1-btn" id="realAll">合う機種を比べる</button>`:''}<button class="km1-btn km1-btn--primary" id="realNew">${done?'別の 6 台で選ぶ':'6 台を入れ替える'}</button></div></div>`}
 
 /* 比べる */
+// 比べる条件が、どの要望から来ているか。聞けていなければ、その条件は「まだ聞けていない」と見せる
+// Which need each condition comes from; an unheard one is shown as such instead of giving the answer away
+const FROM={budget:['budget'],weight:['carry','place','who'],office:['office','use','school'],size:['eyes','carry','school'],sizemax:['place'],arm:['printer','apps','software'],battery:['carry'],copilot:['interest'],stock:['urgent','deadline'],disc:['disc'],ssd:['storage','use'],gpu:['use'],monitor:['monitor'],pro:['network'],touch:['kids','school','use'],mem:['use','users'],tier:['use','users']};
+const heard=c=>{const L=(FROM[c.key]||[]).filter(x=>R.sc.needs.some(n=>n.id===x));return !L.length||L.some(x=>R.rev.has(x))};
+const condText=c=>heard(c)?c.text:'まだ聞けていません';
+const condChip=c=>heard(c)?`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`:`<span class="cond off">${ic('status-warning',1)}${esc(c.label)}：まだ聞けていません</span>`;
 const DOT=['#038387','#7a7574','#4f6bed'];
 const sIc={ok:['status-success','合う'],warn:['status-warning','注意'],ng:['status-error','合わない']};
 function compare(){const sc=R.sc,C=sc.proposal.candidates,conds=sc.proposal.conditions||[],narrow=matchMedia('(max-width:899px)').matches;
@@ -608,11 +656,11 @@ function compare(){const sc=R.sc,C=sc.proposal.candidates,conds=sc.proposal.cond
  const rows=keys.map(k=>{const cd=conds.find(x=>x.key===k);
   const cells=cols.map(({c},ci)=>{const ck=c.checks.find(x=>x.key===k)||{};const [ii,l]=sIc[ck.status]||sIc.ok;
    return `<div class="c${R.pickId===c.id?' sel':''}" style="${narrow&&ci===0?'border-left:0':''}"><div class="v"><b>${esc(ck.value)}</b><small class="st-${ck.status}">${ic(ii,1)}${narrow?'':l}</small></div><div class="note">${esc(ck.note)}</div></div>`}).join('');
-  return (narrow?`<div class="c rh" style="grid-column:1/-1;background:var(--surface-subtle);padding:8px 12px"><b style="display:inline">${esc(cd.label)}</b> <span>${esc(cd.text)}</span></div>`:`<div class="c rh"><b>${esc(cd.label)}</b><span>${esc(cd.text)}</span></div>`)+cells}).join('');
+  return (narrow?`<div class="c rh" style="grid-column:1/-1;background:var(--surface-subtle);padding:8px 12px"><b style="display:inline">${esc(cd.label)}</b> <span>${esc(condText(cd))}</span></div>`:`<div class="c rh"><b>${esc(cd.label)}</b><span>${esc(condText(cd))}</span></div>`)+cells}).join('');
  const p=C.find(c=>c.id===R.pickId);const sh=p?p.name.split(' ').pop():'';
  const msg=p?`<b>${esc(sh)}</b> は ${n} つの条件${okc(p)===n?'すべてに合います。':`のうち ${okc(p)} つに合います。`}`:'本命にする機種を選んでください（見出しをタップ）。';
  return `<div class="page full">${playBar(`${narrow?cols.length+' 台を比べる':'パソコンを比べる'}<span class="sub">${narrow?'':C.length+' 台'}</span>`,`${narrow?`<button class="km1-btn km1-btn--subtle" id="swap" style="color:var(--brand-ink);font-weight:700">入れ替える</button>`:`<button class="tg" id="diffOnly" aria-pressed="${R.diffOnly}"><i></i>違いがある行だけ</button><button class="tg" id="staffMemo" aria-pressed="${R.staffMemo}"><i></i>店員メモ</button>`}`,!narrow)}${segsHtml()}
- <div class="scroll"><div class="conds">${narrow?'':'<span style="font-size:12px;font-weight:700;color:var(--ink-secondary)">お客様の条件</span>'}${conds.map(c=>`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`).join('')}</div>
+ <div class="scroll"><div class="conds">${narrow?'':'<span style="font-size:12px;font-weight:700;color:var(--ink-secondary)">お客様の条件</span>'}${conds.map(condChip).join('')}</div>
  <div class="card cmp" style="${tmpl}">${head}${rows}</div>
  <div class="legend"><span class="st-ok">${ic('status-success',1)}合う</span><span class="st-warn">${ic('status-warning',1)}注意</span><span class="st-ng">${ic('status-error',1)}合わない</span></div></div>
  <div class="foot"><span class="msg">${msg}</span><button class="km1-btn km1-btn--primary" id="toExplain">${p?esc(sh)+' の説明へ':'本命を選ぶ'}</button></div></div>`}
@@ -622,7 +670,7 @@ function explain(){const sc=R.sc,T=sc.proposal.talkPoints,p=sc.proposal.candidat
   <form id="f" style="margin-top:12px" class="box"><div class="field"><label for="in">お客様への答え</label><textarea id="in" rows="2"></textarea></div><button class="say-btn" type="submit">${ic('send',1)}答える</button></form></div>`:'';
  const lastAsk=R.asks.length&&R.asks[R.asks.length-1].stage==='explain'?'':'';
  return `<div class="page full">${playBar(esc(sc.title))}${segsHtml()}<div class="scroll" style="max-width:820px">
- ${ask}${R.log.slice(-2).some(m=>m.t==='sys'&&m.text.startsWith('お手本'))&&!R.pending?`<div class="card pad" style="margin-bottom:20px">${logHtml.call(null).split('<div class="lr').slice(-2).map(x=>'<div class="lr'+x).join('')}</div>`:''}
+ ${ask}${R.log.slice(-1).some(m=>m.ex)&&!R.pending?`<div class="card pad" style="margin-bottom:20px">${logHtml.call(null).split('<div class="lr').slice(-2).map(x=>'<div class="lr'+x).join('')}</div>`:''}
  <h2 style="font:700 20px/28px var(--font-sans);margin:0 0 4px">「${esc(p.name)}」の何から話しますか</h2><p class="date" style="margin:0 0 16px">話す順にタップして、2 つ選びます。お客様の使い方に効くことから話すと伝わります。</p>
  <div class="pick">${T.map(t=>{const k=R.order.indexOf(t.id);return `<button class="tp${k>=0?' on':''}" data-tp="${t.id}"><i>${k>=0?k+1:''}</i>${esc(t.text)}</button>`}).join('')}</div></div>
  <div class="foot"><span class="msg">${R.order.length} / 2 選びました</span><button class="km1-btn km1-btn--primary" id="toConcern">この順で話す</button></div></div>`}
@@ -666,7 +714,7 @@ function finish(){const s=scoreOf();R.score=s;const prev=ST.records.filter(r=>r.
  ST.records.push({sid:R.sc.id,base:R.sc.base,score:s.tot,t:Date.now(),missed:R.sc.needs.filter(n=>!R.rev.has(n.id)&&n.weight>=2).map(n=>n.id)});save();R.stage='result';render()}
 const verdict=t=>t>=80?'良い接客です':t>=60?'あと一歩です':'基本から見直しましょう';
 function nextPoints(){const sc=R.sc,out=[];
- sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight).slice(0,2).forEach(n=>{const k=Object.keys(sc.responses).find(k=>(sc.responses[k].reveals||[]).includes(n.id)&&sc.responses[k].feedback);out.push({warn:1,t:`${NEED[n.id]||'要望'}を聞き逃しました`,s:k?sc.responses[k].feedback:n.label})});
+ sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight).slice(0,2).forEach(n=>{out.push({warn:1,t:`${NEED[n.id]||'要望'}を聞き逃しました`,s:n.label})});
  const T=sc.proposal.talkPoints,b=T.find(t=>t.bestFirst);if(b&&R.order[0]!==b.id&&out.length<2)out.push({warn:1,t:'最初の説明は、お客様の使い方に効くことから',s:b.text});
  const rp=rapScore(),hu=sc.persona.mood.id==='hurried';
  if(R.st.over)out.unshift({warn:1,t:'お客様を待たせすぎました',s:'様子が変わったら、聞くことを絞って提案へ。同じことのくり返しや、伝わらない聞き方は時間を使います。'});
@@ -674,7 +722,9 @@ function nextPoints(){const sc=R.sc,out=[];
  if(rp<1&&out.length<2)out.push({warn:1,t:hu?'時間がないお客様に雑談が多めでした':R.st.nudged?'雑談が長くなりました':'雑談で打ち解けましょう',s:hu?'用件から聞いて、やりとりを短くまとめましょう。':R.st.nudged?'ひと言受け止めたら、使い方の話に戻しましょう。':'天気や今日のこと、お客様の暮らしを少し聞くと、自分から話してくれることがあります。'});
  else if(R.st.confided&&out.length<3)out.push({warn:0,t:'雑談で打ち解けられました',s:'お客様が自分から「'+(sc.needs.find(n=>n.id==='story')||{label:''}).label.replace(/（雑談から）$/,'')+'」と話してくれました。'});
  if(R.close?.end){const p=cPat(R.close.id),q=R.close.j.score,o=(D.closing.outcome[p.id]||D.closing.outcome.default)[q];if(q<2&&out.length<3)out.push({warn:1,t:`締め：${o[0]}`,s:o[1]});else if(q===2)out.push({warn:0,t:`締め：${o[0]}`,s:o[1]})}
- const g=R.utt.find(u=>u.newly.some(x=>x!=='story')&&u.notes.some(n=>n.quality==='key'&&n.intent));if(g)out.push({warn:0,t:`${NEED[g.newly.find(x=>x!=='story')]||'要望'}を聞けました`,s:g.notes.find(n=>n.quality==='key'&&n.intent).feedback});
+ // 聞けた要望と、それを引き出した質問の説明を組にする / pair the need with the note of the question that got it
+ let g=null;for(const u of R.utt)for(const x of u.newly){const n=x!=='story'&&u.notes.find(n=>n.quality==='key'&&n.intent&&n.feedback&&(sc.responses[n.intent]?.reveals||[]).includes(x));if(n&&!g)g={x,n}}
+ if(g)out.push({warn:0,t:`${NEED[g.x]||'要望'}を聞けました`,s:g.n.feedback});
  return out}
 function result(){const sc=R.sc,s=R.score,d=R.prev==null?null:s.tot-R.prev;
  const met=(icn,l,v,m)=>`<div class="card pad met"><div class="k">${ic(icn)}${l}</div><div class="vv"><b class="num">${v}</b> <span>/ ${m}</span></div>${meter(100*v/m,v===m?'g':'')}</div>`;
@@ -691,14 +741,17 @@ function result(){const sc=R.sc,s=R.score,d=R.prev==null?null:s.tot-R.prev;
 const kByTitle=t=>D.knowledge.items.find(k=>k.title.includes(t));
 const KMAP={purpose:'聞く 7',purpose_more:'聞く 7',carry:'画面サイズ',office:'Office',spec_jargon:'専門用語',budget:'聞く 7',school_info:'聞く 7',ai_interest:'Copilot+',summarize:'聞く 7',explain:'専門用語',push_product:'説明の順番'};
 function review(){const sc=R.sc,s=R.score;
- const card=(lab,text,q,model,ex,kid)=>{const kk=kid&&D.knowledge.items.find(k=>k.id===kid);return `<div class="card rv"><div class="k"><span>あなたの言葉</span><span class="qb ${q}">${{good:'良い',weak:'もう一歩',miss:'聞き逃し'}[q]}</span></div><div class="w">${esc(text)}</div>${model?`<div class="tell"><b>こう言うと伝わる</b>「${esc(model)}」</div>`:''}<p>${esc(ex)}</p>${kk?`<a href="#learn" data-kcard="${kk.id}">${ic('book')} 知識：${esc(kk.title)}</a>`:''}</div>`};
- const mine=R.utt.map(u=>{const iid=u.intents[0],it=D.intents.find(i=>i.id===iid),n0=u.notes[0]||{},q=n0.quality==='miss'?'weak':(u.notes.some(n=>n.quality==='weak'||n.quality==='tip')?'weak':'good');
-  const kk=KMAP[iid]?kByTitle(KMAP[iid]):null;return card('',u.text,q,it&&it.model&&!it.model.startsWith('（')?it.model:'',u.notes.map(n=>n.feedback).filter(Boolean)[0]||'聞きたいことが伝わっています。',kk&&kk.id)});
+ const card=(lab,text,q,model,ex,kid)=>{const kk=kid&&D.knowledge.items.find(k=>k.id===kid);return `<div class="card rv"><div class="k"><span>${lab?`お客様「${esc(lab)}」への答え`:'あなたの言葉'}</span><span class="qb ${{lost:'miss',again:'weak'}[q]||q}">${{good:'良い',weak:'もう一歩',miss:'聞き逃し',lost:'伝わらず',again:'くり返し'}[q]}</span></div><div class="w">${esc(text)}</div>${model?`<div class="tell"><b>こう言うと伝わる</b>「${esc(model)}」</div>`:''}<p>${esc(ex)}</p>${kk?`<a href="#learn" data-kcard="${kk.id}">${ic('book')} 知識：${esc(kk.title)}</a>`:''}</div>`};
+ // 質問を先に見る。通じたか・くり返しか・気をつけたいことがあるかで分ける / judge each line by its question first
+ const mine=R.utt.map(u=>{const iid=u.intents.find(isAskI)||u.intents.find(x=>!SOCIAL.has(x)),it=D.intents.find(i=>i.id===iid),miss=u.notes.some(n=>n.quality==='miss'),bad=u.notes.find(n=>n.quality==='weak'||n.quality==='tip'),got=u.newly.filter(x=>x!=='story').map(x=>NEED[x]||'要望');
+  const q=miss?'lost':bad?'weak':u.again&&!got.length?'again':'good',ask=it&&isAskI(iid)&&!it.model.startsWith('（');
+  const ex=miss?'お客様に伝わりませんでした。短く区切って、ひとつずつ聞くと伝わります。':q==='again'?'同じことをもう一度聞いています。お客様メモで、聞けたことを確かめましょう。':[got.length?`${got.join('・')}を聞けました。`:'',(bad||u.notes.find(n=>n.feedback)||{}).feedback||''].join('')||(ask?`「${it.label}」の質問として伝わりました。`:'お客様に伝わりました。');
+  const kk=KMAP[iid]?kByTitle(KMAP[iid]):null;return card('',u.text,q,ask&&q!=='good'?it.model:'',ex,kk&&kk.id)}).concat(R.asks.map(x=>card(x.a.line,x.text,['weak','weak','good'][x.j.score],x.a.model,x.j.feedback)));
  const missed=sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight).slice(0,2).map(n=>{const k=Object.keys(sc.responses).find(k=>(sc.responses[k].reveals||[]).includes(n.id)&&D.intents.some(i=>i.id===k&&(i.kind||'ask')==='ask'));const it=D.intents.find(i=>i.id===k);
-  return card('','（聞かなかった）','miss',it?it.model:'',`${n.label}。聞けると提案の決め手になります。`,(KMAP[k]&&kByTitle(KMAP[k])||{}).id)});
+  return card('','（まだ聞けていない）','miss',it?it.model:'',`${n.label}。聞けると提案の決め手になります。`,(KMAP[k]&&kByTitle(KMAP[k])||{}).id)});
  const top=sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight)[0];
  return `<div class="page full"><header class="bar"><a class="iconbtn" href="#home" aria-label="戻る">${ic('arrow-left')}</a><h1>ふりかえり</h1><span class="num" style="font-size:14px;color:var(--ink-secondary)">${s.tot} 点</span></header><div class="scroll"><div class="two">
- <div><div class="lbl" style="margin-top:0"><span>あなたの言葉を見直す</span><span>${R.utt.length} 件</span></div><div style="display:grid;gap:14px">${mine.join('')+(R.close?.end?card('',R.close.tries.join(' ／ '),R.close.j.score===2?'good':'weak',cPat(R.close.id).model,'締め：'+R.close.j.feedback,'flow-closing'):'')||'<p class="empty">話した言葉はありません。</p>'}</div></div>
+ <div><div class="lbl" style="margin-top:0"><span>あなたの言葉を見直す</span><span>${R.utt.length+R.asks.length} 件</span></div><div style="display:grid;gap:14px">${mine.join('')+(R.close?.end?card('',R.close.tries.join(' ／ '),R.close.j.score===2?'good':'weak',cPat(R.close.id).model,'締め：'+R.close.j.feedback,'flow-closing'):'')||'<p class="empty">話した言葉はありません。</p>'}</div></div>
  <div style="display:grid;gap:14px;align-content:start"><div class="accent" style="display:flex;gap:18px;align-items:center;padding:20px">${ring(s.tot,80,8,'var(--brand)')}<div><b style="font-size:18px">${verdict(s.tot)}</b><div class="date">${top?`いちばん伸びるのは<b style="color:var(--ink)">${esc(NEED[top.id]||'要望')}を聞くこと</b>です。`:'大事なことはすべて聞けました。'}</div></div></div>
   ${missed.join('')}
   <div class="lbl"><span>この場面で覚えること</span></div><div class="card mem">${(sc.remember||[]).map(r=>`<b>${esc(r.key)}</b><span>${esc(r.text)}</span>`).join('')}</div></div></div></div>
@@ -978,6 +1031,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
  if(t.id==='toDrill'){drill();if(location.hash!=='#play')location.hash='play';else render();window.scrollTo(0,0);return}
  if(!R)return;
  if(d.act){send(`（${ACTL[d.act]}）`);return}
+ if(t.id==='takeBack'){takeBack();return}
+ if(t.id==='fixT'){const m=R.log.filter(m=>m.t==='me').pop();m.pick=!m.pick;render();const f=$('.fix');if(f)f.scrollIntoView({block:'nearest'});return}
+ if(d.fix){fixAs(d.fix);return}
  if(d.wrong){const m=R.log[+d.wrong];keepWord(m.text,'「'+(m.got.map(lab).join('・'))+'」と受け取った');m.kept=true;render();return}
  if(t.id==='toReal'){realNew();R.stage='real';render();window.scrollTo(0,0);return}
  if(t.id==='realNew'){realNew();render();window.scrollTo(0,0);return}

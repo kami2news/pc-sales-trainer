@@ -407,6 +407,12 @@ def build(t, var):
     if story:
         needs.append(dict(id='story', label=render(story['label'], ctx), weight=1, via='rapport'))
 
+    # 予算のメモには、聞けた金額を書く / the memo shows the amount itself
+    price = next((c['text'] for c in conditions_of(keys, k, ctx) if c['key'] == 'budget'), None)
+    for n in needs:
+        if n['id'] == 'budget' and price and '万円' not in n['label']:
+            n['label'] = price
+
     # お客様からの逆質問 / questions the customer asks
     asks = []
     for a in t.get('customerAsks', []):

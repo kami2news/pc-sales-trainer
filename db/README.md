@@ -4,7 +4,7 @@
 
 *The role-play customer answers only with fixed lines from this DB. Free-text staff input is matched to an "intent", and the scenario's line for that intent is returned.*
 
-いまの量：聞きたいこと 58 件・言い方の例 957 件、場面の型 9 件から作った場面 57 件、お客様からの逆質問 230 問、当てはめの検査の文 812 件。
+いまの量：聞きたいこと 59 件・言い方の例 995 件、場面の型 9 件から作った場面 57 件、お客様からの逆質問 230 問、当てはめの検査の文 812 件。
 
 ## ファイル / Files
 
@@ -19,6 +19,7 @@
 | `common/closing.json` | 締めの会話 5 種類。お客様のひと言（型ごとに変えられる）・押さえたいこと（キーワード）・手本・お客様の反応・結果。`assign` で場面ごとの種類を決める | 直す |
 | `tests/closing_cases.json` | 締めの答えと、期待する点 | 直す |
 | `tests/match_cases.json` | 当てはめの検査に使う文と正解（言い方の例に入れていない文） | 直す |
+| `tests/natural_cases.json` | 前置きや雑談が混ざった自然な発言 171 件と、聞いたこと。初めて測ったときの当たりも書いてある | 足す |
 
 ## 場面の型とパターン / Templates and variants
 
@@ -198,6 +199,16 @@
 5. 「動画編集ですね」のように「ね」で終わり「？」も「〜か」もない文は、お客様の言葉の聞き返し（復唱）とみなす。聞くための聞きたいこと（`intents.json` で `echo: true`）に当たっても、相づち（`acknowledge`）として扱う。どれにも当たらない聞き返しも相づちにする
 6. 「。」「？」で文が分かれていれば、文ごとに 1 〜 4 をして、いちばん高いものを順につなぐ（多くて 3 つ）。まとめ・説明が文全体に当たるときは、文全体で決める
 7. どれにも当たらなければ `fallback` の聞き返しを返す（1 回に数える）。アプリはこの入力を記録し、あとで DB に足せるようにする
+
+### 質問の文を先に見る / Questions first
+
+- `polite` で、ていねい語とくだけた語をふつうの形にそろえてから当てる（「お使いになるご予定ですか」→「使いますか」、「っす」→「です」）
+- 「？」か「〜か」で終わる文、`askWords`（「教えて」など）を含む文を質問とみなす。質問の文があれば、聞きたいことはその文だけで決め、質問どうしでくらべる。説明や雑談に出た言葉は、質問とは受け取らない
+- 質問の文だけでは分からないとき（「そのへん、使います？」）は、直前の文とあわせて当てる
+- 言い切りの文だけなら、聞き出す話題（`HEARING`）は外す
+- 決まった規則で当てるので、新しい言い回しの取りこぼしは残る。画面では、言いたかったことを選び直せる
+
+*Polite and casual forms are flattened first. When a line contains a question, only that sentence decides the topic; plain statements never count as asking. Unseen phrasing can still be missed, so the app lets the user pick what they meant.*
 
 ## 足し方 / How to add
 
