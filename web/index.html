@@ -113,6 +113,10 @@ svg.i{width:20px;height:20px;flex:none}
 .words ul{margin:8px 0;padding:0;list-style:none;font-size:14px;line-height:22px}.words li span{display:block;font-size:12px;color:var(--ink-secondary)}.words p{margin:0 0 12px;font-size:13px;line-height:20px;color:var(--ink-secondary)}
 .rres+.card{margin-top:12px}.comp .km1-btn--primary{min-height:44px}
 .cpt{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:6px;font-size:14px;color:var(--ink-secondary)}.cpt li{display:flex;gap:8px;align-items:center}.cpt li.on{color:var(--ink)}.cpt svg{width:18px;height:18px;flex:none}.cpt li.on svg{color:var(--success-ink)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;flex-wrap:wrap}.qn{display:flex;gap:8px}.act.sel{background:var(--brand-tint);border-color:var(--brand-stroke);color:var(--brand-ink)}
+.rgrid.qdb{margin-top:12px}.qdb .rcard{background:var(--surface)}.qdb .rcard[aria-disabled]{cursor:default}.rcard.right{outline:2px solid var(--success-ink);outline-offset:-2px}.rcard.wrong{outline:2px solid var(--danger-ink);outline-offset:-2px}
+.qw{display:grid;gap:12px;margin-top:12px}.qw .km1-btn{justify-self:end;min-height:44px}.mine{margin-top:12px;padding:12px;border-radius:6px;background:var(--surface-subtle);font-size:16px;line-height:26px}.mine .date{display:block}
+.klink{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--brand-ink);margin-top:8px}.klink svg{width:16px;height:16px}.qa{display:flex;gap:8px;margin:8px 0 0;font-size:14px;line-height:22px;color:var(--success-ink)}.qa svg{width:18px;height:18px;margin-top:2px;flex:none}
 .rcond{margin-bottom:16px}.rcond .conds{margin:8px 0 12px}.rsel{font-size:13px;color:var(--ink-secondary);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rsel select{min-height:36px;padding:0 8px;border:1px solid var(--stroke);border-radius:4px;background:var(--surface);color:var(--ink);font-size:14px;max-width:100%}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .rcard{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:16px;cursor:pointer;color:var(--ink);font:inherit}.rcard:disabled{cursor:default;opacity:1}.rcard b{font-size:16px;line-height:22px}.rcard.on{outline:2px solid var(--brand-stroke);outline-offset:-2px;background:var(--brand-tint)}
@@ -462,7 +466,7 @@ function home(){const now=new Date(),wd='日月火水木金土'[now.getDay()],ns
  const catR=D.knowledge.categories.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id);return{c,r:a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null}}).filter(x=>x.r!=null).sort((a,b)=>a.r-b.r).slice(0,3);
  const qcard=`<div class="card pad"><div style="display:flex;gap:16px;align-items:center">${qr==null?ring(null,64,6).replace('</b>','—</b>'):ring(qr,64,6)}<div><div class="date">クイズ正答率（直近 ${qs.length} 問）</div><b style="font-size:17px">${catR.length?'苦手な分類':'まだ解いていません'}</b></div></div>
   ${catR.map(x=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 48px 96px;gap:10px;align-items:center;margin-top:14px;font-size:14px"><span>${esc(x.c.name)}</span><b class="num">${x.r} %</b>${meter(x.r,x.r<70?'o':'')}</div>`).join('')}
-  <${wrongIds().size?'button':'a'} class="km1-btn" style="width:100%;margin-top:18px;min-height:44px;font-weight:700" ${wrongIds().size?`data-qs="__wrong">まちがえた ${wrongIds().size} 問を解き直す`:`href="#quiz">クイズを解く`}</${wrongIds().size?'button':'a'}></div>`;
+  ${dueIds().length?`<button class="km1-btn" style="width:100%;margin-top:18px;min-height:44px;font-weight:700" data-qs="__rev">今日の復習 ${dueIds().length} 問</button>`:`<a class="km1-btn" style="width:100%;margin-top:18px;min-height:44px;font-weight:700" href="#quiz">クイズを解く</a>`}</div>`;
  const all=D.knowledge.items,km=all.filter(k=>mastered(k.id)).length,kp=Math.round(100*km/all.length);
  const nextK=all.find(k=>!mastered(k.id)&&ST.read[k.id])||all.find(k=>!mastered(k.id));
  const weakK=all.filter(k=>wrongK(k.id)&&!mastered(k.id)).slice(0,3);
@@ -586,7 +590,7 @@ function real(){const sc=R.sc,z=R.real,P=realPool(),good=P.filter(x=>x.fit===2),
  return `<div class="page full"><header class="bar"><button class="iconbtn" id="realBack" aria-label="結果に戻る">${ic('arrow-left')}</button><h1>売り場の機種で選ぶ</h1></header><div class="scroll"><div class="rcond"><b>お客様の条件</b><div class="conds">${(sc.proposal.conditions||[]).filter(c=>c.key!=='budget'&&c.key!=='stock').map(c=>`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`).join('')}</div>
   <label class="rsel">扱う機種 <select id="shopSel"><option value="all">通常モデルだけ</option>${stores.map(s=>`<option${ST.shop===s?' selected':''} value="${esc(s)}">通常モデルと ${esc(s)} のオリジナル</option>`).join('')}</select></label></div>
   ${x?`<div class="card pad rres ${V[x.fit][2]}" aria-live="polite">${ic(V[x.fit][0],1)}<div><b>${esc(x.m.name)}：${V[x.fit][1]}</b><p>${x.fit===2?'価格と在庫は DB にないので、値札と在庫を確かめてからすすめます。':(x.fit===1?'気になるところは「':'合わない理由は「')+x.o.filter(y=>y.st==='ng'||(x.fit===1&&y.key==='needDisc'&&y.st==='unk')).map(y=>`${y.l}：${y.t}`).join('」「')+'」です。'}${x.unk?' 「要確認」の項目は、実機か仕様表で確かめましょう。':''}</p></div></div>`:'<p class="date" style="margin:0 0 14px;font-size:15px">この 6 台から、最初にお見せする 1 台を選んでください。</p>'}
-  <div class="rgrid">${z.L.map((y,i)=>{const m=y.m;return `<button class="card rcard${z.pick===i?' on':''}" data-real="${i}"${done?' disabled':''}><span class="date">${esc(m.mk)}</span><b>${esc(m.name)}</b><span class="rpn">${esc(m.partNumber||'')}${m.original?` ・ ${esc(m.original.store)}オリジナル`:''}</span>
+  <div class="rgrid">${z.L.map((y,i)=>{const m=y.m;return `<button class="card rcard${z.pick===i?' on':''}" data-real="${i}"${done?' disabled':''}><span class="date">${esc(m.mk)}</span><b>${esc(m.name)}</b><span class="rpn">${esc(m.partNumber||'')}${m.original?` ・ ${esc(m.original.store)}${m.original.confirmed===false?'の専用型番':'オリジナル'}`:''}</span>
    ${done?`<span class="rj">${y.o.map(q=>`<span class="st-${q.st==='unk'?'warn':q.st}">${ic(STL[q.st][0],1)}<span>${esc(q.l)}：${esc(q.t)}</span></span>`).join('')}</span>`:`<span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・SSD ${gb(m.storageGB)}<br>${m.display.inch} 型・${kg(m.weightKg)}<br>CD・DVD ${m.opticalDrive==null?'未確認':m.opticalDrive?'あり':'なし'}${m.gpu?'<br>'+esc(m.gpu):''}</span>`}</button>`}).join('')}</div>
   ${!good.length?'<p class="date" style="margin-top:16px;font-size:14px">機種 DB の中に、条件をすべて満たす機種がありません。惜しい機種から、足りないところをどう補うかを考えましょう。</p>':''}</div>
   <div class="foot"><span class="msg">${done?`機種 DB の中で条件に合うのは <b>${good.length}</b> 機種`:''}</span>${done&&good.length?`<button class="km1-btn" id="realAll">合う機種を比べる</button>`:''}<button class="km1-btn km1-btn--primary" id="realNew">${done?'別の 6 台で選ぶ':'6 台を入れ替える'}</button></div></div>`}
@@ -765,21 +769,78 @@ function detailPage(card){const {prev,next}=nbr(card),c=D.knowledge.categories.f
 /* ===== クイズ ===== */
 // クイズの問題：quiz.json と、知識カードの確認問題。選択肢は毎回並べ替える / pool = quiz.json + card checks, shuffled
 const quizPool=()=>[...D.quiz.questions,...D.knowledge.items.flatMap(k=>(k.check||[]).map(q=>({id:q.id,category:k.category,question:q.q,choices:q.choices,answer:q.answer,explanation:q.explanation,knowledgeId:k.id})))];
-// まちがえたまま（いちばん新しい答えがまちがい）の問題 / questions whose latest answer was wrong
-const wrongIds=()=>{const last={};ST.quiz.forEach(x=>{if(x.qid)last[x.qid]=x.ok});return new Set(Object.keys(last).filter(k=>!last[k]))};
-function quizStart(cat){const W=wrongIds();const Q=quizPool().filter(q=>cat==='__wrong'?W.has(q.id):(!cat||q.category===cat));const sh=Q.slice().sort(()=>Math.random()-.5).slice(0,5).map(q=>{const o=shuf(q.choices.length);return{...q,choices:o.map(i=>q.choices[i]),answer:o.indexOf(q.answer)}});S.quiz={cat,list:sh,i:0,ans:null,ok:0}}
-function quiz(){const cats=D.knowledge.categories;
- if(!S.quiz)return `<div class="page"><div class="scroll" style="max-width:820px"><h1 class="h1">クイズ</h1><p class="date" style="margin-top:-8px">5 問ずつ出ます。分類を選んでください。</p>
-  ${wrongIds().size?`<div class="accent" style="margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b style="font-size:16px">まちがえたままの問題が ${wrongIds().size} 問あります</b><div class="date">解き直して正解すると、この一覧から消えます。</div></div><button class="km1-btn km1-btn--primary" data-qs="__wrong">まちがえた問題を解き直す</button></div>`:''}
-  <div class="card rows"><button class="rowi" data-qs="">${kav('flow').replace(KCOL.flow,'#10218b')}<span class="tx"><span class="tt">すべての分類から</span><br><span class="ss">${quizPool().length} 問から 5 問</span></span>${ic('chevron-right')}</button>
-  ${cats.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id),r=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null;return `<button class="rowi" data-qs="${c.id}">${kav(c.id)}<span class="tx"><span class="tt">${esc(c.name)}</span><br><span class="ss">${quizPool().filter(q=>q.category===c.id).length} 問・${r==null?'まだ解いていません':'正答率 '+r+' %'}</span></span>${ic('chevron-right')}</button>`}).join('')}</div></div></div>`;
- const z=S.quiz;if(z.i>=z.list.length)return `<div class="page"><div class="scroll" style="max-width:820px"><h1 class="h1">クイズの結果</h1><div class="accent" style="display:flex;gap:20px;align-items:center">${ring(100*z.ok/z.list.length,96,9,'var(--brand)')}<div><b style="font-size:22px">${z.list.length} 問中 ${z.ok} 問 正解</b><div class="date">まちがえた問題の知識カードは「苦手」の印が付き、習得していたカードは習得が外れます。</div></div></div><div class="row" style="display:flex;gap:12px;margin-top:20px"><button class="km1-btn" id="qback">分類を選び直す</button><button class="km1-btn km1-btn--primary" data-qs="${z.cat||''}">もう 5 問解く</button></div></div></div>`;
- const q=z.list[z.i],k=q.knowledgeId&&D.knowledge.items.find(x=>x.id===q.knowledgeId);
- return `<div class="page"><header class="bar"><button class="iconbtn" id="qback" aria-label="戻る">${ic('arrow-left')}</button><h1>クイズ<span class="sub">${z.i+1} / ${z.list.length} 問</span></h1></header><div class="scroll" style="max-width:820px">
- <div class="card pad q1"><span class="pbadge">${esc((cats.find(c=>c.id===q.category)||{}).name||'')}</span><div style="font:700 18px/28px var(--font-sans);margin:12px 0 4px">${esc(q.question)}</div>
- <div class="ops" style="grid-template-columns:minmax(0,1fr)">${q.choices.map((o,j)=>`<button class="op${z.ans!=null?(j===q.answer?' right':j===z.ans?' wrong':''):''}" data-qa="${j}" ${z.ans!=null?'aria-disabled="true"':''}>${esc(o)}</button>`).join('')}</div>
- ${z.ans!=null?`<div class="fb ${z.ans===q.answer?'ok':'ng'}" style="font-size:15px;margin-top:14px">${ic(z.ans===q.answer?'status-success':'status-error',1)}<b>${z.ans===q.answer?'正解です':'ちがいます'}</b></div><p style="margin:6px 0 0;font-size:14px">${esc(q.explanation)}</p>${k&&(z.lost||[]).includes(k.id)&&z.ans!==q.answer?`<p class="date" style="margin:6px 0 0;color:var(--warning-ink)">「${esc(k.title)}」の習得を外しました。読み直して、確認問題に解き直しましょう。</p>`:''}${k?`<a href="#learn" data-kcard="${k.id}" style="font-size:13px;color:var(--brand-ink)">${ic('book')} 知識：${esc(k.title)}</a>`:''}`:''}</div></div>
- ${z.ans!=null?`<div class="foot"><button class="km1-btn km1-btn--primary" id="qnext">${z.i+1<z.list.length?'次の問題':'結果を見る'}</button></div>`:''}</div>`}
+/* 復習：正解が続くほど、次に出す日を空ける（1・3・7・14・30 日後）。まちがえたら、すぐ復習に戻る */
+// Spaced review: each correct answer in a row pushes the next date further out; a miss brings it back at once
+const GAP=[0,1,3,7,14,30],DAY=864e5;
+// 同じ日に何度正解しても 1 回と数える / several right answers on one day count once
+function qStat(){const m={};ST.quiz.forEach(x=>{if(!x.qid)return;const s=m[x.qid]||(m[x.qid]={run:0,t:0,n:0});s.n++;s.run=!x.ok?0:s.run===0||dayOf(x.t||0)>dayOf(s.t)?s.run+1:s.run;s.t=x.t||0});return m}
+const dayOf=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+const isDue=s=>s.run===0||dayOf(s.t)+GAP[Math.min(s.run,5)]*DAY<=Date.now();
+const wrongIds=()=>new Set(Object.entries(qStat()).filter(([,s])=>!s.run).map(([k])=>k));
+const dueIds=()=>Object.entries(qStat()).filter(([k,s])=>isDue(s)&&qExists(k)).sort((a,b)=>a[1].run-b[1].run||a[1].t-b[1].t).map(([k])=>k);
+/* 売り場の機種で答える：機種 DB の値から、毎回ちがう 4 台を出す。値が分からない機種は使わない */
+const isArm=m=>mcpu(m.cpu).arch==='Arm',win=m=>m.os!=='macOS',lap=m=>m.display.inch<20,yn2=(v,a,b)=>v?a:b;
+const DBQ=[
+ {id:'db-disc',cat:'form',kid:'form-types',q:'「年賀状のソフトが CD なんです。そのまま使えるのがいいな」',g:m=>win(m)&&m.opticalDrive===true,b:m=>m.opticalDrive===false&&lap(m),show:['odd'],why:m=>`CD・DVD ${yn2(m.opticalDrive,'あり','なし')}`,ex:'CD を使う方には、まずドライブの有無で絞ります。ない機種でも、外付けのドライブを足す方法があります。'},
+ {id:'db-light',cat:'form',kid:'form-size',q:'「毎日、電車で持って歩きます。とにかく軽いのを」',g:m=>win(m)&&m.weightKg&&m.weightKg<=1.05,b:m=>m.weightKg>=1.35&&lap(m),show:['weight'],why:m=>`約 ${m.weightKg} kg`,ex:'毎日持ち運ぶなら 1 kg 前後が楽です。軽い機種は、端子や画面の大きさも一緒に確かめましょう。'},
+ {id:'db-cp',cat:'ai',kid:'ai-copilotplus',q:'「Copilot+ PC がいいって聞いたんですけど、この中だとどれですか？」',g:m=>m.copilotPlus===true&&!m.gpu,b:m=>m.copilotPlus===false&&win(m)&&!m.gpu,show:[],why:m=>`${m.cpu}・${m.memoryGB} GB → ${m.copilotPlus?'要件を満たす':'満たさない'}`,ex:'NPU 40 TOPS 以上の CPU・メモリ 16 GB 以上・SSD 256 GB 以上がそろう機種です。値札では CPU の名前で見分けます。'},
+ {id:'db-gpu',cat:'spec',kid:'spec-gaming',q:'「息子が 3D のゲームをしたいって。ちゃんと動くのはどれですか？」',g:m=>!!m.gpu&&!isArm(m),b:m=>!m.gpu&&win(m)&&lap(m),show:['gpu'],why:m=>m.gpu||'専用 GPU なし',ex:'重い 3D ゲームは専用 GPU 付きから選びます。遊ぶゲームの名前を聞いて、必要な性能も確かめましょう。'},
+ {id:'db-touch',cat:'form',kid:'form-types',q:'「画面をさわって使えるのがいいんですけど」',g:m=>m.display.touch===true&&win(m),b:m=>m.display.touch===false&&win(m),show:['touch'],why:m=>`タッチ ${yn2(m.display.touch,'対応','なし')}`,ex:'見た目では分からないので、仕様で確かめます。展示機でさわってもらうのがいちばん早いです。'},
+ {id:'db-mem',cat:'spec',kid:'spec-memory',q:'「4K の動画を編集します。いくつもソフトを開くので、机は広めがいいです」',g:m=>win(m)&&!isArm(m)&&m.memoryGB>=32&&!!m.gpu,b:m=>win(m)&&m.memoryGB<=16&&!m.gpu,show:['gpu'],why:m=>`メモリ ${m.memoryGB} GB・${m.gpu||'専用 GPU なし'}`,ex:'4K の編集は、専用 GPU と 32 GB 以上のメモリが目安です。どちらも後から足しにくい部分です。'},
+ {id:'db-desk',cat:'form',kid:'form-types',q:'「リビングに置きっぱなしで、家族みんなで大きい画面で使いたい」',g:m=>win(m)&&m.display.inch>=23,b:m=>win(m)&&m.display.inch<=16.5,show:[],why:m=>`${m.display.inch} 型${m.display.inch>=20?'の一体型':''}`,ex:'持ち運ばないなら、一体型はモニターもスピーカーも 1 つにまとまります。'},
+ {id:'db-arm',cat:'ai',kid:'ai-snapdragon',q:'「古いスキャナーと、会社の専用ソフトを使い続けたい」。動くかどうかの確認が、いちばん要るのは？',g:m=>win(m)&&isArm(m),b:m=>win(m)&&!isArm(m)&&!m.gpu,show:[],why:m=>`${m.cpu}（${isArm(m)?'Arm':'Intel・AMD'}）`,ex:'Snapdragon などの Arm の機種は、古いドライバや一部のソフトが動かないことがあります。CPU の名前で気づけるようにしましょう。'},
+ {id:'db-over',cat:'spec',kid:'spec-gpu',q:'「ネットと写真を見るくらいです」。使い方に対して、性能が余りやすいのは？',g:m=>!!m.gpu&&m.weightKg>=1.9,b:m=>win(m)&&!m.gpu&&m.weightKg&&m.weightKg<1.9&&lap(m),show:['weight','gpu'],why:m=>`${m.gpu||'専用 GPU なし'}・約 ${m.weightKg} kg`,ex:'専用 GPU は、使わない方には重さと電池の短さになります。別の機種で、費用も抑えられます。'},
+ {id:'db-batt',cat:'form',kid:'form-battery',q:'「コンセントのない所で使います」。動画再生時の電池が、いちばん長いのは？',max:m=>m.batteryVideoHours,g:m=>win(m)&&lap(m)&&m.batteryVideoHours>=18,b:m=>win(m)&&lap(m)&&m.batteryVideoHours&&m.batteryVideoHours<=12,show:['batt'],why:m=>`動画再生時 約 ${m.batteryVideoHours} 時間`,ex:'同じ測り方の数字どうしで比べます。実際の使い方では短くなることも伝えましょう。'}];
+function dbMake(id){const T=DBQ.find(x=>x.id===id),A=allModels().filter(m=>m.memoryGB&&m.storageGB),g=pick(A.filter(T.g));if(!g)return null;const L=[g],used=new Set([g.series+g.mk]);
+ for(const m of some(A.filter(T.b),400)){if(L.length===4)break;const k=m.series+m.mk;if(used.has(k))continue;used.add(k);L.push(m)}
+ if(L.length<4)return null;const o=shuf(4);return{kind:'db',id:T.id,category:T.cat,question:T.q,models:o.map(i=>L[i]),answer:o.indexOf(0),explanation:T.ex,knowledgeId:T.kid,T}}
+const tagHtml=(m,show)=>`<span class="date">${esc(m.mk)}${m.original?`・${esc(m.original.store)}${m.original.confirmed===false?'の専用型番':'オリジナル'}`:''}</span><b>${esc(m.name)}</b><span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・SSD ${gb(m.storageGB)}<br>${m.display.inch} 型${show.includes('weight')?`・${kg(m.weightKg)}`:''}${show.includes('odd')?`<br>CD・DVD ${m.opticalDrive?'あり':'なし'}`:''}${show.includes('touch')?`<br>タッチ ${m.display.touch?'対応':'なし'}`:''}${show.includes('gpu')?`<br>${esc(m.gpu||'CPU に内蔵の GPU')}`:''}${show.includes('batt')?`<br>動画再生時 約 ${m.batteryVideoHours} 時間`:''}</span>`;
+/* 出題 */
+const WR=()=>(D.quiz.written||[]).map(q=>({...q,kind:'w'}));
+const qAll=()=>[...quizPool(),...WR()];
+const qExists=id=>DBQ.some(x=>x.id===id)||qAll().some(q=>q.id===id);
+const qPrep=q=>{if(!q||q.kind)return q;const o=shuf(q.choices.length);return{...q,kind:'mc',choices:o.map(i=>q.choices[i]),answer:o.indexOf(q.answer)}};
+const qById=id=>DBQ.some(x=>x.id===id)?dbMake(id):qPrep(qAll().find(q=>q.id===id));
+// 出す順：まだ解いていない問題と、復習の日が来た問題を先に / unseen and due questions first
+function qPick(pool,n){const st=qStat();return pool.map(q=>[(!st[q.id]?0:isDue(st[q.id])?.3:1.2)+Math.random()*.9,q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
+const QN=()=>[5,10,20].includes(ST.qn)?ST.qn:5;
+function quizStart(cat){const n=QN();let L;
+ if(cat==='__rev'||cat==='__wrong')L=dueIds().slice(0,n).map(qById);
+ else if(cat==='__db'){const T=some(DBQ,DBQ.length);L=Array.from({length:n},(_,i)=>dbMake(T[i%T.length].id))}
+ else if(cat==='__w')L=qPick(WR(),n);
+ else if(cat)L=qPick(qAll().filter(q=>q.category===cat),n).map(qPrep);
+ else{const d=Math.round(n*.3),w=Math.round(n*.2);L=[...qPick(quizPool(),n-d-w).map(qPrep),...some(DBQ,d).map(x=>dbMake(x.id)),...qPick(WR(),w)];L=some(L,L.length)}
+ S.quiz={cat,list:L.filter(Boolean),i:0,ans:null,ok:0,log:[]}}
+function quizMark(ok){const z=S.quiz,q=z.list[z.i];if(ok)z.ok++;z.log.push({q,ok});ST.quiz.push({qid:q.id,ok,cat:q.category,kid:q.knowledgeId,t:Date.now()});ST.quiz=ST.quiz.slice(-3000);
+ if(!ok&&q.knowledgeId&&mastered(q.knowledgeId)){delete ST.mastered[q.knowledgeId];z.lost=(z.lost||[]).concat(q.knowledgeId)}save()}
+function quizWrite(text){const z=S.quiz,q=z.list[z.i];if(z.ans!=null)return;z.ans=text;z.j=judge(q,text);quizMark(z.j.score===2);render();window.scrollTo(0,0)}
+// 採点が合わないときは、自分で「言えていた」に直せる。言葉は「伝わらなかった言葉」に残す
+function quizOverride(){const z=S.quiz,q=z.list[z.i],l=z.log[z.log.length-1],r=ST.quiz[ST.quiz.length-1];if(!l||l.ok)return;l.ok=r.ok=true;z.ok++;z.own=true;
+ ST.words=(ST.words||[]).filter(w=>w.text!==z.ans);ST.words.push({text:z.ans,got:`クイズの採点：${z.j.score} 点`,scene:q.question,t:Date.now()});ST.words=ST.words.slice(-300);save();render()}
+const seg=()=>`<div class="qn" role="group" aria-label="1 回の問題数">${[5,10,20].map(n=>`<button type="button" class="act${QN()===n?' sel':''}" data-qn="${n}" aria-pressed="${QN()===n}">${n} 問</button>`).join('')}</div>`;
+function quiz(){const cats=D.knowledge.categories,z=S.quiz;
+ if(!z){const due=dueIds(),st=qStat(),fix=Object.values(st).filter(s=>s.run>=3).length,all=qAll().length+DBQ.length;
+  const row=(k,col,t,sub)=>`<button class="rowi" data-qs="${k}">${kav(col)}<span class="tx"><span class="tt">${t}</span><br><span class="ss">${sub}</span></span>${ic('chevron-right')}</button>`;
+  return `<div class="page"><div class="scroll" style="max-width:820px"><h1 class="h1">クイズ</h1>
+  <div class="accent" style="margin-bottom:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><div class="date">今日の復習</div><b style="font-size:20px">${due.length?`${due.length} 問`:'ありません'}</b><div class="date">${due.length?'忘れたころに、もう一度出します。正解が続くと、次に出る日が延びます。':Object.keys(st).length?'次の復習の日まで、新しい問題を解きましょう。':'問題を解くと、復習の日が決まります。'}</div></div>${due.length?`<button class="km1-btn km1-btn--primary" data-qs="__rev" style="min-height:44px">復習する</button>`:''}</div>
+  <div class="qtop"><span class="date">1 回の問題数</span>${seg()}</div>
+  <div class="card rows">${row('','flow','おまかせ','4 択・売り場の機種・自分の言葉をまぜて出す')}${row('__db','form','売り場の機種で答える',`お客様のひと言に合う 1 台を選ぶ。毎回ちがう機種（${DBQ.length} 種類）`)}${row('__w','soft','自分の言葉で答える',`「メモリって何？」に、書いて答える（${WR().length} 問）`)}</div>
+  <div class="lbl"><span>分類から選ぶ</span><span>${all} 問中 ${fix} 問が定着</span></div>
+  <div class="card rows">${cats.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id).slice(-30),r=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null;return row(c.id,c.id,esc(c.name),`${qAll().filter(q=>q.category===c.id).length} 問・${r==null?'まだ解いていません':'最近の正答率 '+r+' %'}`)}).join('')}</div>
+  <p class="date" style="margin-top:12px">「定着」は、日を空けて 3 回続けて正解した問題です。</p></div></div>`}
+ if(z.i>=z.list.length)return `<div class="page"><div class="scroll" style="max-width:820px"><h1 class="h1">クイズの結果</h1><div class="accent" style="display:flex;gap:20px;align-items:center">${ring(z.list.length?100*z.ok/z.list.length:0,96,9,'var(--brand)')}<div><b style="font-size:22px">${z.list.length} 問中 ${z.ok} 問 正解</b><div class="date">${z.ok<z.list.length?'まちがえた問題は、次の復習でもう一度出ます。':'すべて正解です。次は日を空けて出します。'}</div></div></div>
+  ${z.log.some(x=>!x.ok)?`<div class="lbl"><span>見直す問題</span></div><div style="display:grid;gap:12px">${z.log.filter(x=>!x.ok).map(({q})=>{const k=D.knowledge.items.find(x=>x.id===q.knowledgeId);return `<div class="card pad"><b style="font-size:15px;line-height:24px">${esc(q.question)}</b><p class="qa">${ic('status-success',1)}<span>${esc(q.kind==='w'?q.model:q.kind==='db'?`${q.models[q.answer].name}（${q.T.why(q.models[q.answer])}）`:q.choices[q.answer])}</span></p><p class="date" style="margin:4px 0 0">${esc(q.explanation||'')}</p>${k?`<a href="#learn" data-kcard="${k.id}" class="klink">${ic('book')} 知識：${esc(k.title)}</a>`:''}</div>`}).join('')}</div>`:''}
+  <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap"><button class="km1-btn" id="qback">クイズの一覧に戻る</button>${z.cat==='__rev'&&!dueIds().length?'':`<button class="km1-btn km1-btn--primary" data-qs="${z.cat||''}">${z.cat==='__rev'?'残りを復習する':'つづけて解く'}</button>`}</div></div></div>`;
+ const q=z.list[z.i],k=q.knowledgeId&&D.knowledge.items.find(x=>x.id===q.knowledgeId),done=z.ans!=null,ok=done&&z.log[z.log.length-1].ok;
+ const body=q.kind==='db'?`<div class="rgrid qdb">${q.models.map((m,j)=>`<button class="card rcard${done?(j===q.answer?' right':j===z.ans?' wrong':''):''}" data-qa="${j}" ${done?'aria-disabled="true"':''}>${tagHtml(m,q.T.show)}${done?`<span class="rj"><span class="st-${j===q.answer?'ok':'ng'}">${ic(j===q.answer?'status-success':'status-error',1)}<span>${esc(q.T.why(m))}</span></span></span>`:''}</button>`).join('')}</div>`
+  :q.kind==='w'?(done?`<div class="mine"><span class="date">あなたの答え</span>${esc(z.ans)}</div>`:`<form id="f" class="qw"><div class="field"><label for="in">お客様に話すように書いてください</label><textarea id="in" rows="3"></textarea></div><button class="km1-btn km1-btn--primary">${ic('send',1)}答える</button></form>`)
+  :`<div class="ops" style="grid-template-columns:minmax(0,1fr)">${q.choices.map((o,j)=>`<button class="op${done?(j===q.answer?' right':j===z.ans?' wrong':''):''}" data-qa="${j}" ${done?'aria-disabled="true"':''}>${esc(o)}</button>`).join('')}</div>`;
+ const w=q.kind==='w'&&done?`<p style="margin:6px 0 0;font-size:14px">${esc(z.own?'自分で「言えていた」に直しました。':z.j.feedback)}</p><ul class="cpt">${q.points.map(x=>{const h=x.keywords.some(y=>norm(z.ans,false).includes(norm(y,false)));return `<li class="${h?'on':''}">${h?ic('status-success',1):'<span class="dash"></span>'}<span>${esc(x.label)}</span></li>`}).join('')}</ul><div class="tell"><b>言い方の例</b>「${esc(q.model)}」</div>${ok?'':`<button type="button" class="klink" id="qown" style="background:none;border:0;padding:10px 0 0;cursor:pointer;text-decoration:underline;display:flex;min-height:36px">意味は言えていた（正解にする）</button>`}`:'';
+ return `<div class="page"><header class="bar"><button class="iconbtn" id="qback" aria-label="戻る">${ic('arrow-left')}</button><h1>${{__rev:'復習',__db:'売り場の機種で答える',__w:'自分の言葉で答える'}[z.cat]||'クイズ'}<span class="sub">${z.i+1} / ${z.list.length} 問</span></h1></header><div class="scroll" style="max-width:820px">
+ <div class="card pad q1"><span class="pbadge">${esc((cats.find(c=>c.id===q.category)||{}).name||'')}</span><div style="font:700 18px/28px var(--font-sans);margin:12px 0 4px">${esc(q.question)}</div>${q.kind==='db'&&!done?'<p class="date" style="margin:0 0 12px">値札のつもりで、1 台選んでください。</p>':''}
+ ${body}
+ ${done?`<div class="fb ${ok?'ok':q.kind==='w'&&z.j.score===1?'wa':'ng'}" id="qres" style="font-size:15px;margin-top:14px">${ic(ok?'status-success':q.kind==='w'&&z.j.score===1?'status-warning':'status-error',1)}<b>${ok?'正解です':q.kind==='w'&&z.j.score===1?'あとひと言です':'ちがいます'}</b></div>${w}${q.explanation?`<p style="margin:6px 0 0;font-size:14px">${esc(q.explanation)}</p>`:''}${k&&(z.lost||[]).includes(k.id)&&!ok?`<p class="date" style="margin:6px 0 0;color:var(--warning-ink)">「${esc(k.title)}」の習得を外しました。読み直して、確認問題に解き直しましょう。</p>`:''}${k?`<a href="#learn" data-kcard="${k.id}" class="klink">${ic('book')} 知識：${esc(k.title)}</a>`:''}`:''}</div></div>
+ ${done?`<div class="foot"><button class="km1-btn km1-btn--primary" id="qnext">${z.i+1<z.list.length?'次の問題':'結果を見る'}</button></div>`:''}</div>`}
 
 /* ===== 機種（比べる前提のリスト） ===== */
 const MSORT={new:['新しい順',x=>-Date.parse(x.released||'2026-01-01')],weight:['軽い順',x=>x.weightKg??99],battery:['電池の長い順',x=>-(x.batteryVideoHours??0)]};
@@ -889,13 +950,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
  if(t.id==='kback'||t.id==='kback2'){if(S.kcard)S.kcard=null;else S.kcat=null;render();return}
  // 確認問題の答え・解き直し。画面の位置はそのままにする / answer a check question, keep the scroll position
  if(d.kc!==undefined&&S.kchk){const card=D.knowledge.items.find(k=>k.id===S.kchk.id),z=S.kchk,i=+d.kc;if(z.ans[i]!=null)return;z.ans[i]=+d.j;
-  const q=card.check[i],ok=z.ord[i][z.ans[i]]===q.answer;ST.quiz.push({qid:q.id,ok,cat:card.category,kid:card.id});
+  const q=card.check[i],ok=z.ord[i][z.ans[i]]===q.answer;ST.quiz.push({qid:q.id,ok,cat:card.category,kid:card.id,t:Date.now()});
   if(z.ans.every(x=>x!=null)){const all=card.check.every((q,k)=>z.ord[k][z.ans[k]]===q.answer);if(all){ST.mastered=ST.mastered||{};ST.mastered[card.id]=Date.now()}}
   save();keepScroll(render);return}
  if(d.kretry){S.kchk=null;keepScroll(render);return}
  if(d.qs!==undefined){quizStart(d.qs||null);if(location.hash!=='#quiz')location.hash='quiz';else render();return}
- if(d.qa!==undefined&&S.quiz&&S.quiz.ans==null){const z=S.quiz,q=z.list[z.i];z.ans=+d.qa;const ok=z.ans===q.answer;if(ok)z.ok++;ST.quiz.push({qid:q.id,ok,cat:q.category,kid:q.knowledgeId});if(!ok&&q.knowledgeId&&mastered(q.knowledgeId)){delete ST.mastered[q.knowledgeId];z.lost=(z.lost||[]).concat(q.knowledgeId)}save();render();return}
- if(t.id==='qnext'){S.quiz.i++;S.quiz.ans=null;render();return}
+ if(d.qn){ST.qn=+d.qn;save();render();return}
+ if(d.qa!==undefined&&S.quiz&&S.quiz.ans==null){const z=S.quiz;z.ans=+d.qa;quizMark(z.ans===z.list[z.i].answer);keepScroll(render);const e=$('#qres');if(e)e.scrollIntoView({block:'nearest'});return}
+ if(t.id==='qown'){quizOverride();return}
+ if(t.id==='qnext'){S.quiz.i++;S.quiz.ans=null;S.quiz.own=false;render();window.scrollTo(0,0);return}
  if(t.id==='qback'){S.quiz=null;render();return}
  if(d.pf){const k=d.pf;if(k==='maker')S.pf.maker=d.v;else S.pf[k]=!S.pf[k];render();return}
  if(d.msel){const i=S.msel.indexOf(d.msel);if(i>=0)S.msel.splice(i,1);else S.msel.push(d.msel);if(!S.msel.length)S.monly=false;render();return}
@@ -940,7 +1003,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
 document.addEventListener('input',e=>{const id=e.target.id;if(id==='kq'||id==='mq'){if(id==='kq')S.kq=e.target.value;else S.mq=e.target.value;const pos=e.target.selectionStart;render();const k=$('#'+id);k.focus();k.setSelectionRange(pos,pos)}});
 document.addEventListener('change',e=>{if(e.target.id==='shopSel'){ST.shop=e.target.value;save();realNew();render();return}if(e.target.id==='msortSel'){S.msort=e.target.value;render()}if(e.target.id==='mstoreSel'){S.pf.store=e.target.value;render()}});
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
-document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value.trim();if(!v)return;if(R.stage==='close')closeSend(v);else send(v)});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value.trim();if(!v)return;if(S.view==='quiz')quizWrite(v);else if(R.stage==='close')closeSend(v);else send(v)});
 document.addEventListener('keydown',e=>{if(e.target.id==='in'&&e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
 let lastW=innerWidth;addEventListener('resize',()=>{if((innerWidth<900)!==(lastW<900)){lastW=innerWidth;render()}});
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})

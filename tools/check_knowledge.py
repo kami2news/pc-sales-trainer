@@ -42,6 +42,27 @@ def check():
             if not u.startswith('https://'): errors.append(f'{w}: 出典が https でない')
     for x in q['questions']:
         if x.get('knowledgeId') and x['knowledgeId'] not in ids: errors.append(f'quiz/{x["id"]}: 知識カード「{x["knowledgeId"]}」がない')
+    # 正解だけが長いと、読まずに当てられる / a longest-is-correct bias lets people guess
+    pool = q['questions'] + [c for i in k['items'] for c in i['check']]
+    longest = [x for x in pool if len(x['choices'][x['answer']]) > max(len(c) for j, c in enumerate(x['choices']) if j != x['answer'])]
+    if len(longest) > 0.35 * len(pool): errors.append(f'正解がいちばん長い問題が多い（{len(longest)} / {len(pool)}）。ちがう選択肢を、もっともらしい長さにする')
+    for x in q['questions']:
+        if len(x['choices']) != 4 or len(set(x['choices'])) != 4: errors.append(f'quiz/{x["id"]}: 選択肢が 4 つでないか重複')
+    qids = [x['id'] for x in pool + q.get('written', [])]
+    if len(qids) != len(set(qids)): errors.append('クイズの id が重複')
+    import matcher
+    for x in q.get('written', []):
+        if x.get('knowledgeId') not in ids: errors.append(f'quiz/{x["id"]}: 知識カードがない')
+        j = matcher.judge_ask(x, x['model'])
+        if j['score'] != 2: errors.append(f'quiz/{x["id"]}: 手本の答えが正解にならない（当たり {j["covered"]}）')
+    wc = json.loads((ROOT / 'db/tests/written_cases.json').read_text(encoding='utf-8'))['cases']
+    W = {x['id']: x for x in q.get('written', [])}
+    res = [(t, i, e, matcher.judge_ask(W[i], t)['score'] == 2) for t, i, e in wc]
+    good = sum(e == g for *_, e, g in res)
+    print(f'自分の言葉で答える問題 {len(W)} 問、採点の一致 {good} / {len(res)}。正解がいちばん長い 4 択 {len(longest)} / {len(pool)}')
+    for t, i, e, g in res:
+        if e != g: print(f'  「{t}」（{i}） 期待 {"正解" if e else "不正解"} → {"正解" if g else "不正解"}')
+    if good < 0.8 * len(res): errors.append('自分の言葉で答える問題の採点の一致が 80% を下回った')
     print(f'知識カード {len(ids)} 枚、確認問題 {nq} 問、クイズ {len(q["questions"])} 問')
     return errors
 
