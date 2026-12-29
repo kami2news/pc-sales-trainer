@@ -49,7 +49,7 @@ Flutter 3.32 以降（Dart 3.8 以降）。エラーが出たら、まず `flutt
 
 - `knowledge.json` — 知識カード。`category` は `categories` の `id` のどれか。`sections`（見出し・本文・箇条書き・表）、`faq`（お客様の質問と答え方）、`check`（確認問題。`answer` は正解の番号で、画面では選択肢を並べ替える）、`related`（あわせて読むカード）。形は `tools/check_knowledge.py` が確かめる。
 - `scenarios.json` — ロールプレイの場面。`questions[].reveals` は `needs[].id` を指す。`quality` は `key` / `good` / `weak`。`candidates[].fit` は 2（本命）/ 1（比べる候補）/ 0（合わない）。`talkPoints` は `relevant`（用途に合う）と `bestFirst`（最初に話すべき）を付ける。`concern.options[].score` は 0〜2。
-- `quiz.json` — 4 択の問題。`answer` は `choices` の何番目が正解か（0 から）。表示のときに並べ替える。
+- `quiz.json` — 4 択の問題。`answer` は `choices` の何番目が正解か（0 から）。表示のときに並べ替える。正解だけが長くならないようにする（`check_knowledge.py` が 35 % を超えると止める）。`written` はお客様の質問に自分の言葉で答える問題で、`points` のキーワードのうち `need` 個以上に当たれば正解。確かめ用の答えは `db/tests/written_cases.json`。
 
 足したら `flutter test` を流す。`test/content_test.dart` が、参照の食い違いと「模範どおりに進めると 100 点になるか」を確かめる。
 
