@@ -1,0 +1,396 @@
+{
+ "maker": "microsoft",
+ "makerName": "Microsoft（Surface）",
+ "updated": "2026-12-29",
+ "series": [
+  {
+   "id": "surface-laptop",
+   "name": "Surface Laptop",
+   "kind": "mobile",
+   "summary": "タッチ対応の薄型ノート",
+   "salesPoint": "画面の縦の広さと質感を求める人に"
+  },
+  {
+   "id": "surface-pro",
+   "name": "Surface Pro",
+   "kind": "mobile",
+   "summary": "タブレットにもなる。キーボードは別に確かめる",
+   "salesPoint": "手書きやタブレット使いもしたい人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "micr-ep2-82092",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 13 型（8 GB）",
+   "partNumber": "EP2-82092",
+   "season": "2026 夏",
+   "released": "2026-08-28",
+   "channel": "店頭",
+   "cpu": "Snapdragon X Plus",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.0,
+    "resolution": "1920×1280",
+    "touch": true
+   },
+   "weightKg": 1.22,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "メモリが 8 GB なので Copilot+ PC ではない。保存は UFS"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010066183/"
+   ],
+   "batteryOther": {
+    "hours": 23,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "micr-ep2-59027",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 13.8 型",
+   "partNumber": "EP2-59027",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.8,
+    "resolution": "2304×1536",
+    "touch": true
+   },
+   "weightKg": 1.36,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "色違いはブラック・デューン・ジェイド（型番は色ごとに違う）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009923259/"
+   ],
+   "batteryOther": {
+    "hours": 20,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "micr-ep2-60874",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 15 型",
+   "partNumber": "EP2-60874",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009923282/"
+   ],
+   "batteryOther": {
+    "hours": 19,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "micr-ep2-58086",
+   "series": "surface-laptop",
+   "name": "Surface Laptop Ultra（24 GB）",
+   "partNumber": "EP2-58086",
+   "season": "2026 秋冬",
+   "released": "2026-10-16",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010244031/"
+   ],
+   "gpu": "RTX（N1X に内蔵・5120 コア）",
+   "batteryOther": {
+    "hours": 15,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "micr-ep2-58026",
+   "series": "surface-laptop",
+   "name": "Surface Laptop Ultra（32 GB）",
+   "partNumber": "EP2-58026",
+   "season": "2026 秋冬",
+   "released": "2026-10-16",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010244034/"
+   ],
+   "gpu": "RTX（N1X に内蔵・5120 コア）",
+   "batteryOther": {
+    "hours": 15,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "micr-ep2-81991",
+   "series": "surface-pro",
+   "name": "Surface Pro 12 型（8 GB）",
+   "partNumber": "EP2-81991",
+   "season": "2026 夏",
+   "released": "2026-08-28",
+   "channel": "店頭",
+   "cpu": "Snapdragon X Plus",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 12.0,
+    "resolution": "2196×1464",
+    "touch": true
+   },
+   "weightKg": 0.686,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "メモリが 8 GB なので Copilot+ PC ではない。保存は UFS。キーボードは別売りか、買う前に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010066182/"
+   ],
+   "batteryOther": {
+    "hours": 16,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "micr-ep2-83415",
+   "series": "surface-pro",
+   "name": "Surface Pro 12 インチ 第 2 世代（256 GB）",
+   "partNumber": "EP2-83415",
+   "season": "2026 秋冬",
+   "released": "2026-10-13",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 12.0,
+    "resolution": "2196×1464",
+    "touch": true
+   },
+   "weightKg": 0.686,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "保存は UFS。キーボードは別売りか、買う前に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010204031/"
+   ],
+   "batteryOther": {
+    "hours": 15.5,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "micr-ep2-74791",
+   "series": "surface-pro",
+   "name": "Surface Pro 12 インチ 第 2 世代（512 GB）",
+   "partNumber": "EP2-74791",
+   "season": "2026 秋冬",
+   "released": "2026-10-13",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 12.0,
+    "resolution": "2196×1464",
+    "touch": true
+   },
+   "weightKg": 0.686,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "保存は UFS。キーボードは別売りか、買う前に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010204036/"
+   ],
+   "batteryOther": {
+    "hours": 15.5,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "micr-ep2-71937",
+   "series": "surface-pro",
+   "name": "Surface Pro 第 12 世代 13 型（256 GB）",
+   "partNumber": "EP2-71937",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.0,
+    "resolution": "2880×1920",
+    "touch": true
+   },
+   "weightKg": 0.895,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "キーボードは別売りか、買う前に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009923244/"
+   ],
+   "batteryOther": {
+    "hours": 15.5,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "micr-ep2-73304",
+   "series": "surface-pro",
+   "name": "Surface Pro 第 12 世代 13 型（512 GB）",
+   "partNumber": "EP2-73304",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.0,
+    "resolution": "2880×1920",
+    "touch": true
+   },
+   "weightKg": 0.895,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "キーボードは別売りか、買う前に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009923247/"
+   ],
+   "batteryOther": {
+    "hours": 15.5,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "micr-ep2-65227",
+   "series": "surface-pro",
+   "name": "Surface Pro 第 12 世代 13 型（X2 Elite）",
+   "partNumber": "EP2-65227",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Elite",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 13.0,
+    "resolution": "2880×1920",
+    "touch": true
+   },
+   "weightKg": 0.895,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "キーボードは別売りか、買う前に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009923254/"
+   ],
+   "batteryOther": {
+    "hours": 15.5,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7"
+  }
+ ]
+}

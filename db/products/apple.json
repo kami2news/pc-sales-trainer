@@ -1,0 +1,703 @@
+{
+ "maker": "apple",
+ "makerName": "Apple（Mac）",
+ "updated": "2026-12-29",
+ "series": [
+  {
+   "id": "macbook-neo",
+   "name": "MacBook Neo",
+   "kind": "mobile",
+   "summary": "いちばん手ごろな Mac ノート。メモリ 8 GB",
+   "salesPoint": "iPhone と合わせて、ネットや文書を中心に使う人に"
+  },
+  {
+   "id": "macbook-air",
+   "name": "MacBook Air",
+   "kind": "mobile",
+   "summary": "軽くて静かな定番の Mac",
+   "salesPoint": "iPhone と合わせて長く使いたい人に"
+  },
+  {
+   "id": "macbook-pro",
+   "name": "MacBook Pro",
+   "kind": "standard",
+   "summary": "動画や写真の制作に向く Mac",
+   "salesPoint": "制作を本格的にする人に"
+  },
+  {
+   "id": "imac",
+   "name": "iMac",
+   "kind": "desktop",
+   "summary": "一体型の Mac。24 型",
+   "salesPoint": "机に置いて使う人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "appl-mhfa4j-a",
+   "series": "macbook-neo",
+   "name": "MacBook Neo（256 GB）",
+   "partNumber": "MHFA4J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple A18 Pro",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.23,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "指紋認証（Touch ID）は 512 GB の方に付く",
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009758042/"
+   ],
+   "batteryOther": {
+    "hours": 16,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 6E",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mhfe4j-a",
+   "series": "macbook-neo",
+   "name": "MacBook Neo（512 GB）",
+   "partNumber": "MHFE4J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple A18 Pro",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.23,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "指紋認証（Touch ID）付き",
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009758045/"
+   ],
+   "batteryOther": {
+    "hours": 16,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 6E",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mdh74j-a",
+   "series": "macbook-air",
+   "name": "MacBook Air 13 インチ M5（512 GB）",
+   "partNumber": "MDH74J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.23,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009754714/"
+   ],
+   "batteryOther": {
+    "hours": 18,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mdh84j-a",
+   "series": "macbook-air",
+   "name": "MacBook Air 13 インチ M5（1 TB）",
+   "partNumber": "MDH84J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 13.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.23,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009754718/"
+   ],
+   "batteryOther": {
+    "hours": 18,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mdhg4j-a",
+   "series": "macbook-air",
+   "name": "MacBook Air 13 インチ M5（24 GB・1 TB）",
+   "partNumber": "MDHG4J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5",
+   "memoryGB": 24,
+   "storageGB": 1024,
+   "display": {
+    "inch": 13.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.23,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009754729/"
+   ],
+   "batteryOther": {
+    "hours": 18,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mdv94j-a",
+   "series": "macbook-air",
+   "name": "MacBook Air 15 インチ M5（512 GB）",
+   "partNumber": "MDV94J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.51,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009754722/"
+   ],
+   "batteryOther": {
+    "hours": 18,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mdva4j-a",
+   "series": "macbook-air",
+   "name": "MacBook Air 15 インチ M5（1 TB）",
+   "partNumber": "MDVA4J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.51,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009754730/"
+   ],
+   "batteryOther": {
+    "hours": 18,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mdvu4j-a",
+   "series": "macbook-air",
+   "name": "MacBook Air 15 インチ M5（24 GB・1 TB）",
+   "partNumber": "MDVU4J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5",
+   "memoryGB": 24,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.51,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009754735/"
+   ],
+   "batteryOther": {
+    "hours": 18,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mhwt4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M6（16 GB）",
+   "partNumber": "MHWT4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.55,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010292239/"
+   ],
+   "batteryOther": {
+    "hours": 24,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mhwu4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M6（24 GB）",
+   "partNumber": "MHWU4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 24,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 1.55,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010292240/"
+   ],
+   "batteryOther": {
+    "hours": 24,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mj2g4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M5 Pro（24 GB）",
+   "partNumber": "MJ2G4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M5 Pro",
+   "memoryGB": 24,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010299668/"
+   ],
+   "batteryOther": {
+    "hours": 22,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mmf64j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M5 Pro（48 GB）",
+   "partNumber": "MMF64J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M5 Pro",
+   "memoryGB": 48,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010299679/"
+   ],
+   "batteryOther": {
+    "hours": 22,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mj2j4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M5 Max",
+   "partNumber": "MJ2J4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M5 Max",
+   "memoryGB": 36,
+   "storageGB": 2048,
+   "display": {
+    "inch": 14.0,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010299669/"
+   ],
+   "batteryOther": {
+    "hours": 20,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mj2w4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 16 インチ M5 Pro（24 GB）",
+   "partNumber": "MJ2W4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M5 Pro",
+   "memoryGB": 24,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": 1.82,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010299672/"
+   ],
+   "batteryOther": {
+    "hours": 24,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mmf94j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 16 インチ M5 Pro（48 GB）",
+   "partNumber": "MMF94J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M5 Pro",
+   "memoryGB": 48,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": 1.82,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010299680/"
+   ],
+   "batteryOther": {
+    "hours": 24,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mj2x4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 16 インチ M5 Max",
+   "partNumber": "MJ2X4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M5 Max",
+   "memoryGB": 36,
+   "storageGB": 2048,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": true
+   },
+   "weightKg": 1.84,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010299673/"
+   ],
+   "batteryOther": {
+    "hours": 22,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mh064j-a",
+   "series": "imac",
+   "name": "iMac 24 インチ M6（10 コア）",
+   "partNumber": "MH064J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 24.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 4.42,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010292245/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mh1d4j-a",
+   "series": "imac",
+   "name": "iMac 24 インチ M6（12 コア・256 GB）",
+   "partNumber": "MH1D4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 24.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 4.44,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010292252/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mh1f4j-a",
+   "series": "imac",
+   "name": "iMac 24 インチ M6（12 コア・512 GB）",
+   "partNumber": "MH1F4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 24.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 4.44,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010292253/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  },
+  {
+   "id": "appl-mh1n4j-a",
+   "series": "imac",
+   "name": "iMac 24 インチ M6（24 GB）",
+   "partNumber": "MH1N4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": 24.0,
+    "resolution": null,
+    "touch": false
+   },
+   "weightKg": 4.44,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010292257/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "os": "macOS"
+  }
+ ]
+}

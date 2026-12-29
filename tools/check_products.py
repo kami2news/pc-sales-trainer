@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / 'db' / 'products'
 SEASON = re.compile(r'^20\d\d (春|夏|秋|秋冬|冬)$')
 DATE = re.compile(r'^20\d\d-\d\d(-\d\d)?$')
-MEMORY = {4, 8, 12, 16, 24, 32, 48, 64, 96, 128}
+MEMORY = {4, 8, 12, 16, 24, 32, 36, 48, 64, 96, 128}
 # 量販 7 社（ビックカメラとコジマは同じグループ） / the seven retail chains
 POINTS = {'touch', 'mem', 'ssd', 'warr', 'batt', 'bio', 'cam', 'surface', 'color', 'os', 'kb', 'btn', 'svc', 'made'}
 STORES = ['ヨドバシカメラ', 'ビックカメラ', 'コジマ', 'ヤマダデンキ', 'エディオン', 'ケーズデンキ', 'ジョーシン', 'ノジマ']

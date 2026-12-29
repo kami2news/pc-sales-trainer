@@ -50,9 +50,23 @@
    "kind": "mobile",
    "summary": "Dell の最上位。13・14・16 型",
    "salesPoint": "デザインと質感にこだわる人に"
+  },
+  {
+   "id": "alienware",
+   "name": "Alienware",
+   "kind": "standard",
+   "summary": "ゲーミングの専門ブランド",
+   "salesPoint": "ゲームをしっかり遊びたい人に"
+  },
+  {
+   "id": "dell-aio",
+   "name": "Dell オールインワン",
+   "kind": "desktop",
+   "summary": "一体型。24 型",
+   "salesPoint": "すっきり置いて使う人に"
   }
  ],
- "updated": "2026-12-04",
+ "updated": "2026-12-29",
  "models": [
   {
    "id": "dell-15-dc15250",
@@ -89,7 +103,8 @@
    "surface": "非光沢",
    "ports": {
     "card": "SD"
-   }
+   },
+   "tenkey": true
   },
   {
    "id": "dell-15-d15260-u5",
@@ -121,7 +136,8 @@
     "カーボンブラック"
    ],
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "tenkey": true
   },
   {
    "id": "dell-15-d15260-u7",
@@ -156,7 +172,8 @@
     "カーボンブラック"
    ],
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "tenkey": true
   },
   {
    "id": "dell-14s-ai5",
@@ -251,7 +268,8 @@
     "セレスティアルブルー"
    ],
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "tenkey": true
   },
   {
    "id": "dell-16s-ai7",
@@ -282,7 +300,8 @@
     "セレスティアルブルー"
    ],
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "tenkey": true
   },
   {
    "id": "dell-14s-ds14270",
@@ -376,7 +395,8 @@
     "ミッドナイトブルー"
    ],
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "tenkey": true
   },
   {
    "id": "dell-15-yodobashi",
@@ -435,10 +455,10 @@
    "storageGB": 512,
    "display": {
     "inch": 16.0,
-    "resolution": null,
+    "resolution": "WUXGA",
     "touch": null
    },
-   "weightKg": null,
+   "weightKg": 1.98,
    "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
@@ -462,7 +482,9 @@
    },
    "colors": [
     "プラチナシルバー"
-   ]
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
   },
   {
    "id": "dell-15-u5-yd",
@@ -477,7 +499,7 @@
    "storageGB": 512,
    "display": {
     "inch": 15.6,
-    "resolution": null,
+    "resolution": "フル HD",
     "touch": null
    },
    "weightKg": 1.66,
@@ -502,7 +524,9 @@
     "baseId": "dell-15-d15260-u5",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号を付けたもの"
-   }
+   },
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
   },
   {
    "id": "dell-14plus-yd",
@@ -517,7 +541,7 @@
    "storageGB": 512,
    "display": {
     "inch": 14.0,
-    "resolution": null,
+    "resolution": "WUXGA",
     "touch": null
    },
    "weightKg": 1.52,
@@ -542,7 +566,9 @@
     "baseId": "dell-14plus-fnc",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号を付けたもの"
-   }
+   },
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢"
   },
   {
    "id": "dell-16plus-yd",
@@ -582,7 +608,10 @@
     "baseId": "dell-16plus-fnc",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号を付けたもの"
-   }
+   },
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "tenkey": true
   },
   {
    "id": "dell-14-yd",
@@ -625,7 +654,9 @@
    },
    "ports": {
     "card": "SD"
-   }
+   },
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢"
   },
   {
    "id": "dell-xps13-16-yd",
@@ -640,7 +671,7 @@
    "storageGB": 512,
    "display": {
     "inch": 13.4,
-    "resolution": null,
+    "resolution": "WQXGA",
     "touch": null
    },
    "weightKg": 1.0,
@@ -665,7 +696,8 @@
     "baseId": "dell-xps13-16",
     "baseExact": true,
     "baseWhy": "型番 MAX53T-GWM3SC の末尾にヨドバシの YD を付けたもの"
-   }
+   },
+   "wifi": "Wi-Fi 7"
   },
   {
    "id": "dell-xps13-8-yd",
@@ -680,7 +712,7 @@
    "storageGB": 512,
    "display": {
     "inch": 13.4,
-    "resolution": null,
+    "resolution": "WQXGA",
     "touch": null
    },
    "weightKg": 1.0,
@@ -705,7 +737,8 @@
     "baseId": "dell-xps13-8",
     "baseExact": true,
     "baseWhy": "型番 MAX43T-GWM3SC の末尾にヨドバシの YD を付けたもの"
-   }
+   },
+   "wifi": "Wi-Fi 7"
   },
   {
    "id": "dell-xps13-edion",
@@ -1083,6 +1116,129 @@
    "colors": [
     "スカイ"
    ]
+  },
+  {
+   "id": "dell-naa65-gnc",
+   "series": "alienware",
+   "name": "Alienware 15 DA15265",
+   "partNumber": "NAA65-GNC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 260",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.25,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010031341/"
+   ],
+   "gpu": "GeForce RTX 5050",
+   "wifi": "Wi-Fi 6",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "dell-naa96-gnc",
+   "series": "alienware",
+   "name": "Alienware 16X Aurora AC16251",
+   "partNumber": "NAA96-GNC",
+   "season": "2026 夏",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 290HX Plus",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.61,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009888058/"
+   ],
+   "gpu": "GeForce RTX 5070 Ti",
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢"
+  },
+  {
+   "id": "dell-naa108-gnc",
+   "series": "alienware",
+   "name": "Alienware 18 Area-51 AA18250",
+   "partNumber": "NAA108-GNC",
+   "season": "2026 夏",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 290HX Plus",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 18.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 4.34,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009888059/"
+   ],
+   "gpu": "GeForce RTX 5080",
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "dell-ad47-ghm3bc",
+   "series": "dell-aio",
+   "name": "Dell 24 オールインワン EC24250",
+   "partNumber": "AD47-GHM3BC",
+   "season": "2026 春",
+   "released": "2026-04-25",
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 5.28,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "色違いのパールホワイトは AD47-GHM3WC"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009840962/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢"
   }
  ]
 }

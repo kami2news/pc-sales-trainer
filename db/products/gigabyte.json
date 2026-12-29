@@ -1,0 +1,335 @@
+{
+ "maker": "gigabyte",
+ "makerName": "GIGABYTE（ギガバイト）",
+ "updated": "2026-12-29",
+ "series": [
+  {
+   "id": "gaming",
+   "name": "GAMING",
+   "kind": "standard",
+   "summary": "手ごろなゲーミングノート",
+   "salesPoint": "性能を重視してゲームをしたい人に"
+  },
+  {
+   "id": "aero",
+   "name": "AERO",
+   "kind": "standard",
+   "summary": "制作向けの薄型",
+   "salesPoint": "動画編集や写真をする人に"
+  },
+  {
+   "id": "aorus",
+   "name": "AORUS",
+   "kind": "standard",
+   "summary": "ゲーミングの最上位",
+   "salesPoint": "重いゲームをする人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "giga-3thk3jp893sp",
+   "series": "gaming",
+   "name": "GAMING A16（RTX 5050）",
+   "partNumber": "3THK3JP893SP",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 260",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009942399/"
+   ],
+   "gpu": "GeForce RTX 5050",
+   "batteryOther": {
+    "hours": 12,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E"
+  },
+  {
+   "id": "giga-evhs3jp894sp",
+   "series": "gaming",
+   "name": "GAMING A16（RTX 5060）",
+   "partNumber": "EVHS3JP894SP",
+   "season": "2026 秋冬",
+   "released": "2026-09-12",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 185H",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010195896/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "batteryOther": {
+    "hours": 12,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢"
+  },
+  {
+   "id": "giga-ewhs3jp894sp",
+   "series": "gaming",
+   "name": "GAMING A16（RTX 5070）",
+   "partNumber": "EWHS3JP894SP",
+   "season": "2026 秋冬",
+   "released": "2026-10-02",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 185H",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010232169/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "batteryOther": {
+    "hours": 12,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E"
+  },
+  {
+   "id": "giga-dxjg3jpbc4jh",
+   "series": "gaming",
+   "name": "GAMING A18 PRO（RTX 5070 Ti）",
+   "partNumber": "DXJG3JPBC4JH",
+   "season": "2026 春",
+   "released": "2026-04-11",
+   "channel": "店頭",
+   "cpu": "Core 7 240H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 18.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.9,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009818036/"
+   ],
+   "gpu": "GeForce RTX 5070 Ti",
+   "batteryOther": {
+    "hours": 12,
+    "how": "測定方法の記載なし"
+   },
+   "surface": "非光沢"
+  },
+  {
+   "id": "giga-dyjg3jpbc4jh",
+   "series": "gaming",
+   "name": "GAMING A18 PRO（RTX 5080）",
+   "partNumber": "DYJG3JPBC4JH",
+   "season": "2026 春",
+   "released": "2026-04-11",
+   "channel": "店頭",
+   "cpu": "Core 7 240H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 18.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.9,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009818035/"
+   ],
+   "gpu": "GeForce RTX 5080",
+   "batteryOther": {
+    "hours": 12,
+    "how": "測定方法の記載なし"
+   },
+   "surface": "非光沢"
+  },
+  {
+   "id": "giga-4phn4jpc64dh",
+   "series": "aero",
+   "name": "AERO X16",
+   "partNumber": "4PHN4JPC64DH",
+   "season": "2026 夏",
+   "released": "2026-07-17",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 9 465",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009975013/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "batteryOther": {
+    "hours": 12,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢"
+  },
+  {
+   "id": "giga-6xjm4jpe64sp",
+   "series": "aorus",
+   "name": "AORUS MASTER 16（RTX 5070 Ti）",
+   "partNumber": "6XJM4JPE64SP",
+   "season": "2026 夏",
+   "released": "2026-07-03",
+   "channel": "店頭",
+   "cpu": "Ryzen 9 9955HX3D",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009957884/"
+   ],
+   "gpu": "GeForce RTX 5070 Ti",
+   "batteryOther": {
+    "hours": 8,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "giga-6yjm5jpe64sp",
+   "series": "aorus",
+   "name": "AORUS MASTER 16（RTX 5080）",
+   "partNumber": "6YJM5JPE64SP",
+   "season": "2026 夏",
+   "released": "2026-07-03",
+   "channel": "店頭",
+   "cpu": "Ryzen 9 9955HX3D",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009957883/"
+   ],
+   "gpu": "GeForce RTX 5080",
+   "batteryOther": {
+    "hours": 8,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "giga-6zjm6jpe64sp",
+   "series": "aorus",
+   "name": "AORUS MASTER 16（RTX 5090）",
+   "partNumber": "6ZJM6JPE64SP",
+   "season": "2026 夏",
+   "released": "2026-07-03",
+   "channel": "店頭",
+   "cpu": "Ryzen 9 9955HX3D",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009957882/"
+   ],
+   "gpu": "GeForce RTX 5090",
+   "batteryOther": {
+    "hours": 8,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  }
+ ]
+}

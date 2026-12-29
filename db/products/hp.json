@@ -31,7 +31,7 @@
    "salesPoint": "ゲームをしっかり遊びたい人に"
   }
  ],
- "updated": "2026-12-04",
+ "updated": "2026-12-29",
  "models": [
   {
    "id": "hp-ob3-14-c5",
@@ -50,7 +50,7 @@
     "touch": null
    },
    "weightKg": 1.4,
-   "batteryVideoHours": 14.5,
+   "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -61,7 +61,11 @@
    "colors": [
     "グレイシャーシルバー"
    ],
-   "wifi": "Wi-Fi 6"
+   "wifi": "Wi-Fi 6",
+   "batteryOther": {
+    "hours": 14.5,
+    "how": "メーカー測定の最大値"
+   }
   },
   {
    "id": "hp-ob3-14-c7",
@@ -80,7 +84,7 @@
     "touch": null
    },
    "weightKg": 1.4,
-   "batteryVideoHours": 14.5,
+   "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -91,7 +95,11 @@
    "colors": [
     "グレイシャーシルバー"
    ],
-   "wifi": "Wi-Fi 6"
+   "wifi": "Wi-Fi 6",
+   "batteryOther": {
+    "hours": 14.5,
+    "how": "メーカー測定の最大値"
+   }
   },
   {
    "id": "hp-ob3-14-u5",
@@ -110,7 +118,7 @@
     "touch": null
    },
    "weightKg": 1.4,
-   "batteryVideoHours": 24.0,
+   "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -121,7 +129,11 @@
    "colors": [
     "グレイシャーシルバー"
    ],
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "batteryOther": {
+    "hours": 24,
+    "how": "メーカー測定の最大値"
+   }
   },
   {
    "id": "hp-ob3-16-c5",
@@ -140,7 +152,7 @@
     "touch": null
    },
    "weightKg": 1.64,
-   "batteryVideoHours": 15.5,
+   "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -151,7 +163,11 @@
    "colors": [
     "グレイシャーシルバー"
    ],
-   "wifi": "Wi-Fi 6"
+   "wifi": "Wi-Fi 6",
+   "batteryOther": {
+    "hours": 15.5,
+    "how": "メーカー測定の最大値"
+   }
   },
   {
    "id": "hp-ob3-16-c7",
@@ -170,7 +186,7 @@
     "touch": null
    },
    "weightKg": 1.64,
-   "batteryVideoHours": 15.5,
+   "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -181,7 +197,11 @@
    "colors": [
     "グレイシャーシルバー"
    ],
-   "wifi": "Wi-Fi 6"
+   "wifi": "Wi-Fi 6",
+   "batteryOther": {
+    "hours": 15.5,
+    "how": "メーカー測定の最大値"
+   }
   },
   {
    "id": "hp-ob3-16-u5",
@@ -260,7 +280,7 @@
     "touch": null
    },
    "weightKg": 1.3,
-   "batteryVideoHours": 29.0,
+   "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -271,7 +291,11 @@
    "colors": [
     "ミッドナイトブルー"
    ],
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "batteryOther": {
+    "hours": 29,
+    "how": "測定方法の記載なし"
+   }
   },
   {
    "id": "hp-omen15",
@@ -290,9 +314,9 @@
     "touch": null
    },
    "weightKg": 2.21,
-   "batteryVideoHours": 7.0,
+   "batteryVideoHours": null,
    "opticalDrive": false,
-   "office": null,
+   "office": "なし",
    "copilotPlus": false,
    "notes": [
     "ゲーム用の専用 GPU 付き"
@@ -304,7 +328,12 @@
     "シャドウブラック"
    ],
    "gpu": "GeForce RTX 5060",
-   "wifi": "Wi-Fi 6"
+   "wifi": "Wi-Fi 6",
+   "tenkey": true,
+   "batteryOther": {
+    "hours": 7,
+    "how": "測定方法の記載なし"
+   }
   }
  ]
 }

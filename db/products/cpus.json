@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-29",
  "note": "CPU の一覧。tier は 1 入門・2 標準・3 上位。npuTops と copilotCapable は出典で確かめたもの、分からないものは null",
  "cpus": [
   {
@@ -482,6 +482,267 @@
    "npuTops": 0,
    "copilotCapable": false,
    "note": "入門向け。NPU なし"
+  },
+  {
+   "name": "Ryzen 7 8845HS",
+   "vendor": "AMD",
+   "family": "Ryzen 8000 シリーズ",
+   "codename": "Hawk Point",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 16,
+   "copilotCapable": false
+  },
+  {
+   "name": "Ryzen AI 9 465",
+   "vendor": "AMD",
+   "family": "Ryzen AI 400 シリーズ",
+   "codename": "Gorgon Point",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": true,
+   "note": "ゲームと AI の両方に向く上位。NPU の数値は未確認"
+  },
+  {
+   "name": "Ryzen 9 9955HX3D",
+   "vendor": "AMD",
+   "family": "Ryzen 9000HX シリーズ",
+   "codename": "Fire Range",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "ゲーム向けの最上位。NPU なし"
+  },
+  {
+   "name": "Ryzen 9 8940HX",
+   "vendor": "AMD",
+   "family": "Ryzen 8000HX シリーズ",
+   "codename": "Dragon Range",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "ゲーム向けの高性能 CPU。NPU なし"
+  },
+  {
+   "name": "Ryzen 7 8840HX",
+   "vendor": "AMD",
+   "family": "Ryzen 8000HX シリーズ",
+   "codename": "Dragon Range",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "ゲーム向けの高性能 CPU。NPU なし"
+  },
+  {
+   "name": "Ryzen 5 220",
+   "vendor": "AMD",
+   "family": "Ryzen 200 シリーズ",
+   "codename": "Hawk Point",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": null,
+   "copilotCapable": false
+  },
+  {
+   "name": "Core Ultra 9 290HX Plus",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ2",
+   "codename": "Arrow Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "ゲーム向けの最上位。NPU の数値は未確認"
+  },
+  {
+   "name": "Core Ultra 9 275HX",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ2",
+   "codename": "Arrow Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 13,
+   "copilotCapable": false,
+   "note": "ゲーム向けの高性能 CPU"
+  },
+  {
+   "name": "Core Ultra 7 251HX",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ2",
+   "codename": "Arrow Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "ゲーム向けの高性能 CPU。NPU の数値は未確認"
+  },
+  {
+   "name": "Core Ultra 7 356H",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ3",
+   "codename": "Panther Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": true,
+   "note": "NPU の数値は未確認"
+  },
+  {
+   "name": "Core Ultra 9 185H",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ1",
+   "codename": "Meteor Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 11,
+   "copilotCapable": false
+  },
+  {
+   "name": "Core i9-14900HX",
+   "vendor": "Intel",
+   "family": "第 14 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "ゲーム向けの高性能 CPU。NPU なし"
+  },
+  {
+   "name": "Core i7-14700HX",
+   "vendor": "Intel",
+   "family": "第 14 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "ゲーム向けの高性能 CPU。NPU なし"
+  },
+  {
+   "name": "Core i7-13620H",
+   "vendor": "Intel",
+   "family": "第 13 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "手ごろなゲーミングノートで多い CPU。NPU なし"
+  },
+  {
+   "name": "Core 7 240H",
+   "vendor": "Intel",
+   "family": "Core シリーズ2",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "手ごろなゲーミングノートで多い CPU。NPU なし"
+  },
+  {
+   "name": "Snapdragon X Plus",
+   "vendor": "Qualcomm",
+   "family": "Snapdragon X",
+   "codename": "Snapdragon X",
+   "arch": "Arm",
+   "tier": 2,
+   "npuTops": 45,
+   "copilotCapable": true,
+   "note": "Arm。古いドライバや一部のソフトは動作確認が要る"
+  },
+  {
+   "name": "Snapdragon X2 Plus",
+   "vendor": "Qualcomm",
+   "family": "Snapdragon X2",
+   "codename": "Snapdragon X2",
+   "arch": "Arm",
+   "tier": 3,
+   "npuTops": 80,
+   "copilotCapable": true,
+   "note": "Arm。古いドライバや一部のソフトは動作確認が要る"
+  },
+  {
+   "name": "Snapdragon X2 Elite",
+   "vendor": "Qualcomm",
+   "family": "Snapdragon X2",
+   "codename": "Snapdragon X2",
+   "arch": "Arm",
+   "tier": 3,
+   "npuTops": 80,
+   "copilotCapable": true,
+   "note": "Arm。古いドライバや一部のソフトは動作確認が要る"
+  },
+  {
+   "name": "RTX Spark N1X",
+   "vendor": "NVIDIA",
+   "family": "RTX Spark",
+   "codename": "N1X",
+   "arch": "Arm",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": true,
+   "note": "Arm。古いドライバや一部のソフトは動作確認が要る。CPU と RTX の GPU が 1 つになったチップ。NPU の数値は未確認"
+  },
+  {
+   "name": "Apple A18 Pro",
+   "vendor": "Apple",
+   "family": "Apple A シリーズ",
+   "codename": "A18 Pro",
+   "arch": "Arm",
+   "tier": 2,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "Mac 用。Windows のソフトは、そのままでは動かない"
+  },
+  {
+   "name": "Apple M5",
+   "vendor": "Apple",
+   "family": "Apple M シリーズ",
+   "codename": "M5",
+   "arch": "Arm",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "Mac 用。Windows のソフトは、そのままでは動かない"
+  },
+  {
+   "name": "Apple M5 Pro",
+   "vendor": "Apple",
+   "family": "Apple M シリーズ",
+   "codename": "M5 Pro",
+   "arch": "Arm",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "Mac 用。Windows のソフトは、そのままでは動かない"
+  },
+  {
+   "name": "Apple M5 Max",
+   "vendor": "Apple",
+   "family": "Apple M シリーズ",
+   "codename": "M5 Max",
+   "arch": "Arm",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "Mac 用。Windows のソフトは、そのままでは動かない"
+  },
+  {
+   "name": "Apple M6",
+   "vendor": "Apple",
+   "family": "Apple M シリーズ",
+   "codename": "M6",
+   "arch": "Arm",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "Mac 用。Windows のソフトは、そのままでは動かない"
   }
  ]
 }

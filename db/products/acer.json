@@ -1,0 +1,584 @@
+{
+ "maker": "acer",
+ "makerName": "Acer（エイサー）",
+ "updated": "2026-12-29",
+ "series": [
+  {
+   "id": "nitro",
+   "name": "Nitro",
+   "kind": "standard",
+   "summary": "手ごろなゲーミングノート。種類が多い",
+   "salesPoint": "予算を抑えてゲームをしたい人に"
+  },
+  {
+   "id": "predator",
+   "name": "Predator",
+   "kind": "standard",
+   "summary": "ゲーミングの上位",
+   "salesPoint": "ゲームをしっかり遊びたい人に"
+  },
+  {
+   "id": "aspire",
+   "name": "Aspire",
+   "kind": "mobile",
+   "summary": "普段使いの定番",
+   "salesPoint": "仕事や勉強に使う人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "acer-anv15-52-f76z45",
+   "series": "nitro",
+   "name": "Nitro V 15 ANV15-52",
+   "partNumber": "ANV15-52-F76Z45",
+   "season": "2026 春",
+   "released": "2026-04-23",
+   "channel": "店頭",
+   "cpu": "Core 7 240H",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 2.16,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009841721/"
+   ],
+   "gpu": "GeForce RTX 4050",
+   "batteryOther": {
+    "hours": 8,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "acer-anv16-i31-n76y55",
+   "series": "nitro",
+   "name": "Nitro V 16 ANV16-I31（RTX 5050）",
+   "partNumber": "ANV16-I31-N76Y55",
+   "season": "2026 冬",
+   "released": "2026-12-25",
+   "channel": "店頭",
+   "cpu": "Core 7 240H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010392015/"
+   ],
+   "gpu": "GeForce RTX 5050",
+   "batteryOther": {
+    "hours": 4.5,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "acer-anv16-i31-n73y56",
+   "series": "nitro",
+   "name": "Nitro V 16 ANV16-I31（RTX 5060・512 GB）",
+   "partNumber": "ANV16-I31-N73Y56",
+   "season": "2026 冬",
+   "released": "2026-12-25",
+   "channel": "店頭",
+   "cpu": "Core 7 240H",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010392016/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "batteryOther": {
+    "hours": 4.5,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "acer-anv16-i31-n73z56",
+   "series": "nitro",
+   "name": "Nitro V 16 ANV16-I31（RTX 5060・1 TB）",
+   "partNumber": "ANV16-I31-N73Z56",
+   "season": "2026 夏",
+   "released": "2026-06-30",
+   "channel": "店頭",
+   "cpu": "Core 7 240H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009948602/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "batteryOther": {
+    "hours": 4.5,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "acer-anv16-i31-a73y57",
+   "series": "nitro",
+   "name": "Nitro V 16 ANV16-I31（RTX 5070）",
+   "partNumber": "ANV16-I31-A73Y57",
+   "season": "2026 冬",
+   "released": "2026-12-25",
+   "channel": "店頭",
+   "cpu": "Core 7 240H",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010392017/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "batteryOther": {
+    "hours": 4.5,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "acer-anv16s-41-a76y56",
+   "series": "nitro",
+   "name": "Nitro V 16S AI ANV16S-41（春）",
+   "partNumber": "ANV16S-41-A76Y56",
+   "season": "2026 春",
+   "released": "2026-03-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 260",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009768015/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "batteryOther": {
+    "hours": 6,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "acer-anv16s-41-n76y56",
+   "series": "nitro",
+   "name": "Nitro V 16S AI ANV16S-41（冬）",
+   "partNumber": "ANV16S-41-N76Y56",
+   "season": "2026 冬",
+   "released": "2026-12-25",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 260",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010392019/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "batteryOther": {
+    "hours": 6,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "acer-anv16-a71-n73y56",
+   "series": "nitro",
+   "name": "Nitro V 16 AI ANV16-A71（RTX 5060・512 GB）",
+   "partNumber": "ANV16-A71-N73Y56",
+   "season": "2026 冬",
+   "released": "2026-12-25",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 450",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010392020/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "batteryOther": {
+    "hours": 6,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "acer-anv16-a71-n73z56",
+   "series": "nitro",
+   "name": "Nitro V 16 AI ANV16-A71（RTX 5060・1 TB）",
+   "partNumber": "ANV16-A71-N73Z56",
+   "season": "2026 夏",
+   "released": "2026-08-20",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 450",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010097687/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "batteryOther": {
+    "hours": 6,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "acer-anv16-a71-n73z57",
+   "series": "nitro",
+   "name": "Nitro V 16 AI ANV16-A71（RTX 5070）",
+   "partNumber": "ANV16-A71-N73Z57",
+   "season": "2026 冬",
+   "released": "2026-12-25",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 450",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010392021/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "batteryOther": {
+    "hours": 6,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "acer-anv16-i51-n73y57",
+   "series": "nitro",
+   "name": "Nitro V 16 AI ANV16-I51",
+   "partNumber": "ANV16-I51-N73Y57",
+   "season": "2026 冬",
+   "released": "2026-12-25",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.15,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010392018/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "batteryOther": {
+    "hours": 7,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "acer-phn16s-i51-n73z56",
+   "series": "predator",
+   "name": "Predator Helios Neo 16S AI（RTX 5060）",
+   "partNumber": "PHN16S-I51-N73Z56",
+   "season": "2026 夏",
+   "released": "2026-06-24",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 356H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": false
+   },
+   "weightKg": 2.16,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009948600/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "batteryOther": {
+    "hours": 6,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "ports": {
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "acer-phn16s-i51-n93z57",
+   "series": "predator",
+   "name": "Predator Helios Neo 16S AI（RTX 5070）",
+   "partNumber": "PHN16S-I51-N93Z57",
+   "season": "2026 夏",
+   "released": "2026-06-24",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 386H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": false
+   },
+   "weightKg": 2.16,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009948601/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "batteryOther": {
+    "hours": 6,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "ports": {
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "acer-ph18-i71-a93z58-e",
+   "series": "predator",
+   "name": "Predator Helios 18 AI",
+   "partNumber": "PH18-I71-A93Z58/E",
+   "season": "2026 夏",
+   "released": "2026-06-24",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 290HX Plus",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 18.0,
+    "resolution": "WQXGA",
+    "touch": false
+   },
+   "weightKg": 3.5,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードは英字配列"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009948599/"
+   ],
+   "gpu": "GeForce RTX 5080",
+   "batteryOther": {
+    "hours": 5.5,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "acer-a14-i71m-n56y-f",
+   "series": "aspire",
+   "name": "Aspire 14 AI（Core Ultra 5）",
+   "partNumber": "A14-I71M-N56Y/F",
+   "season": "2026 夏",
+   "released": "2026-06-18",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.22,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009942301/"
+   ],
+   "batteryOther": {
+    "hours": 26.5,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E"
+  },
+  {
+   "id": "acer-a14-i71m-n76z-f",
+   "series": "aspire",
+   "name": "Aspire 14 AI（Core Ultra 7）",
+   "partNumber": "A14-I71M-N76Z/F",
+   "season": "2026 夏",
+   "released": "2026-06-18",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.22,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009942302/"
+   ],
+   "batteryOther": {
+    "hours": 26.5,
+    "how": "測定方法の記載なし"
+   },
+   "wifi": "Wi-Fi 6E"
+  }
+ ]
+}

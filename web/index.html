@@ -562,18 +562,20 @@ function judgeReal(m,k){const c=mcpu(m.cpu),o=[],add=(key,l,st,t)=>o.push({key,l
   else if(key==='maxWeight')kindOf(m)==='desk'?add(key,'重さ','ng','持ち運べない形'):num(key,'重さ',m.weightKg,m.weightKg<=v,`約 ${m.weightKg} kg（${v} kg まで）`);
   else if(key==='minSize')num(key,'画面',m.display.inch,m.display.inch>=v,`${m.display.inch} 型（${v} 型以上）`);
   else if(key==='maxSize')num(key,'大きさ',m.display.inch,m.display.inch<=v,`${m.display.inch} 型（${v} 型まで）`);
-  else if(key==='needGpu'&&v)add(key,'GPU',m.gpu?'ok':'ng',m.gpu||'専用 GPU なし');
+  else if(key==='needGpu'&&v)m.gpu&&c.arch==='Arm'?add(key,'GPU','unk',m.gpu+'。Arm なので、使うソフトが動くか確かめる'):add(key,'GPU',m.gpu?'ok':'ng',m.gpu||'専用 GPU なし');
   else if(key==='needDisc'&&v)num(key,'CD・DVD',m.opticalDrive,m.opticalDrive,m.opticalDrive?'ドライブあり':'ドライブなし');
   else if(key==='needTouch'&&v)num(key,'タッチ',m.display.touch,m.display.touch,m.display.touch?'対応':'なし');
   else if(key==='needCopilot'&&v)num(key,'Copilot+ PC',m.copilotPlus,m.copilotPlus,m.copilotPlus?'対応':'対応なし');
   else if(key==='needIntel'&&v)num(key,'CPU のメーカー',c.vendor,c.vendor==='Intel',m.cpu);
-  else if(key==='appsCheck'&&v)num(key,'ソフトの動作',c.arch,c.arch!=='arm',c.arch==='arm'?'Arm なので動作を確かめる':'Intel・AMD');
-  else if(key==='minBattery')num(key,'電池',m.batteryVideoHours,m.batteryVideoHours>=v,`約 ${m.batteryVideoHours} 時間（${v} 時間以上）`);
+  else if(key==='appsCheck'&&v)num(key,'ソフトの動作',c.arch,c.arch!=='Arm',c.arch==='Arm'?'Arm なので動作を確かめる':'Intel・AMD');
+  else if(key==='minBattery')m.batteryVideoHours==null&&m.batteryOther?add(key,'電池','unk',`${m.batteryOther.hours} 時間（${m.batteryOther.how}）。測り方が違うので比べにくい`):num(key,'電池',m.batteryVideoHours,m.batteryVideoHours>=v,`約 ${m.batteryVideoHours} 時間（${v} 時間以上）`);
   else if(key==='office'&&v!=='none')num(key,'Office',m.office,!/^なし/.test(m.office||''),m.office);
   else if(key==='needPro'&&v)add(key,'Windows','unk','Home か Pro かを店頭で確かめる')}
+ // 用途に専用 GPU が要らないお客様には、ゲーミングや制作向けは過剰と見る
+ if(m.gpu&&!k.needGpu)add('over','用途とのつり合い','ng','専用 GPU 付きで、使い方に対して性能が余る');
  // GPU 付きは数が少ないので、メモリと保存容量だけ届かない機種は「惜しい」とみる（増設や注文時の変更で補えることがある）
- const ng=o.filter(x=>x.st==='ng'),soft=k.needGpu&&ng.every(x=>x.key==='minSsd'||(x.key==='minMem'&&m.memoryGB>=16));return{m,o,fit:!ng.length?2:soft||(ng.length===1&&!HARD.has(ng[0].key))?1:0,unk:o.filter(x=>x.st==='unk').length}}
-function realPool(){const st=ST.shop||'all';return allModels().filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
+ const ng=o.filter(x=>x.st==='ng'),soft=k.needGpu&&ng.every(x=>x.key==='minSsd'||(x.key==='minMem'&&m.memoryGB>=16));return{m,o,fit:!ng.length?(o.some(x=>x.key==='needDisc'&&x.st==='unk')?1:2):soft||(ng.length===1&&!HARD.has(ng[0].key))?1:0,unk:o.filter(x=>x.st==='unk').length}}
+function realPool(){const st=ST.shop||'all';return allModels().filter(x=>x.os!=='macOS').filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
 const some=(a,n)=>shuf(a.length).slice(0,n).map(i=>a[i]);
 function realNew(){const P=realPool(),g=some(P.filter(x=>x.fit===2),2),near=some(P.filter(x=>x.fit===1),2),bad=some(P.filter(x=>x.fit===0),6-g.length-near.length),L=[...g,...near,...bad];R.real={L:shuf(L.length).map(i=>L[i]),pick:null}}
 const STL={ok:['status-success','合う'],ng:['status-error','合わない'],unk:['status-warning','要確認']};
@@ -581,7 +583,7 @@ function real(){const sc=R.sc,z=R.real,P=realPool(),good=P.filter(x=>x.fit===2),
  const stores=[...new Set(allModels().map(m=>m.original?.store).filter(Boolean))];
  return `<div class="page full"><header class="bar"><button class="iconbtn" id="realBack" aria-label="結果に戻る">${ic('arrow-left')}</button><h1>売り場の機種で選ぶ</h1></header><div class="scroll"><div class="rcond"><b>お客様の条件</b><div class="conds">${(sc.proposal.conditions||[]).filter(c=>c.key!=='budget'&&c.key!=='stock').map(c=>`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`).join('')}</div>
   <label class="rsel">扱う機種 <select id="shopSel"><option value="all">通常モデルだけ</option>${stores.map(s=>`<option${ST.shop===s?' selected':''} value="${esc(s)}">通常モデルと ${esc(s)} のオリジナル</option>`).join('')}</select></label></div>
-  ${x?`<div class="card pad rres ${V[x.fit][2]}" aria-live="polite">${ic(V[x.fit][0],1)}<div><b>${esc(x.m.name)}：${V[x.fit][1]}</b><p>${x.fit===2?'価格と在庫は DB にないので、値札と在庫を確かめてからすすめます。':(x.fit===1?'足りないところは「':'合わない理由は「')+x.o.filter(y=>y.st==='ng').map(y=>`${y.l}：${y.t}`).join('」「')+'」です。'}${x.unk?' 「要確認」の項目は、実機か仕様表で確かめましょう。':''}</p></div></div>`:'<p class="date" style="margin:0 0 14px;font-size:15px">この 6 台から、最初にお見せする 1 台を選んでください。</p>'}
+  ${x?`<div class="card pad rres ${V[x.fit][2]}" aria-live="polite">${ic(V[x.fit][0],1)}<div><b>${esc(x.m.name)}：${V[x.fit][1]}</b><p>${x.fit===2?'価格と在庫は DB にないので、値札と在庫を確かめてからすすめます。':(x.fit===1?'気になるところは「':'合わない理由は「')+x.o.filter(y=>y.st==='ng'||(x.fit===1&&y.key==='needDisc'&&y.st==='unk')).map(y=>`${y.l}：${y.t}`).join('」「')+'」です。'}${x.unk?' 「要確認」の項目は、実機か仕様表で確かめましょう。':''}</p></div></div>`:'<p class="date" style="margin:0 0 14px;font-size:15px">この 6 台から、最初にお見せする 1 台を選んでください。</p>'}
   <div class="rgrid">${z.L.map((y,i)=>{const m=y.m;return `<button class="card rcard${z.pick===i?' on':''}" data-real="${i}"${done?' disabled':''}><span class="date">${esc(m.mk)}</span><b>${esc(m.name)}</b><span class="rpn">${esc(m.partNumber||'')}${m.original?` ・ ${esc(m.original.store)}オリジナル`:''}</span>
    ${done?`<span class="rj">${y.o.map(q=>`<span class="st-${q.st==='unk'?'warn':q.st}">${ic(STL[q.st][0],1)}<span>${esc(q.l)}：${esc(q.t)}</span></span>`).join('')}</span>`:`<span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・SSD ${gb(m.storageGB)}<br>${m.display.inch} 型・${kg(m.weightKg)}<br>CD・DVD ${m.opticalDrive==null?'未確認':m.opticalDrive?'あり':'なし'}${m.gpu?'<br>'+esc(m.gpu):''}</span>`}</button>`}).join('')}</div>
   ${!good.length?'<p class="date" style="margin-top:16px;font-size:14px">機種 DB の中に、条件をすべて満たす機種がありません。惜しい機種から、足りないところをどう補うかを考えましょう。</p>':''}</div>
@@ -771,8 +773,8 @@ const MROWS_BASIC=['cpu','cp','mem','ssd','disp','weight','batt','odd','office',
 function mrowsSel(){if(!S.mrows){let v=null;try{v=JSON.parse(localStorage.getItem('pst1.mrows')||'null')}catch(e){}S.mrows=Array.isArray(v)&&v.length?v:[...MROWS_BASIC]}return new Set(S.mrows)}
 function mrowsSave(){try{localStorage.setItem('pst1.mrows',JSON.stringify(S.mrows))}catch(e){}}
 function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMedia('(max-width:899px)').matches;
- const KINDS=[['mobile','モバイル','13・14 型'],['note','ノート','15・16 型'],['desk','一体型','23・27 型']].filter(([k])=>allModels().some(x=>kindOf(x)===k));
- let L=allModels().filter(x=>kindOf(x)===S.mkind&&(f.maker==='all'||x.maker===f.maker)&&(!f.cp||x.copilotPlus===true)&&(!f.light||(x.weightKg&&x.weightKg<1))&&(!f.odd||x.opticalDrive===true)&&(!f.orig||!!x.original)&&(f.store==='all'||x.original?.store===f.store)&&(!q||(x.name+x.cpu+x.mk+(x.original?'オリジナル'+x.original.store+x.original.label:'')).toLowerCase().includes(q))&&(!S.monly||S.msel.includes(x.id)));
+ const KINDS=[['mobile','モバイル','12〜14 型'],['note','ノート','15〜18 型'],['desk','一体型','23〜27 型']].filter(([k])=>allModels().some(x=>kindOf(x)===k));
+ let L=allModels().filter(x=>kindOf(x)===S.mkind&&(f.maker==='all'||x.maker===f.maker)&&(!f.cp||x.copilotPlus===true)&&(!f.light||(x.weightKg&&x.weightKg<1))&&(!f.odd||x.opticalDrive===true)&&(!f.gpu||!!x.gpu)&&(!f.orig||!!x.original)&&(f.store==='all'||x.original?.store===f.store)&&(!q||(x.name+x.cpu+x.mk+(x.original?'オリジナル'+x.original.store+x.original.label:'')).toLowerCase().includes(q))&&(!S.monly||S.msel.includes(x.id)));
  L.sort((a,b)=>MSORT[S.msort][1](a)-MSORT[S.msort][1](b));
  // 選んだ機種を左に寄せる / checked models come first
  L=[...L.filter(x=>S.msel.includes(x.id)),...L.filter(x=>!S.msel.includes(x.id))];
@@ -783,7 +785,9 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
  const staff=!!S.mstaff,show=!!S.mshow,unk=staff?'未確認':'—';
  if(show&&S.msel.length)L=L.filter(x=>S.msel.includes(x.id)).sort((a,b)=>S.msel.indexOf(a.id)-S.msel.indexOf(b.id));
  const yn=(v,y='あり',n='なし')=>v===true?y:v===false?n:unk,P=x=>x.ports||{},cnt=v=>v==null?unk:v?v+' 個':'なし';
- const pick=mrowsSel(),T=(x,v)=>`<b>${v==null||v===''?unk:esc(String(v))}</b>`;
+ const pick=mrowsSel();if(f.gpu)pick.add('gpu');const T=(x,v)=>`<b>${v==null||v===''?unk:esc(String(v))}</b>`;
+ // 店オリジナルで値が分からないときは、元モデルの値を「元モデルの値」と断って見せる
+ const bv=(x,k,u)=>{const b=x.original?.baseId&&mById(x.original.baseId);return b&&b[k]!=null?`<div class="note">元モデルは約 ${b[k]} ${u}</div>`:''};
  const ALL=[
   ['cpu','基本','CPU',x=>`<b>${esc(x.cpu)}</b>${staff?`<div class="note">${esc(mcpu(x.cpu).family||'')}</div>`:''}`,x=>x.cpu,0,''],
   ['npu','基本','NPU',x=>T(x,mcpu(x.cpu).npuTops!=null?mcpu(x.cpu).npuTops+' TOPS':null),x=>mcpu(x.cpu).npuTops??null,1,'いちばん高い'],
@@ -794,9 +798,9 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
   ['disp','基本','画面',x=>`<b>${x.display.inch} 型</b><div class="note">${[x.display.resolution,!pick.has('touch')&&x.display.touch?'タッチ対応':''].filter(Boolean).map(esc).join('・')}</div>`,x=>x.display.inch+(x.display.resolution||''),0,''],
   ['surface','基本','画面の表面',x=>T(x,x.surface),x=>x.surface??null,0,''],
   ['touch','基本','タッチ',x=>`<b>${yn(x.display.touch,'対応','なし')}</b>`,x=>x.display.touch??null,0,''],
-  ['weight','持ち運び','重さ',x=>T(x,x.weightKg?`約 ${x.weightKg} kg`:null),x=>x.weightKg,-1,'いちばん軽い'],
+  ['weight','持ち運び','重さ',x=>T(x,x.weightKg?`約 ${x.weightKg} kg`:null)+(x.weightKg?'':bv(x,'weightKg','kg')),x=>x.weightKg,-1,'いちばん軽い'],
   ['thick','持ち運び','厚さ',x=>T(x,x.thicknessMm?`約 ${x.thicknessMm} mm`:null),x=>x.thicknessMm??null,-1,'いちばん薄い'],
-  ['batt','持ち運び','バッテリー',x=>`${T(x,x.batteryVideoHours?`約 ${x.batteryVideoHours} 時間`:null)}${x.batteryVideoHours?'<div class="note">動画再生時（JEITA 3.0）</div>':''}`,x=>x.batteryVideoHours,1,'いちばん長い'],
+  ['batt','持ち運び','バッテリー',x=>x.batteryVideoHours?`<b>約 ${x.batteryVideoHours} 時間</b><div class="note">動画再生時</div>`:x.batteryOther?`<b>約 ${x.batteryOther.hours} 時間</b><div class="note">${esc(x.batteryOther.how)}。ほかの機種と測り方が違う</div>`:kindOf(x)==='desk'?'<b>—</b><div class="note">据え置き</div>':T(x,null)+bv(x,'batteryVideoHours','時間'),x=>x.batteryVideoHours,1,'いちばん長い'],
   ['rbatt','持ち運び','交換式バッテリー',x=>`<b>${x.replaceableBattery===true?'対応':unk}</b>`,x=>x.replaceableBattery??null,0,''],
   ['usbc','つなぐ','USB Type-C',x=>`<b>${cnt(P(x).usbC)}</b>`,x=>P(x).usbC??null,0,''],
   ['usba','つなぐ','USB Type-A',x=>`<b>${cnt(P(x).usbA)}</b>`,x=>P(x).usbA??null,0,''],
@@ -839,7 +843,7 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
  <div class="km1-tablist mkinds" role="tablist" aria-label="機種の種類">${KINDS.map(([k,l,sz])=>`<button class="km1-tab" role="tab" aria-selected="${S.mkind===k}" data-mkind="${k}">${l}<span class="mks">${sz}・${allModels().filter(x=>kindOf(x)===k).length}</span></button>`).join('')}</div>
  <div class="search">${ic('search')}<input id="mq" type="search" placeholder="機種名・CPU・店名で探す" value="${esc(S.mq||'')}" aria-label="機種を探す"></div>
  <div class="chips">${chip('maker','all','すべて')}${D.makers.map(m=>chip('maker',m.maker,m.makerName.split('（')[0])).join('')}</div>
- <div class="chips" style="align-items:center">${chip('cp',1,'Copilot+ PC')}${chip('light',1,'1 kg 未満')}${chip('odd',1,'DVD・CD')}${chip('orig',1,'店オリジナル')}
+ <div class="chips" style="align-items:center">${chip('cp',1,'Copilot+ PC')}${chip('light',1,'1 kg 未満')}${chip('odd',1,'DVD・CD')}${chip('gpu',1,'専用 GPU')}${chip('orig',1,'店オリジナル')}
   <span style="margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="tg" id="monly" aria-pressed="${!!S.monly}"><i></i>選んだ機種だけ（${S.msel.length}）</button><button class="tg" id="mdiff" aria-pressed="${!!S.mdiff}"><i></i>違いがある行だけ</button>${rowsBtn}
   <select class="km1-input" id="mstoreSel" style="min-height:36px" aria-label="店で絞る"><option value="all">店：すべて</option>${[...new Set(allModels().filter(x=>x.original).map(x=>x.original.store))].map(st=>`<option value="${esc(st)}"${f.store===st?' selected':''}>${esc(st)}（${allModels().filter(x=>x.original?.store===st).length}）</option>`).join('')}</select>
   <select class="km1-input" id="msortSel" style="min-height:36px" aria-label="並べ順">${Object.entries(MSORT).map(([k,[l]])=>`<option value="${k}"${S.msort===k?' selected':''}>${l}</option>`).join('')}</select></span></div>
@@ -872,7 +876,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
  if(d.pf){const k=d.pf;if(k==='maker')S.pf.maker=d.v;else S.pf[k]=!S.pf[k];render();return}
  if(d.msel){const i=S.msel.indexOf(d.msel);if(i>=0)S.msel.splice(i,1);else S.msel.push(d.msel);if(!S.msel.length)S.monly=false;render();return}
  if(d.mkind){S.mkind=d.mkind;render();return}
- if(d.mpair){const x=mById(d.mpair),ids=x.original?[x.original.baseId,x.id]:[x.id,...mKids(x.id).map(y=>y.id)];S.msel=ids;S.monly=true;S.mkind=kindOf(x);S.pf={...S.pf,maker:'all',orig:false,store:'all'};S.mq='';render();toast(`${ids.length} 台を並べました。「選んだ機種だけ」を切ると一覧に戻ります。`);return}
+ if(d.mpair){const x=mById(d.mpair),ids=x.original?[x.original.baseId,x.id]:[x.id,...mKids(x.id).map(y=>y.id)];S.msel=ids;S.monly=true;S.mkind=kindOf(x);S.pf={...S.pf,maker:'all',cp:false,light:false,odd:false,gpu:false,orig:false,store:'all'};S.mq='';render();toast(`${ids.length} 台を並べました。「選んだ機種だけ」を切ると一覧に戻ります。`);return}
  if(t.id==='mstaff'){S.mstaff=!S.mstaff;render();return}
  if(t.id==='mshowOn'){S.mshow=true;render();window.scrollTo(0,0);return}
  if(t.id==='mshowOff'){S.mshow=false;render();return}
@@ -891,7 +895,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
  if(t.id==='realNew'){realNew();render();window.scrollTo(0,0);return}
  if(t.id==='realBack'){R.stage='result';render();window.scrollTo(0,0);return}
  if(d.real){R.real.pick=+d.real;render();window.scrollTo(0,0);return}
- if(t.id==='realAll'){const G=realPool().filter(x=>x.fit===2),k=kindOf(R.real.L.find(x=>x.fit===2)?.m||G[0].m),L=G.filter(x=>kindOf(x.m)===k).sort((a,b)=>a.unk-b.unk).slice(0,8);S.msel=L.map(x=>x.m.id);S.monly=true;S.mkind=k;S.pf={...S.pf,maker:'all',orig:false,store:'all'};S.mq='';location.hash='models';toast(`条件に合う ${G.length} 機種のうち ${L.length} 機種を並べました。`);return}
+ if(t.id==='realAll'){const G=realPool().filter(x=>x.fit===2),k=kindOf(R.real.L.find(x=>x.fit===2)?.m||G[0].m),L=G.filter(x=>kindOf(x.m)===k).sort((a,b)=>a.unk-b.unk).slice(0,8);S.msel=L.map(x=>x.m.id);S.monly=true;S.mkind=k;S.pf={...S.pf,maker:'all',cp:false,light:false,odd:false,gpu:false,orig:false,store:'all'};S.mq='';location.hash='models';toast(`条件に合う ${G.length} 機種のうち ${L.length} 機種を並べました。`);return}
  if(t.id==='memoT'){R.memo=!R.memo;render();return}
  if(t.id==='hint'){hint();return}
  if(t.id==='toCmp'){R.stage='compare';render();window.scrollTo(0,0);return}

@@ -1,7 +1,7 @@
 {
  "maker": "dynabook",
  "makerName": "dynabook（Dynabook）",
- "updated": "2026-12-04",
+ "updated": "2026-12-29",
  "series": [
   {
    "id": "xp",
@@ -435,7 +435,7 @@
    "id": "dyn-t9-spring",
    "series": "t",
    "name": "dynabook T9（2026 春）",
-   "partNumber": "P2T9APB",
+   "partNumber": "P2T9APBL",
    "season": "2026 春",
    "released": "2026-02-20",
    "channel": "店頭",
@@ -447,14 +447,15 @@
     "resolution": "WUXGA",
     "touch": null
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.99,
+   "batteryVideoHours": 5,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://pc.watch.impress.co.jp/docs/news/2086260.html"
+    "https://pc.watch.impress.co.jp/docs/news/2086260.html",
+    "https://www.yodobashi.com/product/100000001009722125/"
    ],
    "surface": "非光沢",
    "thicknessMm": 25.7

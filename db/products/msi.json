@@ -1,0 +1,519 @@
+{
+ "maker": "msi",
+ "makerName": "MSI（エムエスアイ）",
+ "updated": "2026-12-29",
+ "series": [
+  {
+   "id": "cyborg",
+   "name": "Cyborg",
+   "kind": "standard",
+   "summary": "手ごろなゲーミングノート",
+   "salesPoint": "はじめてのゲーミング PC に"
+  },
+  {
+   "id": "crosshair",
+   "name": "Crosshair",
+   "kind": "standard",
+   "summary": "中位のゲーミングノート",
+   "salesPoint": "性能と予算のつり合いを取りたい人に"
+  },
+  {
+   "id": "raider",
+   "name": "Raider",
+   "kind": "standard",
+   "summary": "性能重視のゲーミングノート",
+   "salesPoint": "重いゲームや動画編集をする人に"
+  },
+  {
+   "id": "stealth",
+   "name": "Stealth",
+   "kind": "standard",
+   "summary": "薄くて軽い（2 kg を切る）ゲーミングノート",
+   "salesPoint": "持ち運びもしたい人に"
+  },
+  {
+   "id": "modern",
+   "name": "Modern",
+   "kind": "standard",
+   "summary": "普段使いの薄型ノート",
+   "salesPoint": "仕事や勉強に使う人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "msi-cyborg-15-black-edition-a13veo-5799jp",
+   "series": "cyborg",
+   "name": "Cyborg 15 Black Edition A13V",
+   "partNumber": "Cyborg-15-Black-Edition-A13VEO-5799JP",
+   "season": "2026 夏",
+   "released": "2026-07-23",
+   "channel": "店頭",
+   "cpu": "Core i7-13620H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009979338/"
+   ],
+   "gpu": "GeForce RTX 4050",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "msi-cyborg-15-c13wfo-5899jp",
+   "series": "cyborg",
+   "name": "Cyborg 15 C13W（16 GB）",
+   "partNumber": "Cyborg-15-C13WFO-5899JP",
+   "season": "2026 秋冬",
+   "released": "2026-09-17",
+   "channel": "店頭",
+   "cpu": "Core i7-13620H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010195217/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢"
+  },
+  {
+   "id": "msi-cyborg-15-c13wfo-5999jp",
+   "series": "cyborg",
+   "name": "Cyborg 15 C13W（32 GB）",
+   "partNumber": "Cyborg-15-C13WFO-5999JP",
+   "season": "2026 冬",
+   "released": "2026-12-03",
+   "channel": "店頭",
+   "cpu": "Core i7-13620H",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010338935/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6E",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "msi-cyborg-15-b13wfkg-5066jp",
+   "series": "cyborg",
+   "name": "Cyborg 15 B13W",
+   "partNumber": "Cyborg-15-B13WFKG-5066JP",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Core i7-13620H",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 5,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009835326/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "surface": "非光沢"
+  },
+  {
+   "id": "msi-cyborg-17-b13wgkg-2759jp",
+   "series": "cyborg",
+   "name": "Cyborg 17 B13W",
+   "partNumber": "Cyborg-17-B13WGKG-2759JP",
+   "season": "2026 秋冬",
+   "released": "2026-09-17",
+   "channel": "店頭",
+   "cpu": "Core i7-13620H",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 17.3,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 2.6,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010195218/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "msi-crosshair-a16-hx-e8wfk-2719jp",
+   "series": "crosshair",
+   "name": "Crosshair A16 HX E8W",
+   "partNumber": "Crosshair-A16-HX-E8WFK-2719JP",
+   "season": "2026 夏",
+   "released": "2026-06-18",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 8840HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009935618/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "msi-crosshair-a16-hx-mlg-edition-e8wgk-2800jp",
+   "series": "crosshair",
+   "name": "Crosshair A16 HX MLG Edition E8W",
+   "partNumber": "Crosshair-A16-HX-MLG-Edition-E8WGK-2800JP",
+   "season": "2026 秋冬",
+   "released": "2026-10-14",
+   "channel": "店頭",
+   "cpu": "Ryzen 9 8940HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010250197/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": null
+   }
+  },
+  {
+   "id": "msi-crosshair-18-hx-ai-a2xwgxkg-2680jp",
+   "series": "crosshair",
+   "name": "Crosshair 18 HX AI A2XW",
+   "partNumber": "Crosshair-18-HX-AI-A2XWGXKG-2680JP",
+   "season": "2026 夏",
+   "released": "2026-06-04",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 275HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 18.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 3.1,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009917957/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "msi-raider-16-hx-b2wgx-2669jp",
+   "series": "raider",
+   "name": "Raider 16 HX B2W（Core Ultra 7）",
+   "partNumber": "Raider-16-HX-B2WGX-2669JP",
+   "season": "2026 夏",
+   "released": "2026-06-04",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 251HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009917958/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "msi-raider-16-hx-b2wh-2689jp",
+   "series": "raider",
+   "name": "Raider 16 HX B2W（Core Ultra 9）",
+   "partNumber": "Raider-16-HX-B2WH-2689JP",
+   "season": "2026 秋冬",
+   "released": "2026-10-22",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 275HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.45,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010268240/"
+   ],
+   "gpu": "GeForce RTX 5070 Ti",
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "ports": {
+    "card": "SD"
+   }
+  },
+  {
+   "id": "msi-stealth-16-ai-b3wf-2679jp",
+   "series": "stealth",
+   "name": "Stealth 16 AI+ B3W（RTX 5060）",
+   "partNumber": "Stealth-16-AI+B3WF-2679JP",
+   "season": "2026 夏",
+   "released": "2026-06-04",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 386H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 1.99,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009917959/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "tenkey": false,
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "msi-stealth-16-ai-b3wh-2670jp",
+   "series": "stealth",
+   "name": "Stealth 16 AI+ B3W（RTX 5070 Ti）",
+   "partNumber": "Stealth-16-AI+B3WH-2670JP",
+   "season": "2026 夏",
+   "released": "2026-06-04",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 386H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 1.99,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009917956/"
+   ],
+   "gpu": "GeForce RTX 5070 Ti",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "tenkey": false,
+   "ports": {
+    "card": null
+   }
+  },
+  {
+   "id": "msi-modern-14s-g3mg-2655jp",
+   "series": "modern",
+   "name": "Modern 14S G3M",
+   "partNumber": "Modern-14S-G3MG-2655JP",
+   "season": "2026 夏",
+   "released": "2026-08-31",
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": 7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009944781/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "tenkey": false,
+   "ports": {
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "msi-modern-16s-g3mg-2645jp",
+   "series": "modern",
+   "name": "Modern 16S G3M",
+   "partNumber": "Modern-16S-G3MG-2645JP",
+   "season": "2026 夏",
+   "released": "2026-06-25",
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009944779/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "msi-modern-16s-ai-g3mg-2649jp",
+   "series": "modern",
+   "name": "Modern 16S AI+ G3M",
+   "partNumber": "Modern-16S-AI+G3MG-2649JP",
+   "season": "2026 夏",
+   "released": "2026-06-25",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.75,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009944778/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "card": "microSD"
+   }
+  }
+ ]
+}

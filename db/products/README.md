@@ -9,7 +9,7 @@
 | ファイル | 中身 |
 |---|---|
 | `cpus.json` | CPU の一覧。世代（family）、性能の格（tier：1 入門・2 標準・3 上位）、NPU の TOPS、Copilot+ PC の要件を満たすか |
-| `fmv.json` `nec.json` `dynabook.json` `lenovo.json` `vaio.json` `dell.json` `asus.json` `hp.json` | メーカーごとのシリーズ（`series`）と機種（`models`） |
+| `fmv.json` `nec.json` `dynabook.json` `lenovo.json` `vaio.json` `dell.json` `asus.json` `hp.json` `apple.json` `microsoft.json` `msi.json` `acer.json` `gigabyte.json` | メーカーごとのシリーズ（`series`）と機種（`models`） |
 
 ## 機種の項目 / Model fields
 
@@ -30,6 +30,8 @@
 | `replaceableBattery` `warranty` `colors` | 自分で替えられる電池、メーカー保証、色 |
 | `original` | 量販店オリジナル（その店だけで売る仕様）のときだけ置く。`store`（量販 7 社のどれか）、`label`（店の呼び方。例：ヨドバシカメラ限定、Joshin オリジナル）、`baseModel`（元の型番。分からなければ `null`）、`baseId`（元モデル＝通常モデルの `id`。比較表で「元モデルと並べる」に使う）、`baseExact`（`true` は元モデルそのもの。`false` は近い通常モデルの仮の紐づけで、いまは 0 件）、`baseWhy`（元モデルと判断した根拠。型番の規則・メーカーや店の資料・同じ筐体と仕様など）、`diff`（通常モデルとの違い。分からなければ `null` にして `notes` に「違いは未確認」と書く）、`confirmed`（店が「オリジナル」「限定」と書いていれば `true`、型番から判断しただけなら `false`）、`points`（通常モデルと違う項目。比較表でそのセルを色で示す：`touch` `mem` `ssd` `warr` `batt` `bio` `cam` `surface` `color`、表にない項目は `os` `kb` `btn` `svc` `made`） |
 | `gpu` | 専用 GPU があるときだけ、その名前（例：GeForce RTX 5060）。ないときは置かない（CPU に内蔵） |
+| `batteryOther` | 動画再生以外の測り方の電池：`hours` と `how`（例：アイドル時、メーカー測定の最大値）。`batteryVideoHours` には混ぜない |
+| `os` | Mac だけ `macOS`。ないときは Windows。「売り場の機種で選ぶ」では Mac を出さない |
 | `notes` `sources` | 接客で使える特徴と、出典（https） |
 
 端子から色までの項目は、出典で確かめられたものだけ入れる（ない項目は「分からない」と同じ）。
@@ -42,268 +44,387 @@
 - 量販店で売る標準仕様（店頭モデル）を入れる。直販だけの構成は入れない
 - **量販店オリジナルは `original` で必ず明記する。** 調べる店は量販 7 社（ヨドバシカメラ・ビックカメラ〈コジマ〉・ヤマダデンキ・エディオン・ケーズデンキ・ジョーシン・ノジマ）。比較表では機種名の下に「オリジナル（店名）」と出し、「店オリジナル」で絞り込める
 - 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ、富士通の仕様ページの店向け型番）：ヨドバシカメラ 40 件、エディオン 37 件、ヤマダデンキ 15 件、ジョーシン 15 件、ノジマ 13 件、ビックカメラ 11 件、ケーズデンキ 7 件。価格は入れていない
+- 2026-12-29 の調べ（ヨドバシカメラの通販サイトの仕様欄）：専用 GPU 付き・一体型・Lenovo・Surface・Mac・MSI・Acer・GIGABYTE を 118 件足した。色違いは 1 件にまとめ、注文時に仕様を選ぶ機種と 8 型の携帯ゲーム機は入れていない。これらの店オリジナルは未調査
 - FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N。J はジャパネット、H は量販 7 社でないため入れていない）。型番だけで判断したものは `confirmed: false`
 - **どの機種にも型番を入れる。** 型番が分からない機種は入れない（`check_products.py` が止める）。色違いの型番はメモに書く
 - **店オリジナルは元モデル（通常モデル）と `baseId` で紐づける。** 元モデルはメーカーや店の資料で確かめる（FMV は富士通の仕様ページに店頭向けの品名と型名が並ぶ。dynabook は型番の 7 文字目が店の文字で、P にすると通常モデル。NEC は番号に 1 を足して店向けにする〈N1675 → N1676〉。エディオンは商品説明に「一般の市販モデル〈型番〉をベースに」と書く） 元モデルが DB になければ、通常モデルとして足してから紐づける（2026-12-04 は価格.com の仕様表から 34 機種を足した）。`baseExact: true` のときは、CPU・メモリ・SSD・タッチ・光学ドライブの違いを比較表が自動で出し、そのセルも色を付ける
 - 検査（`python3 tools/check_products.py`、`tools/check.py` からも呼ばれる）：CPU が `cpus.json` にあるか、`id` の重複、値の範囲、Copilot+ PC の食い違い（CPU が要件を満たさない・メモリ 16 GB 未満）、価格の欄がないこと、機種の出典、`baseId` が同じメーカーの通常モデルを指しているか
 
-## いま入っている機種（253 件、2026-12-04 時点） / Current models
+## いま入っている機種（371 件、2026-12-29 時点） / Current models
 
-| メーカー | 機種 | 型番 | 店 | 元モデル | 時期 | CPU | メモリ / SSD | 画面 | 重さ | Copilot+ |
-|---|---|---|---|---|---|---|---|---|---|---|
-| FMV | FMV Note U UX-L3 | K0N70000JP |  |  | 2026 冬 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 0.634 kg | ○ |
-| FMV | FMV Note U U77-L3 | K0N60000JP |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 0.869 kg | ○ |
-| FMV | FMV Note U U59-L3 | K0N60002JP |  |  | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.932 kg | ○ |
-| FMV | FMV Note U U55-L3 | K0N60004JP |  |  | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.876 kg | ○ |
-| FMV | FMV Note U UQ-L3 | K0NG0000JP |  |  | 2026 冬 | Snapdragon X X1-26-100 | 16 GB / 512 GB | 14.0 型 | 0.876 kg | ○ |
-| FMV | FMV Note C C77-L3 | K0N90000JP |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 13.3 型 | 1.111 kg | ○ |
-| FMV | FMV Note M M55-L3 | K0NA0000JP |  |  | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg | — |
-| FMV | FMV Note A A79-L3 | K0NF0000JP |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.89 kg | ○ |
-| FMV | FMV Note A A77-L3 | K0AXJR01JF |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A A55-L3 | K0AXJR03JF |  |  | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note U UQ-L1 | FMVUQSL1BA |  |  | 2026 春 | Snapdragon X X1-26-100 | 16 GB / 512 GB | 14.0 型 | 0.876 kg | ○ |
-| FMV | FMV Note U U59-L1 | FMVU59L1BA |  |  | 2026 春 | Core Ultra 5 226V | ? / 512 GB | 14.0 型 | 0.908 kg | ○ |
-| FMV | FMV Note A FMVA75L2BC | FMVA75L2BC | オリジナル（ヨドバシカメラ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.0 kg | — |
-| FMV | FMV Note A FMVA53L2SC | FMVA53L2SC | オリジナル（ヨドバシカメラ） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 2.0 kg | — |
-| FMV | FMV Note A K0AXJR20JF | K0AXJR20JF | オリジナル（ヨドバシカメラ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A K0AXJR08JF | K0AXJR08JF | オリジナル（ヨドバシカメラ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note U UX-L3BC（K0N70009JP） | K0N70009JP | オリジナル（ヨドバシカメラ） | K0N70000JP | 2026 冬 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 0.634 kg | ○ |
-| FMV | FMV Note U U77-L3BC（K0N7000AJP） | K0N7000AJP | オリジナル（ヨドバシカメラ） | K0N60000JP | 2026 冬 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 0.889 kg | ○ |
-| FMV | FMV Note U U59-L3BC（K0N7000BJP） | K0N7000BJP | オリジナル（ヨドバシカメラ） | K0N60002JP | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 0.932 kg | ○ |
-| FMV | FMV Note M K0NA0002JP | K0NA0002JP | オリジナル（ヨドバシカメラ） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg | — |
-| FMV | FMV Note P FMVP75L1HC | FMVP75L1HC | オリジナル（ヨドバシカメラ） | FMVP75L1HA | 2026 春 | Ryzen 7 250 | 16 GB / 512 GB | 16.0 型 | 1.68 kg | — |
-| FMV | FMV Note A A76-L2 FMVA76L2SK | FMVA76L2SK | オリジナル（ケーズデンキ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| FMV | FMV Note A A53-L2 FMVA53L2SK | FMVA53L2SK | オリジナル（ケーズデンキ） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| FMV | FMV Note A FMVA77L2B6 | FMVA77L2B6 | オリジナル（エディオン） | FMVA77L2BA | 2026 夏 | Core i7-1355U | 32 GB / 512 GB | 16.0 型 | 2.0 kg | — |
-| FMV | FMV Note A FMVA75L2B6 | FMVA75L2B6 | オリジナル（エディオン） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| FMV | FMV Note A FMVA53L2S6 | FMVA53L2S6 | オリジナル（エディオン） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| FMV | FMV Note A K0AXJR27JF | K0AXJR27JF | オリジナル（エディオン） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A K0AXJR12JF | K0AXJR12JF | オリジナル（エディオン） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note C C77-L3 K0N90002JP | K0N90002JP | オリジナル（エディオン） | K0N90000JP | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 13.3 型 | 1.111 kg | ○ |
-| FMV | FMV Note U U77-L3 K0N60007JP | K0N60007JP | オリジナル（エディオン） | K0N60000JP | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 0.869 kg | ○ |
-| FMV | FMV Note U U59-L3BE（K0N6000BJP） | K0N6000BJP | オリジナル（エディオン） | K0N60002JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.932 kg | ○ |
-| FMV | FMV Note M M55-L3 K0NA0004JP | K0NA0004JP | オリジナル（エディオン） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg | — |
-| FMV | FMV Note U FMVU59L2B6 | FMVU59L2B6 | オリジナル（エディオン） | FMVU59L2BA | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.908 kg | ○ |
-| FMV | FMV Note A FMVA77L2BY | FMVA77L2BY | オリジナル（ヤマダデンキ） | FMVA77L2BA | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | ? | — |
-| FMV | FMV Note A FMVA75L2LY | FMVA75L2LY | オリジナル（ヤマダデンキ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | ? | — |
-| FMV | FMV Note A A77-L3WZ（K0AXJR15JF） | K0AXJR15JF | オリジナル（ジョーシン） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg | ○ |
-| FMV | FMV Note A A55-L3WZ | K0AXJR28JF | オリジナル（ジョーシン） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A A79-L3BZ（K0NF0002JP） | K0NF0002JP | オリジナル（ジョーシン） | K0NF0000JP | 2026 冬 | Ryzen AI 7 450 | 16 GB / 512 GB | 16.0 型 | 1.89 kg | ○ |
-| FMV | FMV Note U U77-L3BZ（K0N60009JP） | K0N60009JP | オリジナル（ジョーシン） | K0N60000JP | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 0.889 kg | ○ |
-| FMV | FMV Note U U59-L3BZ | K0N6000CJP | オリジナル（ジョーシン） | K0N60002JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.932 kg | ○ |
-| FMV | FMV Note M M55-L3SZ（K0NA0005JP） | K0NA0005JP | オリジナル（ジョーシン） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg | — |
-| FMV | FMV Note A A53-L2 FMVA53L2BB | FMVA53L2BB | オリジナル（ビックカメラ） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| FMV | FMV Note U U77-L3BN（K0N60006JP） | K0N60006JP | オリジナル（ノジマ） | K0N60000JP | 2026 冬 | Ryzen AI 7 445 | 32 GB / 512 GB | 14.0 型 | 0.869 kg | ○ |
-| FMV | FMV Note A A78-L2 FMVA78L2LN | FMVA78L2LN | 専用型番（ノジマ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | ? | — |
-| FMV | FMV Note A A77-L2 | FMVA77L2BA |  |  | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| FMV | FMV Note A A75-L2 | FMVA75L2BA |  |  | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| FMV | FMV Note A A53-L2 | FMVA53L2BA |  |  | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| FMV | FMV Note U U59-L2 | FMVU59L2BA |  |  | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.908 kg | ○ |
-| FMV | FMV Note P P75-L1 | FMVP75L1HA |  |  | 2026 春 | Ryzen 7 250 | 16 GB / 512 GB | 16.0 型 | 1.68 kg | — |
-| FMV | FMV Note A A77-L3LN（K0AXJR07JF） | K0AXJR07JF | 専用型番（ノジマ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A A77-L3BK（K0AXJR10JF） | K0AXJR10JF | 専用型番（ケーズデンキ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A A55-L3BK（K0AXJR24JF） | K0AXJR24JF | 専用型番（ケーズデンキ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A A77-L3BY（K0AXJR06JF） | K0AXJR06JF | 専用型番（ヤマダデンキ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A A55-L3LY（K0AXJR21JF） | K0AXJR21JF | 専用型番（ヤマダデンキ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A A77-L3BB（K0AXJR09JF） | K0AXJR09JF | 専用型番（ビックカメラ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note A A55-L3BB（K0AXJR16JF） | K0AXJR16JF | 専用型番（ビックカメラ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg | ○ |
-| FMV | FMV Note M M55-L3BB（K0NA0003JP） | K0NA0003JP | 専用型番（ビックカメラ） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg | — |
-| FMV | FMV Note A A78-L2 FMVA78L2BZ | FMVA78L2BZ | 専用型番（ジョーシン） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | 2.0 kg | — |
-| FMV | FMV Note A A76-L2 FMVA76L2BZ | FMVA76L2BZ | 専用型番（ジョーシン） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.0 kg | — |
-| FMV | FMV Note A A53-L2 FMVA53L2SZ | FMVA53L2SZ | 専用型番（ジョーシン） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| FMV | FMV Note A A75-L2 FMVA75L2BB | FMVA75L2BB | 専用型番（ビックカメラ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg | — |
-| NEC | LAVIE X14 | PC-X1475NAS |  |  | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 14.0 型 | 1.021 kg | ○ |
-| NEC | LAVIE S13 | PC-S1375NAS |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
-| NEC | LAVIE N13 | PC-N1355NAS |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 256 GB | 13.3 型 | 1.177 kg | — |
-| NEC | LAVIE N15 N1575/NAS | PC-N1575NAS |  |  | 2026 秋冬 | Snapdragon X X1-26-100 | 16 GB / 256 GB | 15.3 型 | 1.6 kg | ○ |
-| NEC | LAVIE N15 N1570/NAS | PC-N1570NAS |  |  | 2026 秋冬 | Snapdragon X X1-26-100 | 16 GB / 256 GB | 15.3 型 | 1.6 kg | ○ |
-| NEC | LAVIE N16 N1675 | PC-N1675MAL |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg | ○ |
-| NEC | LAVIE N16 N1665 | PC-N1665MAL |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | 2.0 kg | ○ |
-| NEC | LAVIE N16 N1655 | PC-N1655MAL |  |  | 2026 夏 | Ryzen 5 230 | 16 GB / 256 GB | 16.0 型 | 2.0 kg | — |
-| NEC | LAVIE A27 A2795/LA | PC-A2795LAB |  |  | 2026 春 | Core i7-1355U | 16 GB / 512 GB | 27.0 型 | ? | — |
-| NEC | LAVIE A23 A2355/LA | PC-A2355LAB |  |  | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 23.8 型 | ? | — |
-| NEC | LAVIE N16 N1685/L | PC-N1685LAL |  |  | 2026 春 | Ryzen 7 7735U | 32 GB / 1 TB | 16.0 型 | ? | — |
-| NEC | LAVIE SOL PC-S1365LAS2-YC | PC-S1365LAS2-YC | オリジナル（ヨドバシカメラ） | PC-S1365LAS2 | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 13.3 型 | 1.197 kg | ○ |
-| NEC | LAVIE S13 PC-S1355NAS-YC | PC-S1355NAS-YC | オリジナル（ヨドバシカメラ） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
-| NEC | LAVIE S13 PC-S1375NAS-YC | PC-S1375NAS-YC | オリジナル（ヨドバシカメラ） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
-| NEC | LAVIE N13 PC-N1355NAS-YC | PC-N1355NAS-YC | オリジナル（ヨドバシカメラ） | PC-N1355NAS | 2026 秋冬 | Core 5 320 | 16 GB / 256 GB | 13.3 型 | 1.177 kg | — |
-| NEC | LAVIE N16 PC-N1675MAL-YC | PC-N1675MAL-YC | オリジナル（ヨドバシカメラ） | PC-N1675MAL | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg | ○ |
-| NEC | LAVIE N16 PC-N1665MAL-YC | PC-N1665MAL-YC | オリジナル（ヨドバシカメラ） | PC-N1665MAL | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | 2.0 kg | ○ |
-| NEC | LAVIE N16 PC-N1655MAL-YC | PC-N1655MAL-YC | オリジナル（ヨドバシカメラ） | PC-N1655MAL | 2026 夏 | Ryzen 5 230 | 16 GB / 256 GB | 16.0 型 | 2.0 kg | — |
-| NEC | LAVIE N15 PC-N1575NAS-YC | PC-N1575NAS-YC | オリジナル（ヨドバシカメラ） | PC-N1575NAS | 2026 秋冬 | Snapdragon X X1-26-100 | 16 GB / 256 GB | 15.3 型 | 1.6 kg | ○ |
-| NEC | LAVIE A23 PC-A2355LAB-YC | PC-A2355LAB-YC | オリジナル（ヨドバシカメラ） | PC-A2355LAB | 2026 春 | Core i5-1335U | 32 GB / 512 GB | 23.8 型 | 9.6 kg | — |
-| NEC | LAVIE A23 PC-A2355LAB2-YC | PC-A2355LAB2-YC | オリジナル（ヨドバシカメラ） | PC-A2355LAB | 2026 夏 | Core i5-1335U | 16 GB / 512 GB | 23.8 型 | 9.6 kg | — |
-| NEC | LAVIE N16 PC-N1655LKL | PC-N1655LKL | オリジナル（ケーズデンキ） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE N16 PC-N1676LKB | PC-N1676LKB | オリジナル（ケーズデンキ） | PC-N1675LAL | 2026 春 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | ? | — |
-| NEC | LAVIE S13 PC-S1355NKS | PC-S1355NKS | オリジナル（ケーズデンキ） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 256 GB | 13.3 型 | 1.088 kg | ○ |
-| NEC | LAVIE N15 PC-N1555KAL2-E6 | PC-N1555KAL2-E6 | オリジナル（エディオン） | PC-N1555KAL2 | 2026 秋冬 | Core i5-1335U | 16 GB / 256 GB | 15.6 型 | 2.2 kg | — |
-| NEC | LAVIE N16 PC-N1675MAL-E6 | PC-N1675MAL-E6 | オリジナル（エディオン） | PC-N1675MAL | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg | ○ |
-| NEC | LAVIE N16 PC-N1665MAS-E6 | PC-N1665MAS-E6 | オリジナル（エディオン） | PC-N1665MAL | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | 2.0 kg | ○ |
-| NEC | LAVIE N16 PC-N1655LAL-E6B | PC-N1655LAL-E6B | オリジナル（エディオン） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 256 GB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE N16 PC-N1635LAW-E6B | PC-N1635LAW-E6B | オリジナル（エディオン） | PC-N1635LAW | 2026 春 | Core i3-1315U | 16 GB / 256 GB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE S13 PC-S1375NAS-E6 | PC-S1375NAS-E6 | オリジナル（エディオン） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
-| NEC | LAVIE S13 PC-S1355NAS-E6 | PC-S1355NAS-E6 | オリジナル（エディオン） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 256 GB | 13.3 型 | 1.088 kg | ○ |
-| NEC | LAVIE N16 PC-N1655LAL-Y | PC-N1655LAL-Y | オリジナル（ヤマダデンキ） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | ? | — |
-| NEC | LAVIE N16 PC-N1675LAE-Y | PC-N1675LAE-Y | オリジナル（ヤマダデンキ） | PC-N1675LAL | 2026 春 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | ? | — |
-| NEC | LAVIE N16 PC-N1665MAL-Y | PC-N1665MAL-Y | オリジナル（ヤマダデンキ） | PC-N1665MAL | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | ? | ○ |
-| NEC | LAVIE S13 PC-S1376NAS-J | PC-S1376NAS-J | オリジナル（ジョーシン） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
-| NEC | LAVIE S13 PC-S1355NAS-J | PC-S1355NAS-J | オリジナル（ジョーシン） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
-| NEC | LAVIE N16 PC-N1686LAW-J-B | PC-N1686LAW-J-B | オリジナル（ジョーシン） | PC-N1685LAL | 2026 春 | Core i7-1355U | 32 GB / 1 TB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE N16 PC-N1676LAL-J-B | PC-N1676LAL-J-B | オリジナル（ジョーシン） | PC-N1675LAL | 2026 春 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE N16 PC-N1655LAW-J-B | PC-N1655LAW-J-B | オリジナル（ジョーシン） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE N16 PC-N1656LZL-2 | PC-N1656LZL-2 | 専用型番（ビックカメラ） | PC-N1655LAL | 2026 春 | Core i5-1335U | 32 GB / 512 GB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE N16 PC-N1676MXL-32 | PC-N1676MXL-32 | 専用型番（ノジマ） | PC-N1675MAL | 2026 夏 | Ryzen AI 7 445 | 32 GB / 512 GB | 16.0 型 | ? | ○ |
-| NEC | LAVIE N16 PC-N1675MXL-N | PC-N1675MXL-N | 専用型番（ノジマ） | PC-N1675MAL | 2026 夏 | Ryzen AI 7 445 | 16 GB / 256 GB | 16.0 型 | ? | ○ |
-| NEC | LAVIE S13 PC-S1376NXB32 | PC-S1376NXB32 | 専用型番（ノジマ） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 13.3 型 | ? | ○ |
-| NEC | LAVIE S13 S1355/NA | PC-S1355NAS |  |  | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 1.088 kg | ○ |
-| NEC | LAVIE SOL S1365/LA2 | PC-S1365LAS2 |  |  | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 13.3 型 | 1.197 kg | ○ |
-| NEC | LAVIE N16 N1655/LA | PC-N1655LAL |  |  | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE N16 N1635/LA | PC-N1635LAW |  |  | 2026 春 | Core i3-1315U | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE N16 N1675/LA | PC-N1675LAL |  |  | 2026 春 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
-| NEC | LAVIE N15 N1555/KAL2 | PC-N1555KAL2 |  |  | 2026 秋冬 | Core i5-1335U | 16 GB / 256 GB | 15.6 型 | 2.2 kg | — |
-| dynabook | dynabook XP9 P1P9ARBL | P1P9ARBL |  |  | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 14.0 型 | 0.999 kg | ○ |
-| dynabook | dynabook XP7 P1P7ARBL | P1P7ARBL |  |  | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 0.999 kg | ○ |
-| dynabook | dynabook X9 | P1X9APBL |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 0.948 kg | ○ |
-| dynabook | dynabook X7 | P1X7APBL |  |  | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.948 kg | ○ |
-| dynabook | dynabook G9 | P1G9APEB |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 0.899 kg | ○ |
-| dynabook | dynabook T7 | P2T7A3PL |  |  | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook T6 | P1T6A3PL |  |  | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook C7 P1C7A3PL | P1C7A3PL |  |  | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.85 kg | — |
-| dynabook | dynabook T9（2026 春） | P2T9APB |  |  | 2026 春 | Core 7 150U | 32 GB / 1 TB | 16.0 型 | ? | — |
-| dynabook | dynabook G6 P1G6ADBL | P1G6ADBL | オリジナル（ヨドバシカメラ） | P1G6APEB | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.927 kg | — |
-| dynabook | dynabook G8 P1G8ADBL | P1G8ADBL | オリジナル（ヨドバシカメラ） | P1G8APEB | 2026 夏 | Core Ultra 7 155U | 16 GB / 512 GB | 13.3 型 | 0.927 kg | — |
-| dynabook | dynabook G7 P1G7ADBL | P1G7ADBL | オリジナル（ヨドバシカメラ） | P1G7APEB | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.977 kg | ○ |
-| dynabook | dynabook GS5 P1S5ADBB | P1S5ADBB | オリジナル（ヨドバシカメラ） | P1S5APEB | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg | — |
-| dynabook | dynabook V6 P1V6ADBL | P1V6ADBL | オリジナル（ヨドバシカメラ） | P1V6APBL | 2026 夏 | Core Ultra 5 225U | 16 GB / 512 GB | 13.3 型 | 0.979 kg | — |
-| dynabook | dynabook M6 P1M6A3DL | P1M6A3DL | オリジナル（ヨドバシカメラ） | P1M6APEL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 14.0 型 | 1.38 kg | — |
-| dynabook | dynabook M P1M6A2DH | P1M6A2DH | オリジナル（ヨドバシカメラ） | P1M6A2PH | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 14.0 型 | 1.199 kg | — |
-| dynabook | dynabook R7 P1R7ADBL | P1R7ADBL | オリジナル（ヨドバシカメラ） | P1R7APBL | 2026 秋冬 | Core Ultra 5 225H | 16 GB / 512 GB | 14.0 型 | 0.95 kg | — |
-| dynabook | dynabook X9 P1X9ADBL | P1X9ADBL | オリジナル（ヨドバシカメラ） | P1X9APBL | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 0.95 kg | ○ |
-| dynabook | dynabook T6 P1T6A3DL | P1T6A3DL | オリジナル（ヨドバシカメラ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook T5 P1T5A3VL | P1T5A3VL | オリジナル（ヨドバシカメラ） | P1T5A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook C7 P1C7A3DL | P1C7A3DL | オリジナル（ヨドバシカメラ） | P1C7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.85 kg | — |
-| dynabook | dynabook C6 P1C6A3DL | P1C6A3DL | オリジナル（ヨドバシカメラ） | P1C6A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.85 kg | — |
-| dynabook | dynabook T8 P3T8A3LE | P3T8A3LE | オリジナル（エディオン） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 32 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook T5 P3T5A3SE | P3T5A3SE | オリジナル（エディオン） | P1T5A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook C7 P3C7A3LE | P3C7A3LE | オリジナル（エディオン） | P1C7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.85 kg | — |
-| dynabook | dynabook C5 P3C5A3SE | P3C5A3SE | オリジナル（エディオン） | P1C5A3PL | 2026 秋冬 | Core 3 100U | 16 GB / 512 GB | 16.0 型 | 1.85 kg | — |
-| dynabook | dynabook T8 P3T8ABGE | P3T8ABGE | オリジナル（エディオン） | P2T7ABPL | 2026 夏 | Core i7-1360P | 32 GB / 512 GB | 15.6 型 | 1.98 kg | — |
-| dynabook | dynabook T5 P1T5ABGE | P1T5ABGE | オリジナル（エディオン） | P1T5ABPG | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.98 kg | — |
-| dynabook | dynabook G7 P4G7ALBE | P4G7ALBE | オリジナル（エディオン） | P1G7APEB | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.899 kg | ○ |
-| dynabook | dynabook M6 P4M6A2HE | P4M6A2HE | オリジナル（エディオン） | P1M6A2PH | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.119 kg | — |
-| dynabook | dynabook T7 P3T7ABYL | P3T7ABYL | 専用型番（ヤマダデンキ） | P2T7ABPL | 2026 夏 | Core i7-1360P | 32 GB / 512 GB | 15.6 型 | ? | — |
-| dynabook | dynabook T6 P3T6ABYG | P3T6ABYG | 専用型番（ヤマダデンキ） | P1T6ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | ? | — |
-| dynabook | dynabook T7 P3T7A3YG | P3T7A3YG | 専用型番（ヤマダデンキ） | P2T7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | ? | — |
-| dynabook | dynabook T6 P3T6A3YL | P3T6A3YL | 専用型番（ヤマダデンキ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | ? | — |
-| dynabook | dynabook S7 P3S7A2YB | P3S7A2YB | 専用型番（ヤマダデンキ） | P1G7APEB | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | ? | ○ |
-| dynabook | dynabook S6 P3S6AYES | P3S6AYES | 専用型番（ヤマダデンキ） | P1S6APES | 2026 春 | Core 5 120U | 16 GB / 512 GB | 13.3 型 | ? | — |
-| dynabook | dynabook A5 P1A5ABBB | P1A5ABBB | 専用型番（ビックカメラ） | P1C6ABPL | 2026 夏 | Core i5-1334U | 16 GB / 256 GB | 15.6 型 | 1.77 kg | — |
-| dynabook | dynabook A7 P1A7ABBB | P1A7ABBB | 専用型番（ビックカメラ） | P1C7ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.77 kg | — |
-| dynabook | dynabook T6 P2T6ABBG | P2T6ABBG | 専用型番（ビックカメラ） | P1T6ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.98 kg | — |
-| dynabook | dynabook G6 P2G6ABBB | P2G6ABBB | 専用型番（ビックカメラ） | P1G6APEB | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg | — |
-| dynabook | dynabook V6 P2V6ABBL | P2V6ABBL | 専用型番（ビックカメラ） | P1V6APBL | 2026 夏 | Core Ultra 5 225U | 16 GB / 512 GB | 13.3 型 | 0.979 kg | — |
-| dynabook | dynabook E5 P1E5A3NG | P1E5A3NG | 専用型番（ノジマ） | P1T5A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook E7 P1E7A3NL | P1E7A3NL | 専用型番（ノジマ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook E8 P1E8A3NL | P1E8A3NL | 専用型番（ノジマ） | P2T7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook E7 P1E7ABNL | P1E7ABNL | 専用型番（ノジマ） | P1T6ABPG | 2026 夏 | Core i7-1355U | ? / ? | 15.6 型 | ? | — |
-| dynabook | dynabook E5 P1E5ABNG | P1E5ABNG | 専用型番（ノジマ） | P1T5ABPG | 2026 夏 | Core i5-1334U | ? / ? | 15.6 型 | ? | — |
-| dynabook | dynabook G7 P1G7ANEB | P1G7ANEB | 専用型番（ノジマ） | P1G7APEB | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | ? | ○ |
-| dynabook | dynabook G6 | P1G6APEB |  |  | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg | — |
-| dynabook | dynabook G8 | P1G8APEB |  |  | 2026 夏 | Core Ultra 7 155U | 16 GB / 512 GB | 13.3 型 | 0.849 kg | — |
-| dynabook | dynabook G7 | P1G7APEB |  |  | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.899 kg | ○ |
-| dynabook | dynabook GS5 P1S5APEB | P1S5APEB |  |  | 2026 夏 | Core Ultra 5 125U | 16 GB / 256 GB | 13.3 型 | 0.849 kg | — |
-| dynabook | dynabook V6 P1V6APBL | P1V6APBL |  |  | 2026 夏 | Core Ultra 5 225U | 16 GB / 256 GB | 13.3 型 | 0.979 kg | — |
-| dynabook | dynabook M6 P1M6A2PH | P1M6A2PH |  |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.199 kg | — |
-| dynabook | dynabook M6 P1M6APEL | P1M6APEL |  |  | 2026 秋冬 | Core 5 120U | 16 GB / 256 GB | 14.0 型 | 1.38 kg | — |
-| dynabook | dynabook R7 P1R7APBL | P1R7APBL |  |  | 2026 秋冬 | Core Ultra 5 225H | 16 GB / 512 GB | 14.0 型 | 0.94 kg | — |
-| dynabook | dynabook T5 P1T5A3PL | P1T5A3PL |  |  | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg | — |
-| dynabook | dynabook C6 P1C6A3PL | P1C6A3PL |  |  | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.85 kg | — |
-| dynabook | dynabook C5 P1C5A3PL | P1C5A3PL |  |  | 2026 秋冬 | Core 3 100U | 16 GB / 512 GB | 16.0 型 | 1.85 kg | — |
-| dynabook | dynabook T5/AB P1T5ABPG | P1T5ABPG |  |  | 2026 夏 | Core i5-1334U | 16 GB / 256 GB | 15.6 型 | 1.98 kg | — |
-| dynabook | dynabook T6/AB P1T6ABPG | P1T6ABPG |  |  | 2026 夏 | Core i7-1355U | 16 GB / 256 GB | 15.6 型 | 1.98 kg | — |
-| dynabook | dynabook T7/AB P2T7ABPL | P2T7ABPL |  |  | 2026 夏 | Core i7-1360P | 16 GB / 512 GB | 15.6 型 | 1.98 kg | — |
-| dynabook | dynabook S6 P1S6APES | P1S6APES |  |  | 2026 春 | Core 5 120U | 16 GB / 256 GB | 13.3 型 | 1.21 kg | — |
-| dynabook | dynabook C6/AB P1C6ABPL | P1C6ABPL |  |  | 2026 夏 | Core i5-1334U | 16 GB / 256 GB | 15.6 型 | 1.77 kg | — |
-| dynabook | dynabook C7/AB P1C7ABPG | P1C7ABPG |  |  | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.77 kg | — |
-| Lenovo | IdeaPad Slim 5 Gen 10 83HX00CVJP | 83HX00CVJP |  |  | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | ? | ○ |
-| Lenovo | IdeaPad Slim 3i Gen 11 83UQ003MJP | 83UQ003MJP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | ? | ○ |
-| Lenovo | IdeaPad Slim 3i Gen 11 83US0007JP | 83US0007JP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 16.0 型 | ? | ○ |
-| Lenovo | IdeaPad Slim 5i Gen 10 83NC002YJP | 83NC002YJP |  |  | 2026 秋 | Core Ultra 5 225H | 24 GB / 512 GB | 14.0 型 | ? | — |
-| Lenovo | IdeaPad Slim 3i Gen 11 83UQ003ME6 | 83UQ003ME6 | オリジナル（エディオン） | 83UQ003MJP | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 1.43 kg | ○ |
-| VAIO | VAIO S13（2026 年 11 月） | VJS13795101B |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 512 GB | 13.3 型 | 0.976 kg | — |
-| VAIO | VAIO F16（2026 年 11 月・Core 5） | VJF16395103L |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 512 GB | 16.0 型 | 1.57 kg | — |
-| VAIO | VAIO F16（2026 年 11 月・Core 7） | VJF16397301L |  |  | 2026 秋冬 | Core 7 350 | 32 GB / 512 GB | 16.0 型 | 1.57 kg | — |
-| VAIO | VAIO SX14-R（2026 年 5 月） | VJS4R295103B |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 512 GB | 14.0 型 | 0.967 kg | ○ |
-| VAIO | VAIO T（2026 年 9 月） | VCTNN195103B | オリジナル（ノジマ） | VCTNN18 | 2026 秋冬 | Core Ultra 5 325 | 16 GB / 512 GB | 13.3 型 | 1.262 kg | ? |
-| VAIO | VAIO T VCTNN18（直販） | VCTNN18 |  |  | 2026 秋冬 | Core Ultra 5 325 | 16 GB / 512 GB | 13.3 型 | 1.262 kg | ○ |
-| Dell | Dell 15 DC15250（Core i5） | ND55-GWM3SC |  |  | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg | — |
-| Dell | Dell 15 D15260（Core Ultra 5） | ND65-GWM3SC |  |  | 2026 夏 | Core Ultra 5 225H | 16 GB / 512 GB | 15.6 型 | 1.66 kg | — |
-| Dell | Dell 15 D15260（Core Ultra 7） | ND85-GWM3SC |  |  | 2026 夏 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | 1.66 kg | — |
-| Dell | Dell 14S DS14265（Ryzen AI 5） | MCS54T-GWM3C |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 1.51 kg | ○ |
-| Dell | Dell 14S DS14265（Ryzen AI 7） | MCS84T-GWM3C |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 1.51 kg | ○ |
-| Dell | Dell 16S DS16265（Ryzen AI 5） | NCS56T-GWM3C |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.81 kg | ○ |
-| Dell | Dell 16S DS16265（Ryzen AI 7） | NCS86T-GWM3C |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.81 kg | ○ |
-| Dell | Dell 14S DS14270（Core 5） | MAS54-GW1M3LIC |  |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.15 kg | — |
-| Dell | XPS 14 DA14260 | MCX94T-GWM3C |  |  | 2026 夏 | Core Ultra X7 358H | 32 GB / 512 GB | 14.0 型 | 1.36 kg | ○ |
-| Dell | Dell 16 Plus 2-in-1 DB06250 | CCL76P-FWM3C |  |  | 2026 夏 | Core Ultra 7 256V | 16 GB / 1 TB | 16.0 型 | 2.03 kg | ○ |
-| Dell | Dell 15 DC15250 ND55-GNM3SCYD | ND55-GNM3SCYD | オリジナル（ヨドバシカメラ） | ND55-GWM3SC | 2026 春 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg | — |
-| Dell | Dell 16 DC16250 ND46-GNM3SCYD | ND46-GNM3SCYD | オリジナル（ヨドバシカメラ） | DC16250 | 2026 春 | Core 5 120U | 8 GB / 512 GB | 16.0 型 | ? | — |
-| Dell | Dell 15 D15260 ND65-GNM3SCYD | ND65-GNM3SCYD | 専用型番（ヨドバシカメラ） | ND65-GWM3SC | 2026 夏 | Core Ultra 5 225H | 16 GB / 512 GB | 15.6 型 | 1.66 kg | — |
-| Dell | Dell 14 Plus DB14255 MCL54-FWM3CYD | MCL54-FWM3CYD | 専用型番（ヨドバシカメラ） | MCL54-FNC | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 14.0 型 | 1.52 kg | ○ |
-| Dell | Dell 16 Plus DB16255 NCL56-FWM3CYD | NCL56-FWM3CYD | 専用型番（ヨドバシカメラ） | NCL56-FNC | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 16.0 型 | 1.83 kg | ○ |
-| Dell | Dell 14 DC14255 MCD44-GNM3SCYD | MCD44-GNM3SCYD | 専用型番（ヨドバシカメラ） | DC14255 | 2026 夏 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.56 kg | ○ |
-| Dell | XPS 13 DX13260 MAX53T-GWM3SCYD | MAX53T-GWM3SCYD | 専用型番（ヨドバシカメラ） | MAX53T-GWM3SC | 2026 夏 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg | — |
-| Dell | XPS 13 DX13260 MAX43T-GWM3SCYD | MAX43T-GWM3SCYD | 専用型番（ヨドバシカメラ） | MAX43T-GWM3SC | 2026 夏 | Core 5 320 | 8 GB / 512 GB | 13.4 型 | 1.0 kg | — |
-| Dell | XPS 13 DX13260 MAX53T-GWM3SE6 | MAX53T-GWM3SE6 | オリジナル（エディオン） | MAX53T-GWM3SC | 2026 夏 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg | — |
-| Dell | Dell 15 DC15250 ND55-GWM3SE6 | ND55-GWM3SE6 | オリジナル（エディオン） | ND55-GWM3SC | 2026 秋冬 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg | — |
-| Dell | Dell 15 ND55-GNM3B | ND55-GNM3B | 専用型番（ヤマダデンキ） | ND55-GWM3SC | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | ? | — |
-| Dell | Dell 15 D15260 ND85-GWM3BJ | ND85-GWM3BJ | 専用型番（ジョーシン） | ND85-GWM3SC | 2026 夏 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | ? | — |
-| Dell | Dell 14 Plus MCL54-FNC | MCL54-FNC |  |  | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 14.0 型 | 1.52 kg | ○ |
-| Dell | Dell 16 Plus NCL56-FNC | NCL56-FNC |  |  | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 16.0 型 | 1.83 kg | ○ |
-| Dell | Dell 16 DC16250（直販） | DC16250 |  |  | 2026 春 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.98 kg | — |
-| Dell | Dell 14 DC14255 | DC14255 |  |  | 2026 夏 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | ? | ○ |
-| Dell | XPS 13 DX13260 MAX53T-GWM3SC | MAX53T-GWM3SC |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg | — |
-| Dell | XPS 13 DX13260 MAX43T-GWM3SC | MAX43T-GWM3SC |  |  | 2026 秋冬 | Core 5 320 | 8 GB / 512 GB | 13.4 型 | 1.0 kg | — |
-| ASUS | Vivobook 16 M1607GA（Ryzen AI 7） | M1607GA-AI7165BU |  |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg | ○ |
-| ASUS | Vivobook 16 X1607AA（Core Ultra 5） | X1607AA-U5165B |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 512 GB | 16.0 型 | 1.88 kg | ○ |
-| ASUS | Vivobook 16 X1607QA（Snapdragon） | X1607QA-PU85W |  |  | 2026 夏 | Snapdragon X X1-26-100 | 8 GB / 256 GB | 16.0 型 | 1.88 kg | — |
-| ASUS | Vivobook 15 X1504MA（Core 5） | X1504MA-C5165SL |  |  | 2026 秋冬 | Core 5 315 | 16 GB / 512 GB | 15.6 型 | 1.7 kg | — |
-| ASUS | Vivobook S 16 S5608QA | S5608QA-PU162BU |  |  | 2026 秋冬 | Snapdragon X X1-26-101 | 16 GB / 256 GB | 16.0 型 | 1.6 kg | ○ |
-| ASUS | Vivobook S 14 S5408QA | S5408QA-PU162BU |  |  | 2026 冬 | Snapdragon X X1-26-101 | 16 GB / 256 GB | 14.0 型 | 1.28 kg | ○ |
-| ASUS | Zenbook 14 UM3406GA（Ryzen AI 5） | UM3406GA-TAI5165WS |  |  | 2026 春 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 1.28 kg | ○ |
-| ASUS | Zenbook 14 UM3406GA（Ryzen AI 7） | UM3406GA-TAI7161WS |  |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 1 TB | 14.0 型 | 1.28 kg | ○ |
-| ASUS | Zenbook 14 UX3480KA（Ryzen AI 5） | UX3480KA-TAI5165BUS |  |  | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.3 kg | ○ |
-| ASUS | Zenbook 14 UX3480KA（Ryzen AI 7） | UX3480KA-TAI7165BUS |  |  | 2026 冬 | Ryzen AI 7 345 | 16 GB / 512 GB | 14.0 型 | 1.3 kg | ○ |
-| ASUS | Zenbook 14 UX3480QA（Snapdragon） | UX3480QA-PU162BU |  |  | 2026 秋冬 | Snapdragon X X1-26-100 | 16 GB / 256 GB | 14.0 型 | 1.1 kg | ○ |
-| ASUS | Zenbook SORA 16 UX3607QA | UX3607QA-PU1 |  |  | 2026 夏 | Snapdragon X X1-26-100 | 16 GB / 512 GB | 16.0 型 | 1.1 kg | ○ |
-| ASUS | Zenbook S14 UX5406AA | UX5406AA-T3U9 |  |  | 2026 春 | Core Ultra 9 386H | 32 GB / 1 TB | 14.0 型 | 1.2 kg | ○ |
-| ASUS | Zenbook DUO UX8407AA | UX8407AA-X9H321WS |  |  | 2026 春 | Core Ultra X9 388H | 32 GB / 1 TB | 14.0 型 | 1.35 kg | ○ |
-| ASUS | TUF Gaming A16 FA608UMI | FA608UMI |  |  | 2026 春 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.2 kg | — |
-| ASUS | Vivobook 16 M1607GA-AI7165WSBUE6 | M1607GA-AI7165WSBUE6 | オリジナル（エディオン） | M1607GA-AI7165BU | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg | ○ |
-| ASUS | Vivobook S14 M3407KA-AI5165WSGRE6/EC | M3407KA-AI5165WSGRE6/EC | オリジナル（エディオン） | M3407KA-AI5165GRS | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | ○ |
-| ASUS | Zenbook 14 UX3480KA-TAI5162BUSE6 | UX3480KA-TAI5162BUSE6 | オリジナル（エディオン） | UX3480KA-TAI5165BUS | 2026 冬 | Ryzen AI 5 330 | 16 GB / 256 GB | 14.0 型 | 1.3 kg | ○ |
-| ASUS | Zenbook 14 UX3480KA-TAI7165BUSE6 | UX3480KA-TAI7165BUSE6 | オリジナル（エディオン） | UX3480KA-TAI7165BUS | 2026 冬 | Ryzen AI 7 345 | 16 GB / 512 GB | 14.0 型 | 1.3 kg | ○ |
-| ASUS | Vivobook 15 X1504MA-C385WSBUE6 | X1504MA-C385WSBUE6 | オリジナル（エディオン） | X1504MA-C385BUA | 2026 秋冬 | Core 3 304 | 8 GB / 512 GB | 15.6 型 | 1.7 kg | — |
-| ASUS | Vivobook 15 X1504MA-C5165WSBUE6 | X1504MA-C5165WSBUE6 | オリジナル（エディオン） | X1504MA-C5165SL | 2026 秋冬 | Core 5 315 | 16 GB / 512 GB | 15.6 型 | 1.7 kg | — |
-| ASUS | Vivobook 15 M1502NAQ-R7165WSBUE6 | M1502NAQ-R7165WSBUE6 | オリジナル（エディオン） | M1502NAQ-R7165SIRAS | 2026 春 | Ryzen 7 170 | 16 GB / 512 GB | 15.6 型 | 1.7 kg | — |
-| ASUS | Vivobook 16 M1607KA-AI5YAWS | M1607KA-AI5YAWS | 専用型番（ヤマダデンキ） | M1607KA-AI5165WS3 | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 16.0 型 | ? | ○ |
-| ASUS | Vivobook Go 15 E1504FA-R385WSBLE6 | E1504FA-R385WSBLE6 | オリジナル（エディオン） | E1504FA-R385SIWS | 2026 夏 | Ryzen 3 7320U | 8 GB / 512 GB | 15.6 型 | 1.63 kg | — |
-| ASUS | Vivobook Go 15 E1504FA-R5165WSBLE6 | E1504FA-R5165WSBLE6 | オリジナル（エディオン） | E1504FA-R5165SIWS | 2026 春 | Ryzen 5 7520U | 16 GB / 512 GB | 15.6 型 | 1.63 kg | — |
-| ASUS | Vivobook S 14 M3407KA | M3407KA-AI5165GRS |  |  | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | ○ |
-| ASUS | Vivobook 16 M1607KA | M1607KA-AI5165WS3 |  |  | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 16.0 型 | 1.88 kg | ○ |
-| ASUS | Vivobook Go 15 E1504FA | E1504FA-R385SIWS |  |  | 2026 夏 | Ryzen 3 7320U | 8 GB / 512 GB | 15.6 型 | 1.63 kg | — |
-| ASUS | Vivobook Go 15 E1504FA | E1504FA-R5165SIWS |  |  | 2026 春 | Ryzen 5 7520U | 16 GB / 512 GB | 15.6 型 | 1.63 kg | — |
-| ASUS | Vivobook 15 M1502NAQ | M1502NAQ-R7165SIRAS |  |  | 2026 夏 | Ryzen 7 170 | 16 GB / 512 GB | 15.6 型 | 1.7 kg | — |
-| ASUS | Vivobook 15 X1504MA（Core 3） | X1504MA-C385BUA |  |  | 2026 夏 | Core 3 304 | 8 GB / 512 GB | 15.6 型 | 1.7 kg | — |
-| HP | HP OmniBook 3 14 G1（Core 5） | DQ7M1PA-AAAB |  |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | — |
-| HP | HP OmniBook 3 14 G1（Core 7） | DQ8X4PA-AAAB |  |  | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | — |
-| HP | HP OmniBook 3 14 G1（Core Ultra 5） | D80NNPA-AAAD |  |  | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 1.4 kg | ○ |
-| HP | HP OmniBook 3 16 G1（Core 5） | DF7P1PA-AAAB |  |  | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 16.0 型 | 1.64 kg | — |
-| HP | HP OmniBook 3 16 G1（Core 7） | DF7P3PA-AAAB |  |  | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 16.0 型 | 1.64 kg | — |
-| HP | HP OmniBook 3 16 G1（Core Ultra 5） | D80S1PA-AAAD |  |  | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 16.0 型 | 1.64 kg | ○ |
-| HP | HP OmniBook 5 16 G1 | BF8P4PA-AAAV |  |  | 2026 春 | Ryzen 7 8840U | 16 GB / 512 GB | 16.0 型 | 1.79 kg | — |
-| HP | HP OmniBook X 14 G1 | D9VP1PA-AAAB |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 1 TB | 14.0 型 | 1.3 kg | ○ |
-| HP | HyperX OMEN 15 G1 | D5DM6PA-AACB |  |  | 2026 秋冬 | Core i7-14650HX | 24 GB / 1 TB | 15.3 型 | 2.21 kg | — |
+| メーカー | 機種 | 型番 | 店 | 元モデル | 時期 | CPU | メモリ / SSD | 画面 | 重さ | GPU | Copilot+ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| FMV | FMV Note U UX-L3 | K0N70000JP |  |  | 2026 冬 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 0.634 kg |  | ○ |
+| FMV | FMV Note U U77-L3 | K0N60000JP |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 0.869 kg |  | ○ |
+| FMV | FMV Note U U59-L3 | K0N60002JP |  |  | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.932 kg |  | ○ |
+| FMV | FMV Note U U55-L3 | K0N60004JP |  |  | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.876 kg |  | ○ |
+| FMV | FMV Note U UQ-L3 | K0NG0000JP |  |  | 2026 冬 | Snapdragon X X1-26-100 | 16 GB / 512 GB | 14.0 型 | 0.876 kg |  | ○ |
+| FMV | FMV Note C C77-L3 | K0N90000JP |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 13.3 型 | 1.111 kg |  | ○ |
+| FMV | FMV Note M M55-L3 | K0NA0000JP |  |  | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg |  | — |
+| FMV | FMV Note A A79-L3 | K0NF0000JP |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.89 kg |  | ○ |
+| FMV | FMV Note A A77-L3 | K0AXJR01JF |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A A55-L3 | K0AXJR03JF |  |  | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note U UQ-L1 | FMVUQSL1BA |  |  | 2026 春 | Snapdragon X X1-26-100 | 16 GB / 512 GB | 14.0 型 | 0.876 kg |  | ○ |
+| FMV | FMV Note U U59-L1 | FMVU59L1BA |  |  | 2026 春 | Core Ultra 5 226V | ? / 512 GB | 14.0 型 | 0.908 kg |  | ○ |
+| FMV | FMV Note A FMVA75L2BC | FMVA75L2BC | オリジナル（ヨドバシカメラ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | — |
+| FMV | FMV Note A FMVA53L2SC | FMVA53L2SC | オリジナル（ヨドバシカメラ） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | — |
+| FMV | FMV Note A K0AXJR20JF | K0AXJR20JF | オリジナル（ヨドバシカメラ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A K0AXJR08JF | K0AXJR08JF | オリジナル（ヨドバシカメラ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note U UX-L3BC（K0N70009JP） | K0N70009JP | オリジナル（ヨドバシカメラ） | K0N70000JP | 2026 冬 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 0.634 kg |  | ○ |
+| FMV | FMV Note U U77-L3BC（K0N7000AJP） | K0N7000AJP | オリジナル（ヨドバシカメラ） | K0N60000JP | 2026 冬 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 0.889 kg |  | ○ |
+| FMV | FMV Note U U59-L3BC（K0N7000BJP） | K0N7000BJP | オリジナル（ヨドバシカメラ） | K0N60002JP | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 0.932 kg |  | ○ |
+| FMV | FMV Note M K0NA0002JP | K0NA0002JP | オリジナル（ヨドバシカメラ） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg |  | — |
+| FMV | FMV Note P FMVP75L1HC | FMVP75L1HC | オリジナル（ヨドバシカメラ） | FMVP75L1HA | 2026 春 | Ryzen 7 250 | 16 GB / 512 GB | 16.0 型 | 1.68 kg |  | — |
+| FMV | FMV Note A A76-L2 FMVA76L2SK | FMVA76L2SK | オリジナル（ケーズデンキ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A A53-L2 FMVA53L2SK | FMVA53L2SK | オリジナル（ケーズデンキ） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A FMVA77L2B6 | FMVA77L2B6 | オリジナル（エディオン） | FMVA77L2BA | 2026 夏 | Core i7-1355U | 32 GB / 512 GB | 16.0 型 | 2.0 kg |  | — |
+| FMV | FMV Note A FMVA75L2B6 | FMVA75L2B6 | オリジナル（エディオン） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A FMVA53L2S6 | FMVA53L2S6 | オリジナル（エディオン） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A K0AXJR27JF | K0AXJR27JF | オリジナル（エディオン） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A K0AXJR12JF | K0AXJR12JF | オリジナル（エディオン） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note C C77-L3 K0N90002JP | K0N90002JP | オリジナル（エディオン） | K0N90000JP | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 13.3 型 | 1.111 kg |  | ○ |
+| FMV | FMV Note U U77-L3 K0N60007JP | K0N60007JP | オリジナル（エディオン） | K0N60000JP | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 0.869 kg |  | ○ |
+| FMV | FMV Note U U59-L3BE（K0N6000BJP） | K0N6000BJP | オリジナル（エディオン） | K0N60002JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.932 kg |  | ○ |
+| FMV | FMV Note M M55-L3 K0NA0004JP | K0NA0004JP | オリジナル（エディオン） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg |  | — |
+| FMV | FMV Note U FMVU59L2B6 | FMVU59L2B6 | オリジナル（エディオン） | FMVU59L2BA | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.908 kg |  | ○ |
+| FMV | FMV Note A FMVA77L2BY | FMVA77L2BY | オリジナル（ヤマダデンキ） | FMVA77L2BA | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
+| FMV | FMV Note A FMVA75L2LY | FMVA75L2LY | オリジナル（ヤマダデンキ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
+| FMV | FMV Note A A77-L3WZ（K0AXJR15JF） | K0AXJR15JF | オリジナル（ジョーシン） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | ○ |
+| FMV | FMV Note A A55-L3WZ | K0AXJR28JF | オリジナル（ジョーシン） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A A79-L3BZ（K0NF0002JP） | K0NF0002JP | オリジナル（ジョーシン） | K0NF0000JP | 2026 冬 | Ryzen AI 7 450 | 16 GB / 512 GB | 16.0 型 | 1.89 kg |  | ○ |
+| FMV | FMV Note U U77-L3BZ（K0N60009JP） | K0N60009JP | オリジナル（ジョーシン） | K0N60000JP | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 0.889 kg |  | ○ |
+| FMV | FMV Note U U59-L3BZ | K0N6000CJP | オリジナル（ジョーシン） | K0N60002JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.932 kg |  | ○ |
+| FMV | FMV Note M M55-L3SZ（K0NA0005JP） | K0NA0005JP | オリジナル（ジョーシン） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg |  | — |
+| FMV | FMV Note A A53-L2 FMVA53L2BB | FMVA53L2BB | オリジナル（ビックカメラ） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note U U77-L3BN（K0N60006JP） | K0N60006JP | オリジナル（ノジマ） | K0N60000JP | 2026 冬 | Ryzen AI 7 445 | 32 GB / 512 GB | 14.0 型 | 0.869 kg |  | ○ |
+| FMV | FMV Note A A78-L2 FMVA78L2LN | FMVA78L2LN | 専用型番（ノジマ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | ? |  | — |
+| FMV | FMV Note A A77-L2 | FMVA77L2BA |  |  | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A A75-L2 | FMVA75L2BA |  |  | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A A53-L2 | FMVA53L2BA |  |  | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note U U59-L2 | FMVU59L2BA |  |  | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.908 kg |  | ○ |
+| FMV | FMV Note P P75-L1 | FMVP75L1HA |  |  | 2026 春 | Ryzen 7 250 | 16 GB / 512 GB | 16.0 型 | 1.68 kg |  | — |
+| FMV | FMV Note A A77-L3LN（K0AXJR07JF） | K0AXJR07JF | 専用型番（ノジマ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A A77-L3BK（K0AXJR10JF） | K0AXJR10JF | 専用型番（ケーズデンキ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A A55-L3BK（K0AXJR24JF） | K0AXJR24JF | 専用型番（ケーズデンキ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A A77-L3BY（K0AXJR06JF） | K0AXJR06JF | 専用型番（ヤマダデンキ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A A55-L3LY（K0AXJR21JF） | K0AXJR21JF | 専用型番（ヤマダデンキ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A A77-L3BB（K0AXJR09JF） | K0AXJR09JF | 専用型番（ビックカメラ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A A55-L3BB（K0AXJR16JF） | K0AXJR16JF | 専用型番（ビックカメラ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note M M55-L3BB（K0NA0003JP） | K0NA0003JP | 専用型番（ビックカメラ） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg |  | — |
+| FMV | FMV Note A A78-L2 FMVA78L2BZ | FMVA78L2BZ | 専用型番（ジョーシン） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | 2.0 kg |  | — |
+| FMV | FMV Note A A76-L2 FMVA76L2BZ | FMVA76L2BZ | 専用型番（ジョーシン） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | — |
+| FMV | FMV Note A A53-L2 FMVA53L2SZ | FMVA53L2SZ | 専用型番（ジョーシン） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A A75-L2 FMVA75L2BB | FMVA75L2BB | 専用型番（ビックカメラ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Desktop F F55-L1 | FMVF55L1WA |  |  | 2026 春 | Ryzen 5 220 | 16 GB / 512 GB | 23.8 型 | 6.2 kg |  | — |
+| FMV | FMV Desktop F F75-L1 | FMVF75L1BA |  |  | 2026 春 | Ryzen 7 250 | 16 GB / 512 GB | 23.8 型 | 6.2 kg |  | — |
+| NEC | LAVIE X14 | PC-X1475NAS |  |  | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 14.0 型 | 1.021 kg |  | ○ |
+| NEC | LAVIE S13 | PC-S1375NAS |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
+| NEC | LAVIE N13 | PC-N1355NAS |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 256 GB | 13.3 型 | 1.177 kg |  | — |
+| NEC | LAVIE N15 N1575/NAS | PC-N1575NAS |  |  | 2026 秋冬 | Snapdragon X X1-26-100 | 16 GB / 256 GB | 15.3 型 | 1.6 kg |  | ○ |
+| NEC | LAVIE N15 N1570/NAS | PC-N1570NAS |  |  | 2026 秋冬 | Snapdragon X X1-26-100 | 16 GB / 256 GB | 15.3 型 | 1.6 kg |  | ○ |
+| NEC | LAVIE N16 N1675 | PC-N1675MAL |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | ○ |
+| NEC | LAVIE N16 N1665 | PC-N1665MAL |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | 2.0 kg |  | ○ |
+| NEC | LAVIE N16 N1655 | PC-N1655MAL |  |  | 2026 夏 | Ryzen 5 230 | 16 GB / 256 GB | 16.0 型 | 2.0 kg |  | — |
+| NEC | LAVIE A27 A2795/LA | PC-A2795LAB |  |  | 2026 春 | Core i7-1355U | 16 GB / 512 GB | 27.0 型 | 11.0 kg |  | — |
+| NEC | LAVIE A23 A2355/LA | PC-A2355LAB |  |  | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 23.8 型 | ? |  | — |
+| NEC | LAVIE N16 N1685/L | PC-N1685LAL |  |  | 2026 春 | Ryzen 7 7735U | 32 GB / 1 TB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE SOL PC-S1365LAS2-YC | PC-S1365LAS2-YC | オリジナル（ヨドバシカメラ） | PC-S1365LAS2 | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 13.3 型 | 1.197 kg |  | ○ |
+| NEC | LAVIE S13 PC-S1355NAS-YC | PC-S1355NAS-YC | オリジナル（ヨドバシカメラ） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
+| NEC | LAVIE S13 PC-S1375NAS-YC | PC-S1375NAS-YC | オリジナル（ヨドバシカメラ） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
+| NEC | LAVIE N13 PC-N1355NAS-YC | PC-N1355NAS-YC | オリジナル（ヨドバシカメラ） | PC-N1355NAS | 2026 秋冬 | Core 5 320 | 16 GB / 256 GB | 13.3 型 | 1.177 kg |  | — |
+| NEC | LAVIE N16 PC-N1675MAL-YC | PC-N1675MAL-YC | オリジナル（ヨドバシカメラ） | PC-N1675MAL | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | ○ |
+| NEC | LAVIE N16 PC-N1665MAL-YC | PC-N1665MAL-YC | オリジナル（ヨドバシカメラ） | PC-N1665MAL | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | 2.0 kg |  | ○ |
+| NEC | LAVIE N16 PC-N1655MAL-YC | PC-N1655MAL-YC | オリジナル（ヨドバシカメラ） | PC-N1655MAL | 2026 夏 | Ryzen 5 230 | 16 GB / 256 GB | 16.0 型 | 2.0 kg |  | — |
+| NEC | LAVIE N15 PC-N1575NAS-YC | PC-N1575NAS-YC | オリジナル（ヨドバシカメラ） | PC-N1575NAS | 2026 秋冬 | Snapdragon X X1-26-100 | 16 GB / 256 GB | 15.3 型 | 1.6 kg |  | ○ |
+| NEC | LAVIE A23 PC-A2355LAB-YC | PC-A2355LAB-YC | オリジナル（ヨドバシカメラ） | PC-A2355LAB | 2026 春 | Core i5-1335U | 32 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
+| NEC | LAVIE A23 PC-A2355LAB2-YC | PC-A2355LAB2-YC | オリジナル（ヨドバシカメラ） | PC-A2355LAB2 | 2026 夏 | Core i5-1335U | 16 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
+| NEC | LAVIE N16 PC-N1655LKL | PC-N1655LKL | オリジナル（ケーズデンキ） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 PC-N1676LKB | PC-N1676LKB | オリジナル（ケーズデンキ） | PC-N1675LAL | 2026 春 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | ? |  | — |
+| NEC | LAVIE S13 PC-S1355NKS | PC-S1355NKS | オリジナル（ケーズデンキ） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 256 GB | 13.3 型 | 1.088 kg |  | ○ |
+| NEC | LAVIE N15 PC-N1555KAL2-E6 | PC-N1555KAL2-E6 | オリジナル（エディオン） | PC-N1555KAL2 | 2026 秋冬 | Core i5-1335U | 16 GB / 256 GB | 15.6 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 PC-N1675MAL-E6 | PC-N1675MAL-E6 | オリジナル（エディオン） | PC-N1675MAL | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | ○ |
+| NEC | LAVIE N16 PC-N1665MAS-E6 | PC-N1665MAS-E6 | オリジナル（エディオン） | PC-N1665MAL | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | 2.0 kg |  | ○ |
+| NEC | LAVIE N16 PC-N1655LAL-E6B | PC-N1655LAL-E6B | オリジナル（エディオン） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 256 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 PC-N1635LAW-E6B | PC-N1635LAW-E6B | オリジナル（エディオン） | PC-N1635LAW | 2026 春 | Core i3-1315U | 16 GB / 256 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE S13 PC-S1375NAS-E6 | PC-S1375NAS-E6 | オリジナル（エディオン） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
+| NEC | LAVIE S13 PC-S1355NAS-E6 | PC-S1355NAS-E6 | オリジナル（エディオン） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 256 GB | 13.3 型 | 1.088 kg |  | ○ |
+| NEC | LAVIE N16 PC-N1655LAL-Y | PC-N1655LAL-Y | オリジナル（ヤマダデンキ） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
+| NEC | LAVIE N16 PC-N1675LAE-Y | PC-N1675LAE-Y | オリジナル（ヤマダデンキ） | PC-N1675LAL | 2026 春 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
+| NEC | LAVIE N16 PC-N1665MAL-Y | PC-N1665MAL-Y | オリジナル（ヤマダデンキ） | PC-N1665MAL | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | ? |  | ○ |
+| NEC | LAVIE S13 PC-S1376NAS-J | PC-S1376NAS-J | オリジナル（ジョーシン） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
+| NEC | LAVIE S13 PC-S1355NAS-J | PC-S1355NAS-J | オリジナル（ジョーシン） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
+| NEC | LAVIE N16 PC-N1686LAW-J-B | PC-N1686LAW-J-B | オリジナル（ジョーシン） | PC-N1685LAL | 2026 春 | Core i7-1355U | 32 GB / 1 TB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 PC-N1676LAL-J-B | PC-N1676LAL-J-B | オリジナル（ジョーシン） | PC-N1675LAL | 2026 春 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 PC-N1655LAW-J-B | PC-N1655LAW-J-B | オリジナル（ジョーシン） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 PC-N1656LZL-2 | PC-N1656LZL-2 | 専用型番（ビックカメラ） | PC-N1655LAL | 2026 春 | Core i5-1335U | 32 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 PC-N1676MXL-32 | PC-N1676MXL-32 | 専用型番（ノジマ） | PC-N1675MAL | 2026 夏 | Ryzen AI 7 445 | 32 GB / 512 GB | 16.0 型 | ? |  | ○ |
+| NEC | LAVIE N16 PC-N1675MXL-N | PC-N1675MXL-N | 専用型番（ノジマ） | PC-N1675MAL | 2026 夏 | Ryzen AI 7 445 | 16 GB / 256 GB | 16.0 型 | ? |  | ○ |
+| NEC | LAVIE S13 PC-S1376NXB32 | PC-S1376NXB32 | 専用型番（ノジマ） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 13.3 型 | ? |  | ○ |
+| NEC | LAVIE S13 S1355/NA | PC-S1355NAS |  |  | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
+| NEC | LAVIE SOL S1365/LA2 | PC-S1365LAS2 |  |  | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 13.3 型 | 1.197 kg |  | ○ |
+| NEC | LAVIE N16 N1655/LA | PC-N1655LAL |  |  | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 N1635/LA | PC-N1635LAW |  |  | 2026 春 | Core i3-1315U | 16 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 N1675/LA | PC-N1675LAL |  |  | 2026 春 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N15 N1555/KAL2 | PC-N1555KAL2 |  |  | 2026 秋冬 | Core i5-1335U | 16 GB / 256 GB | 15.6 型 | 2.2 kg |  | — |
+| NEC | LAVIE A23 A2335/LA2 | PC-A2335LAB2 |  |  | 2026 夏 | Core i3-1315U | 16 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
+| NEC | LAVIE A23 A2355/LA2 | PC-A2355LAB2 |  |  | 2026 夏 | Core i5-1335U | 16 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
+| NEC | LAVIE A27 A2765/LA2 | PC-A2765LAB2 |  |  | 2026 夏 | Core i5-1335U | 16 GB / 512 GB | 27.0 型 | 11.0 kg |  | — |
+| dynabook | dynabook XP9 P1P9ARBL | P1P9ARBL |  |  | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 14.0 型 | 0.999 kg |  | ○ |
+| dynabook | dynabook XP7 P1P7ARBL | P1P7ARBL |  |  | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 0.999 kg |  | ○ |
+| dynabook | dynabook X9 | P1X9APBL |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 0.948 kg |  | ○ |
+| dynabook | dynabook X7 | P1X7APBL |  |  | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.948 kg |  | ○ |
+| dynabook | dynabook G9 | P1G9APEB |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 0.899 kg |  | ○ |
+| dynabook | dynabook T7 | P2T7A3PL |  |  | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook T6 | P1T6A3PL |  |  | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook C7 P1C7A3PL | P1C7A3PL |  |  | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook T9（2026 春） | P2T9APBL |  |  | 2026 春 | Core 7 150U | 32 GB / 1 TB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook G6 P1G6ADBL | P1G6ADBL | オリジナル（ヨドバシカメラ） | P1G6APEB | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.927 kg |  | — |
+| dynabook | dynabook G8 P1G8ADBL | P1G8ADBL | オリジナル（ヨドバシカメラ） | P1G8APEB | 2026 夏 | Core Ultra 7 155U | 16 GB / 512 GB | 13.3 型 | 0.927 kg |  | — |
+| dynabook | dynabook G7 P1G7ADBL | P1G7ADBL | オリジナル（ヨドバシカメラ） | P1G7APEB | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.977 kg |  | ○ |
+| dynabook | dynabook GS5 P1S5ADBB | P1S5ADBB | オリジナル（ヨドバシカメラ） | P1S5APEB | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
+| dynabook | dynabook V6 P1V6ADBL | P1V6ADBL | オリジナル（ヨドバシカメラ） | P1V6APBL | 2026 夏 | Core Ultra 5 225U | 16 GB / 512 GB | 13.3 型 | 0.979 kg |  | — |
+| dynabook | dynabook M6 P1M6A3DL | P1M6A3DL | オリジナル（ヨドバシカメラ） | P1M6APEL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 14.0 型 | 1.38 kg |  | — |
+| dynabook | dynabook M P1M6A2DH | P1M6A2DH | オリジナル（ヨドバシカメラ） | P1M6A2PH | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 14.0 型 | 1.199 kg |  | — |
+| dynabook | dynabook R7 P1R7ADBL | P1R7ADBL | オリジナル（ヨドバシカメラ） | P1R7APBL | 2026 秋冬 | Core Ultra 5 225H | 16 GB / 512 GB | 14.0 型 | 0.95 kg |  | — |
+| dynabook | dynabook X9 P1X9ADBL | P1X9ADBL | オリジナル（ヨドバシカメラ） | P1X9APBL | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 0.95 kg |  | ○ |
+| dynabook | dynabook T6 P1T6A3DL | P1T6A3DL | オリジナル（ヨドバシカメラ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook T5 P1T5A3VL | P1T5A3VL | オリジナル（ヨドバシカメラ） | P1T5A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook C7 P1C7A3DL | P1C7A3DL | オリジナル（ヨドバシカメラ） | P1C7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook C6 P1C6A3DL | P1C6A3DL | オリジナル（ヨドバシカメラ） | P1C6A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook T8 P3T8A3LE | P3T8A3LE | オリジナル（エディオン） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 32 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook T5 P3T5A3SE | P3T5A3SE | オリジナル（エディオン） | P1T5A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook C7 P3C7A3LE | P3C7A3LE | オリジナル（エディオン） | P1C7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook C5 P3C5A3SE | P3C5A3SE | オリジナル（エディオン） | P1C5A3PL | 2026 秋冬 | Core 3 100U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook T8 P3T8ABGE | P3T8ABGE | オリジナル（エディオン） | P2T7ABPL | 2026 夏 | Core i7-1360P | 32 GB / 512 GB | 15.6 型 | 1.98 kg |  | — |
+| dynabook | dynabook T5 P1T5ABGE | P1T5ABGE | オリジナル（エディオン） | P1T5ABPG | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.98 kg |  | — |
+| dynabook | dynabook G7 P4G7ALBE | P4G7ALBE | オリジナル（エディオン） | P1G7APEB | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.899 kg |  | ○ |
+| dynabook | dynabook M6 P4M6A2HE | P4M6A2HE | オリジナル（エディオン） | P1M6A2PH | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.119 kg |  | — |
+| dynabook | dynabook T7 P3T7ABYL | P3T7ABYL | 専用型番（ヤマダデンキ） | P2T7ABPL | 2026 夏 | Core i7-1360P | 32 GB / 512 GB | 15.6 型 | ? |  | — |
+| dynabook | dynabook T6 P3T6ABYG | P3T6ABYG | 専用型番（ヤマダデンキ） | P1T6ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | ? |  | — |
+| dynabook | dynabook T7 P3T7A3YG | P3T7A3YG | 専用型番（ヤマダデンキ） | P2T7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
+| dynabook | dynabook T6 P3T6A3YL | P3T6A3YL | 専用型番（ヤマダデンキ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
+| dynabook | dynabook S7 P3S7A2YB | P3S7A2YB | 専用型番（ヤマダデンキ） | P1G7APEB | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | ? |  | ○ |
+| dynabook | dynabook S6 P3S6AYES | P3S6AYES | 専用型番（ヤマダデンキ） | P1S6APES | 2026 春 | Core 5 120U | 16 GB / 512 GB | 13.3 型 | ? |  | — |
+| dynabook | dynabook A5 P1A5ABBB | P1A5ABBB | 専用型番（ビックカメラ） | P1C6ABPL | 2026 夏 | Core i5-1334U | 16 GB / 256 GB | 15.6 型 | 1.77 kg |  | — |
+| dynabook | dynabook A7 P1A7ABBB | P1A7ABBB | 専用型番（ビックカメラ） | P1C7ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.77 kg |  | — |
+| dynabook | dynabook T6 P2T6ABBG | P2T6ABBG | 専用型番（ビックカメラ） | P1T6ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.98 kg |  | — |
+| dynabook | dynabook G6 P2G6ABBB | P2G6ABBB | 専用型番（ビックカメラ） | P1G6APEB | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
+| dynabook | dynabook V6 P2V6ABBL | P2V6ABBL | 専用型番（ビックカメラ） | P1V6APBL | 2026 夏 | Core Ultra 5 225U | 16 GB / 512 GB | 13.3 型 | 0.979 kg |  | — |
+| dynabook | dynabook E5 P1E5A3NG | P1E5A3NG | 専用型番（ノジマ） | P1T5A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook E7 P1E7A3NL | P1E7A3NL | 専用型番（ノジマ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook E8 P1E8A3NL | P1E8A3NL | 専用型番（ノジマ） | P2T7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook E7 P1E7ABNL | P1E7ABNL | 専用型番（ノジマ） | P1T6ABPG | 2026 夏 | Core i7-1355U | ? / ? | 15.6 型 | ? |  | — |
+| dynabook | dynabook E5 P1E5ABNG | P1E5ABNG | 専用型番（ノジマ） | P1T5ABPG | 2026 夏 | Core i5-1334U | ? / ? | 15.6 型 | ? |  | — |
+| dynabook | dynabook G7 P1G7ANEB | P1G7ANEB | 専用型番（ノジマ） | P1G7APEB | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | ? |  | ○ |
+| dynabook | dynabook G6 | P1G6APEB |  |  | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
+| dynabook | dynabook G8 | P1G8APEB |  |  | 2026 夏 | Core Ultra 7 155U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
+| dynabook | dynabook G7 | P1G7APEB |  |  | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.899 kg |  | ○ |
+| dynabook | dynabook GS5 P1S5APEB | P1S5APEB |  |  | 2026 夏 | Core Ultra 5 125U | 16 GB / 256 GB | 13.3 型 | 0.849 kg |  | — |
+| dynabook | dynabook V6 P1V6APBL | P1V6APBL |  |  | 2026 夏 | Core Ultra 5 225U | 16 GB / 256 GB | 13.3 型 | 0.979 kg |  | — |
+| dynabook | dynabook M6 P1M6A2PH | P1M6A2PH |  |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.199 kg |  | — |
+| dynabook | dynabook M6 P1M6APEL | P1M6APEL |  |  | 2026 秋冬 | Core 5 120U | 16 GB / 256 GB | 14.0 型 | 1.38 kg |  | — |
+| dynabook | dynabook R7 P1R7APBL | P1R7APBL |  |  | 2026 秋冬 | Core Ultra 5 225H | 16 GB / 512 GB | 14.0 型 | 0.94 kg |  | — |
+| dynabook | dynabook T5 P1T5A3PL | P1T5A3PL |  |  | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook C6 P1C6A3PL | P1C6A3PL |  |  | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook C5 P1C5A3PL | P1C5A3PL |  |  | 2026 秋冬 | Core 3 100U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook T5/AB P1T5ABPG | P1T5ABPG |  |  | 2026 夏 | Core i5-1334U | 16 GB / 256 GB | 15.6 型 | 1.98 kg |  | — |
+| dynabook | dynabook T6/AB P1T6ABPG | P1T6ABPG |  |  | 2026 夏 | Core i7-1355U | 16 GB / 256 GB | 15.6 型 | 1.98 kg |  | — |
+| dynabook | dynabook T7/AB P2T7ABPL | P2T7ABPL |  |  | 2026 夏 | Core i7-1360P | 16 GB / 512 GB | 15.6 型 | 1.98 kg |  | — |
+| dynabook | dynabook S6 P1S6APES | P1S6APES |  |  | 2026 春 | Core 5 120U | 16 GB / 256 GB | 13.3 型 | 1.21 kg |  | — |
+| dynabook | dynabook C6/AB P1C6ABPL | P1C6ABPL |  |  | 2026 夏 | Core i5-1334U | 16 GB / 256 GB | 15.6 型 | 1.77 kg |  | — |
+| dynabook | dynabook C7/AB P1C7ABPG | P1C7ABPG |  |  | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.77 kg |  | — |
+| Lenovo | IdeaPad Slim 5 Gen 10 83HX00CVJP | 83HX00CVJP |  |  | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | ? |  | ○ |
+| Lenovo | IdeaPad Slim 3i Gen 11 83UQ003MJP | 83UQ003MJP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 1.43 kg |  | ○ |
+| Lenovo | IdeaPad Slim 3i Gen 11 83US0007JP | 83US0007JP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 16.0 型 | 1.73 kg |  | ○ |
+| Lenovo | IdeaPad Slim 5i Gen 10 83NC002YJP | 83NC002YJP |  |  | 2026 秋 | Core Ultra 5 225H | 24 GB / 512 GB | 14.0 型 | ? |  | — |
+| Lenovo | IdeaPad Slim 3i Gen 11 83UQ003ME6 | 83UQ003ME6 | オリジナル（エディオン） | 83UQ003MJP | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 1.43 kg |  | ○ |
+| Lenovo | LOQ 15AHP11 | 83TN008SJP |  |  | 2026 夏 | Ryzen 7 250 | 16 GB / 1 TB | 15.3 型 | 2.1 kg | GeForce RTX 5060 | — |
+| Lenovo | LOQ 17IRX10（16 GB） | 83JH00EXJP |  |  | 2026 夏 | Core i7-14700HX | 16 GB / 1 TB | 17.3 型 | 2.9 kg | GeForce RTX 5070 | — |
+| Lenovo | LOQ 17IRX10（32 GB） | 83JH00EUJP |  |  | 2026 夏 | Core i7-14700HX | 32 GB / 1 TB | 17.3 型 | 2.9 kg | GeForce RTX 5070 | — |
+| Lenovo | Legion 5i Gen 10 | 83LY00UVJP |  |  | 2026 夏 | Core i9-14900HX | 32 GB / 1 TB | 15.1 型 | 1.9 kg | GeForce RTX 5070 | — |
+| Lenovo | IdeaPad Slim 3i Gen 11 83RS003DJP | 83RS003DJP |  |  | 2026 夏 | Core 3 304 | 8 GB / 256 GB | 16.0 型 | 1.68 kg |  | — |
+| Lenovo | IdeaPad Slim 3i Gen 11 83RS0014JP | 83RS0014JP |  |  | 2026 夏 | Core 5 320 | 16 GB / 512 GB | 16.0 型 | 1.68 kg |  | — |
+| Lenovo | IdeaPad Slim 3i Gen 11 83RS0018JP | 83RS0018JP |  |  | 2026 夏 | Core 7 350 | 16 GB / 512 GB | 16.0 型 | 1.68 kg |  | — |
+| Lenovo | IdeaPad Slim 3i Gen 11 83UQ003LJP | 83UQ003LJP |  |  | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 1.43 kg |  | ○ |
+| Lenovo | IdeaPad Slim 3i Gen 11 83US0008JP | 83US0008JP |  |  | 2026 春 | Core Ultra 5 322 | 16 GB / 512 GB | 16.0 型 | 1.73 kg |  | ○ |
+| Lenovo | IdeaPad Slim 3x Gen 10 | 83N30080JP |  |  | 2026 夏 | Snapdragon X X1-26-100 | 16 GB / 512 GB | 15.3 型 | 1.55 kg |  | ○ |
+| Lenovo | IdeaPad Slim 5i Ultra Gen 11（Core 5） | 83YV00CFJP |  |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.14 kg |  | — |
+| Lenovo | IdeaPad Slim 5i Ultra Gen 11（Core 7） | 83YV00CGJP |  |  | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 14.0 型 | 1.14 kg |  | — |
+| Lenovo | IdeaPad Vibe Gen 12 14 型（Ryzen AI 5） | 83XM001PJP |  |  | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.38 kg |  | ○ |
+| Lenovo | IdeaPad Vibe Gen 12 14 型（Ryzen AI 7） | 83XK0019JP |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 1.38 kg |  | ○ |
+| Lenovo | IdeaPad Vibe Gen 12 15.3 型（Ryzen AI 5） | 83XN001XJP |  |  | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 15.3 型 | 1.55 kg |  | ○ |
+| Lenovo | IdeaPad Vibe Gen 12 15.3 型（Ryzen AI 7） | 83XL0012JP |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 15.3 型 | 1.55 kg |  | ○ |
+| Lenovo | Yoga Slim 7i Gen 11 Aura Edition（Core Ultra 5） | 83QM007WJP |  |  | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 1.14 kg |  | ○ |
+| Lenovo | Yoga Slim 7i Gen 11 Aura Edition（Core Ultra 7） | 83QM006GJP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 1.14 kg |  | ○ |
+| Lenovo | Yoga 9n 2-in-1 Gen 11 | 83N7002BJP |  |  | 2026 冬 | RTX Spark N1X | 64 GB / 1 TB | 16.0 型 | 1.94 kg | RTX（N1X に内蔵・6144 コア） | ○ |
+| VAIO | VAIO S13（2026 年 11 月） | VJS13795101B |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 512 GB | 13.3 型 | 0.976 kg |  | — |
+| VAIO | VAIO F16（2026 年 11 月・Core 5） | VJF16395103L |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 512 GB | 16.0 型 | 1.57 kg |  | — |
+| VAIO | VAIO F16（2026 年 11 月・Core 7） | VJF16397301L |  |  | 2026 秋冬 | Core 7 350 | 32 GB / 512 GB | 16.0 型 | 1.57 kg |  | — |
+| VAIO | VAIO SX14-R（2026 年 5 月） | VJS4R295103B |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 512 GB | 14.0 型 | 0.967 kg |  | ○ |
+| VAIO | VAIO T（2026 年 9 月） | VCTNN195103B | オリジナル（ノジマ） | VCTNN18 | 2026 秋冬 | Core Ultra 5 325 | 16 GB / 512 GB | 13.3 型 | 1.262 kg |  | ? |
+| VAIO | VAIO T VCTNN18（直販） | VCTNN18 |  |  | 2026 秋冬 | Core Ultra 5 325 | 16 GB / 512 GB | 13.3 型 | 1.262 kg |  | ○ |
+| Dell | Dell 15 DC15250（Core i5） | ND55-GWM3SC |  |  | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 D15260（Core Ultra 5） | ND65-GWM3SC |  |  | 2026 夏 | Core Ultra 5 225H | 16 GB / 512 GB | 15.6 型 | 1.66 kg |  | — |
+| Dell | Dell 15 D15260（Core Ultra 7） | ND85-GWM3SC |  |  | 2026 夏 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | 1.66 kg |  | — |
+| Dell | Dell 14S DS14265（Ryzen AI 5） | MCS54T-GWM3C |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 1.51 kg |  | ○ |
+| Dell | Dell 14S DS14265（Ryzen AI 7） | MCS84T-GWM3C |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 14.0 型 | 1.51 kg |  | ○ |
+| Dell | Dell 16S DS16265（Ryzen AI 5） | NCS56T-GWM3C |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.81 kg |  | ○ |
+| Dell | Dell 16S DS16265（Ryzen AI 7） | NCS86T-GWM3C |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.81 kg |  | ○ |
+| Dell | Dell 14S DS14270（Core 5） | MAS54-GW1M3LIC |  |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.15 kg |  | — |
+| Dell | XPS 14 DA14260 | MCX94T-GWM3C |  |  | 2026 夏 | Core Ultra X7 358H | 32 GB / 512 GB | 14.0 型 | 1.36 kg |  | ○ |
+| Dell | Dell 16 Plus 2-in-1 DB06250 | CCL76P-FWM3C |  |  | 2026 夏 | Core Ultra 7 256V | 16 GB / 1 TB | 16.0 型 | 2.03 kg |  | ○ |
+| Dell | Dell 15 DC15250 ND55-GNM3SCYD | ND55-GNM3SCYD | オリジナル（ヨドバシカメラ） | ND55-GWM3SC | 2026 春 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 16 DC16250 ND46-GNM3SCYD | ND46-GNM3SCYD | オリジナル（ヨドバシカメラ） | DC16250 | 2026 春 | Core 5 120U | 8 GB / 512 GB | 16.0 型 | 1.98 kg |  | — |
+| Dell | Dell 15 D15260 ND65-GNM3SCYD | ND65-GNM3SCYD | 専用型番（ヨドバシカメラ） | ND65-GWM3SC | 2026 夏 | Core Ultra 5 225H | 16 GB / 512 GB | 15.6 型 | 1.66 kg |  | — |
+| Dell | Dell 14 Plus DB14255 MCL54-FWM3CYD | MCL54-FWM3CYD | 専用型番（ヨドバシカメラ） | MCL54-FNC | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 14.0 型 | 1.52 kg |  | ○ |
+| Dell | Dell 16 Plus DB16255 NCL56-FWM3CYD | NCL56-FWM3CYD | 専用型番（ヨドバシカメラ） | NCL56-FNC | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 16.0 型 | 1.83 kg |  | ○ |
+| Dell | Dell 14 DC14255 MCD44-GNM3SCYD | MCD44-GNM3SCYD | 専用型番（ヨドバシカメラ） | DC14255 | 2026 夏 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.56 kg |  | ○ |
+| Dell | XPS 13 DX13260 MAX53T-GWM3SCYD | MAX53T-GWM3SCYD | 専用型番（ヨドバシカメラ） | MAX53T-GWM3SC | 2026 夏 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg |  | — |
+| Dell | XPS 13 DX13260 MAX43T-GWM3SCYD | MAX43T-GWM3SCYD | 専用型番（ヨドバシカメラ） | MAX43T-GWM3SC | 2026 夏 | Core 5 320 | 8 GB / 512 GB | 13.4 型 | 1.0 kg |  | — |
+| Dell | XPS 13 DX13260 MAX53T-GWM3SE6 | MAX53T-GWM3SE6 | オリジナル（エディオン） | MAX53T-GWM3SC | 2026 夏 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg |  | — |
+| Dell | Dell 15 DC15250 ND55-GWM3SE6 | ND55-GWM3SE6 | オリジナル（エディオン） | ND55-GWM3SC | 2026 秋冬 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 ND55-GNM3B | ND55-GNM3B | 専用型番（ヤマダデンキ） | ND55-GWM3SC | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | ? |  | — |
+| Dell | Dell 15 D15260 ND85-GWM3BJ | ND85-GWM3BJ | 専用型番（ジョーシン） | ND85-GWM3SC | 2026 夏 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | ? |  | — |
+| Dell | Dell 14 Plus MCL54-FNC | MCL54-FNC |  |  | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 14.0 型 | 1.52 kg |  | ○ |
+| Dell | Dell 16 Plus NCL56-FNC | NCL56-FNC |  |  | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 16.0 型 | 1.83 kg |  | ○ |
+| Dell | Dell 16 DC16250（直販） | DC16250 |  |  | 2026 春 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.98 kg |  | — |
+| Dell | Dell 14 DC14255 | DC14255 |  |  | 2026 夏 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | ? |  | ○ |
+| Dell | XPS 13 DX13260 MAX53T-GWM3SC | MAX53T-GWM3SC |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg |  | — |
+| Dell | XPS 13 DX13260 MAX43T-GWM3SC | MAX43T-GWM3SC |  |  | 2026 秋冬 | Core 5 320 | 8 GB / 512 GB | 13.4 型 | 1.0 kg |  | — |
+| Dell | Alienware 15 DA15265 | NAA65-GNC |  |  | 2026 夏 | Ryzen 7 260 | 16 GB / 512 GB | 15.3 型 | 2.25 kg | GeForce RTX 5050 | — |
+| Dell | Alienware 16X Aurora AC16251 | NAA96-GNC |  |  | 2026 夏 | Core Ultra 9 290HX Plus | 32 GB / 1 TB | 16.0 型 | 2.61 kg | GeForce RTX 5070 Ti | — |
+| Dell | Alienware 18 Area-51 AA18250 | NAA108-GNC |  |  | 2026 夏 | Core Ultra 9 290HX Plus | 32 GB / 1 TB | 18.0 型 | 4.34 kg | GeForce RTX 5080 | — |
+| Dell | Dell 24 オールインワン EC24250 | AD47-GHM3BC |  |  | 2026 春 | Core i5-1334U | 16 GB / 512 GB | 23.8 型 | 5.28 kg |  | — |
+| ASUS | Vivobook 16 M1607GA（Ryzen AI 7） | M1607GA-AI7165BU |  |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
+| ASUS | Vivobook 16 X1607AA（Core Ultra 5） | X1607AA-U5165B |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
+| ASUS | Vivobook 16 X1607QA（Snapdragon） | X1607QA-PU85W |  |  | 2026 夏 | Snapdragon X X1-26-100 | 8 GB / 256 GB | 16.0 型 | 1.88 kg |  | — |
+| ASUS | Vivobook 15 X1504MA（Core 5） | X1504MA-C5165SL |  |  | 2026 秋冬 | Core 5 315 | 16 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
+| ASUS | Vivobook S 16 S5608QA | S5608QA-PU162BU |  |  | 2026 秋冬 | Snapdragon X X1-26-101 | 16 GB / 256 GB | 16.0 型 | 1.6 kg |  | ○ |
+| ASUS | Vivobook S 14 S5408QA | S5408QA-PU162BU |  |  | 2026 冬 | Snapdragon X X1-26-101 | 16 GB / 256 GB | 14.0 型 | 1.28 kg |  | ○ |
+| ASUS | Zenbook 14 UM3406GA（Ryzen AI 5） | UM3406GA-TAI5165WS |  |  | 2026 春 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 1.28 kg |  | ○ |
+| ASUS | Zenbook 14 UM3406GA（Ryzen AI 7） | UM3406GA-TAI7161WS |  |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 1 TB | 14.0 型 | 1.28 kg |  | ○ |
+| ASUS | Zenbook 14 UX3480KA（Ryzen AI 5） | UX3480KA-TAI5165BUS |  |  | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.3 kg |  | ○ |
+| ASUS | Zenbook 14 UX3480KA（Ryzen AI 7） | UX3480KA-TAI7165BUS |  |  | 2026 冬 | Ryzen AI 7 345 | 16 GB / 512 GB | 14.0 型 | 1.3 kg |  | ○ |
+| ASUS | Zenbook 14 UX3480QA（Snapdragon） | UX3480QA-PU162BU |  |  | 2026 秋冬 | Snapdragon X X1-26-100 | 16 GB / 256 GB | 14.0 型 | 1.1 kg |  | ○ |
+| ASUS | Zenbook SORA 16 UX3607QA | UX3607QA-PU1 |  |  | 2026 夏 | Snapdragon X X1-26-100 | 16 GB / 512 GB | 16.0 型 | 1.1 kg |  | ○ |
+| ASUS | Zenbook S14 UX5406AA | UX5406AA-T3U9 |  |  | 2026 春 | Core Ultra 9 386H | 32 GB / 1 TB | 14.0 型 | 1.2 kg |  | ○ |
+| ASUS | Zenbook DUO UX8407AA | UX8407AA-X9H321WS |  |  | 2026 春 | Core Ultra X9 388H | 32 GB / 1 TB | 14.0 型 | 1.35 kg |  | ○ |
+| ASUS | TUF Gaming A16 FA608UMI | FA608UMI |  |  | 2026 春 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.2 kg | GeForce RTX 5060 | — |
+| ASUS | Vivobook 16 M1607GA-AI7165WSBUE6 | M1607GA-AI7165WSBUE6 | オリジナル（エディオン） | M1607GA-AI7165BU | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
+| ASUS | Vivobook S14 M3407KA-AI5165WSGRE6/EC | M3407KA-AI5165WSGRE6/EC | オリジナル（エディオン） | M3407KA-AI5165GRS | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | ○ |
+| ASUS | Zenbook 14 UX3480KA-TAI5162BUSE6 | UX3480KA-TAI5162BUSE6 | オリジナル（エディオン） | UX3480KA-TAI5165BUS | 2026 冬 | Ryzen AI 5 330 | 16 GB / 256 GB | 14.0 型 | 1.3 kg |  | ○ |
+| ASUS | Zenbook 14 UX3480KA-TAI7165BUSE6 | UX3480KA-TAI7165BUSE6 | オリジナル（エディオン） | UX3480KA-TAI7165BUS | 2026 冬 | Ryzen AI 7 345 | 16 GB / 512 GB | 14.0 型 | 1.3 kg |  | ○ |
+| ASUS | Vivobook 15 X1504MA-C385WSBUE6 | X1504MA-C385WSBUE6 | オリジナル（エディオン） | X1504MA-C385BUA | 2026 秋冬 | Core 3 304 | 8 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
+| ASUS | Vivobook 15 X1504MA-C5165WSBUE6 | X1504MA-C5165WSBUE6 | オリジナル（エディオン） | X1504MA-C5165SL | 2026 秋冬 | Core 5 315 | 16 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
+| ASUS | Vivobook 15 M1502NAQ-R7165WSBUE6 | M1502NAQ-R7165WSBUE6 | オリジナル（エディオン） | M1502NAQ-R7165SIRAS | 2026 春 | Ryzen 7 170 | 16 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
+| ASUS | Vivobook 16 M1607KA-AI5YAWS | M1607KA-AI5YAWS | 専用型番（ヤマダデンキ） | M1607KA-AI5165WS3 | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 16.0 型 | ? |  | ○ |
+| ASUS | Vivobook Go 15 E1504FA-R385WSBLE6 | E1504FA-R385WSBLE6 | オリジナル（エディオン） | E1504FA-R385SIWS | 2026 夏 | Ryzen 3 7320U | 8 GB / 512 GB | 15.6 型 | 1.63 kg |  | — |
+| ASUS | Vivobook Go 15 E1504FA-R5165WSBLE6 | E1504FA-R5165WSBLE6 | オリジナル（エディオン） | E1504FA-R5165SIWS | 2026 春 | Ryzen 5 7520U | 16 GB / 512 GB | 15.6 型 | 1.63 kg |  | — |
+| ASUS | Vivobook S 14 M3407KA | M3407KA-AI5165GRS |  |  | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | ○ |
+| ASUS | Vivobook 16 M1607KA | M1607KA-AI5165WS3 |  |  | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
+| ASUS | Vivobook Go 15 E1504FA | E1504FA-R385SIWS |  |  | 2026 夏 | Ryzen 3 7320U | 8 GB / 512 GB | 15.6 型 | 1.63 kg |  | — |
+| ASUS | Vivobook Go 15 E1504FA | E1504FA-R5165SIWS |  |  | 2026 春 | Ryzen 5 7520U | 16 GB / 512 GB | 15.6 型 | 1.63 kg |  | — |
+| ASUS | Vivobook 15 M1502NAQ | M1502NAQ-R7165SIRAS |  |  | 2026 夏 | Ryzen 7 170 | 16 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
+| ASUS | Vivobook 15 X1504MA（Core 3） | X1504MA-C385BUA |  |  | 2026 夏 | Core 3 304 | 8 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
+| ASUS | TUF Gaming A15 FA506NCG | FA506NCG-R7R3050T16G |  |  | 2026 夏 | Ryzen 7 8845HS | 16 GB / 512 GB | 15.6 型 | 2.3 kg | GeForce RTX 3050 | — |
+| ASUS | TUF Gaming A16 FA608UMI（32 GB） | FA608UMI-R7R5060S |  |  | 2026 夏 | Ryzen 7 260 | 32 GB / 1 TB | 16.0 型 | 2.2 kg | GeForce RTX 5060 | — |
+| ASUS | TUF Gaming A14 FA401UH | FA401UH-R7R505016G |  |  | 2026 春 | Ryzen 7 260 | 16 GB / 512 GB | 14.0 型 | 1.46 kg | GeForce RTX 5050 | — |
+| ASUS | TUF Gaming A16 FA608UHI | FA608UHI-R7R5050 |  |  | 2026 春 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.2 kg | GeForce RTX 5050 | — |
+| ASUS | TUF Gaming A14 FA401GM（16 GB） | FA401GM-AI9R506016G |  |  | 2026 春 | Ryzen AI 9 465 | 16 GB / 512 GB | 14.0 型 | 1.46 kg | GeForce RTX 5060 | ○ |
+| ASUS | TUF Gaming A14 FA401GM（32 GB） | FA401GM-AI9R5060 |  |  | 2026 夏 | Ryzen AI 9 465 | 32 GB / 1 TB | 14.0 型 | 1.46 kg | GeForce RTX 5060 | ○ |
+| ASUS | TUF Gaming F16 FX608JPR | FX608JPR-I7R5070321T |  |  | 2026 夏 | Core i7-14650HX | 32 GB / 1 TB | 16.0 型 | 2.3 kg | GeForce RTX 5070 | — |
+| ASUS | ROG Strix G16 G614FR | G614FR-R9X3D5070TI300 |  |  | 2026 夏 | Ryzen 9 9955HX3D | 32 GB / 1 TB | 16.0 型 | 2.5 kg | GeForce RTX 5070 Ti | — |
+| ASUS | ROG Strix SCAR 18 G835LWG | G835LWG-U9R5080 |  |  | 2026 夏 | Core Ultra 9 290HX Plus | 64 GB / 2 TB | 18.0 型 | 3.73 kg | GeForce RTX 5080 | — |
+| ASUS | ROG Zephyrus G14 GA403GM | GA403GM-AI9R5060W |  |  | 2026 夏 | Ryzen AI 9 465 | 32 GB / 1 TB | 14.0 型 | 1.5 kg | GeForce RTX 5060 | ○ |
+| ASUS | ROG Zephyrus G14 GU405AR | GU405AR-U9R5070TIG |  |  | 2026 夏 | Core Ultra 9 386H | 32 GB / 1 TB | 14.0 型 | 1.58 kg | GeForce RTX 5070 Ti | ○ |
+| ASUS | ROG Zephyrus G16 GU606AP | GU606AP-U9R5070G |  |  | 2026 夏 | Core Ultra 9 386H | 32 GB / 1 TB | 16.0 型 | 1.85 kg | GeForce RTX 5070 | ○ |
+| ASUS | ROG Zephyrus DUO GX651AX | GX651AX-U9R5090 |  |  | 2026 夏 | Core Ultra 9 386H | 64 GB / 2 TB | 16.0 型 | 2.3 kg | GeForce RTX 5090 | ○ |
+| ASUS | ProArt P14 H7407BA | H7407BA-SUNX1281BLP |  |  | 2026 秋冬 | RTX Spark N1X | 128 GB / 1 TB | 14.0 型 | 1.48 kg | RTX（N1X に内蔵・6144 コア） | ○ |
+| ASUS | ProArt P16 H7607BA | H7607BA-NX1281BLP |  |  | 2026 秋冬 | RTX Spark N1X | 128 GB / 1 TB | 16.0 型 | 1.77 kg | RTX（N1X に内蔵・6144 コア） | ○ |
+| ASUS | ASUS V600 AiO VM640GA（Office なし） | VM640GA-WPC006W |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 23.8 型 | 5.76 kg |  | ○ |
+| ASUS | ASUS V600 AiO VM640GA | VM640GA-WPC006WS |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 23.8 型 | 5.76 kg |  | ○ |
+| ASUS | ASUS V600 AiO VM670GA（Office なし） | VM670GA-WPE047W |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 1 TB | 27.0 型 | 7.82 kg |  | ○ |
+| ASUS | ASUS V600 AiO VM670GA | VM670GA-WPE005WS |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 1 TB | 27.0 型 | 7.82 kg |  | ○ |
+| HP | HP OmniBook 3 14 G1（Core 5） | DQ7M1PA-AAAB |  |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | — |
+| HP | HP OmniBook 3 14 G1（Core 7） | DQ8X4PA-AAAB |  |  | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | — |
+| HP | HP OmniBook 3 14 G1（Core Ultra 5） | D80NNPA-AAAD |  |  | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | ○ |
+| HP | HP OmniBook 3 16 G1（Core 5） | DF7P1PA-AAAB |  |  | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 16.0 型 | 1.64 kg |  | — |
+| HP | HP OmniBook 3 16 G1（Core 7） | DF7P3PA-AAAB |  |  | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 16.0 型 | 1.64 kg |  | — |
+| HP | HP OmniBook 3 16 G1（Core Ultra 5） | D80S1PA-AAAD |  |  | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 16.0 型 | 1.64 kg |  | ○ |
+| HP | HP OmniBook 5 16 G1 | BF8P4PA-AAAV |  |  | 2026 春 | Ryzen 7 8840U | 16 GB / 512 GB | 16.0 型 | 1.79 kg |  | — |
+| HP | HP OmniBook X 14 G1 | D9VP1PA-AAAB |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 1 TB | 14.0 型 | 1.3 kg |  | ○ |
+| HP | HyperX OMEN 15 G1 | D5DM6PA-AACB |  |  | 2026 秋冬 | Core i7-14650HX | 24 GB / 1 TB | 15.3 型 | 2.21 kg | GeForce RTX 5060 | — |
+| Apple | MacBook Neo（256 GB） | MHFA4J/A |  |  | 2026 春 | Apple A18 Pro | 8 GB / 256 GB | 13.0 型 | 1.23 kg |  | — |
+| Apple | MacBook Neo（512 GB） | MHFE4J/A |  |  | 2026 春 | Apple A18 Pro | 8 GB / 512 GB | 13.0 型 | 1.23 kg |  | — |
+| Apple | MacBook Air 13 インチ M5（512 GB） | MDH74J/A |  |  | 2026 春 | Apple M5 | 16 GB / 512 GB | 13.0 型 | 1.23 kg |  | — |
+| Apple | MacBook Air 13 インチ M5（1 TB） | MDH84J/A |  |  | 2026 春 | Apple M5 | 16 GB / 1 TB | 13.0 型 | 1.23 kg |  | — |
+| Apple | MacBook Air 13 インチ M5（24 GB・1 TB） | MDHG4J/A |  |  | 2026 春 | Apple M5 | 24 GB / 1 TB | 13.0 型 | 1.23 kg |  | — |
+| Apple | MacBook Air 15 インチ M5（512 GB） | MDV94J/A |  |  | 2026 春 | Apple M5 | 16 GB / 512 GB | 15.0 型 | 1.51 kg |  | — |
+| Apple | MacBook Air 15 インチ M5（1 TB） | MDVA4J/A |  |  | 2026 春 | Apple M5 | 16 GB / 1 TB | 15.0 型 | 1.51 kg |  | — |
+| Apple | MacBook Air 15 インチ M5（24 GB・1 TB） | MDVU4J/A |  |  | 2026 春 | Apple M5 | 24 GB / 1 TB | 15.0 型 | 1.51 kg |  | — |
+| Apple | MacBook Pro 14 インチ M6（16 GB） | MHWT4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 1 TB | 14.0 型 | 1.55 kg |  | — |
+| Apple | MacBook Pro 14 インチ M6（24 GB） | MHWU4J/A |  |  | 2026 冬 | Apple M6 | 24 GB / 1 TB | 14.0 型 | 1.55 kg |  | — |
+| Apple | MacBook Pro 14 インチ M5 Pro（24 GB） | MJ2G4J/A |  |  | 2026 冬 | Apple M5 Pro | 24 GB / 1 TB | 14.0 型 | 1.38 kg |  | — |
+| Apple | MacBook Pro 14 インチ M5 Pro（48 GB） | MMF64J/A |  |  | 2026 冬 | Apple M5 Pro | 48 GB / 1 TB | 14.0 型 | 1.38 kg |  | — |
+| Apple | MacBook Pro 14 インチ M5 Max | MJ2J4J/A |  |  | 2026 冬 | Apple M5 Max | 36 GB / 2 TB | 14.0 型 | 1.4 kg |  | — |
+| Apple | MacBook Pro 16 インチ M5 Pro（24 GB） | MJ2W4J/A |  |  | 2026 冬 | Apple M5 Pro | 24 GB / 1 TB | 16.0 型 | 1.82 kg |  | — |
+| Apple | MacBook Pro 16 インチ M5 Pro（48 GB） | MMF94J/A |  |  | 2026 冬 | Apple M5 Pro | 48 GB / 1 TB | 16.0 型 | 1.82 kg |  | — |
+| Apple | MacBook Pro 16 インチ M5 Max | MJ2X4J/A |  |  | 2026 冬 | Apple M5 Max | 36 GB / 2 TB | 16.0 型 | 1.84 kg |  | — |
+| Apple | iMac 24 インチ M6（10 コア） | MH064J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 256 GB | 24.0 型 | 4.42 kg |  | — |
+| Apple | iMac 24 インチ M6（12 コア・256 GB） | MH1D4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 256 GB | 24.0 型 | 4.44 kg |  | — |
+| Apple | iMac 24 インチ M6（12 コア・512 GB） | MH1F4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 512 GB | 24.0 型 | 4.44 kg |  | — |
+| Apple | iMac 24 インチ M6（24 GB） | MH1N4J/A |  |  | 2026 冬 | Apple M6 | 24 GB / 512 GB | 24.0 型 | 4.44 kg |  | — |
+| Microsoft | Surface Laptop 13 型（8 GB） | EP2-82092 |  |  | 2026 夏 | Snapdragon X Plus | 8 GB / 256 GB | 13.0 型 | 1.22 kg |  | — |
+| Microsoft | Surface Laptop 第 8 世代 13.8 型 | EP2-59027 |  |  | 2026 夏 | Snapdragon X2 Plus | 16 GB / 512 GB | 13.8 型 | 1.36 kg |  | ○ |
+| Microsoft | Surface Laptop 第 8 世代 15 型 | EP2-60874 |  |  | 2026 夏 | Snapdragon X2 Plus | 16 GB / 512 GB | 15.0 型 | 1.66 kg |  | ○ |
+| Microsoft | Surface Laptop Ultra（24 GB） | EP2-58086 |  |  | 2026 秋冬 | RTX Spark N1X | 24 GB / 512 GB | 15.0 型 | 2.0 kg | RTX（N1X に内蔵・5120 コア） | ○ |
+| Microsoft | Surface Laptop Ultra（32 GB） | EP2-58026 |  |  | 2026 秋冬 | RTX Spark N1X | 32 GB / 1 TB | 15.0 型 | 2.0 kg | RTX（N1X に内蔵・5120 コア） | ○ |
+| Microsoft | Surface Pro 12 型（8 GB） | EP2-81991 |  |  | 2026 夏 | Snapdragon X Plus | 8 GB / 256 GB | 12.0 型 | 0.686 kg |  | — |
+| Microsoft | Surface Pro 12 インチ 第 2 世代（256 GB） | EP2-83415 |  |  | 2026 秋冬 | Snapdragon X2 Plus | 16 GB / 256 GB | 12.0 型 | 0.686 kg |  | ○ |
+| Microsoft | Surface Pro 12 インチ 第 2 世代（512 GB） | EP2-74791 |  |  | 2026 秋冬 | Snapdragon X2 Plus | 16 GB / 512 GB | 12.0 型 | 0.686 kg |  | ○ |
+| Microsoft | Surface Pro 第 12 世代 13 型（256 GB） | EP2-71937 |  |  | 2026 夏 | Snapdragon X2 Plus | 16 GB / 256 GB | 13.0 型 | 0.895 kg |  | ○ |
+| Microsoft | Surface Pro 第 12 世代 13 型（512 GB） | EP2-73304 |  |  | 2026 夏 | Snapdragon X2 Plus | 16 GB / 512 GB | 13.0 型 | 0.895 kg |  | ○ |
+| Microsoft | Surface Pro 第 12 世代 13 型（X2 Elite） | EP2-65227 |  |  | 2026 夏 | Snapdragon X2 Elite | 32 GB / 1 TB | 13.0 型 | 0.895 kg |  | ○ |
+| MSI | Cyborg 15 Black Edition A13V | Cyborg-15-Black-Edition-A13VEO-5799JP |  |  | 2026 夏 | Core i7-13620H | 16 GB / 512 GB | 15.6 型 | 1.98 kg | GeForce RTX 4050 | — |
+| MSI | Cyborg 15 C13W（16 GB） | Cyborg-15-C13WFO-5899JP |  |  | 2026 秋冬 | Core i7-13620H | 16 GB / 512 GB | 15.6 型 | 1.98 kg | GeForce RTX 5060 | — |
+| MSI | Cyborg 15 C13W（32 GB） | Cyborg-15-C13WFO-5999JP |  |  | 2026 冬 | Core i7-13620H | 32 GB / 512 GB | 15.6 型 | 1.98 kg | GeForce RTX 5060 | — |
+| MSI | Cyborg 15 B13W | Cyborg-15-B13WFKG-5066JP |  |  | 2026 春 | Core i7-13620H | 16 GB / 1 TB | 15.6 型 | 2.2 kg | GeForce RTX 5060 | — |
+| MSI | Cyborg 17 B13W | Cyborg-17-B13WGKG-2759JP |  |  | 2026 秋冬 | Core i7-13620H | 16 GB / 1 TB | 17.3 型 | 2.6 kg | GeForce RTX 5070 | — |
+| MSI | Crosshair A16 HX E8W | Crosshair-A16-HX-E8WFK-2719JP |  |  | 2026 夏 | Ryzen 7 8840HX | 32 GB / 1 TB | 16.0 型 | 2.3 kg | GeForce RTX 5060 | — |
+| MSI | Crosshair A16 HX MLG Edition E8W | Crosshair-A16-HX-MLG-Edition-E8WGK-2800JP |  |  | 2026 秋冬 | Ryzen 9 8940HX | 32 GB / 1 TB | 16.0 型 | 2.3 kg | GeForce RTX 5070 | — |
+| MSI | Crosshair 18 HX AI A2XW | Crosshair-18-HX-AI-A2XWGXKG-2680JP |  |  | 2026 夏 | Core Ultra 9 275HX | 32 GB / 1 TB | 18.0 型 | 3.1 kg | GeForce RTX 5070 | — |
+| MSI | Raider 16 HX B2W（Core Ultra 7） | Raider-16-HX-B2WGX-2669JP |  |  | 2026 夏 | Core Ultra 7 251HX | 32 GB / 1 TB | 16.0 型 | 2.3 kg | GeForce RTX 5070 | — |
+| MSI | Raider 16 HX B2W（Core Ultra 9） | Raider-16-HX-B2WH-2689JP |  |  | 2026 秋冬 | Core Ultra 9 275HX | 32 GB / 1 TB | 16.0 型 | 2.45 kg | GeForce RTX 5070 Ti | — |
+| MSI | Stealth 16 AI+ B3W（RTX 5060） | Stealth-16-AI+B3WF-2679JP |  |  | 2026 夏 | Core Ultra 9 386H | 32 GB / 1 TB | 16.0 型 | 1.99 kg | GeForce RTX 5060 | ○ |
+| MSI | Stealth 16 AI+ B3W（RTX 5070 Ti） | Stealth-16-AI+B3WH-2670JP |  |  | 2026 夏 | Core Ultra 9 386H | 32 GB / 1 TB | 16.0 型 | 1.99 kg | GeForce RTX 5070 Ti | ○ |
+| MSI | Modern 14S G3M | Modern-14S-G3MG-2655JP |  |  | 2026 夏 | Core 7 350 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | — |
+| MSI | Modern 16S G3M | Modern-16S-G3MG-2645JP |  |  | 2026 夏 | Core 7 350 | 16 GB / 512 GB | 16.0 型 | 1.7 kg |  | — |
+| MSI | Modern 16S AI+ G3M | Modern-16S-AI+G3MG-2649JP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 1 TB | 16.0 型 | 1.75 kg |  | ○ |
+| Acer | Nitro V 15 ANV15-52 | ANV15-52-F76Z45 |  |  | 2026 春 | Core 7 240H | 16 GB / 1 TB | 15.6 型 | 2.16 kg | GeForce RTX 4050 | — |
+| Acer | Nitro V 16 ANV16-I31（RTX 5050） | ANV16-I31-N76Y55 |  |  | 2026 冬 | Core 7 240H | 16 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5050 | — |
+| Acer | Nitro V 16 ANV16-I31（RTX 5060・512 GB） | ANV16-I31-N73Y56 |  |  | 2026 冬 | Core 7 240H | 32 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
+| Acer | Nitro V 16 ANV16-I31（RTX 5060・1 TB） | ANV16-I31-N73Z56 |  |  | 2026 夏 | Core 7 240H | 32 GB / 1 TB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
+| Acer | Nitro V 16 ANV16-I31（RTX 5070） | ANV16-I31-A73Y57 |  |  | 2026 冬 | Core 7 240H | 32 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5070 | — |
+| Acer | Nitro V 16S AI ANV16S-41（春） | ANV16S-41-A76Y56 |  |  | 2026 春 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
+| Acer | Nitro V 16S AI ANV16S-41（冬） | ANV16S-41-N76Y56 |  |  | 2026 冬 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
+| Acer | Nitro V 16 AI ANV16-A71（RTX 5060・512 GB） | ANV16-A71-N73Y56 |  |  | 2026 冬 | Ryzen AI 7 450 | 32 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | ○ |
+| Acer | Nitro V 16 AI ANV16-A71（RTX 5060・1 TB） | ANV16-A71-N73Z56 |  |  | 2026 夏 | Ryzen AI 7 450 | 32 GB / 1 TB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | ○ |
+| Acer | Nitro V 16 AI ANV16-A71（RTX 5070） | ANV16-A71-N73Z57 |  |  | 2026 冬 | Ryzen AI 7 450 | 32 GB / 1 TB | 16.0 型 | 2.1 kg | GeForce RTX 5070 | ○ |
+| Acer | Nitro V 16 AI ANV16-I51 | ANV16-I51-N73Y57 |  |  | 2026 冬 | Core Ultra 7 355 | 32 GB / 512 GB | 16.0 型 | 2.15 kg | GeForce RTX 5070 | ○ |
+| Acer | Predator Helios Neo 16S AI（RTX 5060） | PHN16S-I51-N73Z56 |  |  | 2026 夏 | Core Ultra 7 356H | 32 GB / 1 TB | 16.0 型 | 2.16 kg | GeForce RTX 5060 | ○ |
+| Acer | Predator Helios Neo 16S AI（RTX 5070） | PHN16S-I51-N93Z57 |  |  | 2026 夏 | Core Ultra 9 386H | 32 GB / 1 TB | 16.0 型 | 2.16 kg | GeForce RTX 5070 | ○ |
+| Acer | Predator Helios 18 AI | PH18-I71-A93Z58/E |  |  | 2026 夏 | Core Ultra 9 290HX Plus | 32 GB / 1 TB | 18.0 型 | 3.5 kg | GeForce RTX 5080 | — |
+| Acer | Aspire 14 AI（Core Ultra 5） | A14-I71M-N56Y/F |  |  | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 1.22 kg |  | ○ |
+| Acer | Aspire 14 AI（Core Ultra 7） | A14-I71M-N76Z/F |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 1 TB | 14.0 型 | 1.22 kg |  | ○ |
+| GIGABYTE | GAMING A16（RTX 5050） | 3THK3JP893SP |  |  | 2026 夏 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.2 kg | GeForce RTX 5050 | — |
+| GIGABYTE | GAMING A16（RTX 5060） | EVHS3JP894SP |  |  | 2026 秋冬 | Core Ultra 9 185H | 16 GB / 1 TB | 16.0 型 | 2.2 kg | GeForce RTX 5060 | — |
+| GIGABYTE | GAMING A16（RTX 5070） | EWHS3JP894SP |  |  | 2026 秋冬 | Core Ultra 9 185H | 16 GB / 1 TB | 16.0 型 | 2.2 kg | GeForce RTX 5070 | — |
+| GIGABYTE | GAMING A18 PRO（RTX 5070 Ti） | DXJG3JPBC4JH |  |  | 2026 春 | Core 7 240H | 32 GB / 1 TB | 18.0 型 | 2.9 kg | GeForce RTX 5070 Ti | — |
+| GIGABYTE | GAMING A18 PRO（RTX 5080） | DYJG3JPBC4JH |  |  | 2026 春 | Core 7 240H | 32 GB / 1 TB | 18.0 型 | 2.9 kg | GeForce RTX 5080 | — |
+| GIGABYTE | AERO X16 | 4PHN4JPC64DH |  |  | 2026 夏 | Ryzen AI 9 465 | 32 GB / 1 TB | 16.0 型 | 1.9 kg | GeForce RTX 5070 | ○ |
+| GIGABYTE | AORUS MASTER 16（RTX 5070 Ti） | 6XJM4JPE64SP |  |  | 2026 夏 | Ryzen 9 9955HX3D | 32 GB / 1 TB | 16.0 型 | 2.3 kg | GeForce RTX 5070 Ti | — |
+| GIGABYTE | AORUS MASTER 16（RTX 5080） | 6YJM5JPE64SP |  |  | 2026 夏 | Ryzen 9 9955HX3D | 32 GB / 1 TB | 16.0 型 | 2.3 kg | GeForce RTX 5080 | — |
+| GIGABYTE | AORUS MASTER 16（RTX 5090） | 6ZJM6JPE64SP |  |  | 2026 夏 | Ryzen 9 9955HX3D | 32 GB / 1 TB | 16.0 型 | 2.3 kg | GeForce RTX 5090 | — |
 
 ○ は Copilot+ PC、— は違う、? は未確認。「元モデル」は店オリジナルのもとになった通常モデルの型番。「店」の欄の「オリジナル」は店がオリジナル・限定と書いているもの、「専用型番」は店の表記はないがその店向けの型番のもの。
 

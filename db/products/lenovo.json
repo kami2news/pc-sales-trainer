@@ -1,7 +1,7 @@
 {
  "maker": "lenovo",
  "makerName": "Lenovo（レノボ・ジャパン）",
- "updated": "2026-12-04",
+ "updated": "2026-12-29",
  "series": [
   {
    "id": "ideapad-slim3",
@@ -16,6 +16,34 @@
    "kind": "standard",
    "summary": "IdeaPad の上位。有機 EL の機種もある",
    "salesPoint": "画面の見やすさと性能のバランスを取りたい人に"
+  },
+  {
+   "id": "loq",
+   "name": "LOQ",
+   "kind": "standard",
+   "summary": "手ごろなゲーミングノート",
+   "salesPoint": "予算を抑えてゲームをしたい人に"
+  },
+  {
+   "id": "legion",
+   "name": "Legion",
+   "kind": "standard",
+   "summary": "ゲーミングの上位",
+   "salesPoint": "ゲームをしっかり遊びたい人に"
+  },
+  {
+   "id": "ideapad-vibe",
+   "name": "IdeaPad Vibe",
+   "kind": "standard",
+   "summary": "色を選べる新しいシリーズ（2026 年 12 月）",
+   "salesPoint": "見た目も選びたい人に"
+  },
+  {
+   "id": "yoga",
+   "name": "Yoga",
+   "kind": "mobile",
+   "summary": "薄くて軽い上位シリーズ",
+   "salesPoint": "持ち歩きと質感を両方求める人に"
   }
  ],
  "models": [
@@ -36,15 +64,16 @@
     "touch": null
    },
    "weightKg": null,
-   "batteryVideoHours": null,
-   "opticalDrive": null,
+   "batteryVideoHours": 10.9,
+   "opticalDrive": false,
    "office": "Office H&B",
    "copilotPlus": true,
    "notes": [
     "メモリは 16 GB まで"
    ],
    "sources": [
-    "https://www.biccamera.com/bc/item/15031538/"
+    "https://www.biccamera.com/bc/item/15031538/",
+    "https://www.yodobashi.com/product/100000001009832508/"
    ],
    "surface": "非光沢",
    "ports": {
@@ -77,15 +106,17 @@
     "resolution": "WUXGA",
     "touch": null
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.43,
+   "batteryVideoHours": 23.3,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/community/product/100000001009933721/index.html"
-   ]
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
   },
   {
    "id": "len-83us0007jp",
@@ -103,9 +134,9 @@
     "resolution": "WUXGA",
     "touch": null
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
-   "opticalDrive": null,
+   "weightKg": 1.73,
+   "batteryVideoHours": 16.3,
+   "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [],
@@ -206,6 +237,601 @@
    "colors": [
     "ルナグレー"
    ]
+  },
+  {
+   "id": "leno-83tn008sjp",
+   "series": "loq",
+   "name": "LOQ 15AHP11",
+   "partNumber": "83TN008SJP",
+   "season": "2026 夏",
+   "released": "2026-08-06",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 250",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": 6.2,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010010076/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "leno-83jh00exjp",
+   "series": "loq",
+   "name": "LOQ 17IRX10（16 GB）",
+   "partNumber": "83JH00EXJP",
+   "season": "2026 夏",
+   "released": "2026-06-05",
+   "channel": "店頭",
+   "cpu": "Core i7-14700HX",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 17.3,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 2.9,
+   "batteryVideoHours": 4.4,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009926409/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true,
+    "card": null
+   }
+  },
+  {
+   "id": "leno-83jh00eujp",
+   "series": "loq",
+   "name": "LOQ 17IRX10（32 GB）",
+   "partNumber": "83JH00EUJP",
+   "season": "2026 夏",
+   "released": "2026-06-05",
+   "channel": "店頭",
+   "cpu": "Core i7-14700HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 17.3,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 2.9,
+   "batteryVideoHours": 4.4,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009926410/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true,
+    "card": null
+   }
+  },
+  {
+   "id": "leno-83ly00uvjp",
+   "series": "legion",
+   "name": "Legion 5i Gen 10",
+   "partNumber": "83LY00UVJP",
+   "season": "2026 夏",
+   "released": "2026-06-05",
+   "channel": "店頭",
+   "cpu": "Core i9-14900HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.1,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009926411/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true,
+    "card": null
+   }
+  },
+  {
+   "id": "leno-83rs003djp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83RS003DJP",
+   "partNumber": "83RS003DJP",
+   "season": "2026 夏",
+   "released": "2026-06-26",
+   "channel": "店頭",
+   "cpu": "Core 3 304",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "Office なし（試用版）は 83RS003EJP"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009950760/"
+   ],
+   "batteryOther": {
+    "hours": 18.7,
+    "how": "アイドル時（何もしない状態）"
+   },
+   "wifi": "Wi-Fi 6"
+  },
+  {
+   "id": "leno-83rs0014jp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83RS0014JP",
+   "partNumber": "83RS0014JP",
+   "season": "2026 夏",
+   "released": "2026-06-12",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": 8.5,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009933722/"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "leno-83rs0018jp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83RS0018JP",
+   "partNumber": "83RS0018JP",
+   "season": "2026 夏",
+   "released": "2026-06-12",
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": 8.5,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009933723/"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "leno-83uq003ljp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83UQ003LJP",
+   "partNumber": "83UQ003LJP",
+   "season": "2026 夏",
+   "released": "2026-06-12",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.43,
+   "batteryVideoHours": 23.3,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009933720/"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "leno-83us0008jp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83US0008JP",
+   "partNumber": "83US0008JP",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.73,
+   "batteryVideoHours": 16.3,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009838724/"
+   ],
+   "wifi": "Wi-Fi 6"
+  },
+  {
+   "id": "leno-83n30080jp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3x Gen 10",
+   "partNumber": "83N30080JP",
+   "season": "2026 夏",
+   "released": "2026-06-12",
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.55,
+   "batteryVideoHours": 13.2,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009933724/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   }
+  },
+  {
+   "id": "leno-83yv00cfjp",
+   "series": "ideapad-slim5",
+   "name": "IdeaPad Slim 5i Ultra Gen 11（Core 5）",
+   "partNumber": "83YV00CFJP",
+   "season": "2026 冬",
+   "released": "2026-12-04",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.14,
+   "batteryVideoHours": 20.6,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010346548/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢"
+  },
+  {
+   "id": "leno-83yv00cgjp",
+   "series": "ideapad-slim5",
+   "name": "IdeaPad Slim 5i Ultra Gen 11（Core 7）",
+   "partNumber": "83YV00CGJP",
+   "season": "2026 冬",
+   "released": "2026-12-04",
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.14,
+   "batteryVideoHours": 20.6,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010346549/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢"
+  },
+  {
+   "id": "leno-83xm001pjp",
+   "series": "ideapad-vibe",
+   "name": "IdeaPad Vibe Gen 12 14 型（Ryzen AI 5）",
+   "partNumber": "83XM001PJP",
+   "season": "2026 冬",
+   "released": "2026-12-11",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 11.3,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "色はほかにラディアントコーラル・ムーディーブルー（型番は色ごとに違う）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010358699/"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "leno-83xk0019jp",
+   "series": "ideapad-vibe",
+   "name": "IdeaPad Vibe Gen 12 14 型（Ryzen AI 7）",
+   "partNumber": "83XK0019JP",
+   "season": "2026 冬",
+   "released": "2026-12-11",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 11.4,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "色はほかにムーディーブルー（型番は色ごとに違う）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010358701/"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "leno-83xn001xjp",
+   "series": "ideapad-vibe",
+   "name": "IdeaPad Vibe Gen 12 15.3 型（Ryzen AI 5）",
+   "partNumber": "83XN001XJP",
+   "season": "2026 冬",
+   "released": "2026-12-11",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.55,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "色はほかにローキーグレー（型番は色ごとに違う）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010358689/"
+   ],
+   "batteryOther": {
+    "hours": 15,
+    "how": "アイドル時（何もしない状態）"
+   },
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "leno-83xl0012jp",
+   "series": "ideapad-vibe",
+   "name": "IdeaPad Vibe Gen 12 15.3 型（Ryzen AI 7）",
+   "partNumber": "83XL0012JP",
+   "season": "2026 冬",
+   "released": "2026-12-11",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.55,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "色はほかにラディアントコーラル・ゼングリーン（型番は色ごとに違う）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010358713/"
+   ],
+   "batteryOther": {
+    "hours": 14.6,
+    "how": "アイドル時（何もしない状態）"
+   },
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢"
+  },
+  {
+   "id": "leno-83qm007wjp",
+   "series": "yoga",
+   "name": "Yoga Slim 7i Gen 11 Aura Edition（Core Ultra 5）",
+   "partNumber": "83QM007WJP",
+   "season": "2026 夏",
+   "released": "2026-06-26",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.14,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "色違いのシーシェルは 83QM009MJP"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009950765/"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "leno-83qm006gjp",
+   "series": "yoga",
+   "name": "Yoga Slim 7i Gen 11 Aura Edition（Core Ultra 7）",
+   "partNumber": "83QM006GJP",
+   "season": "2026 夏",
+   "released": "2026-06-26",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.14,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "色違いのシーシェルは 83QM009NJP"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009950763/"
+   ],
+   "wifi": "Wi-Fi 7"
+  },
+  {
+   "id": "leno-83n7002bjp",
+   "series": "yoga",
+   "name": "Yoga 9n 2-in-1 Gen 11",
+   "partNumber": "83N7002BJP",
+   "season": "2026 冬",
+   "released": "2026-11",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 64,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.94,
+   "batteryVideoHours": 11.9,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010312626/"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
   }
  ]
 }

@@ -29,9 +29,30 @@
    "kind": "standard",
    "summary": "丈夫なゲーミングノート。専用 GPU 付き",
    "salesPoint": "ゲームをしっかり遊びたい人に"
+  },
+  {
+   "id": "rog",
+   "name": "ROG",
+   "kind": "standard",
+   "summary": "ゲーミングの上位。薄い Zephyrus と、性能重視の Strix",
+   "salesPoint": "ゲームも動画編集も本格的にする人に"
+  },
+  {
+   "id": "proart",
+   "name": "ProArt",
+   "kind": "standard",
+   "summary": "写真や動画の制作向け",
+   "salesPoint": "制作の仕事に使う人に。Arm なのでソフトの確認が先"
+  },
+  {
+   "id": "aio",
+   "name": "V600 AiO",
+   "kind": "desktop",
+   "summary": "一体型。24 型と 27 型",
+   "salesPoint": "置き場所を決めて大画面で使う人に"
   }
  ],
- "updated": "2026-12-04",
+ "updated": "2026-12-29",
  "models": [
   {
    "id": "asus-vivo16-ai7",
@@ -52,7 +73,7 @@
    "weightKg": 1.88,
    "batteryVideoHours": 12.6,
    "opticalDrive": false,
-   "office": null,
+   "office": "なし",
    "copilotPlus": true,
    "notes": [
     "Office 付きは末尾 S（M1607GA-AI7165BUS）"
@@ -64,7 +85,8 @@
     "クワイエットブルー"
    ],
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "tenkey": true
   },
   {
    "id": "asus-vivo16-u5",
@@ -85,7 +107,7 @@
    "weightKg": 1.88,
    "batteryVideoHours": 15.7,
    "opticalDrive": false,
-   "office": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [],
    "sources": [
@@ -116,7 +138,7 @@
    "weightKg": 1.88,
    "batteryVideoHours": 19.6,
    "opticalDrive": false,
-   "office": null,
+   "office": "なし",
    "copilotPlus": false,
    "notes": [
     "メモリ 8 GB なので Copilot+ PC の要件に届かない"
@@ -150,7 +172,7 @@
    "weightKg": 1.7,
    "batteryVideoHours": 8.0,
    "opticalDrive": false,
-   "office": null,
+   "office": "なし",
    "copilotPlus": false,
    "notes": [
     "Office 付きは末尾 S"
@@ -160,7 +182,8 @@
    ],
    "colors": [
     "クールシルバー"
-   ]
+   ],
+   "wifi": "Wi-Fi 6"
   },
   {
    "id": "asus-vivos16",
@@ -181,7 +204,7 @@
    "weightKg": 1.6,
    "batteryVideoHours": null,
    "opticalDrive": false,
-   "office": null,
+   "office": "なし",
    "copilotPlus": true,
    "notes": [],
    "sources": [
@@ -213,7 +236,7 @@
    "weightKg": 1.28,
    "batteryVideoHours": null,
    "opticalDrive": false,
-   "office": null,
+   "office": "なし",
    "copilotPlus": true,
    "notes": [
     "メモリ 8 GB の S5408QA-PU82BU もある（Copilot+ PC ではない）"
@@ -373,9 +396,9 @@
     "touch": false
    },
    "weightKg": 1.1,
-   "batteryVideoHours": 30.0,
+   "batteryVideoHours": null,
    "opticalDrive": false,
-   "office": null,
+   "office": "なし",
    "copilotPlus": true,
    "notes": [],
    "sources": [
@@ -387,7 +410,11 @@
     "コモドコーラル"
    ],
    "wifi": "Wi-Fi 6E",
-   "surface": "光沢"
+   "surface": "光沢",
+   "batteryOther": {
+    "hours": 30,
+    "how": "測定方法の記載なし"
+   }
   },
   {
    "id": "asus-sora16",
@@ -520,7 +547,8 @@
    ],
    "gpu": "GeForce RTX 5060",
    "wifi": "Wi-Fi 6E",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "tenkey": true
   },
   {
    "id": "asus-vivo16-edion",
@@ -1177,6 +1205,619 @@
    ],
    "wifi": "Wi-Fi 6",
    "thicknessMm": 17.9
+  },
+  {
+   "id": "asus-fa506ncg-r7r3050t16g",
+   "series": "tuf",
+   "name": "TUF Gaming A15 FA506NCG",
+   "partNumber": "FA506NCG-R7R3050T16G",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 8845HS",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009937828/"
+   ],
+   "gpu": "GeForce RTX 3050",
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-fa608umi-r7r5060s",
+   "series": "tuf",
+   "name": "TUF Gaming A16 FA608UMI（32 GB）",
+   "partNumber": "FA608UMI-R7R5060S",
+   "season": "2026 夏",
+   "released": "2026-06-11",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 260",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009934865/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "batteryOther": {
+    "hours": 15.5,
+    "how": "アイドル時（何もしない状態）"
+   },
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-fa401uh-r7r505016g",
+   "series": "tuf",
+   "name": "TUF Gaming A14 FA401UH",
+   "partNumber": "FA401UH-R7R505016G",
+   "season": "2026 春",
+   "released": "2026-04-03",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 260",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WQXGA",
+    "touch": false
+   },
+   "weightKg": 1.46,
+   "batteryVideoHours": 11.6,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "色違いのムーンライトホワイトは FA401UH-R7R505016GW"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009790233/"
+   ],
+   "gpu": "GeForce RTX 5050",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "asus-fa608uhi-r7r5050",
+   "series": "tuf",
+   "name": "TUF Gaming A16 FA608UHI",
+   "partNumber": "FA608UHI-R7R5050",
+   "season": "2026 春",
+   "released": "2026-04-03",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 260",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009790236/"
+   ],
+   "gpu": "GeForce RTX 5050",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-fa401gm-ai9r506016g",
+   "series": "tuf",
+   "name": "TUF Gaming A14 FA401GM（16 GB）",
+   "partNumber": "FA401GM-AI9R506016G",
+   "season": "2026 春",
+   "released": "2026-04-10",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 9 465",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 1.46,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009790739/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-fa401gm-ai9r5060",
+   "series": "tuf",
+   "name": "TUF Gaming A14 FA401GM（32 GB）",
+   "partNumber": "FA401GM-AI9R5060",
+   "season": "2026 夏",
+   "released": "2026-06-11",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 9 465",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 1.46,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009934866/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": "microSD"
+   }
+  },
+  {
+   "id": "asus-fx608jpr-i7r5070321t",
+   "series": "tuf",
+   "name": "TUF Gaming F16 FX608JPR",
+   "partNumber": "FX608JPR-I7R5070321T",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Core i7-14650HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": 12.3,
+   "opticalDrive": null,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010114183/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-g614fr-r9x3d5070ti300",
+   "series": "rog",
+   "name": "ROG Strix G16 G614FR",
+   "partNumber": "G614FR-R9X3D5070TI300",
+   "season": "2026 夏",
+   "released": "2026-06-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 9 9955HX3D",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": false
+   },
+   "weightKg": 2.5,
+   "batteryVideoHours": 4.8,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009937831/"
+   ],
+   "gpu": "GeForce RTX 5070 Ti",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": null
+   }
+  },
+  {
+   "id": "asus-g835lwg-u9r5080",
+   "series": "rog",
+   "name": "ROG Strix SCAR 18 G835LWG",
+   "partNumber": "G835LWG-U9R5080",
+   "season": "2026 夏",
+   "released": "2026-06-24",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 290HX Plus",
+   "memoryGB": 64,
+   "storageGB": 2048,
+   "display": {
+    "inch": 18.0,
+    "resolution": "3840×2400",
+    "touch": null
+   },
+   "weightKg": 3.73,
+   "batteryVideoHours": 3.7,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009937830/"
+   ],
+   "gpu": "GeForce RTX 5080",
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-ga403gm-ai9r5060w",
+   "series": "rog",
+   "name": "ROG Zephyrus G14 GA403GM",
+   "partNumber": "GA403GM-AI9R5060W",
+   "season": "2026 夏",
+   "released": "2026-05-20",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 9 465",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "2880×1800",
+    "touch": null
+   },
+   "weightKg": 1.5,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009905451/"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-gu405ar-u9r5070tig",
+   "series": "rog",
+   "name": "ROG Zephyrus G14 GU405AR",
+   "partNumber": "GU405AR-U9R5070TIG",
+   "season": "2026 夏",
+   "released": "2026-05-20",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 386H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "2880×1800",
+    "touch": null
+   },
+   "weightKg": 1.58,
+   "batteryVideoHours": 16.2,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009905450/"
+   ],
+   "gpu": "GeForce RTX 5070 Ti",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-gu606ap-u9r5070g",
+   "series": "rog",
+   "name": "ROG Zephyrus G16 GU606AP",
+   "partNumber": "GU606AP-U9R5070G",
+   "season": "2026 夏",
+   "released": "2026-05-20",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 386H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 1.85,
+   "batteryVideoHours": 15.5,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009905449/"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-gx651ax-u9r5090",
+   "series": "rog",
+   "name": "ROG Zephyrus DUO GX651AX",
+   "partNumber": "GX651AX-U9R5090",
+   "season": "2026 夏",
+   "released": "2026-05-20",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 386H",
+   "memoryGB": 64,
+   "storageGB": 2048,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": 16.8,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [
+    "16 型の画面が 2 枚"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009905333/"
+   ],
+   "gpu": "GeForce RTX 5090",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "ports": {
+    "hdmi": true
+   }
+  },
+  {
+   "id": "asus-h7407ba-sunx1281blp",
+   "series": "proart",
+   "name": "ProArt P14 H7407BA",
+   "partNumber": "H7407BA-SUNX1281BLP",
+   "season": "2026 秋冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 128,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.48,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [
+    "色違いのネオホワイトは H7407BA-SUNX1281WHP",
+    "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010260524/"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-h7607ba-nx1281blp",
+   "series": "proart",
+   "name": "ProArt P16 H7607BA",
+   "partNumber": "H7607BA-NX1281BLP",
+   "season": "2026 秋冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 128,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "3840×2400",
+    "touch": true
+   },
+   "weightKg": 1.77,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [
+    "色違いのネオホワイトは H7607BA-NX1281WHP",
+    "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010260522/"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢"
+  },
+  {
+   "id": "asus-vm640ga-wpc006w",
+   "series": "aio",
+   "name": "ASUS V600 AiO VM640GA（Office なし）",
+   "partNumber": "VM640GA-WPC006W",
+   "season": "2026 夏",
+   "released": "2026-06-03",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 5.76,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009917556/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": null
+   }
+  },
+  {
+   "id": "asus-vm640ga-wpc006ws",
+   "series": "aio",
+   "name": "ASUS V600 AiO VM640GA",
+   "partNumber": "VM640GA-WPC006WS",
+   "season": "2026 夏",
+   "released": "2026-06-03",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 5.76,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009917557/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": null
+   }
+  },
+  {
+   "id": "asus-vm670ga-wpe047w",
+   "series": "aio",
+   "name": "ASUS V600 AiO VM670GA（Office なし）",
+   "partNumber": "VM670GA-WPE047W",
+   "season": "2026 夏",
+   "released": "2026-06-03",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 27.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 7.82,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009917558/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": null
+   }
+  },
+  {
+   "id": "asus-vm670ga-wpe005ws",
+   "series": "aio",
+   "name": "ASUS V600 AiO VM670GA",
+   "partNumber": "VM670GA-WPE005WS",
+   "season": "2026 夏",
+   "released": "2026-06-03",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 27.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 7.82,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009917559/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": null
+   }
   }
  ]
 }
