@@ -84,6 +84,25 @@ for e in index['scenarios']:
     if not any(p['bestFirst'] for p in sc['proposal']['talkPoints']): errors.append(f'{e["id"]}: 最初に話すべき材料がない')
     if not any(o['score'] == 2 for o in sc['concern']['options']): errors.append(f'{e["id"]}: 不安への最良の返し方（score 2）がない')
 
+# 締めの会話 / closing conversations
+CL = m.load_json(ROOT / 'common' / 'closing.json')
+_pat = {p['id']: p for p in CL['patterns']}
+for p in CL['patterns']:
+    j = m.judge_closing(p, CL['pressure'], p['model'])
+    if j['score'] != 2: errors.append(f'締め/{p["id"]}: 手本の答えが 2 点にならない（当たり {j["covered"]}）')
+    if set(p['react']) != {'0', '1', '2'}: errors.append(f'締め/{p["id"]}: お客様の反応が 3 通りそろっていない')
+for k in CL['pressure']['keywords']:
+    if m.judge_closing(CL['patterns'][0], CL['pressure'], 'もちろん大丈夫です。でも' + k)['score']: errors.append(f'締め: 急がせる言い方「{k}」が 0 点にならない')
+for e in index['scenarios']:
+    c = m.load_json(ROOT / 'scenarios' / f'{e["id"]}.json').get('closing') or {}
+    if c.get('id') not in _pat or not c.get('line'): errors.append(f'{e["id"]}: 締めの会話がない')
+_cc = m.load_json(ROOT / 'tests' / 'closing_cases.json')['cases']
+_cok = [(t, i, s, m.judge_closing(_pat[i], CL['pressure'], t)['score']) for t, i, s in _cc]
+print(f'締めの会話 {len(_pat)} 種類、採点の一致 {sum(s == g for *_, s, g in _cok)} / {len(_cok)}')
+for t, i, s, g in _cok:
+    if s != g: print(f'  締め「{t}」（{i}） 期待 {s} → 結果 {g}')
+if sum(s == g for *_, s, g in _cok) < 0.85 * len(_cok): errors.append('締めの採点の一致が 85% を下回った')
+
 cases = m.load_json(ROOT / 'tests' / 'match_cases.json')['cases']
 _ex = {m.normalize(e) for i in m.INTENTS for e in i['examples']}
 for text, _ in cases:

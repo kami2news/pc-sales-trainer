@@ -13,6 +13,7 @@ DB = Path(__file__).resolve().parent.parent / 'db'
 TEMPLATES = DB / 'templates'
 OUT = DB / 'scenarios'
 COMMON = json.loads((DB / 'common' / 'dictionary.json').read_text(encoding='utf-8'))
+CLOSING = json.loads((Path(__file__).resolve().parent.parent / 'db/common/closing.json').read_text(encoding='utf-8'))
 INTENTS = json.loads((DB / 'common' / 'intents.json').read_text(encoding='utf-8'))['intents']
 
 
@@ -427,8 +428,15 @@ def build(t, var):
         opening=opening,
         needs=needs, responses=responses, customerAsks=asks,
         proposal=dict(rules=k, conditions=conditions_of(keys, k, ctx), candidates=candidates, talkPoints=talk),
-        concern=concern, modelFlow=flow, remember=remember,
+        concern=concern, closing=closing_of(t['id'], var['id']), modelFlow=flow, remember=remember,
     )
+
+
+def closing_of(base, vid):
+    """締めの会話：どの種類にするかと、お客様のひと言。 / Which closing conversation a scenario ends with."""
+    pid = CLOSING['assign'][base][vid]
+    p = next(x for x in CLOSING['patterns'] if x['id'] == pid)
+    return dict(id=pid, line=p['line'].get(base, p['line']['default']), again=p.get('againBy', {}).get(base, p['again']))
 
 
 def main(check=False):

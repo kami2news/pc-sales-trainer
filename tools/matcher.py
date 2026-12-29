@@ -361,6 +361,11 @@ def judge_ask(ask, answer):
     return dict(score=score, covered=covered, missing=missing, feedback=fb, model=ask['model'])
 
 
+def judge_closing(pattern, pressure, answer):
+    """締めの答えの採点。急がせる言い方は、どの種類でも 0 点。 / Pressure lines always score 0."""
+    return judge_ask(dict(pattern, ng=pattern.get('ng', []) + [pressure]), answer)
+
+
 if __name__ == '__main__':
     if len(sys.argv) >= 4 and sys.argv[1] == '--reply':
         # 続けて渡すと、1 つの会話として順に返す / several lines are played as one conversation

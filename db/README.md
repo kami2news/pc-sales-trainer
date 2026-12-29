@@ -16,6 +16,8 @@
 | `templates/<型>.json` | 場面の型。人物・変える値（params）・パターン（variants）・答え・機種の候補・不安の場面 | 直す |
 | `scenarios/<型>-<パターン>.json` | 型から作った場面。アプリが読む | **直さない**（`tools/generate.py` が作る） |
 | `scenarios/index.json` | 場面の一覧 | 直さない |
+| `common/closing.json` | 締めの会話 5 種類。お客様のひと言（型ごとに変えられる）・押さえたいこと（キーワード）・手本・お客様の反応・結果。`assign` で場面ごとの種類を決める | 直す |
+| `tests/closing_cases.json` | 締めの答えと、期待する点 | 直す |
 | `tests/match_cases.json` | 当てはめの検査に使う文と正解（言い方の例に入れていない文） | 直す |
 
 ## 場面の型とパターン / Templates and variants
