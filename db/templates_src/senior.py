@@ -5,7 +5,7 @@ t = dict(
  defaultSpeaker='お客様', knownTerms=['Windows'],
  knows='ニュースで「Windows 10 のサポートが終わった」と聞いた', doesNotKnow='メモリ・SSD・Copilot+ PC・ESU などの言葉',
  honestWorry='新しくして使い方が分からなくなること／{dataWorry}',
- opening=['Windows 10 がもう終わるって聞いてね。買い替えたほうがいいのかと思って。','パソコンが古くなってね。新しいのを見に来たんだよ。'],
+ opening=['ああ、Windows 10 がもう終わったって聞いてね、買い替えたほうがいいのかと思って。', 'ああ、うちのパソコンが古くなってね、新しいのを見に来たんだよ。'],
  params=dict(
   who=dict(label='来店者', options=dict(
    man=dict(label='70 代の男性（1 人）', values=dict(who_summary='70 代の男性。10 年使ったノートの買い替え', who_scene='新聞の切り抜きを持って、売り場の入口で立ち止まっている。', partnerLine='わたしと家内だね。家内はほとんど写真を見るだけ。')),

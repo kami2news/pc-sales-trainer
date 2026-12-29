@@ -4,6 +4,7 @@
 2. 当てはめの検査：db/tests/match_cases.json の正解率（下限 MIN_ACCURACY）
 3. 言い方の例の一人抜き検査（参考の数字）
 """
+import re
 import unicodedata
 import json, sys
 from pathlib import Path
@@ -103,6 +104,23 @@ print(f'締めの会話 {len(_pat)} 種類、採点の一致 {sum(s == g for *_,
 for t, i, s, g in _cok:
     if s != g: print(f'  締め「{t}」（{i}） 期待 {s} → 結果 {g}')
 if sum(s == g for *_, s, g in _cok) < 0.85 * len(_cok): errors.append('締めの採点の一致が 85% を下回った')
+
+# 声かけ：必ず店員から始まる。見える様子に用件を書かず、手本はそのまま話してもらえること
+_ap = m.load_json(ROOT / 'tests' / 'approach_cases.json')['cases']
+_sc = {p.stem: m.load_json(p) for p in (ROOT / 'scenarios').glob('*-*.json')}
+for sid, s in _sc.items():
+    a = s.get('approach')
+    if not a: errors.append(f'{sid}: 声かけ（approach）がない'); continue
+    if m.approach_step(a, m.new_approach(), a['model'])[1] != 'open': errors.append(f'{sid}: 声かけの手本で話してもらえない')
+    for w in ('ほしい', '欲しい', '予算', '万円', '買いに'):
+        if w in a['look'] + a['seen'] + a['come'] + a['signal']: errors.append(f'{sid}: 見える様子に用件（{w}）が書かれている')
+    for o in s['opening']:
+        if re.search(r'[?？]|ですか|ますか', o): errors.append(f'{sid}: お客様の最初の返事が質問になっている「{o}」')
+_apr = [(i, t, e, m.approach_kind(_sc[i]['approach'], t)) for i, t, e in _ap]
+print(f'声かけの種類分け {sum(e == g for *_, e, g in _apr)} / {len(_apr)}')
+for i, t, e, g in _apr:
+    if e != g: print(f'  声かけ「{t}」 期待 {e} → 結果 {g}')
+if sum(e == g for *_, e, g in _apr) < 0.85 * len(_apr): errors.append('声かけの種類分けが 85% を下回った')
 
 # 自然な発言：前置きや雑談が混ざった長めの発言から、聞いたことを受け取れるか
 _nat = m.load_json(ROOT / 'tests' / 'natural_cases.json')['sets']

@@ -22,7 +22,7 @@ def main():
             x.pop('price', None)
     index = load('db/scenarios/index.json')['scenarios']
     data = dict(
-        dict=load('db/common/dictionary.json'), intents=load('db/common/intents.json')['intents'], closing=load('db/common/closing.json'),
+        dict=load('db/common/dictionary.json'), intents=load('db/common/intents.json')['intents'], closing=load('db/common/closing.json'), approach=load('db/common/approach.json'),
         scenarios=[load(f"db/scenarios/{e['id']}.json") for e in index],
         cpus=load('db/products/cpus.json')['cpus'], makers=makers,
         knowledge=load('assets/content/knowledge.json'), quiz=load('assets/content/quiz.json'))

@@ -1,11 +1,11 @@
 from common import *
 t = dict(
  id='biz', title='小さな会社の 2 台目を買いに来た事務担当', difficulty=3, maxTurns=7,
- summary='従業員 6 人の工務店で事務と経理をしている 50 代の女性', situation='平日の昼休み。メモ帳に「パソコン 1 台・領収書」と書いてある。',
+ summary='従業員 6 人の工務店で事務と経理をしている 50 代の女性', situation='平日の昼休み。メモ帳を片手に、値札を書き写していた。',
  defaultSpeaker='お客様', knownTerms=['Excel', 'Outlook'],
  knows='使っている会計ソフトの名前、事務所の共有フォルダのこと（社長がやった）', doesNotKnow='Office の種類で仕事に使えるかが違うこと、Home と Pro の違い',
  honestWorry='{worryShort}',
- opening=['会社で使うパソコンを 1 台買いたいんですけど…', '事務所のパソコンをもう 1 台増やしたくて。どれがいいですかね？'],
+ opening=['あ、はい、会社で使うのを 1 台買いたくて…', 'ええ、事務所のパソコンをもう 1 台増やしたくて、見に来たんです。'],
  params=dict(
   who=dict(label='使う人', options=dict(
    new=dict(label='来月入る事務の新人', values=dict(whoLine='来月から入る事務の子が使います。私の隣の机で。', carryLine='事務所の机に置きっぱなしです。', whoNeed='来月入る事務の新人が、事務所の机で使う', worryShort='会計ソフトのデータが共有できるか／すぐ壊れないか')),

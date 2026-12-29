@@ -1,11 +1,11 @@
 from common import *
 t = dict(
  id='urgent', title='急いでいる個人事業主', difficulty=3, maxTurns=5,
- summary='50 代の個人事業主。今朝パソコンが起動しなくなった', situation='開店直後。少し焦った様子でカウンターに来た。',
+ summary='50 代の個人事業主。今朝パソコンが起動しなくなった', situation='開店直後。少し焦った様子で、ノートの棚を見ていた。',
  defaultSpeaker='お客様', knownTerms=['Outlook','Excel','OneDrive'],
  knows='{officeKnow}・会計ソフトを毎日使う', doesNotKnow='データの取り出し方、ライセンスの移し方',
  honestWorry='{deadlineWorry}／会計ソフトがすぐ入るか',
- opening=['パソコンが壊れちゃって、すぐ使えるのがほしいんです。','急ぎでパソコンが要るんです。今朝から動かなくて。'],
+ opening=['あ、助かります、パソコンが壊れちゃって、すぐ使えるのがほしいんです。', 'あ、はい、急ぎで要るんです、今朝から動かなくて。'],
  params=dict(
   deadline=dict(label='期限', options=dict(
    tomorrow=dict(label='明日の朝', values=dict(deadlineLine=['明日の朝です。請求書を出さないといけなくて。','明日の朝には使えないと困るんです。'], deadlineShort='明日の朝', deadlineWorry='明日の請求書に間に合うか', deadlineNeed='明日の朝から使う。請求書を出す'), constraints=dict(needStock=True)),

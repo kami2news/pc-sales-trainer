@@ -5,7 +5,7 @@ t = dict(
  defaultSpeaker='お客様', knownTerms=['GPU', 'グラボ', 'fps', 'Hz', 'メモリ', 'RTX'],
  knows='遊びたいゲームの名前、「グラボ」が大事らしいこと', doesNotKnow='ノートとデスクトップで同じ名前の GPU でも性能が違うこと',
  honestWorry='{worryShort}',
- opening=['ゲーミング PC が欲しいんですけど、どれがいいんですか？', '友だちと PC でゲームしたくて…グラボってどれくらいのがいいですか？'],
+ opening=['あ、はい、ゲーミング PC が欲しくて、見てたんです。', 'あ、友だちと PC でゲームしたくて、グラボがどうとかは聞くんですけど…'],
  params=dict(
   payer=dict(label='来店者', options=dict(
    mother=dict(label='母と来店', values=dict(payer='お母さま', worryShort='ゲームばかりになって勉強しなくならないか／値段が高すぎないか')),

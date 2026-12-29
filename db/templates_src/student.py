@@ -5,7 +5,7 @@ t = dict(
  defaultSpeaker='お客様', knownTerms=[],
  knows='大学の案内の紙（{schoolKnow}）', doesNotKnow='CPU・SSD・Copilot+ PC などの言葉',
  honestWorry='{worry}',
- opening=['大学で使うノートパソコンを探してるんですけど、種類が多くてよくわからなくて…','大学用のパソコンって、どれを選べばいいんですか？'],
+ opening=['あ、はい、大学で使うノートを探してるんですけど、種類が多くてよく分からなくて…', 'あ、えっと、春から大学で使うパソコンを見てて…'],
  params=dict(
   who=dict(label='来店者', options=dict(
    mother=dict(label='母と来店', values=dict(who_summary='春から大学 1 年生の女性と、その母親', who_scene='2 人で値札を見比べている。', payer='お母さま', worry='大学の Office が本当に使えるか／重いと持ち歩けないか')),
@@ -50,7 +50,7 @@ t = dict(
   dict(id='first', label='自分のパソコンは初めて。4 月の授業までに設定を終えたい', weight=1),
  ],
  responses=dict(
-  greet=[R('{opening_hint}', when=dict(who='never'))] + [R(['大学で使うノートパソコンを探してるんですけど…','大学に入るので、パソコンを見に来ました。'])],
+  greet=[R(['大学で使うノートパソコンを探してるんですけど…','大学に入るので、パソコンを見に来ました。'])],
   purpose=[R('{useLine}', ['use'], 'key', '用途から聞くと、必要な性能と説明の順番が決まります。')],
   purpose_more=[R('{moreLine}', ['use'], 'good', '授業以外の使い方まで聞けると、提案の幅が広がります。')],
   carry=[R('{carryLine}', ['carry'], 'key', '持ち運ぶかどうかで、画面サイズと重さの候補が大きく変わります。')],

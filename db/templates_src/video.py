@@ -5,7 +5,7 @@ t = dict(
  defaultSpeaker='お客様', knownTerms=['GPU','メモリ','SSD','GB','TB','CPU','スペック'],
  knows='{softwareName} の名前、GPU が大事らしいこと', doesNotKnow='ノート用の GPU の型番ごとの違い',
  honestWorry='{worryShort}',
- opening=['動画編集を始めたくて。どれくらいのパソコンが要るんですかね？','YouTube 用の動画を作りたいんですけど、どれがいいですか？'],
+ opening=['あ、はい、動画編集を始めたくて、どれくらいの性能が要るのか見てたんです。', 'あ、YouTube 用の動画を作りたくて、それで見てました。'],
  params=dict(
   footage=dict(label='素材', options=dict(
    k4=dict(label='4K の素材', values=dict(useLine=['旅行の動画を YouTube に上げたくて。素材はスマホとアクションカメラで撮った 4K です。','4K で撮った旅行の動画を編集したいんです。'], useShort='4K 動画の編集', goal='4K の旅行動画を YouTube に上げたい', memReasonShort='4K の素材を並べて編集する量', ssdReasonShort='4K の素材', dataLine='旅行 1 回で 100 GB くらいあるかも…'), constraints=dict(needGpu=True, minMem=32, minSsd=1000)),

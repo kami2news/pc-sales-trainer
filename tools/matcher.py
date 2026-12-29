@@ -475,6 +475,71 @@ def judge_closing(pattern, pressure, answer):
     return judge_ask(dict(pattern, ng=pattern.get('ng', []) + [pressure]), answer)
 
 
+# ---- 声かけ / the first approach ----
+APPROACH = load_json(ROOT / 'common' / 'approach.json')
+_NOTPUSH = re.compile(r'(決め|買わ|買い|契約し)なく')
+_OPENQ = re.compile(r'どんな|どういう|どういった|どのような|何に使|なにに使|何用|どうされ|どうかされ')
+
+
+def approach_kind(ap, text):
+    """店員のひと言が、どの種類の声かけか。ap は場面の approach。 / Which kind of opener this line is."""
+    n = normalize(_NOTPUSH.sub('', text), strip_endings=False)
+
+    def has(ks):
+        return any(k2 and k2 in n for k2 in (normalize(k, strip_endings=False) for k in ks))
+    K = APPROACH['kinds']
+    if has(K['push']['keywords']):
+        return 'push'
+    if has(K['touch']['keywords'] + ap['words']):
+        return 'touch'
+    if has(K['leave']['keywords']):
+        return 'leave'
+    h = match(text)
+    if has(K['search']['keywords']) and not _OPENQ.search(text):
+        return 'search'
+    if any(_is_ask(x) for x in h) or _OPENQ.search(text):
+        return 'ask'
+    if any(KIND[x] == 'chat' for x in h):
+        return 'chat'
+    return 'greet' if has(K['greet']['keywords']) else 'other'
+
+
+def new_approach():
+    return dict(tries=0, push=0, cold=0, left=False, talked=False, greeted=False, touched=False)
+
+
+def approach_step(ap, st, text, kind=None):
+    """声かけ 1 回分。(種類, 結果, 次の状態)。結果は open（話してくれる）・stay（まだ）・lost（離れてしまった）。"""
+    k, st = kind or approach_kind(ap, text), dict(st)
+    st['tries'] += 1
+    out = 'stay'
+    if k == 'push':
+        st['push'] += 1
+        if st['push'] >= 2: out = 'lost'
+    elif k == 'touch':
+        st['touched'] = True
+        out = 'open'
+    elif k == 'leave':
+        if st['left']: out = 'lost'
+        st['left'] = True
+    elif k in ('ask', 'search'):
+        quiet = ap['cue'] == APPROACH['cues']['quiet']
+        ok = ap['ready'] or st['left'] or st['talked'] or (k == 'ask' and not quiet and not st['push'] and not st['cold'])
+        if ok: out = 'open'
+        else: st['cold'] += 1
+    elif k == 'chat':
+        st['talked'] = True
+    elif k == 'greet':
+        st['greeted'] = True
+    if out == 'stay' and st['tries'] >= APPROACH['maxTries']: out = 'lost'
+    return k, out, st
+
+
+def approach_score(st):
+    P = APPROACH['points']
+    return max(P['min'], P['max'] - P['push'] * st['push'] - (0 if st['touched'] else P['noTouch']) - P['cold'] * st['cold'] - (P['slow'] if st['tries'] > 3 else 0))
+
+
 if __name__ == '__main__':
     if len(sys.argv) >= 4 and sys.argv[1] == '--reply':
         # 続けて渡すと、1 つの会話として順に返す / several lines are played as one conversation

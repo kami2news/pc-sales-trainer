@@ -5,7 +5,7 @@ t = dict(
  defaultSpeaker='お客様', knownTerms=['AI','Copilot'],
  knows='「AI パソコン」という言葉、{interestKnow}', doesNotKnow='NPU・TOPS・Snapdragon と Intel の違い',
  honestWorry='AI に勝手にパソコンの中を見られないか',
- opening=['最近よく聞く AI パソコンって、どうなんですか？','AI パソコンっていうのが気になってて…'],
+ opening=['ああ、最近よく聞くので、AI パソコンってどうなのかなと思って…', 'あ、はい、AI パソコンっていうのが気になってて…'],
  params=dict(
   interest=dict(label='AI への期待', options=dict(
    caption=dict(label='会議の文字起こし・翻訳', values=dict(aiLine=['正直よくわかってなくて…会議の文字起こしとか？','海外とのオンライン会議があるので、字幕や翻訳ができたらいいなと。'], interestSummary='オンライン会議の字幕や翻訳に AI を使いたい', interestKnow='会議の文字起こしができるらしいこと', aiShort='会議の字幕や翻訳', aiNeed='会議の字幕・翻訳に AI を使いたい'), constraints=dict(needCopilot=True)),

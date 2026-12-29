@@ -13,6 +13,7 @@ DB = Path(__file__).resolve().parent.parent / 'db'
 TEMPLATES = DB / 'templates'
 OUT = DB / 'scenarios'
 COMMON = json.loads((DB / 'common' / 'dictionary.json').read_text(encoding='utf-8'))
+APPROACH = json.loads((Path(__file__).resolve().parent.parent / 'db/common/approach.json').read_text(encoding='utf-8'))
 CLOSING = json.loads((Path(__file__).resolve().parent.parent / 'db/common/closing.json').read_text(encoding='utf-8'))
 INTENTS = json.loads((DB / 'common' / 'intents.json').read_text(encoding='utf-8'))['intents']
 
@@ -366,7 +367,7 @@ def build(t, var):
 
     concern = render(t['concerns'][var['concern']], ctx)
     ordered = [p for p in talk if p['bestFirst']] + [p for p in talk if p['relevant'] and not p['bestFirst']]
-    flow = [render(t['flowAsk'], ctx),
+    flow = [f"店員から声をかける。「{APPROACH['bases'][t['id']]['model']}」", render(t['flowAsk'], ctx),
             f"{b['c']['name']} を本命に、{near['c']['name']} を比べる 1 台にする。",
             '「' + '」→「'.join(KEY_LABEL[p['key']] for p in ordered) + '」の順に話す。',
             render(t['closing'], ctx)]
@@ -431,11 +432,20 @@ def build(t, var):
                      asideTurns=mood['asideTurns'] if asides else [], confide=render(story['line'], ctx) if story else '',
                      confideAt=mood['confideAt'], chatRunLimit=mood['chatRunLimit'], nudge=chat['nudge'][mood_id],
                      patience=patience, cues=render(t['cues'], ctx)),
+        approach=approach_of(t['id'], chosen, mood_id),
         opening=opening,
         needs=needs, responses=responses, customerAsks=asks,
         proposal=dict(rules=k, conditions=conditions_of(keys, k, ctx), candidates=candidates, talkPoints=talk),
         concern=concern, closing=closing_of(t['id'], var['id']), modelFlow=flow, remember=remember,
     )
+
+
+def approach_of(base, chosen, mood_id):
+    """声をかける前に見える様子。用件は書かない。 / What the clerk can see before speaking: no needs, only behaviour."""
+    a = APPROACH['bases'][base]
+    look = a['looks'][chosen[a['param']]] if a.get('param') else a['looks']['_']
+    return dict(look=look['look'], seen=look['seen'], come=look['come'], cue=APPROACH['cues'][mood_id], target=a['target'],
+                words=a['words'], signal=a['signal'], model=a['model'], ready=bool(a.get('ready')) or mood_id in ('chatty', 'hurried'))
 
 
 def closing_of(base, vid):

@@ -5,7 +5,7 @@ t = dict(
  defaultSpeaker='お客様', knownTerms=['Excel'],
  knows='学校で{kidSchool}があること', doesNotKnow='メモリやストレージの違い、保護者機能',
  honestWorry='{worryShort}',
- opening=['家族で使えるパソコンが 1 台ほしいんですけど、何を選べばいいですか？','家族用のパソコンを探してて…'],
+ opening=['あ、すみません、家族で使えるのが 1 台ほしくて、見てたんです。', 'あ、はい、家族用のパソコンを探してて…'],
  params=dict(
   kid=dict(label='子ども', options=dict(
    g5=dict(label='小学 5 年生', values=dict(kidSummary='小学 5 年生の息子がいる', kidScene='子どもが展示機でタイピングを試している。', kidSchool='タイピングの授業', userLine='家族みんなです。小 5 の息子が学校でタイピングをやってて、家でも練習したいって。')),

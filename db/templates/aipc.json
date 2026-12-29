@@ -14,8 +14,8 @@
  "doesNotKnow": "NPU・TOPS・Snapdragon と Intel の違い",
  "honestWorry": "AI に勝手にパソコンの中を見られないか",
  "opening": [
-  "最近よく聞く AI パソコンって、どうなんですか？",
-  "AI パソコンっていうのが気になってて…"
+  "ああ、最近よく聞くので、AI パソコンってどうなのかなと思って…",
+  "あ、はい、AI パソコンっていうのが気になってて…"
  ],
  "params": {
   "interest": {

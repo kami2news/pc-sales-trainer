@@ -11,7 +11,7 @@ t = dict(
  defaultSpeaker='お客様', knownTerms=['Windows'],
  knows='娘に「とにかくサクサク動くやつにしな」と言われた', doesNotKnow='メモリ・SSD・CPU の意味、最近のパソコンの値段',
  honestWorry='写真が消えること／{worryShort}',
- opening=['あ、すみません。ちょっと見てるだけなんですけど…。今のがもう遅くて遅くて。', '今使ってるのが、立ち上げるだけでお湯が沸くくらい遅いんです。でも何が違うのか、よく分からなくて。'],
+ opening=['あ、ちょっと見てるだけだったんですけど、今のがもう遅くて遅くて。', 'そうなんです、今のは立ち上げるだけでお湯が沸くくらい遅くて、でも何が違うのか、よく分からなくて。'],
  params=dict(
   disc=dict(label='CD・DVD', options=dict(
    need=dict(label='年賀状のソフトを CD で買う', values=dict(discLine='あ、CD を入れるところは要ります。年賀状のソフトを毎年 CD で買ってるので。たまに DVD も見ます。', discNeed='CD・DVD ドライブが必須（年賀状のソフトと DVD）', discReasonShort='CD の年賀状ソフトや DVD の再生'), constraints=dict(needDisc=True)),
