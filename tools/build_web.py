@@ -29,6 +29,8 @@ def main():
     (WEB / 'data.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     src = WEB / 'src'
     head, icons, js = (src / 'head.html').read_text(), (src / 'icons.svg').read_text(), (src / 'app.js').read_text()
+    # 機種（探す・比べる）は models.js に分けてある。描画より前に置く
+    js = js.replace('/* ===== 描画とイベント ===== */', (src / 'models.js').read_text() + '\n/* ===== 描画とイベント ===== */', 1)
     extra = '<style>.phone-only{display:none}@media(max-width:899px){.phone-only{display:inline}.pc-only{display:none!important}.mets .met{padding:14px}}</style>'
     html = (head.replace('</head>', extra + '</head>') + icons +
             '\n<div class="app" id="app"><p style="padding:32px">読み込んでいます…</p></div>\n<script>\n' + js + '\n</script>\n</body>\n</html>\n')

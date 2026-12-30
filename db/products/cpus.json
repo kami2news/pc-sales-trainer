@@ -10,7 +10,8 @@
    "arch": "x86",
    "tier": 3,
    "npuTops": 49,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 20231
   },
   {
    "name": "Core Ultra 5 322",
@@ -20,7 +21,8 @@
    "arch": "x86",
    "tier": 2,
    "npuTops": 46,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 15319
   },
   {
    "name": "Core Ultra（シリーズ3）",
@@ -42,7 +44,8 @@
    "tier": 2,
    "npuTops": 40,
    "copilotCapable": true,
-   "note": "メモリは CPU と一体で増やせない"
+   "note": "メモリは CPU と一体で増やせない",
+   "passmark": 17947
   },
   {
    "name": "Core Ultra 5 225H",
@@ -53,7 +56,8 @@
    "tier": 2,
    "npuTops": 13,
    "copilotCapable": false,
-   "note": "NPU が要件に届かず Copilot+ PC ではない"
+   "note": "NPU が要件に届かず Copilot+ PC ではない",
+   "passmark": 27890
   },
   {
    "name": "Core 7 350",
@@ -63,7 +67,8 @@
    "arch": "x86",
    "tier": 2,
    "npuTops": 17,
-   "copilotCapable": false
+   "copilotCapable": false,
+   "passmark": 15216
   },
   {
    "name": "Core 5 320",
@@ -73,7 +78,8 @@
    "arch": "x86",
    "tier": 2,
    "npuTops": 16,
-   "copilotCapable": false
+   "copilotCapable": false,
+   "passmark": 15416
   },
   {
    "name": "Core 5 315",
@@ -84,7 +90,8 @@
    "tier": 2,
    "npuTops": null,
    "copilotCapable": false,
-   "note": "世代と NPU は要確認"
+   "note": "世代と NPU は要確認",
+   "passmark": 14407
   },
   {
    "name": "Core 3 304",
@@ -95,7 +102,8 @@
    "tier": 1,
    "npuTops": null,
    "copilotCapable": false,
-   "note": "NPU は要確認"
+   "note": "NPU は要確認",
+   "passmark": 12223
   },
   {
    "name": "Core（シリーズ3）",
@@ -117,7 +125,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 14644
   },
   {
    "name": "Core 3 100U",
@@ -128,7 +137,8 @@
    "tier": 1,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 12215
   },
   {
    "name": "Core i5-1335U",
@@ -139,7 +149,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし"
+   "note": "NPU なし",
+   "passmark": 13715
   },
   {
    "name": "Ryzen AI 7 445",
@@ -149,7 +160,8 @@
    "arch": "x86",
    "tier": 3,
    "npuTops": null,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 18181
   },
   {
    "name": "Ryzen AI 5 430",
@@ -159,7 +171,8 @@
    "arch": "x86",
    "tier": 2,
    "npuTops": null,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 13057
   },
   {
    "name": "Ryzen AI 5 330",
@@ -169,7 +182,8 @@
    "arch": "x86",
    "tier": 2,
    "npuTops": null,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 12760
   },
   {
    "name": "Ryzen 5 230",
@@ -180,7 +194,8 @@
    "tier": 2,
    "npuTops": null,
    "copilotCapable": false,
-   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+   "note": "NPU はあるが Copilot+ PC の要件に届かない",
+   "passmark": 19482
   },
   {
    "name": "Ryzen 7 7735U",
@@ -191,7 +206,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 20032
   },
   {
    "name": "Snapdragon X X1-26-100",
@@ -202,7 +218,8 @@
    "tier": 2,
    "npuTops": 45,
    "copilotCapable": true,
-   "note": "Arm。古いドライバや一部のソフトは動作確認が要る"
+   "note": "Arm。古いドライバや一部のソフトは動作確認が要る",
+   "passmark": 16314
   },
   {
    "name": "Core Ultra 5 325",
@@ -212,7 +229,8 @@
    "arch": "x86",
    "tier": 2,
    "npuTops": 47,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 19013
   },
   {
    "name": "Core Ultra 5 125U",
@@ -223,7 +241,8 @@
    "tier": 2,
    "npuTops": 11,
    "copilotCapable": false,
-   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+   "note": "NPU はあるが Copilot+ PC の要件に届かない",
+   "passmark": 16618
   },
   {
    "name": "Core 5 120U",
@@ -234,7 +253,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 14829
   },
   {
    "name": "Core i5-1334U",
@@ -245,7 +265,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし"
+   "note": "NPU なし",
+   "passmark": 12931
   },
   {
    "name": "Ryzen 5 7535U",
@@ -256,7 +277,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 16594
   },
   {
    "name": "Core Ultra 7 155U",
@@ -267,7 +289,8 @@
    "tier": 3,
    "npuTops": 11,
    "copilotCapable": false,
-   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+   "note": "NPU はあるが Copilot+ PC の要件に届かない",
+   "passmark": 16115
   },
   {
    "name": "Core Ultra 5 225U",
@@ -278,7 +301,8 @@
    "tier": 2,
    "npuTops": 12,
    "copilotCapable": false,
-   "note": "NPU が要件に届かず Copilot+ PC ではない"
+   "note": "NPU が要件に届かず Copilot+ PC ではない",
+   "passmark": 17698
   },
   {
    "name": "Core i7-1355U",
@@ -289,7 +313,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし"
+   "note": "NPU なし",
+   "passmark": 13804
   },
   {
    "name": "Core i7-1360P",
@@ -300,7 +325,8 @@
    "tier": 3,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし"
+   "note": "NPU なし",
+   "passmark": 18193
   },
   {
    "name": "Core i3-1315U",
@@ -311,7 +337,8 @@
    "tier": 1,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし"
+   "note": "NPU なし",
+   "passmark": 10941
   },
   {
    "name": "Ryzen 7 250",
@@ -322,7 +349,8 @@
    "tier": 2,
    "npuTops": 16,
    "copilotCapable": false,
-   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+   "note": "NPU はあるが Copilot+ PC の要件に届かない",
+   "passmark": 25036
   },
   {
    "name": "Ryzen AI 7 450",
@@ -332,7 +360,8 @@
    "arch": "x86",
    "tier": 3,
    "npuTops": null,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 26575
   },
   {
    "name": "Core Ultra 7 255H",
@@ -343,7 +372,8 @@
    "tier": 3,
    "npuTops": 13,
    "copilotCapable": false,
-   "note": "NPU が要件に届かず Copilot+ PC ではない"
+   "note": "NPU が要件に届かず Copilot+ PC ではない",
+   "passmark": 30755
   },
   {
    "name": "Core Ultra 7 256V",
@@ -364,7 +394,8 @@
    "arch": "x86",
    "tier": 3,
    "npuTops": 50,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 36197
   },
   {
    "name": "Core Ultra X7 358H",
@@ -384,7 +415,8 @@
    "arch": "x86",
    "tier": 3,
    "npuTops": 50,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 36512
   },
   {
    "name": "Core i7-14650HX",
@@ -405,7 +437,8 @@
    "arch": "x86",
    "tier": 2,
    "npuTops": 50,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 19681
   },
   {
    "name": "Ryzen AI 7 345",
@@ -415,7 +448,8 @@
    "arch": "x86",
    "tier": 3,
    "npuTops": 50,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 19101
   },
   {
    "name": "Ryzen 7 8840U",
@@ -426,7 +460,8 @@
    "tier": 2,
    "npuTops": 16,
    "copilotCapable": false,
-   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+   "note": "NPU はあるが Copilot+ PC の要件に届かない",
+   "passmark": 23357
   },
   {
    "name": "Ryzen 7 260",
@@ -437,7 +472,8 @@
    "tier": 3,
    "npuTops": 16,
    "copilotCapable": false,
-   "note": "ゲーミングノートで多い CPU"
+   "note": "ゲーミングノートで多い CPU",
+   "passmark": 27895
   },
   {
    "name": "Ryzen 7 170",
@@ -448,7 +484,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 20433
   },
   {
    "name": "Snapdragon X X1-26-101",
@@ -470,7 +507,8 @@
    "tier": 1,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "入門向け。NPU なし"
+   "note": "入門向け。NPU なし",
+   "passmark": 8371
   },
   {
    "name": "Ryzen 5 7520U",
@@ -502,7 +540,8 @@
    "tier": 3,
    "npuTops": null,
    "copilotCapable": true,
-   "note": "ゲームと AI の両方に向く上位。NPU の数値は未確認"
+   "note": "ゲームと AI の両方に向く上位。NPU の数値は未確認",
+   "passmark": 29229
   },
   {
    "name": "Ryzen 9 9955HX3D",
@@ -513,7 +552,8 @@
    "tier": 3,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "ゲーム向けの最上位。NPU なし"
+   "note": "ゲーム向けの最上位。NPU なし",
+   "passmark": 62090
   },
   {
    "name": "Ryzen 9 8940HX",
@@ -524,7 +564,8 @@
    "tier": 3,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "ゲーム向けの高性能 CPU。NPU なし"
+   "note": "ゲーム向けの高性能 CPU。NPU なし",
+   "passmark": 49229
   },
   {
    "name": "Ryzen 7 8840HX",
@@ -535,7 +576,8 @@
    "tier": 3,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "ゲーム向けの高性能 CPU。NPU なし"
+   "note": "ゲーム向けの高性能 CPU。NPU なし",
+   "passmark": 42012
   },
   {
    "name": "Ryzen 5 220",
@@ -546,7 +588,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし（富士通の仕様表）"
+   "note": "NPU なし（富士通の仕様表）",
+   "passmark": 18493
   },
   {
    "name": "Core Ultra 9 290HX Plus",
@@ -557,7 +600,8 @@
    "tier": 3,
    "npuTops": null,
    "copilotCapable": false,
-   "note": "ゲーム向けの最上位。NPU の数値は未確認"
+   "note": "ゲーム向けの最上位。NPU の数値は未確認",
+   "passmark": 57685
   },
   {
    "name": "Core Ultra 9 275HX",
@@ -568,7 +612,8 @@
    "tier": 3,
    "npuTops": 13,
    "copilotCapable": false,
-   "note": "ゲーム向けの高性能 CPU"
+   "note": "ゲーム向けの高性能 CPU",
+   "passmark": 55629
   },
   {
    "name": "Core Ultra 7 251HX",
@@ -579,7 +624,8 @@
    "tier": 3,
    "npuTops": null,
    "copilotCapable": false,
-   "note": "ゲーム向けの高性能 CPU。NPU の数値は未確認"
+   "note": "ゲーム向けの高性能 CPU。NPU の数値は未確認",
+   "passmark": 47694
   },
   {
    "name": "Core Ultra 7 356H",
@@ -590,7 +636,8 @@
    "tier": 3,
    "npuTops": null,
    "copilotCapable": true,
-   "note": "NPU の数値は未確認"
+   "note": "NPU の数値は未確認",
+   "passmark": 34545
   },
   {
    "name": "Core Ultra 9 185H",
@@ -600,7 +647,8 @@
    "arch": "x86",
    "tier": 3,
    "npuTops": 11,
-   "copilotCapable": false
+   "copilotCapable": false,
+   "passmark": 28918
   },
   {
    "name": "Core i9-14900HX",
@@ -611,7 +659,8 @@
    "tier": 3,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "ゲーム向けの高性能 CPU。NPU なし"
+   "note": "ゲーム向けの高性能 CPU。NPU なし",
+   "passmark": 43473
   },
   {
    "name": "Core i7-14700HX",
@@ -622,7 +671,8 @@
    "tier": 3,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "ゲーム向けの高性能 CPU。NPU なし"
+   "note": "ゲーム向けの高性能 CPU。NPU なし",
+   "passmark": 36291
   },
   {
    "name": "Core i7-13620H",
@@ -633,7 +683,8 @@
    "tier": 3,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "手ごろなゲーミングノートで多い CPU。NPU なし"
+   "note": "手ごろなゲーミングノートで多い CPU。NPU なし",
+   "passmark": 23089
   },
   {
    "name": "Core 7 240H",
@@ -644,7 +695,8 @@
    "tier": 3,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "手ごろなゲーミングノートで多い CPU。NPU なし"
+   "note": "手ごろなゲーミングノートで多い CPU。NPU なし",
+   "passmark": 23899
   },
   {
    "name": "Snapdragon X Plus",
@@ -655,7 +707,8 @@
    "tier": 2,
    "npuTops": 45,
    "copilotCapable": true,
-   "note": "Arm。古いドライバや一部のソフトは動作確認が要る"
+   "note": "Arm。古いドライバや一部のソフトは動作確認が要る",
+   "passmark": 15769
   },
   {
    "name": "Snapdragon X2 Plus",
@@ -753,7 +806,8 @@
    "arch": "x86",
    "tier": 3,
    "npuTops": 50,
-   "copilotCapable": true
+   "copilotCapable": true,
+   "passmark": 25007
   },
   {
    "name": "Core Ultra 7 155H",
@@ -764,7 +818,8 @@
    "tier": 3,
    "npuTops": 11,
    "copilotCapable": false,
-   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+   "note": "NPU はあるが Copilot+ PC の要件に届かない",
+   "passmark": 24397
   },
   {
    "name": "Core Ultra 5 134U",
@@ -786,7 +841,8 @@
    "tier": 3,
    "npuTops": 12,
    "copilotCapable": false,
-   "note": "NPU が要件に届かず Copilot+ PC ではない"
+   "note": "NPU が要件に届かず Copilot+ PC ではない",
+   "passmark": 17836
   },
   {
    "name": "Core Ultra 7 258V",
@@ -797,7 +853,8 @@
    "tier": 3,
    "npuTops": 47,
    "copilotCapable": true,
-   "note": "メモリは CPU と一体で増やせない"
+   "note": "メモリは CPU と一体で増やせない",
+   "passmark": 18888
   },
   {
    "name": "Core i7-1255U",
@@ -819,7 +876,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし"
+   "note": "NPU なし",
+   "passmark": 12375
   },
   {
    "name": "Ryzen 7 5825U",
@@ -830,7 +888,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 17752
   },
   {
    "name": "Ryzen 5 5625U",
@@ -841,7 +900,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 14266
   },
   {
    "name": "Ryzen 7 5700U",
@@ -885,7 +945,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし"
+   "note": "NPU なし",
+   "passmark": 18231
   },
   {
    "name": "Core i3-1305U",
@@ -896,7 +957,8 @@
    "tier": 1,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし"
+   "note": "NPU なし",
+   "passmark": 8417
   },
   {
    "name": "Ryzen 5 7535HS",
@@ -907,7 +969,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 17527
   },
   {
    "name": "Ryzen 7 7735HS",
@@ -918,7 +981,8 @@
    "tier": 3,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 22097
   },
   {
    "name": "Ryzen AI 5 PRO 340",
@@ -929,7 +993,8 @@
    "tier": 2,
    "npuTops": 50,
    "copilotCapable": true,
-   "note": "法人向けの管理機能がある PRO 版"
+   "note": "法人向けの管理機能がある PRO 版",
+   "passmark": 19234
   },
   {
    "name": "Core 5 210H",
@@ -940,7 +1005,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "NPU なし"
+   "note": "NPU なし",
+   "passmark": 17925
   },
   {
    "name": "Ryzen（7020 シリーズ）",
@@ -962,7 +1028,8 @@
    "tier": 1,
    "npuTops": null,
    "copilotCapable": false,
-   "note": "Chromebook 用。Windows のソフトは動かない"
+   "note": "Chromebook 用。Windows のソフトは動かない",
+   "passmark": 5363
   },
   {
    "name": "MediaTek Kompanio 838",
@@ -995,7 +1062,8 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "手ごろなゲーミングノート向け。NPU なし"
+   "note": "手ごろなゲーミングノート向け。NPU なし",
+   "passmark": 16708
   },
   {
    "name": "Ryzen 5 40",
@@ -1006,7 +1074,8 @@
    "tier": 1,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "入門向け。NPU なし"
+   "note": "入門向け。NPU なし",
+   "passmark": 9241
   },
   {
    "name": "Ryzen 3 30",
@@ -1017,7 +1086,8 @@
    "tier": 1,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "入門向け。NPU なし"
+   "note": "入門向け。NPU なし",
+   "passmark": 8898
   },
   {
    "name": "Athlon Silver 10",
@@ -1028,7 +1098,8 @@
    "tier": 1,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "2 コアの入門向け。NPU なし"
+   "note": "2 コアの入門向け。NPU なし",
+   "passmark": 3215
   },
   {
    "name": "Ryzen 5 150",
@@ -1039,7 +1110,9 @@
    "tier": 2,
    "npuTops": 0,
    "copilotCapable": false,
-   "note": "前の世代の設計。NPU なし"
+   "note": "前の世代の設計。NPU なし",
+   "passmark": 17054
   }
- ]
+ ],
+ "scoreNote": "passmark は PassMark の CPU スコア。価格.com の仕様表に載っている値（2026-12-30 確認）"
 }

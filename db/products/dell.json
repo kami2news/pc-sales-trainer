@@ -254,7 +254,22 @@
    },
    "codes": [
     "MCS54TGWM3D"
-   ]
+   ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 313.7,
+   "depthMm": 224,
+   "thicknessMm": 15.3
   },
   {
    "id": "dell-14s-ai7",
@@ -296,7 +311,22 @@
    },
    "codes": [
     "MCS84TGWM3D"
-   ]
+   ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 313.7,
+   "depthMm": 224,
+   "thicknessMm": 15.3
   },
   {
    "id": "dell-16s-ai5",
@@ -338,7 +368,22 @@
    },
    "codes": [
     "NCS56TGWM3D"
-   ]
+   ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 356.8,
+   "depthMm": 251.4,
+   "thicknessMm": 15.3
   },
   {
    "id": "dell-16s-ai7",
@@ -380,7 +425,22 @@
    },
    "codes": [
     "NCS86TGWM3D"
-   ]
+   ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 356.8,
+   "depthMm": 251.4,
+   "thicknessMm": 15.3
   },
   {
    "id": "dell-14s-ds14270",
@@ -475,7 +535,8 @@
    ],
    "wifi": "Wi-Fi 7",
    "surface": "光沢",
-   "tenkey": true
+   "tenkey": true,
+   "convertible": true
   },
   {
    "id": "dell-15-yodobashi",
@@ -989,7 +1050,8 @@
    "sources": [
     "https://www.yamada-denkiweb.com/category/207/001/001/",
     "https://i.dell.com/assetlink/doc/ja/yamada-general-catalog-dl12t731-yamada.pdf",
-    "https://shop.tsukumo.co.jp/goods/4573661279857/"
+    "https://shop.tsukumo.co.jp/goods/4573661279857/",
+    "https://kakaku.com/item/K0001793754/spec/"
    ],
    "original": {
     "store": "ヤマダデンキ",
@@ -1005,7 +1067,11 @@
    "colors": [
     "カーボンブラック",
     "プラチナシルバー"
-   ]
+   ],
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryMaxGB": 16,
+   "wifi": "Wi-Fi 6"
   },
   {
    "id": "dell-15-u7-joshin",
@@ -1081,13 +1147,25 @@
    "colors": [
     "アイスブルー"
    ],
-   "biometrics": "指紋認証",
+   "biometrics": "指紋",
    "wifi": "Wi-Fi 7",
    "thicknessMm": 16.95,
    "batteryOther": {
     "hours": 20,
     "how": "測定方法の記載なし"
-   }
+   },
+   "surface": "非光沢",
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "widthMm": 314,
+   "depthMm": 226.15
   },
   {
    "id": "dell-16plus-fnc",
@@ -1118,13 +1196,26 @@
    "colors": [
     "アイスブルー"
    ],
-   "biometrics": "指紋認証",
+   "biometrics": "指紋",
    "wifi": "Wi-Fi 7",
    "thicknessMm": 16.99,
    "batteryOther": {
     "hours": 21,
     "how": "測定方法の記載なし"
-   }
+   },
+   "surface": "非光沢",
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "widthMm": 356.78,
+   "depthMm": 250.6
   },
   {
    "id": "dell-16-dc16250",
@@ -1159,7 +1250,18 @@
    ],
    "wifi": "Wi-Fi 6",
    "thicknessMm": 19.9,
-   "released": "2026-05-30"
+   "released": "2026-05-30",
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "tenkey": true,
+   "widthMm": 357.3,
+   "depthMm": 250.6
   },
   {
    "id": "dell-14-dc14255",
@@ -1196,7 +1298,7 @@
     "ミッドナイトブルー",
     "プラチナシルバー"
    ],
-   "biometrics": "指紋認証",
+   "biometrics": "指紋",
    "wifi": "Wi-Fi 6E",
    "codes": [
     "MCD44FWM3MD"
@@ -1206,7 +1308,10 @@
     "usbA": 2,
     "hdmi": true,
     "card": "SD"
-   }
+   },
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryExpandable": true
   },
   {
    "id": "dell-xps13-16",
@@ -1479,7 +1584,22 @@
    ],
    "codes": [
     "MCS94TGWM3D"
-   ]
+   ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 313.7,
+   "depthMm": 224,
+   "thicknessMm": 15.3
   },
   {
    "id": "dell-16s-ai7-32",
@@ -1521,7 +1641,22 @@
    ],
    "codes": [
     "NCS96TGWM3D"
-   ]
+   ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 356.8,
+   "depthMm": 251.4,
+   "thicknessMm": 15.3
   },
   {
    "id": "dell-16plus-fnhbc",
@@ -1547,7 +1682,7 @@
    "colors": [
     "アイスブルー"
    ],
-   "biometrics": "指紋認証",
+   "biometrics": "指紋",
    "wifi": "Wi-Fi 7",
    "thicknessMm": 16.99,
    "batteryOther": {
@@ -1571,7 +1706,12 @@
     "hdmi": true,
     "card": null
    },
-   "tenkey": true
+   "tenkey": true,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 356.78,
+   "depthMm": 250.6
   },
   {
    "id": "dell-16plus-76-fnhbc",
@@ -1597,7 +1737,7 @@
    "colors": [
     "アイスブルー"
    ],
-   "biometrics": "指紋認証",
+   "biometrics": "指紋",
    "wifi": "Wi-Fi 7",
    "thicknessMm": 16.99,
    "batteryOther": {
@@ -1621,7 +1761,8 @@
     "hdmi": true,
     "card": null
    },
-   "tenkey": true
+   "tenkey": true,
+   "refreshHz": 120
   },
   {
    "id": "dell-14plus-2in1-fnhbc",
@@ -1644,7 +1785,7 @@
    "opticalDrive": false,
    "office": "Office H&B 2024 付き",
    "copilotPlus": true,
-   "biometrics": "指紋認証",
+   "biometrics": "指紋",
    "wifi": "Wi-Fi 7",
    "thicknessMm": 16.39,
    "surface": "光沢",
@@ -1671,7 +1812,13 @@
    ],
    "codes": [
     "CCL54PFNHBC"
-   ]
+   ],
+   "convertible": true,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 314,
+   "depthMm": 226.15
   },
   {
    "id": "dell-naa75",
@@ -1714,7 +1861,9 @@
    ],
    "colors": [
     "ノバ ブラック"
-   ]
+   ],
+   "memoryMaxGB": 32,
+   "memoryExpandable": true
   },
   {
    "id": "dell-16-dc16256-ai5",
@@ -1739,7 +1888,7 @@
    "copilotPlus": true,
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
-   "biometrics": "指紋認証",
+   "biometrics": "指紋",
    "camera": "フル HD（プライバシーシャッター付き）",
    "ports": {
     "usbC": 1,
@@ -1814,7 +1963,16 @@
    ],
    "codes": [
     "MCR54GHHB"
-   ]
+   ],
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 313.7,
+   "depthMm": 225.3
   },
   {
    "id": "dell-15-fwhb-i7",
@@ -1860,7 +2018,12 @@
     "https://shop.tsukumo.co.jp/goods/4573661270670/",
     "https://kakaku.com/item/J0000049034/spec/"
    ],
-   "codes": []
+   "codes": [],
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryType": "DDR4",
+   "widthMm": 358.5,
+   "depthMm": 235.56
   },
   {
    "id": "dell-15-fwhb-i5",
@@ -1906,7 +2069,12 @@
     "https://kakaku.com/item/J0000049032/spec/",
     "https://search.kakaku.com/ND65-FWHBB/"
    ],
-   "codes": []
+   "codes": [],
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryType": "DDR4",
+   "widthMm": 358.5,
+   "depthMm": 235.56
   },
   {
    "id": "dell-15-fwhb-c3",
@@ -1950,7 +2118,8 @@
    "sources": [
     "https://search.kakaku.com/ND25-FWHBB/"
    ],
-   "codes": []
+   "codes": [],
+   "memoryMaxGB": 16
   },
   {
    "id": "dell-15-ghm3-i5",
@@ -1994,9 +2163,13 @@
    ],
    "sources": [
     "https://shop.tsukumo.co.jp/goods/4573661274777/",
-    "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf"
+    "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf",
+    "https://kakaku.com/item/K0001808780/spec/"
    ],
-   "codes": []
+   "codes": [],
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryType": "DDR5"
   },
   {
    "id": "dell-15-ghm3-c3",
@@ -2043,7 +2216,8 @@
     "https://shop.tsukumo.co.jp/goods/4573661274753/",
     "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf"
    ],
-   "codes": []
+   "codes": [],
+   "memoryMaxGB": 16
   },
   {
    "id": "dell-15-gnyhb",
@@ -2088,7 +2262,11 @@
    ],
    "codes": [
     "ND65GNYHBB"
-   ]
+   ],
+   "memoryMaxGB": 16,
+   "memoryType": "DDR4",
+   "widthMm": 358.5,
+   "depthMm": 235.56
   },
   {
    "id": "dell-15-d15260-u7-32",
@@ -2544,7 +2722,12 @@
     "baseId": "dell-15-fwhb-i7",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND85-FWHBB）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryType": "DDR4",
+   "widthMm": 358.5,
+   "depthMm": 235.56
   },
   {
    "id": "dell-15-fwhb-i5-nojima",
@@ -2601,7 +2784,12 @@
     "baseId": "dell-15-fwhb-i5",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND65-FWHBB）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryType": "DDR4",
+   "widthMm": 358.5,
+   "depthMm": 235.56
   },
   {
    "id": "dell-15-fwhb-c3-nojima",
@@ -2658,7 +2846,8 @@
     "baseId": "dell-15-fwhb-c3",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND25-FWHBB）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "memoryMaxGB": 16
   },
   {
    "id": "dell-15-ghm3-i5-nojima",
@@ -2773,7 +2962,8 @@
     "baseId": "dell-15-ghm3-c3",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND25-GHM3B）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "memoryMaxGB": 16
   },
   {
    "id": "dell-xps13-u7-83-m3-nojima",

@@ -83,12 +83,14 @@
    "sources": [
     "https://pc.watch.impress.co.jp/docs/news/2149953.html",
     "https://www.bcnretail.com/news/detail/20261031_672946.html",
-    "https://www.fmworld.net/fmv/note_u/2610/spec/"
+    "https://www.fmworld.net/fmv/note_u/2610/spec/",
+    "https://kakaku.com/item/K0001807531/spec/"
    ],
    "ports": {
     "usbA": 2,
     "hdmi": true,
-    "card": "microSD"
+    "card": "microSD",
+    "usbC": 2
    },
    "wifi": "Wi-Fi 7",
    "biometrics": "指紋",
@@ -100,7 +102,14 @@
    ],
    "codes": [
     "FMVUXL3B"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 18,
+   "usbPd": true,
+   "wiredLanGbps": 1,
+   "widthMm": 308.8,
+   "depthMm": 209
   },
   {
    "id": "fmv-u77-l3",
@@ -280,7 +289,8 @@
    "ports": {
     "usbA": 2,
     "hdmi": true,
-    "card": "microSD"
+    "card": "microSD",
+    "usbC": 2
    },
    "wifi": "Wi-Fi 7",
    "biometrics": "指紋",
@@ -289,7 +299,16 @@
    "thicknessMm": 17.8,
    "colors": [
     "ピクトブラック"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 41,
+   "usb4": "USB4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 308.8,
+   "depthMm": 209
   },
   {
    "id": "fmv-c77-l3",
@@ -323,7 +342,9 @@
    ],
    "ports": {
     "usbC": 2,
-    "hdmi": true
+    "hdmi": true,
+    "usbA": 0,
+    "card": null
    },
    "wifi": "Wi-Fi 7",
    "biometrics": "顔認証",
@@ -336,7 +357,14 @@
    "codes": [
     "FMVC77L3L",
     "FMVC77L3P"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 31.8,
+   "usb4": "USB4",
+   "usbPd": true,
+   "widthMm": 297,
+   "depthMm": 210
   },
   {
    "id": "fmv-m55-l3",
@@ -370,7 +398,8 @@
    "ports": {
     "usbC": 2,
     "usbA": 2,
-    "hdmi": true
+    "hdmi": true,
+    "card": null
    },
    "wifi": "Wi-Fi 7",
    "biometrics": "指紋",
@@ -380,7 +409,15 @@
    "colors": [
     "ブルーブラック",
     "シルバー"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 19.3,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "wiredLanGbps": 1,
+   "widthMm": 313,
+   "depthMm": 223
   },
   {
    "id": "fmv-a79-l3",
@@ -425,7 +462,18 @@
    ],
    "codes": [
     "FMVA79L3B"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 24.1,
+   "usb4": "USB4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 355,
+   "depthMm": 249
   },
   {
    "id": "fmv-a77-l3",
@@ -473,7 +521,8 @@
    "codes": [
     "FMVA77L3B",
     "FMVA77L3W"
-   ]
+   ],
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-a55-l3",
@@ -522,7 +571,8 @@
     "FMVA55L3B",
     "FMVA55L3W",
     "FMVA55L3L"
-   ]
+   ],
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-uq-l1",
@@ -565,7 +615,18 @@
    "colors": [
     "ピクトブラック",
     "シルバーホワイト"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 41,
+   "usb4": "USB4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "wiredLanGbps": 1,
+   "widthMm": 308.8,
+   "depthMm": 209
   },
   {
    "id": "fmv-u59-l1",
@@ -612,7 +673,16 @@
    "wifi": "Wi-Fi 7",
    "biometrics": "指紋",
    "camera": "フル HD（プライバシーシャッター付き）",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 34,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 308.8,
+   "depthMm": 209
   },
   {
    "id": "fmv-a75-l2-yodobashi",
@@ -852,7 +922,7 @@
    ],
    "wifi": "Wi-Fi 7",
    "surface": "非光沢",
-   "biometrics": "顔認証・指紋"
+   "biometrics": "指紋・顔認証"
   },
   {
    "id": "fmv-note-u7-yodobashi",
@@ -985,7 +1055,7 @@
    ],
    "wifi": "Wi-Fi 7",
    "surface": "非光沢",
-   "biometrics": "顔認証・指紋"
+   "biometrics": "指紋・顔認証"
   },
   {
    "id": "fmv-note-p-yodobashi",
@@ -1087,7 +1157,8 @@
     "usbA": 2,
     "hdmi": true,
     "card": "SD"
-   }
+   },
+   "memoryMaxGB": 64
   },
   {
    "id": "fmv-a53-l2-ks",
@@ -1157,7 +1228,7 @@
     "touch": false
    },
    "weightKg": 2.0,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 4.5,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -1177,7 +1248,8 @@
    },
    "notes": [],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00086077873"
+    "https://www.edion.com/detail.html?p_cd=00086077873",
+    "https://kakaku.com/item/K0001796383/spec/"
    ],
    "colors": [
     "ブライトブラック"
@@ -1186,8 +1258,23 @@
    "ports": {
     "usbC": 2,
     "usbA": 2,
-    "card": "SD"
-   }
+    "card": "SD",
+    "hdmi": true
+   },
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10.2,
+   "usb4": "USB4",
+   "usbPd": true,
+   "opticalType": "DVD",
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5,
+   "thicknessMm": 26.8
   },
   {
    "id": "fmv-a75-l2-edion",
@@ -1258,7 +1345,7 @@
     "touch": false
    },
    "weightKg": 1.9,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 6,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -1277,7 +1364,8 @@
     "通常モデルとの違いは出典で未確認"
    ],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00086077965"
+    "https://www.edion.com/detail.html?p_cd=00086077965",
+    "https://kakaku.com/item/K0001796386/spec/"
    ],
    "colors": [
     "ファインシルバー"
@@ -1285,8 +1373,22 @@
    "ports": {
     "usbC": 2,
     "usbA": 2,
-    "card": "SD"
-   }
+    "card": "SD",
+    "hdmi": true
+   },
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 11.5,
+   "usb4": "USB4",
+   "usbPd": true,
+   "opticalType": "DVD",
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5,
+   "thicknessMm": 26.8
   },
   {
    "id": "fmv-note-a-ai5-edion",
@@ -1603,7 +1705,7 @@
     "touch": true
    },
    "weightKg": 0.908,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 14.5,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -1622,7 +1724,8 @@
     "通常モデルとの違いは出典で未確認"
    ],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00086077996"
+    "https://www.edion.com/detail.html?p_cd=00086077996",
+    "https://kakaku.com/item/K0001796382/spec/"
    ],
    "colors": [
     "ピクトブラック"
@@ -1630,8 +1733,23 @@
    "ports": {
     "usbC": 2,
     "usbA": 2,
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "hdmi": true
+   },
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 34,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "指紋・顔認証",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 308.8,
+   "depthMm": 209,
+   "thicknessMm": 17.3
   },
   {
    "id": "fmv-a77-l2-y",
@@ -1649,8 +1767,8 @@
     "resolution": "WUXGA",
     "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -1670,13 +1788,33 @@
    },
    "notes": [],
    "sources": [
-    "https://www.yamada-denkiweb.com/9427857013/"
+    "https://www.yamada-denkiweb.com/9427857013/",
+    "https://kakaku.com/item/K0001791138/spec/"
    ],
    "colors": [
     "ブライトブラック"
    ],
    "camera": "1080p",
-   "biometrics": "顔認証"
+   "biometrics": "顔認証",
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10.2,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "ブルーレイ",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5,
+   "thicknessMm": 26.8
   },
   {
    "id": "fmv-a75-l2-y",
@@ -1694,8 +1832,8 @@
     "resolution": "WUXGA",
     "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.9,
+   "batteryVideoHours": 6,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -1715,13 +1853,31 @@
    },
    "notes": [],
    "sources": [
-    "https://www.yamada-denkiweb.com/9427861010/"
+    "https://www.yamada-denkiweb.com/9427861010/",
+    "https://kakaku.com/item/K0001791136/spec/"
    ],
    "colors": [
     "メタリックブルー"
    ],
    "camera": "1080p",
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 11.5,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "DVD",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5,
+   "thicknessMm": 26.8
   },
   {
    "id": "fmv-a77-l3-joshin",
@@ -2149,7 +2305,8 @@
    },
    "wifi": "Wi-Fi 7",
    "camera": "フル HD",
-   "thicknessMm": 26.8
+   "thicknessMm": 26.8,
+   "opticalType": "ブルーレイ"
   },
   {
    "id": "fmv-a77-l2",
@@ -2184,7 +2341,24 @@
    ],
    "biometrics": "顔認証",
    "wifi": "Wi-Fi 7",
-   "thicknessMm": 26.8
+   "thicknessMm": 26.8,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10.2,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "ブルーレイ",
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-a75-l2",
@@ -2221,7 +2395,24 @@
    "thicknessMm": 26.8,
    "codes": [
     "FMVA75L2BA"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 11.5,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-a53-l2",
@@ -2257,7 +2448,24 @@
    "thicknessMm": 26.8,
    "codes": [
     "FMVA53L2BA"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 11.5,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-u59-l2",
@@ -2293,7 +2501,24 @@
    "thicknessMm": 17.3,
    "codes": [
     "FMVU59L2BA"
-   ]
+   ],
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 34,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 308.8,
+   "depthMm": 209
   },
   {
    "id": "fmv-p75-l1",
@@ -2329,7 +2554,24 @@
    "thicknessMm": 19.7,
    "codes": [
     "FMVP75L1HA"
-   ]
+   ],
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 19.3,
+   "replaceableBattery": true,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 500 万画素",
+   "tenkey": true,
+   "widthMm": 355,
+   "depthMm": 243
   },
   {
    "id": "fmv-a77-l3-nojima-ln",
@@ -2542,8 +2784,21 @@
     "富士通の仕様ページに店向けとして載る型番（店の文字 Y）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2610/a77l3by.html"
-   ]
+    "https://www.fmworld.net/fmv/etc/2610/a77l3by.html",
+    "https://kakaku.com/item/K0001811500/spec/"
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 9.8,
+   "usb4": "USB4",
+   "usbPd": true,
+   "opticalType": "DVD",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-a55-l3-y",
@@ -2593,8 +2848,21 @@
     "富士通の仕様ページに店向けとして載る型番（店の文字 Y）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2610/a55l3ly.html"
-   ]
+    "https://www.fmworld.net/fmv/etc/2610/a55l3ly.html",
+    "https://kakaku.com/item/K0001811501/spec/"
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10.1,
+   "usb4": "USB4",
+   "usbPd": true,
+   "opticalType": "DVD",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-a77-l3-bic",
@@ -2644,8 +2912,20 @@
     "富士通の仕様ページに店向けとして載る型番（店の文字 B）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2610/a77l3bb.html"
-   ]
+    "https://www.fmworld.net/fmv/etc/2610/a77l3bb.html",
+    "https://kakaku.com/item/K0001809794/spec/"
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 9.8,
+   "usb4": "USB4",
+   "usbPd": true,
+   "opticalType": "DVD",
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-a55-l3-bic",
@@ -2724,7 +3004,8 @@
    "ports": {
     "usbC": 2,
     "usbA": 2,
-    "hdmi": true
+    "hdmi": true,
+    "card": null
    },
    "wifi": "Wi-Fi 7",
    "biometrics": "指紋",
@@ -2750,8 +3031,17 @@
     "富士通の仕様ページに店向けとして載る型番（店の文字 B）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2610/m55l3bb.html"
-   ]
+    "https://www.fmworld.net/fmv/etc/2610/m55l3bb.html",
+    "https://kakaku.com/item/K0001809798/spec/"
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 19.3,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "wiredLanGbps": 1,
+   "widthMm": 313,
+   "depthMm": 223
   },
   {
    "id": "fmv-a78-l2-joshin",
@@ -2796,8 +3086,28 @@
     "富士通の仕様ページに店向けとして載る型番（店の文字 Z）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2606/a78l2bz.html"
-   ]
+    "https://www.fmworld.net/fmv/etc/2606/a78l2bz.html",
+    "https://kakaku.com/item/K0001806611/spec/"
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 11.5,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-a76-l2-joshin",
@@ -2888,8 +3198,27 @@
     "富士通の仕様ページに店向けとして載る型番（店の文字 Z）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2606/a53l2sz.html"
-   ]
+    "https://www.fmworld.net/fmv/etc/2606/a53l2sz.html",
+    "https://kakaku.com/item/K0001806610/spec/"
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 11.5,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-a75-l2-bic",
@@ -2932,8 +3261,26 @@
     "富士通の仕様ページに店向けとして載る型番（店の文字 B）。店の商品ページでの「オリジナル」表記は未確認（2026-12-04）"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2606/a75l2bb.html"
-   ]
+    "https://www.fmworld.net/fmv/etc/2606/a75l2bb.html",
+    "https://kakaku.com/item/K0001791137/spec/"
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 11.5,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-fmvf55l1wa",
@@ -2959,12 +3306,20 @@
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009607592/",
-    "https://www.fmworld.net/fmv/desktop_f/2601/spec/"
+    "https://www.fmworld.net/fmv/desktop_f/2601/spec/",
+    "https://kakaku.com/item/K0001764188/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "ports": {
     "card": "SD"
-   }
+   },
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5
   },
   {
    "id": "fmv-fmvf75l1ba",
@@ -2990,12 +3345,20 @@
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009607591/",
-    "https://www.fmworld.net/fmv/desktop_f/2601/spec/"
+    "https://www.fmworld.net/fmv/desktop_f/2601/spec/",
+    "https://kakaku.com/item/K0001764187/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "ports": {
     "card": "SD"
-   }
+   },
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5
   },
   {
    "id": "fmv-fmvf77l1ba",
@@ -3023,12 +3386,21 @@
    ],
    "sources": [
     "https://www.fmworld.net/fmv/compare/desktop/",
-    "https://pc.watch.impress.co.jp/docs/news/2077000.html"
+    "https://pc.watch.impress.co.jp/docs/news/2077000.html",
+    "https://kakaku.com/item/K0001764186/spec/"
    ],
    "colors": [
     "ブラック"
    ],
-   "wifi": "Wi-Fi 6E"
+   "wifi": "Wi-Fi 6E",
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5,
+   "opticalType": "ブルーレイ"
   },
   {
    "id": "fmv-fmvf76l1bc",
@@ -3189,7 +3561,8 @@
     "富士通の仕様ページに店向けとして載る型番（店の文字 6）。店の商品ページでの「オリジナル」表記は未確認"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2601/f75l1b6.html"
+    "https://www.fmworld.net/fmv/etc/2601/f75l1b6.html",
+    "https://kakaku.com/item/K0001768676/spec/"
    ],
    "colors": [
     "ブラック"
@@ -3205,7 +3578,14 @@
     "baseId": "fmv-fmvf75l1ba",
     "baseExact": true,
     "baseWhy": "富士通の仕様ページに、同じ品名（F75-L1）の店向けの型番として載っている"
-   }
+   },
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5
   },
   {
    "id": "fmv-fmvf55l1b6",
@@ -3232,7 +3612,8 @@
     "富士通の仕様ページに店向けとして載る型番（店の文字 6）。店の商品ページでの「オリジナル」表記は未確認"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2601/f55l1b6.html"
+    "https://www.fmworld.net/fmv/etc/2601/f55l1b6.html",
+    "https://kakaku.com/item/K0001768675/spec/"
    ],
    "colors": [
     "ブラック"
@@ -3250,7 +3631,14 @@
     "baseId": "fmv-fmvf55l1wa",
     "baseExact": true,
     "baseWhy": "富士通の仕様ページに、同じ品名（F55-L1）の店向けの型番として載っている"
-   }
+   },
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5
   },
   {
    "id": "fmv-fmvf56l1bz",
@@ -3338,11 +3726,22 @@
    ],
    "sources": [
     "https://www.fmworld.net/fmv/note_a_c/2601/spec/",
-    "https://www.bcnretail.com/ranking/monthly/detail/id=679387"
+    "https://www.bcnretail.com/ranking/monthly/detail/id=679387",
+    "https://kakaku.com/item/K0001764197/spec/"
    ],
    "codes": [
     "FMVA79L1BA"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 24.1,
+   "usb4": "USB4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 355,
+   "depthMm": 249
   },
   {
    "id": "fmv-a77-k3",
@@ -3393,7 +3792,8 @@
     "FMVA77K3BA",
     "FMVA77K3GA",
     "FMVA77K3SA"
-   ]
+   ],
+   "opticalType": "ブルーレイ"
   },
   {
    "id": "fmv-a75-k3",
@@ -3444,7 +3844,8 @@
     "FMVA75K3BA",
     "FMVA75K3GA",
     "FMVA75K3SA"
-   ]
+   ],
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-a53-k3",
@@ -3492,7 +3893,8 @@
    "codes": [
     "FMVA53K3BA",
     "FMVA53K3SA"
-   ]
+   ],
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-ah53-j3",
@@ -3541,7 +3943,8 @@
     "FMVA53J3B",
     "FMVA53J3S",
     "FMVA53J3G"
-   ]
+   ],
+   "opticalType": "ブルーレイ"
   },
   {
    "id": "fmv-ah50-j3",
@@ -3590,7 +3993,8 @@
     "FMVA50J3B",
     "FMVA50J3S",
     "FMVA50J3G"
-   ]
+   ],
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-a750-l3",
@@ -3637,7 +4041,8 @@
    "codes": [
     "FMVA750L3S",
     "FMVA750L3L"
-   ]
+   ],
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-a700-l3",
@@ -3678,11 +4083,20 @@
     "メモリ 8 GB（空きスロット 1 つ、最大 32 GB）"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2610/a700l3s.html"
+    "https://www.fmworld.net/fmv/etc/2610/a700l3s.html",
+    "https://kakaku.com/item/K0001809791/spec/"
    ],
    "codes": [
     "FMVA700L3S"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 10.5,
+   "opticalType": "DVD",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 235.5
   },
   {
    "id": "fmv-a500-l1",
@@ -3721,11 +4135,20 @@
     "DVD スーパーマルチ付き"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2604/a500l1s.html"
+    "https://www.fmworld.net/fmv/etc/2604/a500l1s.html",
+    "https://kakaku.com/item/K0001781911/spec/"
    ],
    "codes": [
     "FMVA500L1S"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 9.5,
+   "opticalType": "DVD",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 235.5
   },
   {
    "id": "fmv-a750-k",
@@ -3769,7 +4192,10 @@
    ],
    "codes": [
     "FMVA750KSA"
-   ]
+   ],
+   "memoryMaxGB": 32,
+   "memoryExpandable": true,
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-a500-k3",
@@ -3812,7 +4238,8 @@
    ],
    "codes": [
     "FMVA500K3S"
-   ]
+   ],
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-ah450-ja",
@@ -3856,7 +4283,10 @@
    ],
    "codes": [
     "FMVA450JSA"
-   ]
+   ],
+   "memoryMaxGB": 32,
+   "memoryExpandable": true,
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-ph77-j3",
@@ -3897,11 +4327,20 @@
     "店オリジナルの元モデル（通常モデル）として追加"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/ph/2410/spec/"
+    "https://www.fmworld.net/fmv/ph/2410/spec/",
+    "https://kakaku.com/item/K0001658525/spec/"
    ],
    "codes": [
     "FMVP77J3H"
-   ]
+   ],
+   "memoryType": "LPDDR5",
+   "batteryIdleHours": 17,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "biometrics": "顔認証",
+   "widthMm": 355,
+   "depthMm": 243,
+   "memoryExpandable": false
   },
   {
    "id": "fmv-ua-k1",
@@ -3947,7 +4386,8 @@
    ],
    "codes": [
     "FMVUASK1BA"
-   ]
+   ],
+   "memoryExpandable": false
   },
   {
    "id": "fmv-ux-k3",
@@ -3990,11 +4430,19 @@
    ],
    "sources": [
     "https://www.fmworld.net/fmv/note_u/2510/spec/",
-    "https://news.mynavi.jp/article/20251014-3548261/"
+    "https://news.mynavi.jp/article/20251014-3548261/",
+    "https://kakaku.com/item/K0001714652/spec/"
    ],
    "codes": [
     "FMVUXSK3BA"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 18,
+   "usbPd": true,
+   "wiredLanGbps": 1,
+   "widthMm": 308.8,
+   "depthMm": 209
   },
   {
    "id": "fmv-u77-k3",
@@ -4182,11 +4630,21 @@
     "メモリは増設できない"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2606/u500l2b.html"
+    "https://www.fmworld.net/fmv/etc/2606/u500l2b.html",
+    "https://kakaku.com/item/K0001791139/spec/"
    ],
    "codes": [
     "FMVU500L2B"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 36,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 308.8,
+   "depthMm": 209
   },
   {
    "id": "fmv-u550-k3",
@@ -4327,7 +4785,8 @@
    ],
    "codes": [
     "FMVU75J3B"
-   ]
+   ],
+   "memoryExpandable": false
   },
   {
    "id": "fmv-cz-k1",
@@ -4607,7 +5066,8 @@
     "baseId": "fmv-a77-k3",
     "baseExact": true,
     "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。どちらもブルーレイ付き"
-   }
+   },
+   "opticalType": "ブルーレイ"
   },
   {
    "id": "fmv-a58-j3-nojima",
@@ -4666,7 +5126,8 @@
     "baseId": "fmv-ah53-j3",
     "baseExact": true,
     "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。どちらもブルーレイ付き"
-   }
+   },
+   "opticalType": "ブルーレイ"
   },
   {
    "id": "fmv-a76-k3-nojima",
@@ -4724,7 +5185,8 @@
     "baseId": "fmv-a75-k3",
     "baseExact": true,
     "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。どちらも DVD 付き"
-   }
+   },
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-a51-j3-nojima",
@@ -4782,7 +5244,8 @@
     "baseId": "fmv-ah50-j3",
     "baseExact": true,
     "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。どちらも DVD 付き"
-   }
+   },
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-u78-k3-nojima",
@@ -5386,7 +5849,8 @@
     "店のページでの「オリジナル」表記は未確認"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2510/a75k3ly.html"
+    "https://www.fmworld.net/fmv/etc/2510/a75k3ly.html",
+    "https://kakaku.com/item/K0001722593/spec/"
    ],
    "colors": [
     "メタリックブルー"
@@ -5403,7 +5867,16 @@
     "baseId": "fmv-a75-k3",
     "baseExact": true,
     "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
-   }
+   },
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10.2,
+   "usb4": "USB4",
+   "usbPd": true,
+   "opticalType": "DVD",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-fmva75k3b5",
@@ -5695,7 +6168,8 @@
     "baseId": "fmv-a77-k3",
     "baseExact": true,
     "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
-   }
+   },
+   "opticalType": "DVD"
   },
   {
    "id": "fmv-fmva77k3by",
@@ -5733,7 +6207,8 @@
     "店のページでの「オリジナル」表記は未確認"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2510/a77k3by.html"
+    "https://www.fmworld.net/fmv/etc/2510/a77k3by.html",
+    "https://kakaku.com/item/K0001722594/spec/"
    ],
    "colors": [
     "ブライトブラック"
@@ -5751,7 +6226,17 @@
     "baseId": "fmv-a77-k3",
     "baseExact": true,
     "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
-   }
+   },
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 11.6,
+   "usb4": "USB4",
+   "usbPd": true,
+   "opticalType": "ブルーレイ",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243.5
   },
   {
    "id": "fmv-fmvu77k3b5",
@@ -6079,7 +6564,21 @@
    "colors": [
     "ブライトブラック",
     "ファインシルバー"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "batteryIdleHours": 18.5,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": true,
+    "card": null
+   },
+   "widthMm": 313.4,
+   "depthMm": 223,
+   "thicknessMm": 20.4
   },
   {
    "id": "fmv-fmvm55k3b5",
@@ -6154,7 +6653,8 @@
     "店のページでの「オリジナル」表記は未確認"
    ],
    "sources": [
-    "https://www.fmworld.net/fmv/etc/2510/m55k3bb.html"
+    "https://www.fmworld.net/fmv/etc/2510/m55k3bb.html",
+    "https://kakaku.com/item/K0001720911/spec/"
    ],
    "colors": [
     "ブライトブラック"
@@ -6169,7 +6669,22 @@
     "baseId": "fmv-m55-k3",
     "baseExact": true,
     "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
-   }
+   },
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "batteryIdleHours": 18.5,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": true,
+    "card": null
+   },
+   "widthMm": 313.4,
+   "depthMm": 223,
+   "thicknessMm": 20.4
   },
   {
    "id": "fmv-fmvm55k3sz",
@@ -6295,7 +6810,24 @@
    ],
    "colors": [
     "ブラック"
-   ]
+   ],
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 7.9,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243,
+   "thicknessMm": 19.9
   },
   {
    "id": "fmv-fmve53k3bc",
@@ -6385,7 +6917,23 @@
     "baseId": "fmv-e550-k",
     "baseExact": false,
     "baseWhy": "E51・E53・E55-K3 の通常モデルは見つからなかった。同じ Note E で大きさ・画面・重さが同じ E550-K を並べている"
-   }
+   },
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 8.1,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 243,
+   "thicknessMm": 19.9
   },
   {
    "id": "fmv-fmve51k3bz",
@@ -6672,7 +7220,23 @@
    ],
    "codes": [
     "FMVA700L1S"
-   ]
+   ],
+   "memoryExpandable": false,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 9.5,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 235.5,
+   "thicknessMm": 25
   }
  ]
 }

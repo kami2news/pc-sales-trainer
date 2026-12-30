@@ -604,10 +604,13 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010292245/"
+    "https://www.yodobashi.com/product/100000001010292245/",
+    "https://kakaku.com/item/K0001808254/spec/"
    ],
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "memoryMaxGB": 24,
+   "memoryType": "ユニファイドメモリ"
   },
   {
    "id": "appl-mh1d4j-a",
@@ -634,10 +637,14 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010292252/"
+    "https://www.yodobashi.com/product/100000001010292252/",
+    "https://kakaku.com/item/K0001808259/spec/"
    ],
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "memoryMaxGB": 32,
+   "memoryType": "ユニファイドメモリ",
+   "wiredLanGbps": 2.5
   },
   {
    "id": "appl-mh1f4j-a",
@@ -664,10 +671,14 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010292253/"
+    "https://www.yodobashi.com/product/100000001010292253/",
+    "https://kakaku.com/item/K0001808263/spec/"
    ],
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "memoryMaxGB": 32,
+   "memoryType": "ユニファイドメモリ",
+   "wiredLanGbps": 2.5
   },
   {
    "id": "appl-mh1n4j-a",
@@ -694,10 +705,14 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010292257/"
+    "https://www.yodobashi.com/product/100000001010292257/",
+    "https://kakaku.com/item/K0001808265/spec/"
    ],
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "memoryMaxGB": 32,
+   "memoryType": "ユニファイドメモリ",
+   "wiredLanGbps": 2.5
   }
  ]
 }

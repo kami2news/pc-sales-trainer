@@ -8,7 +8,7 @@
 
 | ファイル | 中身 |
 |---|---|
-| `cpus.json` | CPU の一覧。世代（family）、性能の格（tier：1 入門・2 標準・3 上位）、NPU の TOPS、Copilot+ PC の要件を満たすか |
+| `cpus.json` | CPU の一覧。世代（family）、性能の格（tier：1 入門・2 標準・3 上位）、NPU の TOPS、Copilot+ PC の要件を満たすか、CPU の点数（passmark：PassMark の CPU スコア。価格.com の仕様表の値） |
 | `fmv.json` `nec.json` `dynabook.json` `lenovo.json` `vaio.json` `dell.json` `asus.json` `hp.json` `apple.json` `microsoft.json` `msi.json` `acer.json` `gigabyte.json` | メーカーごとのシリーズ（`series`）と機種（`models`） |
 
 ## 機種の項目 / Model fields
@@ -29,6 +29,11 @@
 | `wifi` `biometrics` `camera` | Wi-Fi の規格、顔認証・指紋、カメラ |
 | `surface` `thicknessMm` `tenkey` | 画面の表面（光沢・非光沢）、厚さ（mm）、テンキー |
 | `replaceableBattery` `warranty` `colors` | 自分で替えられる電池、メーカー保証、色 |
+| `memoryMaxGB` `memoryExpandable` `memorySlots` `memoryFreeSlots` `memoryType` | 最大メモリ、後から増やせるか、差し込み口の数と空き、種類（DDR5・LPDDR5X など） |
+| `panel` `refreshHz` `convertible` | 画面のパネル（IPS 液晶・有機 EL）、1 秒の書き換え回数、2-in-1 か |
+| `widthMm` `depthMm` `batteryIdleHours` `usbPd` | 幅と奥行（mm）、待機時の電池（JEITA 3.0 アイドル時）、USB-C で充電できるか |
+| `usb4` `wiredLanGbps` | USB4・Thunderbolt の種類、有線 LAN の速さ（Gbps） |
+| `opticalType` `keyboardBacklight` | 光学ドライブの種類（DVD・ブルーレイ）、キーボードのライト |
 | `original` | 量販店オリジナル（その店だけで売る仕様）のときだけ置く。`store`（量販 7 社のどれか）、`label`（店の呼び方。例：ヨドバシカメラ限定、Joshin オリジナル）、`baseModel`（元の型番。分からなければ `null`）、`baseId`（元モデル＝通常モデルの `id`。比較表で「元モデルと並べる」に使う）、`baseExact`（`true` は元モデルそのもの。`false` は近い通常モデルの仮の紐づけで、いまは 0 件）、`baseWhy`（元モデルと判断した根拠。型番の規則・メーカーや店の資料・同じ筐体と仕様など）、`diff`（通常モデルとの違い。分からなければ `null` にして `notes` に「違いは未確認」と書く）、`confirmed`（店が「オリジナル」「限定」と書いていれば `true`、型番から判断しただけなら `false`）、`points`（通常モデルと違う項目。比較表でそのセルを色で示す：`touch` `mem` `ssd` `warr` `batt` `bio` `cam` `surface` `color`、表にない項目は `os` `kb` `btn` `svc` `made`） |
 | `gpu` | 専用 GPU があるときだけ、その名前（例：GeForce RTX 5060）。ないときは置かない（CPU に内蔵） |
 | `batteryOther` | 動画再生以外の測り方の電池：`hours` と `how`（例：アイドル時、メーカー測定の最大値）。`batteryVideoHours` には混ぜない |
@@ -53,6 +58,7 @@
 - 2026-12-30 の調べ（4 回目）：DB 全体と各メーカー・各店を 10 回に分けて捜索し、店オリジナル 105 件・通常モデル 18 件・CPU 6 種を足した。dynabook の店頭カタログで、ヤマダの 6 件も「独自仕様のモデル」と確かめたので `confirmed: true` に変えた
 - 元の通常モデルが見つからなかった 7 件（FMV E51・E53・E55-K3、dynabook P5、Vivobook 14 M1405NAQ 2 件、Cyborg 15 B2RW）は `baseExact: false`（近い通常モデル）にした。画面にも「近い通常モデル」と出る
 - dynabook の型番の 2 文字目はメーカー保証の年数（P1＝1 年、P2＝2 年、P3＝3 年、P4＝4 年）。店頭カタログの記載と、ビックカメラ・エディオン・ヤマダの店モデルで一致した
+- 2026-12-30 の調べ（価格.com の仕様表）：318 機種の仕様表を型番で突き合わせ、最大メモリ・寸法・リフレッシュレートなど 18 項目を足し、空いていた端子・カメラ・顔認証などを埋めた（合わせて約 3,900 個の値）。載っていない項目は「なし」とせず空のままにした
 - Dell の型番の末尾は、C と D が一般の市販モデル、N がノジマ、YD がヨドバシ、E6 がエディオン、J がジョーシン。D は店専用ではないので、C の機種の `codes` に入れる
 - FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N。J はジャパネット、H は量販 7 社でないため入れていない）。型番だけで判断したものは `confirmed: false`
 - **どの機種にも型番を入れる。** 型番が分からない機種は入れない（`check_products.py` が止める）。色違いの型番はメモに書く
@@ -97,8 +103,8 @@
 | FMV | FMV Note U U59-L3BE（K0N6000BJP） | K0N6000BJP | オリジナル（エディオン） | K0N60002JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 0.932 kg |  | ○ |
 | FMV | FMV Note M M55-L3 K0NA0004JP | K0NA0004JP | オリジナル（エディオン） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg |  | — |
 | FMV | FMV Note U FMVU59L2B6 | FMVU59L2B6 | オリジナル（エディオン） | FMVU59L2BA | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.908 kg |  | ○ |
-| FMV | FMV Note A FMVA77L2BY | FMVA77L2BY | オリジナル（ヤマダデンキ） | FMVA77L2BA | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
-| FMV | FMV Note A FMVA75L2LY | FMVA75L2LY | オリジナル（ヤマダデンキ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
+| FMV | FMV Note A FMVA77L2BY | FMVA77L2BY | オリジナル（ヤマダデンキ） | FMVA77L2BA | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A FMVA75L2LY | FMVA75L2LY | オリジナル（ヤマダデンキ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
 | FMV | FMV Note A A77-L3WZ（K0AXJR15JF） | K0AXJR15JF | オリジナル（ジョーシン） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | ○ |
 | FMV | FMV Note A A55-L3WZ | K0AXJR28JF | オリジナル（ジョーシン） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
 | FMV | FMV Note A A79-L3BZ（K0NF0002JP） | K0NF0002JP | オリジナル（ジョーシン） | K0NF0000JP | 2026 冬 | Ryzen AI 7 450 | 16 GB / 512 GB | 16.0 型 | 1.89 kg |  | ○ |
@@ -222,7 +228,7 @@
 | NEC | LAVIE A23 PC-A2355LAB-YC | PC-A2355LAB-YC | オリジナル（ヨドバシカメラ） | PC-A2355LAB | 2026 春 | Core i5-1335U | 32 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
 | NEC | LAVIE A23 PC-A2355LAB2-YC | PC-A2355LAB2-YC | オリジナル（ヨドバシカメラ） | PC-A2355LAB2 | 2026 夏 | Core i5-1335U | 16 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
 | NEC | LAVIE N16 PC-N1655LKL | PC-N1655LKL | オリジナル（ケーズデンキ） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
-| NEC | LAVIE N16 PC-N1676LKB | PC-N1676LKB | オリジナル（ケーズデンキ） | PC-N1675LAL | 2026 春 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | ? |  | — |
+| NEC | LAVIE N16 PC-N1676LKB | PC-N1676LKB | オリジナル（ケーズデンキ） | PC-N1675LAL | 2026 春 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
 | NEC | LAVIE S13 PC-S1355NKS | PC-S1355NKS | オリジナル（ケーズデンキ） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 256 GB | 13.3 型 | 1.088 kg |  | ○ |
 | NEC | LAVIE N15 PC-N1555KAL2-E6 | PC-N1555KAL2-E6 | オリジナル（エディオン） | PC-N1555KAL2 | 2026 秋冬 | Core i5-1335U | 16 GB / 256 GB | 15.6 型 | 2.2 kg |  | — |
 | NEC | LAVIE N16 PC-N1675MAL-E6 | PC-N1675MAL-E6 | オリジナル（エディオン） | PC-N1675MAL | 2026 夏 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | ○ |
@@ -231,9 +237,9 @@
 | NEC | LAVIE N16 PC-N1635LAW-E6B | PC-N1635LAW-E6B | オリジナル（エディオン） | PC-N1635LAW | 2026 春 | Core i3-1315U | 16 GB / 256 GB | 16.0 型 | 2.2 kg |  | — |
 | NEC | LAVIE S13 PC-S1375NAS-E6 | PC-S1375NAS-E6 | オリジナル（エディオン） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
 | NEC | LAVIE S13 PC-S1355NAS-E6 | PC-S1355NAS-E6 | オリジナル（エディオン） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 256 GB | 13.3 型 | 1.088 kg |  | ○ |
-| NEC | LAVIE N16 PC-N1655LAL-Y | PC-N1655LAL-Y | オリジナル（ヤマダデンキ） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
+| NEC | LAVIE N16 PC-N1655LAL-Y | PC-N1655LAL-Y | オリジナル（ヤマダデンキ） | PC-N1655LAL | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 16.0 型 | 2.3 kg |  | — |
 | NEC | LAVIE N16 PC-N1675LAE-Y | PC-N1675LAE-Y | オリジナル（ヤマダデンキ） | PC-N1675LAL | 2026 春 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
-| NEC | LAVIE N16 PC-N1665MAL-Y | PC-N1665MAL-Y | オリジナル（ヤマダデンキ） | PC-N1665MAL | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | ? |  | ○ |
+| NEC | LAVIE N16 PC-N1665MAL-Y | PC-N1665MAL-Y | オリジナル（ヤマダデンキ） | PC-N1665MAL | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | 2 kg |  | ○ |
 | NEC | LAVIE S13 PC-S1376NAS-J | PC-S1376NAS-J | オリジナル（ジョーシン） | PC-S1375NAS | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
 | NEC | LAVIE S13 PC-S1355NAS-J | PC-S1355NAS-J | オリジナル（ジョーシン） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
 | NEC | LAVIE N16 PC-N1686LAW-J-B | PC-N1686LAW-J-B | オリジナル（ジョーシン） | PC-N1685LAL | 2026 春 | Core i7-1355U | 32 GB / 1 TB | 16.0 型 | 2.2 kg |  | — |
@@ -309,10 +315,10 @@
 | dynabook | dynabook G7 P4G7ALBE | P4G7ALBE | オリジナル（エディオン） | P1G7APEB | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.899 kg |  | ○ |
 | dynabook | dynabook M6 P4M6A2HE | P4M6A2HE | オリジナル（エディオン） | P1M6A2PH | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.119 kg |  | — |
 | dynabook | dynabook T7 P3T7ABYL | P3T7ABYL | オリジナル（ヤマダデンキ） | P2T7ABPL | 2026 夏 | Core i7-1360P | 32 GB / 512 GB | 15.6 型 | ? |  | — |
-| dynabook | dynabook T6 P3T6ABYG | P3T6ABYG | オリジナル（ヤマダデンキ） | P1T6ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | ? |  | — |
-| dynabook | dynabook T7 P3T7A3YG | P3T7A3YG | オリジナル（ヤマダデンキ） | P2T7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
-| dynabook | dynabook T6 P3T6A3YL | P3T6A3YL | オリジナル（ヤマダデンキ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | ? |  | — |
-| dynabook | dynabook S7 P3S7A2YB | P3S7A2YB | オリジナル（ヤマダデンキ） | P1G7APEB | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | ? |  | ○ |
+| dynabook | dynabook T6 P3T6ABYG | P3T6ABYG | オリジナル（ヤマダデンキ） | P1T6ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.98 kg |  | — |
+| dynabook | dynabook T7 P3T7A3YG | P3T7A3YG | オリジナル（ヤマダデンキ） | P2T7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook T6 P3T6A3YL | P3T6A3YL | オリジナル（ヤマダデンキ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook S7 P3S7A2YB | P3S7A2YB | オリジナル（ヤマダデンキ） | P1G7APEB | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.899 kg |  | ○ |
 | dynabook | dynabook S6 P3S6AYES | P3S6AYES | オリジナル（ヤマダデンキ） | P1S6APES | 2026 春 | Core 5 120U | 16 GB / 512 GB | 13.3 型 | ? |  | — |
 | dynabook | dynabook A5 P1A5ABBB | P1A5ABBB | 専用型番（ビックカメラ） | P1C6ABPL | 2026 夏 | Core i5-1334U | 16 GB / 256 GB | 15.6 型 | 1.77 kg |  | — |
 | dynabook | dynabook A7 P1A7ABBB | P1A7ABBB | 専用型番（ビックカメラ） | P1C7ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.77 kg |  | — |
@@ -421,7 +427,7 @@
 | dynabook | dynabook X8/Y P1X8YJBL | P1X8YJBL | 専用型番（ジョーシン） | P1X8YPBL | 2025 春 | Core i7-1360P | 32 GB / 1 TB | 13.3 型 | 0.937 kg |  | — |
 | dynabook | dynabook E8/Y P1E8YJBL | P1E8YJBL | 専用型番（ジョーシン） | P2T7YPBL | 2025 春 | Core i7-1360P | 32 GB / 1 TB | 16.0 型 | ? |  | — |
 | dynabook | dynabook E6/Y P1E6YJBG | P1E6YJBG | 専用型番（ジョーシン） | P1T5YPEL | 2025 春 | Core i5-1334U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
-| Lenovo | IdeaPad Slim 5 Gen 10 83HX00CVJP | 83HX00CVJP |  |  | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | ? |  | ○ |
+| Lenovo | IdeaPad Slim 5 Gen 10 83HX00CVJP | 83HX00CVJP |  |  | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.47 kg |  | ○ |
 | Lenovo | IdeaPad Slim 3i Gen 11 83UQ003MJP | 83UQ003MJP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 1.43 kg |  | ○ |
 | Lenovo | IdeaPad Slim 3i Gen 11 83US0007JP | 83US0007JP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 16.0 型 | 1.73 kg |  | ○ |
 | Lenovo | IdeaPad Slim 5i Gen 10 83NC002YJP | 83NC002YJP |  |  | 2026 秋 | Core Ultra 5 225H | 24 GB / 512 GB | 14.0 型 | ? |  | — |

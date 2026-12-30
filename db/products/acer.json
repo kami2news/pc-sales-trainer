@@ -49,7 +49,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009841721/"
+    "https://www.yodobashi.com/product/100000001009841721/",
+    "https://kakaku.com/item/K0001782545/spec/"
    ],
    "gpu": "GeForce RTX 4050",
    "batteryOther": {
@@ -57,7 +58,25 @@
     "how": "測定方法の記載なし"
    },
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 362.3,
+   "depthMm": 239.89,
+   "thicknessMm": 23.5
   },
   {
    "id": "acer-anv16-i31-n76y55",
@@ -82,7 +101,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010392015/"
+    "https://www.yodobashi.com/product/100000001010392015/",
+    "https://kakaku.com/item/K0001791521/spec/"
    ],
    "gpu": "GeForce RTX 5050",
    "batteryOther": {
@@ -91,8 +111,24 @@
    },
    "wifi": "Wi-Fi 6",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": null
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 356.5,
+   "depthMm": 260,
+   "thicknessMm": 19.9
   },
   {
    "id": "acer-anv16-i31-n73y56",
@@ -117,7 +153,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010392016/"
+    "https://www.yodobashi.com/product/100000001010392016/",
+    "https://kakaku.com/item/K0001791522/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "batteryOther": {
@@ -126,8 +163,24 @@
    },
    "wifi": "Wi-Fi 6",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": null
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 356.5,
+   "depthMm": 260,
+   "thicknessMm": 19.9
   },
   {
    "id": "acer-anv16-i31-n73z56",
@@ -152,7 +205,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009948602/"
+    "https://www.yodobashi.com/product/100000001009948602/",
+    "https://kakaku.com/item/K0001791523/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "batteryOther": {
@@ -160,7 +214,25 @@
     "how": "測定方法の記載なし"
    },
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 356.5,
+   "depthMm": 260,
+   "thicknessMm": 19.9
   },
   {
    "id": "acer-anv16-i31-a73y57",
@@ -185,7 +257,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010392017/"
+    "https://www.yodobashi.com/product/100000001010392017/",
+    "https://kakaku.com/item/K0001791524/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "batteryOther": {
@@ -194,8 +267,23 @@
    },
    "wifi": "Wi-Fi 6",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": null
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 356.5,
+   "depthMm": 260,
+   "thicknessMm": 19.9
   },
   {
    "id": "acer-anv16s-41-a76y56",
@@ -220,7 +308,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009768015/"
+    "https://www.yodobashi.com/product/100000001009768015/",
+    "https://kakaku.com/item/K0001710642/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "batteryOther": {
@@ -230,8 +319,23 @@
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": "microSD"
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 180,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "usb4": "USB4",
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 357.7,
+   "depthMm": 264,
+   "thicknessMm": 19.95
   },
   {
    "id": "acer-anv16s-41-n76y56",
@@ -256,7 +360,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010392019/"
+    "https://www.yodobashi.com/product/100000001010392019/",
+    "https://kakaku.com/item/K0001780231/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "batteryOther": {
@@ -265,8 +370,24 @@
    },
    "wifi": "Wi-Fi 6E",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": "microSD"
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 180,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "usb4": "USB4",
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 357.7,
+   "depthMm": 264,
+   "thicknessMm": 19.95
   },
   {
    "id": "acer-anv16-a71-n73y56",
@@ -291,7 +412,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010392020/"
+    "https://www.yodobashi.com/product/100000001010392020/",
+    "https://kakaku.com/item/K0001796931/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "batteryOther": {
@@ -300,8 +422,25 @@
    },
    "wifi": "Wi-Fi 6E",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": null
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 180,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "usb4": "USB4",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 356.5,
+   "depthMm": 260,
+   "thicknessMm": 19.9
   },
   {
    "id": "acer-anv16-a71-n73z56",
@@ -326,7 +465,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010097687/"
+    "https://www.yodobashi.com/product/100000001010097687/",
+    "https://kakaku.com/item/K0001796933/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "batteryOther": {
@@ -335,8 +475,25 @@
    },
    "wifi": "Wi-Fi 6E",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": null
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 180,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "usb4": "USB4",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 356.5,
+   "depthMm": 260,
+   "thicknessMm": 19.9
   },
   {
    "id": "acer-anv16-a71-n73z57",
@@ -361,7 +518,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010392021/"
+    "https://www.yodobashi.com/product/100000001010392021/",
+    "https://kakaku.com/item/K0001796932/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "batteryOther": {
@@ -370,8 +528,25 @@
    },
    "wifi": "Wi-Fi 6E",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": null
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 180,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "usb4": "USB4",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 356.5,
+   "depthMm": 260,
+   "thicknessMm": 19.9
   },
   {
    "id": "acer-anv16-i51-n73y57",
@@ -396,7 +571,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010392018/"
+    "https://www.yodobashi.com/product/100000001010392018/",
+    "https://kakaku.com/item/K0001795289/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "batteryOther": {
@@ -405,8 +581,25 @@
    },
    "wifi": "Wi-Fi 6E",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": null
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 180,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 356.5,
+   "depthMm": 260,
+   "thicknessMm": 19.9
   },
   {
    "id": "acer-phn16s-i51-n73z56",
@@ -431,7 +624,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009948600/"
+    "https://www.yodobashi.com/product/100000001009948600/",
+    "https://kakaku.com/item/K0001791417/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "batteryOther": {
@@ -441,8 +635,20 @@
    "wifi": "Wi-Fi 6E",
    "surface": "光沢",
    "ports": {
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true
+   },
+   "panel": "有機 EL",
+   "refreshHz": 165,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5
   },
   {
    "id": "acer-phn16s-i51-n93z57",
@@ -467,7 +673,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009948601/"
+    "https://www.yodobashi.com/product/100000001009948601/",
+    "https://kakaku.com/item/K0001791416/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "batteryOther": {
@@ -477,8 +684,20 @@
    "wifi": "Wi-Fi 6E",
    "surface": "光沢",
    "ports": {
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true
+   },
+   "panel": "有機 EL",
+   "refreshHz": 165,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5
   },
   {
    "id": "acer-ph18-i71-a93z58-e",
@@ -505,7 +724,8 @@
     "キーボードは英字配列"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009948599/"
+    "https://www.yodobashi.com/product/100000001009948599/",
+    "https://kakaku.com/item/K0001791140/spec/"
    ],
    "gpu": "GeForce RTX 5080",
    "batteryOther": {
@@ -515,8 +735,24 @@
    "wifi": "Wi-Fi 7",
    "surface": "非光沢",
    "ports": {
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbC": 2,
+    "usbA": 3,
+    "hdmi": true
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 250,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 5",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5,
+   "widthMm": 400.96,
+   "depthMm": 307.9,
+   "thicknessMm": 29.55
   },
   {
    "id": "acer-a14-i71m-n56y-f",
@@ -541,13 +777,33 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009942301/"
+    "https://www.yodobashi.com/product/100000001009942301/",
+    "https://kakaku.com/item/K0001790842/spec/"
    ],
    "batteryOther": {
     "hours": 26.5,
     "how": "測定方法の記載なし"
    },
-   "wifi": "Wi-Fi 6E"
+   "wifi": "Wi-Fi 6E",
+   "panel": "IPS 液晶",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 312.4,
+   "depthMm": 225.9,
+   "thicknessMm": 15.8
   },
   {
    "id": "acer-a14-i71m-n76z-f",
@@ -572,13 +828,33 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009942302/"
+    "https://www.yodobashi.com/product/100000001009942302/",
+    "https://kakaku.com/item/K0001790843/spec/"
    ],
    "batteryOther": {
     "hours": 26.5,
     "how": "測定方法の記載なし"
    },
-   "wifi": "Wi-Fi 6E"
+   "wifi": "Wi-Fi 6E",
+   "panel": "IPS 液晶",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 312.4,
+   "depthMm": 225.9,
+   "thicknessMm": 15.8
   }
  ]
 }

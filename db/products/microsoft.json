@@ -44,13 +44,16 @@
     "メモリが 8 GB なので Copilot+ PC ではない。保存は UFS"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010066183/"
+    "https://www.yodobashi.com/product/100000001010066183/",
+    "https://kakaku.com/item/K0001806383/spec/"
    ],
    "batteryOther": {
     "hours": 23,
     "how": "端末内の動画再生"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "memoryMaxGB": 8,
+   "biometrics": "指紋"
   },
   {
    "id": "micr-ep2-59027",
@@ -108,7 +111,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009923282/"
+    "https://www.yodobashi.com/product/100000001009923282/",
+    "https://kakaku.com/item/K0001791000/spec/"
    ],
    "batteryOther": {
     "hours": 19,
@@ -116,8 +120,20 @@
    },
    "wifi": "Wi-Fi 7",
    "ports": {
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 329,
+   "depthMm": 239,
+   "thicknessMm": 18.3
   },
   {
    "id": "micr-ep2-58086",
@@ -144,7 +160,8 @@
     "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010244031/"
+    "https://www.yodobashi.com/product/100000001010244031/",
+    "https://kakaku.com/item/K0001806050/spec/"
    ],
    "gpu": "RTX（N1X に内蔵・5120 コア）",
    "batteryOther": {
@@ -153,8 +170,19 @@
    },
    "wifi": "Wi-Fi 7",
    "ports": {
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 1,
+    "hdmi": true
+   },
+   "refreshHz": 120,
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 328.8,
+   "depthMm": 238.7,
+   "thicknessMm": 19.16
   },
   {
    "id": "micr-ep2-58026",

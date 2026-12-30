@@ -77,7 +77,7 @@
     "resolution": "WUXGA",
     "touch": null
    },
-   "weightKg": null,
+   "weightKg": 1.47,
    "batteryVideoHours": 10.9,
    "opticalDrive": false,
    "office": "Office H&B",
@@ -87,7 +87,8 @@
    ],
    "sources": [
     "https://www.biccamera.com/bc/item/15031538/",
-    "https://www.yodobashi.com/product/100000001009832508/"
+    "https://www.yodobashi.com/product/100000001009832508/",
+    "https://kakaku.com/item/K0001783154/spec/"
    ],
    "surface": "非光沢",
    "ports": {
@@ -102,7 +103,18 @@
    "thicknessMm": 16.9,
    "colors": [
     "ルナグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 16,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 16.6,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 313.4,
+   "depthMm": 222
   },
   {
    "id": "len-83uq003mjp",
@@ -127,10 +139,28 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/community/product/100000001009933721/index.html"
+    "https://www.yodobashi.com/community/product/100000001009933721/index.html",
+    "https://kakaku.com/item/K0001790479/spec/"
    ],
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 16,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 24.1,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "widthMm": 314.4,
+   "depthMm": 222.1,
+   "thicknessMm": 16.9
   },
   {
    "id": "len-83us0007jp",
@@ -157,19 +187,34 @@
     "型番が 1 番違い：83US0008JP は CPU が Core Ultra 5 322"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009838723/"
+    "https://www.yodobashi.com/product/100000001009838723/",
+    "https://kakaku.com/item/K0001783086/spec/"
    ],
    "ports": {
     "usbC": 1,
     "usbA": 2,
-    "hdmi": true
+    "hdmi": true,
+    "card": "SD"
    },
    "wifi": "Wi-Fi 6",
    "biometrics": "顔認証（IR カメラ）",
    "camera": "フル HD（IR・プライバシーシャッター付き）",
    "colors": [
     "ルナグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "surface": "非光沢",
+   "memoryMaxGB": 16,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 26.6,
+   "usbPd": true,
+   "tenkey": true,
+   "widthMm": 360,
+   "depthMm": 251,
+   "thicknessMm": 16.9
   },
   {
    "id": "len-83nc002yjp",
@@ -277,11 +322,35 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010010076/"
+    "https://www.yodobashi.com/product/100000001010010076/",
+    "https://kakaku.com/item/K0001798574/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 9.6,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 344.9,
+   "depthMm": 254.83,
+   "thicknessMm": 23.25
   },
   {
    "id": "leno-83jh00exjp",
@@ -306,7 +375,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009926409/"
+    "https://www.yodobashi.com/product/100000001009926409/",
+    "https://kakaku.com/item/K0001791898/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 6",
@@ -314,8 +384,25 @@
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": null
-   }
+    "card": null,
+    "usbC": 1,
+    "usbA": 4
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 7.2,
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 398.4,
+   "depthMm": 276.2,
+   "thicknessMm": 25.25
   },
   {
    "id": "leno-83jh00eujp",
@@ -340,7 +427,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009926410/"
+    "https://www.yodobashi.com/product/100000001009926410/",
+    "https://kakaku.com/item/K0001791897/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 6",
@@ -348,8 +436,25 @@
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": null
-   }
+    "card": null,
+    "usbC": 1,
+    "usbA": 4
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 7.2,
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 398.4,
+   "depthMm": 276.2,
+   "thicknessMm": 25.25
   },
   {
    "id": "leno-83ly00uvjp",
@@ -374,7 +479,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009926411/"
+    "https://www.yodobashi.com/product/100000001009926411/",
+    "https://kakaku.com/item/K0001790478/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 7",
@@ -382,8 +488,25 @@
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": null
-   }
+    "card": null,
+    "usbC": 2,
+    "usbA": 3
+   },
+   "panel": "有機 EL",
+   "refreshHz": 165,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 5.8,
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 344.9,
+   "depthMm": 255.35,
+   "thicknessMm": 21.54
   },
   {
    "id": "leno-83rs003djp",
@@ -410,13 +533,26 @@
     "Office なし（試用版）は 83RS003EJP"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009950760/"
+    "https://www.yodobashi.com/product/100000001009950760/",
+    "https://kakaku.com/item/K0001792622/spec/"
    ],
    "batteryOther": {
     "hours": 18.7,
     "how": "アイドル時（何もしない状態）"
    },
-   "wifi": "Wi-Fi 6"
+   "wifi": "Wi-Fi 6",
+   "panel": "IPS 液晶",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "tenkey": true,
+   "widthMm": 360,
+   "depthMm": 251,
+   "thicknessMm": 16.9
   },
   {
    "id": "leno-83rs0014jp",
@@ -441,15 +577,23 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009933722/"
+    "https://www.yodobashi.com/product/100000001009933722/",
+    "https://kakaku.com/item/K0001792619/spec/"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbC": 1,
+    "usbA": 2
+   },
+   "panel": "IPS 液晶",
+   "usbPd": true,
+   "widthMm": 360,
+   "depthMm": 251,
+   "thicknessMm": 16.9
   },
   {
    "id": "leno-83rs0018jp",
@@ -474,15 +618,23 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009933723/"
+    "https://www.yodobashi.com/product/100000001009933723/",
+    "https://kakaku.com/item/K0001792620/spec/"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbC": 1,
+    "usbA": 2
+   },
+   "panel": "IPS 液晶",
+   "usbPd": true,
+   "widthMm": 360,
+   "depthMm": 251,
+   "thicknessMm": 16.9
   },
   {
    "id": "leno-83uq003ljp",
@@ -507,14 +659,22 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009933720/"
+    "https://www.yodobashi.com/product/100000001009933720/",
+    "https://kakaku.com/item/K0001792618/spec/"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
    "ports": {
     "hdmi": true,
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbC": 1,
+    "usbA": 2
+   },
+   "panel": "IPS 液晶",
+   "usbPd": true,
+   "widthMm": 314.4,
+   "depthMm": 222.1,
+   "thicknessMm": 16.9
   },
   {
    "id": "leno-83us0008jp",
@@ -541,9 +701,29 @@
     "型番が 1 番違い：83US0007JP は CPU が Core Ultra 7 355"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009838724/"
+    "https://www.yodobashi.com/product/100000001009838724/",
+    "https://kakaku.com/item/K0001783087/spec/"
    ],
-   "wifi": "Wi-Fi 6"
+   "wifi": "Wi-Fi 6",
+   "panel": "IPS 液晶",
+   "surface": "非光沢",
+   "memoryMaxGB": 16,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 26.6,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "tenkey": true,
+   "widthMm": 360,
+   "depthMm": 251,
+   "thicknessMm": 16.9
   },
   {
    "id": "leno-83n30080jp",
@@ -686,7 +866,20 @@
     "usbA": 2,
     "hdmi": true,
     "card": "microSD"
-   }
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "biometrics": "顔認証",
+   "widthMm": 313.6,
+   "depthMm": 222.3,
+   "thicknessMm": 15.8
   },
   {
    "id": "leno-83xk0019jp",
@@ -854,7 +1047,21 @@
    "colors": [
     "ルナグレー",
     "シーシェル"
-   ]
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 18.8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 312,
+   "depthMm": 221,
+   "thicknessMm": 13.9
   },
   {
    "id": "leno-83qm006gjp",
@@ -899,7 +1106,21 @@
    "colors": [
     "ルナグレー",
     "シーシェル"
-   ]
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 18.8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 312,
+   "depthMm": 221,
+   "thicknessMm": 13.9
   },
   {
    "id": "leno-83n7002bjp",
@@ -926,11 +1147,29 @@
     "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010312626/"
+    "https://www.yodobashi.com/product/100000001010312626/",
+    "https://kakaku.com/item/K0001810003/spec/"
    ],
    "gpu": "RTX（N1X に内蔵・6144 コア）",
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "convertible": true,
+   "memoryMaxGB": 64,
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   },
+   "camera": "約 920 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 360,
+   "depthMm": 243.8,
+   "thicknessMm": 17.5
   },
   {
    "id": "leno-83xk0058jp-yamada",
@@ -1121,7 +1360,21 @@
    },
    "colors": [
     "ルナグレー"
-   ]
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 13,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "widthMm": 356.5,
+   "depthMm": 250.6,
+   "thicknessMm": 16.9
   },
   {
    "id": "leno-83k8007hjp",
@@ -1164,7 +1417,18 @@
    "thicknessMm": 16.9,
    "colors": [
     "ルナグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryMaxGB": 24,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "biometrics": "顔認証",
+   "widthMm": 360,
+   "depthMm": 251
   },
   {
    "id": "leno-83k20019jp",
@@ -1203,7 +1467,13 @@
    },
    "colors": [
     "ルナグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "usbPd": true,
+   "tenkey": true,
+   "widthMm": 360,
+   "depthMm": 251,
+   "thicknessMm": 16.9
   },
   {
    "id": "leno-83nv000sjp",
@@ -1240,7 +1510,7 @@
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
-   "biometrics": "指紋認証",
+   "biometrics": "指紋",
    "tenkey": false,
    "ports": {
     "usbC": 2,
@@ -1252,7 +1522,19 @@
    "warranty": "メーカー 5 年保証",
    "colors": [
     "ルナグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 16,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 13,
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "wiredLanGbps": 1,
+   "widthMm": 300,
+   "depthMm": 207
   },
   {
    "id": "leno-83jx004yjp",
@@ -1294,7 +1576,14 @@
    },
    "colors": [
     "シーシェル"
-   ]
+   ],
+   "panel": "有機 EL",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "widthMm": 312,
+   "depthMm": 219.31,
+   "thicknessMm": 13.9
   },
   {
    "id": "leno-83j20053jp",
@@ -1336,7 +1625,17 @@
    "thicknessMm": 14.3,
    "colors": [
     "クラウドグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 23.9,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 295.58,
+   "depthMm": 206.95
   },
   {
    "id": "leno-83j20054jp",
@@ -1379,7 +1678,17 @@
    "thicknessMm": 14.3,
    "colors": [
     "クラウドグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 22.8,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 295.58,
+   "depthMm": 206.95
   },
   {
    "id": "leno-83w70014jp",
@@ -1431,7 +1740,14 @@
    "thicknessMm": 18.95,
    "colors": [
     "ルナグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 8,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "widthMm": 344,
+   "depthMm": 241.8
   },
   {
    "id": "leno-83sx003hjp",
@@ -1480,7 +1796,15 @@
    },
    "colors": [
     "ルナグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 8,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "widthMm": 319.2,
+   "depthMm": 223.3,
+   "thicknessMm": 19.9
   },
   {
    "id": "leno-83hh000ujp",
@@ -1513,7 +1837,8 @@
    "sources": [
     "https://www.yamada-denkiweb.com/9294463010/",
     "https://www.e-trend.co.jp/items/1280412",
-    "https://www.sofmap.com/product_detail.aspx?sku=101295535"
+    "https://www.sofmap.com/product_detail.aspx?sku=101295535",
+    "https://kakaku.com/item/K0001661609/spec/"
    ],
    "os": "ChromeOS",
    "storageType": "eMMC",
@@ -1524,7 +1849,12 @@
    "thicknessMm": 7.6,
    "colors": [
     "ルナグレー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "usbPd": true,
+   "widthMm": 255.37,
+   "depthMm": 166.92,
+   "convertible": true
   },
   {
    "id": "leno-83rs16c705",

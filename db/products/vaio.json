@@ -68,7 +68,26 @@
    "colors": [
     "ブロンズ",
     "ブラック"
-   ]
+   ],
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 27,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "biometrics": "指紋・顔認証",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 299.3,
+   "depthMm": 221.1,
+   "thicknessMm": 19.6
   },
   {
    "id": "vaio-f16-2026-c5",
@@ -115,7 +134,19 @@
     "ネイビーブルー",
     "サテンゴールド",
     "サテンシルバー"
-   ]
+   ],
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 13,
+   "usb4": "USB4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 358.3,
+   "depthMm": 255.6,
+   "thicknessMm": 19.9
   },
   {
    "id": "vaio-f16-2026-c7",
@@ -134,7 +165,7 @@
     "touch": null
    },
    "weightKg": 1.57,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 9.5,
    "opticalDrive": null,
    "office": null,
    "copilotPlus": false,
@@ -159,7 +190,19 @@
     "ネイビーブルー",
     "サテンゴールド",
     "サテンシルバー"
-   ]
+   ],
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 13,
+   "usb4": "USB4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 358.3,
+   "depthMm": 255.6,
+   "thicknessMm": 19.9
   },
   {
    "id": "vaio-sx14r-2026",
@@ -197,7 +240,27 @@
     "ファインブラック",
     "ブライトシルバー",
     "ファインレッド"
-   ]
+   ],
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 27,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "指紋・顔認証",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 312,
+   "depthMm": 226.4,
+   "thicknessMm": 18.9
   },
   {
    "id": "vaio-t-2026",
@@ -248,7 +311,27 @@
     "ファインレッド",
     "ファインブラック"
    ],
-   "surface": "光沢"
+   "surface": "光沢",
+   "convertible": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 312,
+   "depthMm": 224.6,
+   "thicknessMm": 19.6
   },
   {
    "id": "vaio-t-direct",
@@ -283,7 +366,26 @@
     "ファインレッド"
    ],
    "biometrics": "顔認証",
-   "thicknessMm": 19.6
+   "thicknessMm": 19.6,
+   "convertible": true,
+   "surface": "光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 312,
+   "depthMm": 224.6
   }
  ]
 }

@@ -56,7 +56,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010285151/"
+    "https://www.yodobashi.com/product/100000001010285151/",
+    "https://kakaku.com/item/K0001813044/spec/"
    ],
    "colors": [
     "グレイシャーシルバー"
@@ -65,7 +66,22 @@
    "batteryOther": {
     "hours": 14.5,
     "how": "メーカー測定の最大値"
-   }
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "biometrics": "顔認証",
+   "widthMm": 315,
+   "depthMm": 226,
+   "thicknessMm": 14.8
   },
   {
    "id": "hp-ob3-14-c7",
@@ -90,7 +106,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010285152/"
+    "https://www.yodobashi.com/product/100000001010285152/",
+    "https://kakaku.com/item/K0001813045/spec/"
    ],
    "colors": [
     "グレイシャーシルバー"
@@ -99,7 +116,22 @@
    "batteryOther": {
     "hours": 14.5,
     "how": "メーカー測定の最大値"
-   }
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "biometrics": "顔認証",
+   "widthMm": 315,
+   "depthMm": 226,
+   "thicknessMm": 14.8
   },
   {
    "id": "hp-ob3-14-u5",
@@ -158,7 +190,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010285154/"
+    "https://www.yodobashi.com/product/100000001010285154/",
+    "https://kakaku.com/item/K0001813049/spec/"
    ],
    "colors": [
     "グレイシャーシルバー"
@@ -167,7 +200,23 @@
    "batteryOther": {
     "hours": 15.5,
     "how": "メーカー測定の最大値"
-   }
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "widthMm": 359,
+   "depthMm": 252,
+   "thicknessMm": 14.7
   },
   {
    "id": "hp-ob3-16-c7",
@@ -192,7 +241,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010285155/"
+    "https://www.yodobashi.com/product/100000001010285155/",
+    "https://kakaku.com/item/K0001813050/spec/"
    ],
    "colors": [
     "グレイシャーシルバー"
@@ -201,7 +251,23 @@
    "batteryOther": {
     "hours": 15.5,
     "how": "メーカー測定の最大値"
-   }
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "widthMm": 359,
+   "depthMm": 252,
+   "thicknessMm": 14.7
   },
   {
    "id": "hp-ob3-16-u5",
@@ -256,12 +322,30 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009740948/"
+    "https://www.yodobashi.com/product/100000001009740948/",
+    "https://kakaku.com/item/K0001813053/spec/"
    ],
    "colors": [
     "グレイシャーシルバー"
    ],
-   "wifi": "Wi-Fi 6E"
+   "wifi": "Wi-Fi 6E",
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "widthMm": 357,
+   "depthMm": 254,
+   "thicknessMm": 18.6
   },
   {
    "id": "hp-obx-14",
@@ -286,7 +370,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009975235/"
+    "https://www.yodobashi.com/product/100000001009975235/",
+    "https://kakaku.com/item/K0001813057/spec/"
    ],
    "colors": [
     "ミッドナイトブルー"
@@ -295,7 +380,22 @@
    "batteryOther": {
     "hours": 29,
     "how": "測定方法の記載なし"
-   }
+   },
+   "panel": "有機 EL",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 314,
+   "depthMm": 225,
+   "thicknessMm": 12.6
   },
   {
    "id": "hp-omen15",

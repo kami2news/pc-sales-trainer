@@ -57,20 +57,37 @@
     "touch": null
    },
    "weightKg": 1.98,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 4,
    "opticalDrive": null,
    "office": null,
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009979338/"
+    "https://www.yodobashi.com/product/100000001009979338/",
+    "https://kakaku.com/item/K0001794044/spec/"
    ],
    "gpu": "GeForce RTX 4050",
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "ports": {
-    "card": null
-   }
+    "card": null,
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "refreshHz": 144,
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 6,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 359.36,
+   "depthMm": 250.34,
+   "thicknessMm": 22.9
   },
   {
    "id": "msi-cyborg-15-c13wfo-5899jp",
@@ -100,7 +117,27 @@
    ],
    "gpu": "GeForce RTX 5060",
    "wifi": "Wi-Fi 6E",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "refreshHz": 144,
+   "memoryMaxGB": 96,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 10,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 359,
+   "depthMm": 249,
+   "thicknessMm": 22.9
   },
   {
    "id": "msi-cyborg-15-c13wfo-5999jp",
@@ -191,8 +228,26 @@
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "ports": {
-    "card": null
-   }
+    "card": null,
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "refreshHz": 144,
+   "memoryMaxGB": 96,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10,
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 399.3,
+   "depthMm": 258,
+   "thicknessMm": 23.2
   },
   {
    "id": "msi-crosshair-a16-hx-e8wfk-2719jp",
@@ -217,14 +272,31 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009935618/"
+    "https://www.yodobashi.com/product/100000001009935618/",
+    "https://kakaku.com/item/K0001789594/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbC": 2,
+    "usbA": 3,
+    "card": null
+   },
+   "refreshHz": 240,
+   "memoryMaxGB": 96,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 363,
+   "depthMm": 269.7,
+   "thicknessMm": 25.55
   },
   {
    "id": "msi-crosshair-a16-hx-mlg-edition-e8wgk-2800jp",
@@ -249,15 +321,32 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010250197/"
+    "https://www.yodobashi.com/product/100000001010250197/",
+    "https://kakaku.com/item/K0001806025/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "ports": {
     "hdmi": true,
-    "card": null
-   }
+    "card": null,
+    "usbC": 2,
+    "usbA": 3
+   },
+   "refreshHz": 240,
+   "memoryMaxGB": 96,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 363,
+   "depthMm": 269.7,
+   "thicknessMm": 23.85
   },
   {
    "id": "msi-crosshair-18-hx-ai-a2xwgxkg-2680jp",
@@ -276,20 +365,39 @@
     "touch": null
    },
    "weightKg": 3.1,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 6,
    "opticalDrive": null,
    "office": null,
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009917957/"
+    "https://www.yodobashi.com/product/100000001009917957/",
+    "https://kakaku.com/item/K0001788367/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "ports": {
-    "card": null
-   }
+    "card": null,
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true
+   },
+   "refreshHz": 240,
+   "memoryMaxGB": 96,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 404,
+   "depthMm": 280,
+   "thicknessMm": 29.9
   },
   {
    "id": "msi-raider-16-hx-b2wgx-2669jp",
@@ -321,8 +429,28 @@
    "wifi": "Wi-Fi 7",
    "surface": "光沢",
    "ports": {
-    "card": null
-   }
+    "card": null,
+    "usbC": 2,
+    "usbA": 3,
+    "hdmi": true
+   },
+   "panel": "有機 EL",
+   "refreshHz": 240,
+   "memoryMaxGB": 128,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 15,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5,
+   "widthMm": 363,
+   "depthMm": 269.7,
+   "thicknessMm": 25.85
   },
   {
    "id": "msi-raider-16-hx-b2wh-2689jp",
@@ -347,14 +475,33 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010268240/"
+    "https://www.yodobashi.com/product/100000001010268240/",
+    "https://kakaku.com/item/K0001807786/spec/"
    ],
    "gpu": "GeForce RTX 5070 Ti",
    "wifi": "Wi-Fi 7",
    "surface": "非光沢",
    "ports": {
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbC": 2,
+    "usbA": 3,
+    "hdmi": true
+   },
+   "refreshHz": 240,
+   "memoryMaxGB": 128,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5,
+   "widthMm": 363,
+   "depthMm": 269.7,
+   "thicknessMm": 25.85
   },
   {
    "id": "msi-stealth-16-ai-b3wf-2679jp",
@@ -387,8 +534,28 @@
    "surface": "光沢",
    "tenkey": false,
    "ports": {
-    "card": null
-   }
+    "card": null,
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "panel": "有機 EL",
+   "refreshHz": 240,
+   "memoryMaxGB": 128,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 13,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "指紋・顔認証",
+   "wiredLanGbps": 2.5,
+   "widthMm": 354,
+   "depthMm": 246,
+   "thicknessMm": 19.99
   },
   {
    "id": "msi-stealth-16-ai-b3wh-2670jp",
@@ -407,21 +574,42 @@
     "touch": null
    },
    "weightKg": 1.99,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 10,
    "opticalDrive": null,
    "office": null,
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009917956/"
+    "https://www.yodobashi.com/product/100000001009917956/",
+    "https://kakaku.com/item/K0001788363/spec/"
    ],
    "gpu": "GeForce RTX 5070 Ti",
    "wifi": "Wi-Fi 7",
    "surface": "光沢",
    "tenkey": false,
    "ports": {
-    "card": null
-   }
+    "card": null,
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "panel": "有機 EL",
+   "refreshHz": 240,
+   "memoryMaxGB": 128,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 13,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "指紋・顔認証",
+   "wiredLanGbps": 2.5,
+   "widthMm": 354,
+   "depthMm": 246,
+   "thicknessMm": 19.99
   },
   {
    "id": "msi-modern-14s-g3mg-2655jp",
@@ -446,14 +634,32 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009944781/"
+    "https://www.yodobashi.com/product/100000001009944781/",
+    "https://kakaku.com/item/K0001790815/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "tenkey": false,
    "ports": {
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 11,
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 315.9,
+   "depthMm": 223.9,
+   "thicknessMm": 17.9
   },
   {
    "id": "msi-modern-16s-g3mg-2645jp",
@@ -478,14 +684,32 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009944779/"
+    "https://www.yodobashi.com/product/100000001009944779/",
+    "https://kakaku.com/item/K0001790814/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "tenkey": true,
    "ports": {
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10,
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 359.6,
+   "depthMm": 250.9,
+   "thicknessMm": 17.9
   },
   {
    "id": "msi-modern-16s-ai-g3mg-2649jp",
@@ -517,8 +741,26 @@
    "surface": "非光沢",
    "tenkey": true,
    "ports": {
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 15,
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 359.6,
+   "depthMm": 250.9,
+   "thicknessMm": 17.9
   },
   {
    "id": "msi-cyborg-15-c13weo-edion",
@@ -561,7 +803,28 @@
     "baseId": "msi-cyborg-15-c13wfo-5899jp",
     "baseExact": true,
     "baseWhy": "同じ Cyborg 15 C13W で、画面・重さ・メモリ・SSD が元モデルと同じ。GPU と CPU を替えたもの"
-   }
+   },
+   "refreshHz": 144,
+   "memoryMaxGB": 96,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 10,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 359,
+   "depthMm": 249,
+   "thicknessMm": 22.9
   },
   {
    "id": "msi-cyborg-15-b2rwfkg-edion",
@@ -603,7 +866,27 @@
     "baseId": "msi-cyborg-15-b13wfkg-5066jp",
     "baseExact": false,
     "baseWhy": "B2RW の通常モデルは見つからなかった。同じ Cyborg 15・RTX 5060 の B13W を並べている"
-   }
+   },
+   "refreshHz": 144,
+   "memoryMaxGB": 96,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 359.3,
+   "depthMm": 245.25,
+   "thicknessMm": 23.15
   }
  ]
 }

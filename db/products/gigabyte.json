@@ -51,14 +51,35 @@
     "Windows 11 Pro"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009942399/"
+    "https://www.yodobashi.com/product/100000001009942399/",
+    "https://kakaku.com/item/K0001800071/spec/"
    ],
    "gpu": "GeForce RTX 5050",
    "batteryOther": {
     "hours": 12,
     "how": "測定方法の記載なし"
    },
-   "wifi": "Wi-Fi 6E"
+   "wifi": "Wi-Fi 6E",
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "surface": "非光沢",
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 358.3,
+   "depthMm": 262.5,
+   "thicknessMm": 22.9
   },
   {
    "id": "giga-evhs3jp894sp",
@@ -85,7 +106,8 @@
     "Windows 11 Pro"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010195896/"
+    "https://www.yodobashi.com/product/100000001010195896/",
+    "https://kakaku.com/item/K0001802988/spec/"
    ],
    "gpu": "GeForce RTX 5060",
    "batteryOther": {
@@ -93,7 +115,26 @@
     "how": "測定方法の記載なし"
    },
    "wifi": "Wi-Fi 6E",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 358.3,
+   "depthMm": 262.5,
+   "thicknessMm": 22.9
   },
   {
    "id": "giga-ewhs3jp894sp",
@@ -152,14 +193,30 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009818036/"
+    "https://www.yodobashi.com/product/100000001009818036/",
+    "https://kakaku.com/item/K0001780440/spec/"
    ],
    "gpu": "GeForce RTX 5070 Ti",
    "batteryOther": {
     "hours": 12,
     "how": "測定方法の記載なし"
    },
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 403.9,
+   "depthMm": 293.4,
+   "thicknessMm": 24.9
   },
   {
    "id": "giga-dyjg3jpbc4jh",
@@ -184,14 +241,30 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009818035/"
+    "https://www.yodobashi.com/product/100000001009818035/",
+    "https://kakaku.com/item/K0001780439/spec/"
    ],
    "gpu": "GeForce RTX 5080",
    "batteryOther": {
     "hours": 12,
     "how": "測定方法の記載なし"
    },
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 403.9,
+   "depthMm": 293.4,
+   "thicknessMm": 24.9
   },
   {
    "id": "giga-4phn4jpc64dh",
@@ -216,7 +289,8 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009975013/"
+    "https://www.yodobashi.com/product/100000001009975013/",
+    "https://kakaku.com/item/K0001810363/spec/"
    ],
    "gpu": "GeForce RTX 5070",
    "batteryOther": {
@@ -224,7 +298,27 @@
     "how": "測定方法の記載なし"
    },
    "wifi": "Wi-Fi 6E",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 355,
+   "depthMm": 250.7,
+   "thicknessMm": 19.9
   },
   {
    "id": "giga-6xjm4jpe64sp",
@@ -251,7 +345,8 @@
     "Windows 11 Pro"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009957884/"
+    "https://www.yodobashi.com/product/100000001009957884/",
+    "https://kakaku.com/item/K0001790976/spec/"
    ],
    "gpu": "GeForce RTX 5070 Ti",
    "batteryOther": {
@@ -259,7 +354,28 @@
     "how": "測定方法の記載なし"
    },
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "refreshHz": 240,
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 357,
+   "depthMm": 255,
+   "thicknessMm": 25
   },
   {
    "id": "giga-6yjm5jpe64sp",
@@ -286,7 +402,8 @@
     "Windows 11 Pro"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009957883/"
+    "https://www.yodobashi.com/product/100000001009957883/",
+    "https://kakaku.com/item/K0001790975/spec/"
    ],
    "gpu": "GeForce RTX 5080",
    "batteryOther": {
@@ -294,7 +411,28 @@
     "how": "測定方法の記載なし"
    },
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "refreshHz": 240,
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 357,
+   "depthMm": 255,
+   "thicknessMm": 25
   },
   {
    "id": "giga-6zjm6jpe64sp",
@@ -321,7 +459,8 @@
     "Windows 11 Pro"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009957882/"
+    "https://www.yodobashi.com/product/100000001009957882/",
+    "https://kakaku.com/item/K0001790974/spec/"
    ],
    "gpu": "GeForce RTX 5090",
    "batteryOther": {
@@ -329,7 +468,28 @@
     "how": "測定方法の記載なし"
    },
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "refreshHz": 240,
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 357,
+   "depthMm": 255,
+   "thicknessMm": 25
   }
  ]
 }

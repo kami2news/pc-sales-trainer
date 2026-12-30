@@ -93,13 +93,23 @@
    "ports": {
     "usbC": 2,
     "hdmi": true,
-    "card": "microSD"
+    "card": "microSD",
+    "usbA": 2
    },
    "wifi": "Wi-Fi 7",
    "camera": "フル HD",
    "colors": [
     "タイタニウムシルバー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 51,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "wiredLanGbps": 1,
+   "widthMm": 313,
+   "depthMm": 221
   },
   {
    "id": "nec-s13",
@@ -154,7 +164,14 @@
     "PCS1375NAS",
     "PCS1375NAB",
     "PCS1375NAP"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 41,
+   "usbPd": true,
+   "widthMm": 299.9,
+   "depthMm": 210
   },
   {
    "id": "nec-n13",
@@ -206,7 +223,15 @@
    "codes": [
     "PCN1355NAS",
     "PCN1355NAE"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21.9,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 295.6,
+   "depthMm": 209.5
   },
   {
    "id": "nec-n1575-nas",
@@ -241,7 +266,24 @@
    "thicknessMm": 18.9,
    "colors": [
     "クラリスシルバー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 14.3,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "tenkey": true,
+   "biometrics": "指紋",
+   "wifi": "Wi-Fi 6E",
+   "widthMm": 343.4,
+   "depthMm": 241.5
   },
   {
    "id": "nec-n1570-nas",
@@ -274,7 +316,24 @@
    "thicknessMm": 18.9,
    "colors": [
     "クラリスシルバー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 14.3,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "tenkey": true,
+   "biometrics": "指紋",
+   "wifi": "Wi-Fi 6E",
+   "widthMm": 343.4,
+   "depthMm": 241.5
   },
   {
    "id": "nec-n1675",
@@ -317,7 +376,29 @@
    ],
    "codes": [
     "PCN1675MAL"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 14,
+   "replaceableBattery": true,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-n1665",
@@ -356,7 +437,29 @@
     "PCN1665MAL",
     "PCN1665MAS",
     "PCN1665MAG"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 14,
+   "replaceableBattery": true,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-n1655",
@@ -398,7 +501,28 @@
    "codes": [
     "PCN1655MAL",
     "PCN1655MAS"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 12.4,
+   "replaceableBattery": true,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-a27",
@@ -440,7 +564,13 @@
    "codes": [
     "PCA2795LAB",
     "PCA2795LABB"
-   ]
+   ],
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-a23",
@@ -484,7 +614,13 @@
    ],
    "colors": [
     "ファインブラック"
-   ]
+   ],
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-n1685-l",
@@ -520,7 +656,26 @@
    "tenkey": true,
    "colors": [
     "ネイビーブルー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 7.4,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5,
+   "thicknessMm": 24.6
   },
   {
    "id": "nec-sol-yodobashi",
@@ -1091,8 +1246,8 @@
     "resolution": "WUXGA",
     "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 2.2,
+   "batteryVideoHours": 4.1,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -1111,13 +1266,33 @@
    },
    "notes": [],
    "sources": [
-    "https://www.ksdenki.com/item?sku=4573640693629&cate=computer"
+    "https://www.ksdenki.com/item?sku=4573640693629&cate=computer",
+    "https://kakaku.com/item/K0001768812/spec/"
    ],
    "colors": [
     "パールブラック"
    ],
    "wifi": "Wi-Fi 6E",
-   "tenkey": true
+   "tenkey": true,
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 7.4,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5,
+   "thicknessMm": 24.6
   },
   {
    "id": "nec-s1355nks-ks",
@@ -1155,7 +1330,8 @@
     "ケーズデンキでは「LAVIE SOL」の名前で売っている"
    ],
    "sources": [
-    "https://www.ksdenki.com/item?sku=4573640741573&cate=computer"
+    "https://www.ksdenki.com/item?sku=4573640741573&cate=computer",
+    "https://kakaku.com/item/K0001810215/spec/"
    ],
    "colors": [
     "プラチナシルバー"
@@ -1163,8 +1339,20 @@
    "wifi": "Wi-Fi 7",
    "camera": "1080p",
    "ports": {
-    "usbC": 3
-   }
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 41,
+   "usbPd": true,
+   "biometrics": "顔認証",
+   "widthMm": 299.9,
+   "depthMm": 210,
+   "thicknessMm": 12.9
   },
   {
    "id": "nec-n1555-edion",
@@ -1246,7 +1434,8 @@
    },
    "notes": [],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00086722643"
+    "https://www.edion.com/detail.html?p_cd=00086722643",
+    "https://kakaku.com/item/K0001807099/spec/"
    ],
    "colors": [
     "プルシャンブルー"
@@ -1258,7 +1447,24 @@
     "usbA": 2,
     "hdmi": true,
     "card": "microSD"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 14,
+   "replaceableBattery": true,
+   "usbPd": true,
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-n1665-edion",
@@ -1331,7 +1537,7 @@
     "touch": false
    },
    "weightKg": 2.2,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 3.6,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -1351,12 +1557,34 @@
    },
    "notes": [],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00085724150"
+    "https://www.edion.com/detail.html?p_cd=00085724150",
+    "https://kakaku.com/item/K0001795162/spec/"
    ],
    "colors": [
     "ネイビーブルー"
    ],
-   "warranty": "メーカー 3 年"
+   "warranty": "メーカー 3 年",
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 6,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "tenkey": true,
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5,
+   "thicknessMm": 24.6
   },
   {
    "id": "nec-n1635-edion",
@@ -1525,7 +1753,7 @@
     "resolution": "WUXGA",
     "touch": false
    },
-   "weightKg": null,
+   "weightKg": 2.3,
    "batteryVideoHours": 6.0,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
@@ -1550,7 +1778,8 @@
    ],
    "sources": [
     "https://www.yamada-denkiweb.com/9425153018/",
-    "https://www.yamada-denkiweb.com/9427040019/"
+    "https://www.yamada-denkiweb.com/9427040019/",
+    "https://kakaku.com/item/K0001768790/spec/"
    ],
    "colors": [
     "ネイビーブルー"
@@ -1558,7 +1787,25 @@
    "wifi": "Wi-Fi 6E",
    "camera": "720p",
    "biometrics": "なし",
-   "tenkey": true
+   "tenkey": true,
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5,
+   "thicknessMm": 24.6
   },
   {
    "id": "nec-n1675lae-y",
@@ -1623,8 +1870,8 @@
     "resolution": "WUXGA",
     "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 2,
+   "batteryVideoHours": 9.7,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -1644,14 +1891,35 @@
    },
    "notes": [],
    "sources": [
-    "https://www.yamada-denkiweb.com/9428970018/"
+    "https://www.yamada-denkiweb.com/9428970018/",
+    "https://kakaku.com/item/K0001800548/spec/"
    ],
    "colors": [
     "プルシャンブルー"
    ],
    "wifi": "Wi-Fi 7",
    "camera": "1080p（顔認証）",
-   "biometrics": "顔認証"
+   "biometrics": "顔認証",
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 14,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "opticalType": "DVD",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-s1376-joshin",
@@ -1777,7 +2045,7 @@
     "touch": false
    },
    "weightKg": 2.2,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 3.5,
    "opticalDrive": true,
    "office": "Office 付き",
    "copilotPlus": false,
@@ -1796,11 +2064,34 @@
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
-    "https://joshinweb.jp/pc/21178/4573640714584.html"
+    "https://joshinweb.jp/pc/21178/4573640714584.html",
+    "https://kakaku.com/item/K0001786018/spec/"
    ],
    "colors": [
     "パールホワイト"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 5.9,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "tenkey": true,
+   "biometrics": "指紋",
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5,
+   "thicknessMm": 24.6
   },
   {
    "id": "nec-n1676-joshin",
@@ -1819,7 +2110,7 @@
     "touch": false
    },
    "weightKg": 2.2,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 3.6,
    "opticalDrive": true,
    "office": "Office 付き",
    "copilotPlus": false,
@@ -1839,11 +2130,34 @@
     "店の商品ページにも通常モデルとの違いの記載はない（2026-12-04 確認）"
    ],
    "sources": [
-    "https://joshinweb.jp/pc/21178/4573640714690.html"
+    "https://joshinweb.jp/pc/21178/4573640714690.html",
+    "https://kakaku.com/item/K0001786019/spec/"
    ],
    "colors": [
     "ネイビーブルー"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 6,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "tenkey": true,
+   "biometrics": "指紋",
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5,
+   "thicknessMm": 24.6
   },
   {
    "id": "nec-n1655law-j",
@@ -1862,7 +2176,7 @@
     "touch": false
    },
    "weightKg": 2.2,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 3.6,
    "opticalDrive": true,
    "office": "Office 付き",
    "copilotPlus": false,
@@ -1883,14 +2197,37 @@
    ],
    "sources": [
     "https://joshinweb.jp/pc/21178/4573640714829.html",
-    "https://joshinweb.jp/diy/21179/4573640693865.html"
+    "https://joshinweb.jp/diy/21179/4573640693865.html",
+    "https://kakaku.com/item/K0001786017/spec/"
    ],
    "colors": [
     "パールホワイト"
    ],
    "codes": [
     "PC-N1655LAW-J"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 6,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "tenkey": true,
+   "biometrics": "指紋",
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5,
+   "thicknessMm": 24.6
   },
   {
    "id": "nec-n1656-bic",
@@ -1932,13 +2269,33 @@
    ],
    "sources": [
     "https://www.biccamera.com/bc/item/14817815/",
-    "https://www.biccamera.com/bc/item/15039353/"
+    "https://www.biccamera.com/bc/item/15039353/",
+    "https://kakaku.com/item/K0001786020/spec/"
    ],
    "colors": [
     "ネイビーブルー"
    ],
    "wifi": "Wi-Fi 6E",
-   "tenkey": true
+   "tenkey": true,
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 5.9,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5,
+   "thicknessMm": 24.6
   },
   {
    "id": "nec-n1676-nojima",
@@ -2118,7 +2475,21 @@
     "PCS1355NAS",
     "PCS1355NAB",
     "PCS1355NAP"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 41,
+   "usbPd": true,
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "約 200 万画素",
+   "widthMm": 299.9,
+   "depthMm": 210
   },
   {
    "id": "nec-sol-s1365-la2",
@@ -2158,7 +2529,21 @@
     "PCS1365LAS2",
     "PCS1365LAB2",
     "PCS1365LAP2"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 34.3,
+   "usbPd": true,
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "約 200 万画素",
+   "widthMm": 301.6,
+   "depthMm": 210
   },
   {
    "id": "nec-n1655-la",
@@ -2199,7 +2584,26 @@
     "PCN1655LAW",
     "PCN1655LALB",
     "PCN1655LAWB"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 6,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5
   },
   {
    "id": "nec-n1635-la",
@@ -2232,7 +2636,26 @@
     "ネイビーブルー"
    ],
    "wifi": "Wi-Fi 6E",
-   "thicknessMm": 24.6
+   "thicknessMm": 24.6,
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 6,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5
   },
   {
    "id": "nec-n1675-la",
@@ -2266,7 +2689,26 @@
     "オリーブグリーン"
    ],
    "wifi": "Wi-Fi 6E",
-   "thicknessMm": 24.6
+   "thicknessMm": 24.6,
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 7.7,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5
   },
   {
    "id": "nec-n1555-kal2",
@@ -2298,7 +2740,26 @@
     "ネイビーブルー"
    ],
    "wifi": "Wi-Fi 6E",
-   "thicknessMm": 22.8
+   "thicknessMm": 22.8,
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 7.2,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.4
   },
   {
    "id": "nec-pc-a2335lab2",
@@ -2323,7 +2784,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010101011/"
+    "https://www.yodobashi.com/product/100000001010101011/",
+    "https://kakaku.com/item/K0001800229/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "光沢",
@@ -2332,7 +2794,13 @@
    },
    "codes": [
     "PCA2335LAB2"
-   ]
+   ],
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-pc-a2355lab2",
@@ -2357,7 +2825,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010101010/"
+    "https://www.yodobashi.com/product/100000001010101010/",
+    "https://kakaku.com/item/K0001799623/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "光沢",
@@ -2366,7 +2835,13 @@
    },
    "codes": [
     "PCA2355LAB2"
-   ]
+   ],
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-pc-a2765lab2",
@@ -2391,7 +2866,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010101009/"
+    "https://www.yodobashi.com/product/100000001010101009/",
+    "https://kakaku.com/item/K0001799624/spec/"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "光沢",
@@ -2400,7 +2876,13 @@
    },
    "codes": [
     "PCA2765LAB2"
-   ]
+   ],
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-sol-s1375-la",
@@ -2450,7 +2932,14 @@
     "PCS1375LAS",
     "PCS1375LAB",
     "PCS1375LAP"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 34.3,
+   "usbPd": true,
+   "widthMm": 301.6,
+   "depthMm": 210
   },
   {
    "id": "nec-sol-s1365-la",
@@ -2500,7 +2989,14 @@
     "PCS1365LAS",
     "PCS1365LAB",
     "PCS1365LAP"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 34.3,
+   "usbPd": true,
+   "widthMm": 301.6,
+   "depthMm": 210
   },
   {
    "id": "nec-sol-s1355-la",
@@ -2550,7 +3046,14 @@
     "PCS1355LAS",
     "PCS1355LAB",
     "PCS1355LAP"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 23.2,
+   "usbPd": true,
+   "widthMm": 301.6,
+   "depthMm": 210
   },
   {
    "id": "nec-n1375-la",
@@ -2595,7 +3098,15 @@
    ],
    "codes": [
     "PCN1375LAM"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 19.7,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 295.6,
+   "depthMm": 209.5
   },
   {
    "id": "nec-n1355-la",
@@ -2641,7 +3152,15 @@
    ],
    "codes": [
     "PCN1355LAS"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 19.7,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 295.6,
+   "depthMm": 209.5
   },
   {
    "id": "nec-n135d-la",
@@ -2687,7 +3206,15 @@
    ],
    "codes": [
     "PCN135DLAM"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 19.7,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 295.6,
+   "depthMm": 209.5
   },
   {
    "id": "nec-a2375-la",
@@ -2728,7 +3255,13 @@
    ],
    "colors": [
     "ファインブラック"
-   ]
+   ],
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-n157c-la",
@@ -2773,7 +3306,18 @@
    ],
    "codes": [
     "PCN157CLAW"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 7,
+   "opticalType": "DVD",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.4
   },
   {
    "id": "nec-n153c-ka",
@@ -2818,7 +3362,17 @@
    ],
    "codes": [
     "PCN153CKAL"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 7.2,
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.4
   },
   {
    "id": "nec-n1675lx-nojima",
@@ -2961,7 +3515,28 @@
     "baseId": "nec-n1675",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 14,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-n1666mas-j",
@@ -3004,7 +3579,28 @@
     "baseId": "nec-n1665",
     "baseExact": true,
     "baseWhy": "型番の番号 N1665 → N1666（店向け）。CPU・画面・筐体は同じで、SSD を増やしたもの"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 14,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-n1656mas-j",
@@ -3047,7 +3643,27 @@
     "baseId": "nec-n1655",
     "baseExact": true,
     "baseWhy": "型番の番号 N1655 → N1656（店向け）。CPU・画面・筐体は同じで、SSD を増やしたもの"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 12.4,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "opticalType": "DVD",
+   "camera": "約 92 万画素",
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-n1655mas-jj",
@@ -3066,7 +3682,7 @@
     "touch": null
    },
    "weightKg": 1.9,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 7.9,
    "opticalDrive": false,
    "office": "なし",
    "copilotPlus": false,
@@ -3088,7 +3704,26 @@
     "baseId": "nec-n1655",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 12.4,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 92 万画素",
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-n1673mas-jj",
@@ -3107,7 +3742,7 @@
     "touch": null
    },
    "weightKg": 1.9,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 7.9,
    "opticalDrive": false,
    "office": "なし",
    "copilotPlus": false,
@@ -3129,7 +3764,26 @@
     "baseId": "nec-n1655",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-JJ）。同じ LAVIE N16 の Ryzen モデルで、CPU を Ryzen 7 にしたもの"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 12.4,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 92 万画素",
+   "wiredLanGbps": 1,
+   "widthMm": 358.7,
+   "depthMm": 254,
+   "thicknessMm": 23
   },
   {
    "id": "nec-n1356nas-j",
@@ -3181,7 +3835,15 @@
     "baseId": "nec-n13",
     "baseExact": true,
     "baseWhy": "型番の番号 N1355 → N1356（店向け）。CPU・画面・筐体は同じで、SSD を増やしたもの"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21.9,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 295.6,
+   "depthMm": 209.5
   },
   {
    "id": "nec-n1355nas-jw",
@@ -3231,7 +3893,15 @@
     "baseId": "nec-n13",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21.9,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 295.6,
+   "depthMm": 209.5
   },
   {
    "id": "nec-s1365lab2-j",
@@ -3280,7 +3950,21 @@
     "baseId": "nec-sol-s1365-la2",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 34.3,
+   "usbPd": true,
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "約 200 万画素",
+   "widthMm": 301.6,
+   "depthMm": 210
   },
   {
    "id": "nec-a2355lab2-j",
@@ -3324,7 +4008,13 @@
     "baseId": "nec-pc-a2355lab2",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-a2356lab-j-b",
@@ -3369,7 +4059,13 @@
     "baseId": "nec-a23",
     "baseExact": true,
     "baseWhy": "型番の番号 A2355 → A2356（店向け）。CPU・画面・筐体は同じで、SSD を増やしたもの"
-   }
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-a2795lab2-j",
@@ -3414,7 +4110,13 @@
     "baseId": "nec-a27",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-n1635law-j-b",
@@ -3458,7 +4160,27 @@
     "baseId": "nec-n1635-la",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "panel": "IPS 液晶",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 6,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "opticalType": "DVD",
+   "camera": "約 200 万画素",
+   "tenkey": true,
+   "biometrics": "指紋",
+   "wiredLanGbps": 1,
+   "widthMm": 362.4,
+   "depthMm": 253.5
   },
   {
    "id": "nec-a2355lab2-e6",
@@ -3500,7 +4222,13 @@
     "baseId": "nec-pc-a2355lab2",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-a2355lab-e6b",
@@ -3543,7 +4271,13 @@
     "baseId": "nec-a23",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   },
   {
    "id": "nec-a2795lab2-e6",
@@ -3586,7 +4320,13 @@
     "baseId": "nec-a27",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
-   }
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "wiredLanGbps": 1
   }
  ]
 }
