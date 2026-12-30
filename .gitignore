@@ -6,3 +6,4 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 *.iml
+__pycache__/

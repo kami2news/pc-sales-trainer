@@ -6,7 +6,7 @@ PC と同じ仕組み（会話・採点・声かけ・締め）を、カメラ�
 
 | 場所 | 中身 |
 |---|---|
-| `src/*.py` | 元になるファイル。お客様の型 9 つ（kids・travel・stepup・oshi・bird・active・gimbal・vlog・work）、聞きたいこと（intents）、声かけと締め（common_db）、知識（knowledge）、クイズ（quiz） |
+| `src/*.py` | 元になるファイル。お客様の型 9 つ（kids・travel・stepup・oshi・bird・active・gimbal・vlog・work）、聞きたいこと（intents）、声かけと締め（common_db）、知識（knowledge。追加分は knowledge_new・knowledge_new2、はじめの 31 枚への追記は knowledge_more）、クイズ（quiz） |
 | `common/`・`templates/`・`scenarios/` | `src/` から作られるもの。手で直さない |
 | `products/*.json` | 機種 DB。メーカーごとに 1 ファイル |
 | `tests/*.json` | 言葉の当てはめ・採点の検査に使う文 |

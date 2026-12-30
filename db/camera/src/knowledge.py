@@ -1,12 +1,17 @@
 """カメラの知識カード。確認問題は 1 つ目が正解（画面では並べ替えて出す）。
 Camera knowledge cards. The first choice is always the right one; the app shuffles them."""
 
+import knowledge_more
+import knowledge_new
+import knowledge_new2
+
 CATS = [
     ('flow', '接客の流れ', '声かけから締めまで。撮りたいもの・距離・明るさを聞く'),
     ('base', '写りのしくみ', 'センサー・明るさ・ブレ・ピントを、お客様の言葉で説明する'),
     ('lens', 'レンズ', '寄れる長さ、キットレンズ、手持ちのレンズの活かし方'),
     ('type', '形と選び方', 'ミラーレス・コンパクト・アクションカム、重さ、画面、防水'),
     ('scene', '撮りたいもの別', '暗い所、動画、会場の決まり、スマホとの違い'),
+    ('now', '2026 年の売り場', 'メーカーごとの並びと選ばれる理由、値上がり、コンデジ人気、海外のお客様'),
     ('after', '買ったあと', 'カード、最初の設定、スマホへの送り方、電池と手入れ'),
 ]
 
@@ -392,6 +397,12 @@ CARDS = [
 ]
 
 
+def ordered():
+    """分類の順に並べる / group by category"""
+    al = knowledge_more.apply(CARDS) + knowledge_new.CARDS + knowledge_new2.CARDS
+    return [c for a, _, _ in CATS for c in al if c['category'] == a]
+
+
 def build():
-    return dict(version='2026-12-30', categories=[dict(id=a, name=b, description=c) for a, b, c in CATS], items=CARDS,
+    return dict(version='2026-12-30', categories=[dict(id=a, name=b, description=c) for a, b, c in CATS], items=ordered(),
                 note='カメラ売り場の知識カード。db/camera/src/knowledge.py から作る。')

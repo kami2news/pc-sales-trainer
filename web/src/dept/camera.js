@@ -11,9 +11,9 @@ const BASE={kids:['#c239b3','people'],travel:['#038387','person'],vlog:['#4f6bed
 const NEED={use:'撮りたいもの',far:'撮る距離',place:'明るさと場所',pain:'今の不満',carry:'荷物と重さ',budget:'予算',first:'カメラの経験',after:'撮ったあとの使い方',self:'自分も写るか',look:'見た目の好み',style:'動画の撮り方',sound:'音の悩み',length:'続けて撮る長さ',lens:'手持ちのレンズ',print:'プリントの大きさ',rule:'会場の決まり',video:'動画',site:'使う現場',users:'使う人',glove:'手袋での操作',date:'日付の写し込み',when:'いつ・何台要るか',wear:'付ける所',cold:'寒さ・水',hands:'撮り方',keep:'続けたいこと',want:'直したいこと',baby:'撮る相手',story:'打ち解けると聞ける話'};
 const FROM={budget:['budget'],tele:['far'],af:['use','far'],low:['place','site'],weight:['carry'],vari:['self'],video:['style','video'],sr:['style','place','far'],water:['site'],evf:['place'],mount:['lens'],easy:['users'],ruled:['rule'],stock:['when'],steady:['pain','use'],clip:['wear','hands','use'],view:['hands','use'],cold:['cold','place'],run:['length']};
 const CHOICES=['purpose','purpose_more','subject_far','place','current_cam','pain','carry','budget','user','deadline','years','experience','lens','video','selfie','edit','setup','battery','preference','smartphone','slr_vs','worry','warranty','wear'];
-const KMAP={purpose:'聞く 6',purpose_more:'聞く 6',subject_far:'寄れる長さ',place:'暗い所',carry:'重さの見方',budget:'聞く 6',lens:'手持ちのレンズ',video:'動画で見る所',selfie:'画面の動き',edit:'スマホに送る',spec_jargon:'専門用語',summarize:'聞く 6',explain:'専門用語',push_product:'聞く 6',slr_vs:'ミラーレス・コンパクト',wear:'付けて撮る',battery:'電池',setup:'最初の設定'};
-const KIC={flow:'people',base:'sparkle',lens:'search',type:'product',scene:'star',after:'shield'};
-const KCOL={flow:'#038387',base:'#4f6bed',lens:'#8764b8',type:'#ca5010',scene:'#c239b3',after:'#8e562e'};
+const KMAP={purpose:'聞く 6',purpose_more:'聞く 6',subject_far:'寄れる長さ',place:'暗い所',carry:'重さの見方',budget:'聞く 6',lens:'手持ちのレンズ',video:'動画で見る所',selfie:'画面の動き',edit:'スマホに送る',spec_jargon:'専門用語',summarize:'聞く 6',explain:'専門用語',push_product:'聞く 6',slr_vs:'ミラーレス・コンパクト',wear:'付けて撮る',battery:'電池・手入れ',setup:'最初の設定',warranty:'延長保証',trade_in:'下取り',tell_price:'総額の伝え方',closing:'総額の伝え方',compare_other:'迷い・反論',show:'見せ方の順番'};
+const KIC={flow:'people',base:'sparkle',lens:'search',type:'product',scene:'star',now:'product',after:'shield'};
+const KCOL={flow:'#038387',base:'#4f6bed',lens:'#8764b8',type:'#ca5010',scene:'#c239b3',now:'#eaa300',after:'#8e562e'};
 const ACTS=['show_try','show_zoom','show_finder','show_weight','show_tag'],ACTL={show_try:'その場で撮ってもらう',show_zoom:'ズームの違いを見てもらう',show_finder:'ファインダーをのぞいてもらう',show_weight:'実機を持ってもらう',show_tag:'値札を一緒に見る'};
 
 /* ---------- 機種の値の読み方 / reading product values ---------- */
