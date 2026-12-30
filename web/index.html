@@ -10,8 +10,8 @@
 <title>PC 接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap">
-<link rel="stylesheet" href="km1/tokens.css?v=66f2f55f32">
-<link rel="stylesheet" href="km1/bundle.css?v=66f2f55f32">
+<link rel="stylesheet" href="km1/tokens.css?v=9c9f7bf196">
+<link rel="stylesheet" href="km1/bundle.css?v=9c9f7bf196">
 <script>
 /* 見た目の設定は、描く前に当てる（あとから当てると、開いた瞬間に白く光る） / apply theme and size before first paint */
 window.look=s=>{const e=document.documentElement,t=s.theme;if(t==='light'||t==='dark')e.dataset.theme=t;else delete e.dataset.theme;e.classList.toggle('big',s.size==='big');
@@ -51,6 +51,7 @@ svg.i{width:20px;height:20px;flex:none}
 /* 左の列の下：探す・元に戻す / tools at the foot of the rail */
 .side{display:flex;flex-direction:column}.rtl{margin-top:auto;padding-top:8px;border-top:1px solid var(--stroke-subtle);display:grid;gap:4px}
 .rtb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);font-size:12px;line-height:16px;white-space:nowrap;cursor:pointer}.rtb svg{width:24px;height:24px}
+.foot .km1-btn[aria-disabled=true]{background:var(--surface-pressed);border-color:var(--stroke);color:var(--ink-secondary)}
 #undoBtn[aria-disabled=true]{color:var(--ink-secondary)}#undoBtn[aria-disabled=true] svg{opacity:.45}
 .hd1{display:flex;align-items:center;gap:8px;margin:0 0 16px;min-height:36px}.hd1 .h1{margin:0;flex:1}.hd1 .h1 span{margin-left:12px;font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}.hdt{display:flex;margin-right:-10px;flex:none}
 /* まとめて探す / unified search */
@@ -338,7 +339,7 @@ a.mu{text-decoration:none;color:inherit}.mu.ch{border-color:var(--brand-stroke);
 .mrh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.mrh b{font:600 16px/24px var(--font-sans)}
 .mrg{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:start;padding-top:8px;border-top:1px solid var(--stroke-subtle)}
 .mrg .chips{margin-bottom:8px}.mrgl{font:600 12px/18px var(--font-sans);padding-top:4px}.mrg .chips{gap:12px 8px}.mrg .km1-chip svg{width:14px;height:14px}
-.updbar{position:fixed;left:50%;bottom:calc(72px + var(--sb));transform:translateX(-50%);width:max-content;z-index:30;display:flex;align-items:center;gap:16px;padding:12px 16px;background:var(--surface);border:1px solid var(--stroke-strong);border-radius:6px;box-shadow:var(--shadow-16);font-size:14px;max-width:calc(calc(100vw/var(--z)) - 32px)}.updbar .km1-btn{flex:none}
+.updbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;padding:calc(8px + var(--st)) 16px 8px;background:var(--brand-tint);border-bottom:1px solid var(--stroke);font-size:14px;line-height:20px}.updbar .km1-btn{flex:none}
 /* 比べる表 */
 .cmpp{height:calc(100vh/var(--z));height:calc(100dvh/var(--z));min-height:0;background:var(--surface)}.cmpp .scroll{overflow:auto;overscroll-behavior:contain;padding:0 calc(24px + var(--sr)) calc(32px + var(--sb)) 24px}.cmpp .bar{gap:12px;flex:none}
 .cmpp .bar h1{font:600 16px/24px var(--font-sans)}
@@ -432,6 +433,7 @@ a.mu{text-decoration:none;color:inherit}.mu.ch{border-color:var(--brand-stroke);
 @media(max-height:480px){.side{padding-top:4px;padding-bottom:4px}.side nav,.rtl{gap:0}.rtl{padding-top:4px}.side nav a,.rtb{min-height:48px;gap:0}.scene p{font:600 16px/24px var(--font-sans)}.comp .top{min-height:0}.memobar,.persona,.stick{display:none!important}.lr{padding-top:8px;padding-bottom:8px}}
 /* スマホ横は、様子とボタンを 1 行にまとめて、会話の場所を広げる / phone landscape: one row of controls, more room for the talk */
 @media(max-height:480px) and (min-width:700px){.hear form.comp:has(.acts){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px}.hear form.comp>.acts{margin:0 0 8px;padding:0}.hear form.comp>.acts:first-child,.hear form.comp>.box,.hear form.comp>.vxs{grid-column:1/-1}}
+.prose form#f,form.qw{scroll-margin-bottom:calc(var(--kb) + 12px);scroll-margin-top:calc(var(--bar) + 8px)}
 /* とても狭い画面（320 px）では、つながった言葉も折り返す / let long phrases wrap on 320 px screens */
 @media(max-width:359px){.nw,.mcs span{white-space:normal}}
 @media(prefers-reduced-motion:no-preference){.lr:last-child{animation:in var(--duration-normal) ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
@@ -1132,17 +1134,19 @@ function compare(){if(hasShelf()&&!R.cmpOn)return shelf();const sc=R.sc,C=cmpSet
  <div class="scroll"><div class="conds">${conds.map(condChip).join('')}</div>
  <div class="cmp" style="${tmpl}">${head}${rows}</div>
  <div class="legend"><span class="st-ok">${ic('status-success',1)}合う</span><span class="st-warn">${ic('status-warning',1)}注意</span><span class="st-ng">${ic('status-error',1)}合わない</span></div></div>
- <div class="foot"><span class="msg${p?'':' keep'}">${msg}</span>${hasShelf()?'<button class="km1-btn" id="shBack">選び直す</button>':''}${p?`<button class="km1-btn km1-btn--primary" id="toExplain">${esc(sh)} の説明へ</button>`:''}</div></div>`}
+ <div class="foot"><span class="msg${p?'':' keep'}">${msg}</span>${hasShelf()?'<button class="km1-btn" id="shBack">選び直す</button>':''}<button class="km1-btn km1-btn--primary" id="toExplain"${p?'':' aria-disabled="true"'}>${p?esc(sh)+' の説明へ':'説明へ'}</button></div></div>`}
 /* 説明の順番 */
+// お客様が質問しているあいだは、質問と答えの欄だけにする。並べて出すと、答えるまで先へ進めないことに気づけない
+// While the customer waits for an answer, show only that; mixing it with the next task hid why the button did nothing
 function explain(){const sc=R.sc,T=sc.proposal.talkPoints,p=cand(R.pickId);
- const ask=R.pending?`<div style="margin-bottom:24px"><div class="lr cu ask" style="margin:0"><span class="who">${esc(R.pending.speaker||sc.persona.defaultSpeaker)}</span><div class="say">${esc(R.pending.line)}</div></div>
+ const ask=R.pending?`<h2 class="h2" style="margin-bottom:12px">お客様の質問に答えましょう</h2><p class="date" style="margin:0 0 16px">答えると、「${esc(p.name)}」の説明に進みます。</p><div style="margin-bottom:24px"><div class="lr cu ask" style="margin:0"><span class="who">${esc(R.pending.speaker||sc.persona.defaultSpeaker)}</span><div class="say">${esc(R.pending.line)}</div></div>
   <form id="f" style="margin-top:12px">${inputBox('お客様への答え','答える',2)}</form></div>`:'';
  const lastAsk=R.asks.length&&R.asks[R.asks.length-1].stage==='explain'?'':'';
  return `<div class="page full">${playBar(esc(sc.title))}${stickHtml()}<div class="hear"><div class="hmain"><div class="scroll"><div class="prose">
  ${ask}${R.log.slice(-1).some(m=>m.ex)&&!R.pending?`<div style="margin-bottom:24px">${logHtml.call(null).split('<div class="lr').slice(-2).map(x=>'<div class="lr'+x).join('')}</div>`:''}
- <h2 class="h2">「${esc(p.name)}」の何から話しますか</h2><p class="date" style="margin:0 0 16px">話す順にタップして、2 つ選びます。お客様の使い方に効くことから話すと伝わります。</p>
- <div class="pick">${T.map(t=>{const k=R.order.indexOf(t.id);return `<button class="tp${k>=0?' on':''}" data-tp="${t.id}"><i>${k>=0?k+1:''}</i>${esc(ptext(t))}</button>`}).join('')}</div></div></div>
- <div class="foot"><span class="msg keep num">${R.order.length} / 2 選びました</span><button class="km1-btn km1-btn--primary" id="toConcern" ${R.order.length<2?'aria-disabled="true"':''}>この順で話す</button></div></div>${sideHtml()}</div></div>`}
+ ${R.pending?'':`<h2 class="h2">「${esc(p.name)}」の何から話しますか</h2><p class="date" style="margin:0 0 16px">話す順にタップして、2 つ選びます。お客様の使い方に効くことから話すと伝わります。</p>
+ <div class="pick">${T.map(t=>{const k=R.order.indexOf(t.id);return `<button class="tp${k>=0?' on':''}" data-tp="${t.id}"><i>${k>=0?k+1:''}</i>${esc(ptext(t))}</button>`}).join('')}</div>`}</div></div>
+ ${R.pending?'':`<div class="foot"><span class="msg keep num">${R.order.length} / 2 選びました</span><button class="km1-btn km1-btn--primary" id="toConcern" ${R.order.length<2?'aria-disabled="true"':''}>この順で話す</button></div>`}</div>${sideHtml()}</div></div>`}
 /* 不安への対応 */
 function concern(){const sc=R.sc;
  return `<div class="page full">${playBar(esc(sc.title))}${stickHtml()}<div class="hear"><div class="hmain"><div class="scroll"><div class="prose">
@@ -1539,7 +1543,9 @@ function renderPart(...qs){const t=document.createElement('template');t.innerHTM
 /* 入力欄は文の長さに合わせて伸ばす / auto-grow */
 const grow=e=>{e.style.height='auto';if(e.value)e.style.height=Math.min(144,e.scrollHeight)+'px'};
 /* 画面キーボードの高さだけ、入力欄を持ち上げる / lift the composer above the on-screen keyboard */
-if(window.visualViewport){const vv=visualViewport,fit=()=>{const on=TOUCH&&document.activeElement?.matches?.('input,textarea')&&vv.scale<1.05,kb=on?Math.max(0,Math.round(document.documentElement.clientHeight-vv.height-vv.offsetTop)):0,de=document.documentElement;de.style.setProperty('--kb',(kb>80?kb/(+getComputedStyle(de).getPropertyValue('--z')||1):0)+'px');de.classList.toggle('kb',on&&document.documentElement.clientHeight-vv.height>120)};
+if(window.visualViewport){const vv=visualViewport,fit=()=>{const on=TOUCH&&document.activeElement?.matches?.('input,textarea')&&vv.scale<1.05,kb=on?Math.max(0,Math.round(document.documentElement.clientHeight-vv.height-vv.offsetTop)):0,de=document.documentElement;de.style.setProperty('--kb',(kb>80?kb/(+getComputedStyle(de).getPropertyValue('--z')||1):0)+'px');const was=de.classList.contains('kb'),now=on&&document.documentElement.clientHeight-vv.height>120;de.classList.toggle('kb',now);
+  // 画面の途中にある答えの欄は、送るボタンまで見える所へ動かす / keep the send button of an inline form above the keyboard
+  if(now&&!was)document.querySelector('.prose form#f,form.qw')?.scrollIntoView({block:'nearest'})};
  vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);document.addEventListener('focusout',()=>setTimeout(fit,60))}
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kcard]');if(!t)return;const d=t.dataset;
@@ -1590,14 +1596,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
   if(!R.short0){R.short0=[...R.short];R.log.push({t:'me',text:`こちらの ${L.length} 台で比べてみましょう。${L.map(c=>c.name).join('、')} です。`,fbs:[]})}
   if(!R.short.includes(R.pickId))R.pickId=null;R.cmpOn=true;render();window.scrollTo(0,0);return}
  if(t.id==='shBack'){R.cmpOn=false;render();window.scrollTo(0,0);return}
- if(d.pickc){R.pickId=d.pickc;render();return}
- if(t.id==='swap'){const A=cmpSet(),C=A.filter(c=>c.id!==(R.pickId||A[0].id));const cur=C.findIndex(c=>c.id===R.cmpB);R.cmpB=C[(cur+1)%C.length].id;render();return}
+ if(d.pickc){if(R.pickId===d.pickc){toast(`本命に選んでいます。下の「${shortOf(cand(d.pickc))} の説明へ」で進みます。`);return}R.pickId=d.pickc;render();return}
+ if(t.id==='swap'){const A=cmpSet(),C=A.filter(c=>c.id!==(R.pickId||A[0].id));const cur=Math.max(0,C.findIndex(c=>c.id===R.cmpB));R.cmpB=C[(cur+1)%C.length].id;render();return}
  if(t.id==='diffOnly'){R.diffOnly=!R.diffOnly;render();return}
  if(t.id==='staffMemo'){R.staffMemo=!R.staffMemo;render();return}
- if(t.id==='toExplain'){if(!R.pickId)return;const c=cand(R.pickId);R.log.push({t:'me',text:`「${c.name}」をおすすめします。`,fbs:[{k:c.fit===2?'ok':c.fit===1?'wa':'ng',text:c.feedback}]});
+ if(t.id==='toExplain'){if(!R.pickId){toast('先に、上の機種名を押して本命を選んでください。');window.scrollTo({top:0});return}const c=cand(R.pickId);R.log.push({t:'me',text:`「${c.name}」をおすすめします。`,fbs:[{k:c.fit===2?'ok':c.fit===1?'wa':'ng',text:c.feedback}]});
   const a=(R.sc.customerAsks||[]).find(x=>!R.done.has(x.id)&&x.trigger.afterIntent==='propose');if(a)R.pending=a;R.stage='explain';render();window.scrollTo(0,0);return}
- if(d.tp){const i=R.order.indexOf(d.tp);if(i>=0)R.order.splice(i,1);else if(R.order.length<2)R.order.push(d.tp);render();return}
- if(t.id==='toConcern'){if(R.pending){toast('先に、お客様の質問に答えてください。');$('#in').focus();return}if(R.order.length<2){toast('話すことを 2 つ選んでください。');return}R.stage='concern';render();window.scrollTo(0,0);return}
+ if(d.tp){const i=R.order.indexOf(d.tp);if(i>=0)R.order.splice(i,1);else if(R.order.length<2)R.order.push(d.tp);else{R.order[1]=d.tp;toast('選べるのは 2 つまでなので、2 番目を入れ替えました。')}render();return}
+ if(t.id==='toConcern'){if(R.pending){toast('先に、お客様の質問に答えてください。');$('#in')?.scrollIntoView({block:'center'});$('#in')?.focus();return}if(R.order.length<2){toast('話すことを 2 つ選んでください。');return}R.stage='concern';render();window.scrollTo(0,0);return}
  if(d.con){R.concern=R.sc.concern.options.find(o=>o.id===d.con);closeOpen(R.sc);render();window.scrollTo(0,0);return}
  if(t.id==='toResult'){finish();window.scrollTo(0,0);return}
  if(t.id==='cNext'){drill();render();window.scrollTo(0,0);return}
@@ -1606,7 +1612,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
 document.addEventListener('input',e=>{const id=e.target.id;if(id==='kq'||id==='mq'){if(id==='kq'){S.kq=e.target.value;renderPart('.kres')}else{S.mq=e.target.value;S.mshowN=0;renderPart(S.mdet?'.mmain':'.mwrap')}}else if(id==='in')grow(e.target)});
 document.addEventListener('change',e=>{const g=e.target.dataset?.sf;if(g){if(e.target.value)R.sf={...R.sf,[g]:e.target.value};else{const o={...R.sf};delete o[g];R.sf=o}keepScroll(render);$(`[data-sf="${g}"]`)?.focus({preventScroll:true});return}if(e.target.id==='shopSel'){ST.shop=e.target.value;save();realNew();render();return}if(e.target.id==='msort2'){const k=e.target.value;S.msort2=[k,MS[k][2]];render();$('#msort2')?.focus()}});
 function toast(m,un){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.toggle('act',!!un);if(un)t.insertAdjacentHTML('beforeend','<button type="button" class="km1-btn" id="undoT">元に戻す</button>');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),un?6000:2600)}
-document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value.trim();if(!v)return;S.refocus=!(PLUS&&TOUCH&&vOn()&&!vKb());if(S.view==='quiz')quizWrite(v);else if(R.stage==='close')closeSend(v);else if(R.stage==='approach')apprSend(v);else send(v)});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value.trim();if(!v){toast(S.view==='play'?'お客様にかける言葉を入れてから、押してください。':'答えを入れてから、押してください。');$('#in').focus({preventScroll:true});return}S.refocus=!(PLUS&&TOUCH&&vOn()&&!vKb());if(S.view==='quiz')quizWrite(v);else if(R.stage==='close')closeSend(v);else if(R.stage==='approach')apprSend(v);else send(v)});
 document.addEventListener('keydown',e=>{if(e.target.id==='in'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
 /* 向きを変えたら組み直す。書きかけの言葉は残す / re-layout on rotation, keep the draft */
 const wkey=()=>[700,1024,1100].filter(x=>innerWidth>=x).length;let lastW=wkey();addEventListener('resize',()=>{if(wkey()!==lastW){lastW=wkey();S.keepDraft=true;render()}});
@@ -1912,7 +1918,9 @@ function vHear(){const f=$('#in');if(!f)return;vHush();V.armed=true;
  r.onend=()=>{if(V.rec!==r)return;V.rec=null;clearTimeout(V.slow);const m=V.err;V.err='';if(V.again)return vHear();if(V.drop)return;if(V.txt)return vDone();vSet('err',m||'聞き取れませんでした。マイクを押して、もう一度話してください',true)};
  V.err='';try{r.start()}catch(e){V.rec=null;return vSet('err','聞き取りを始められませんでした。もう一度押してください',true)}
  vSet('hear');clearTimeout(V.slow);V.slow=setTimeout(()=>{if(V.rec===r&&!V.txt&&!V.drop){V.alt=true;vPaint()}},7000)}
-function vDone(){clearTimeout(V.tm);const t=V.txt,f=$('#in');vCut();if(!f)return vSet('idle');if(!t)return vSet('idle');f.value=t;grow(f);
+// 指やマウスで押している最中に画面を描き直すと、その押した操作が消える。離すまで待つ / never re-render under a pressed finger
+let vPress=0;for(const [n,v] of[['pointerdown',1],['pointerup',0],['pointercancel',0]])document.addEventListener(n,()=>{v?vPress=Date.now():setTimeout(()=>{vPress=0},60)},true);
+function vDone(){clearTimeout(V.tm);if(vPress&&Date.now()-vPress<3000){V.tm=setTimeout(vDone,120);return}const t=V.txt,f=$('#in');vCut();if(!f)return vSet('idle');if(!t)return vSet('idle');f.value=t;grow(f);
  if(vAuto()){vSet('idle');$('#f').requestSubmit()}else vSet('check')}
 function vQuiet(){vHush();vCut();V.st='idle';V.alt=false}
 
@@ -1938,7 +1946,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(t.id==='vxTry'){vHush();const j=V.job;vSpeak('こんにちは。声は聞こえていますか？','お母さま',j);if(!SY)toast('この端末では、声を出せません。');else if(SY.getVoices().length&&!vJa().length)toast('この端末に、日本語の声が入っていません。')}
  else if(t.dataset.set==='vin')V.kb=false});
 // キーボードのマイク：文字が止まったら送る / keyboard dictation: send when the text settles
-document.addEventListener('input',e=>{if(e.target.id!=='in'||V.st!=='kb')return;clearTimeout(V.tm);if(vAuto())V.tm=setTimeout(()=>{const f=$('#in');if(V.st==='kb'&&f&&f.value.trim().length>1){vSet('idle');$('#f').requestSubmit()}},2200)});
+document.addEventListener('input',e=>{if(e.target.id!=='in'||V.st!=='kb')return;clearTimeout(V.tm);if(vAuto())V.tm=setTimeout(function go2(){if(vPress&&Date.now()-vPress<3000){V.tm=setTimeout(go2,120);return}const f=$('#in');if(V.st==='kb'&&f&&f.value.trim().length>1){vSet('idle');$('#f').requestSubmit()}},2200)});
 document.addEventListener('focusin',e=>{if(e.target.id==='in'&&vOn()&&vKb()&&V.st==='idle')vSet('kb')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&vOn()){vQuiet();vPaint()}});
 SY?.getVoices();
@@ -1950,11 +1958,16 @@ const vSettings=()=>`<div class="lbl"><span>声で練習</span></div>
  <p class="note" style="margin:8px 0 0">話した声は、文字にするためにブラウザーの会社（Apple・Google など）へ送られることがあります。このアプリに録音は残りません。練習だけに使い、本物のお客様との会話には使わないでください。</p>`;
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='66f2f55f32';
+const VER='9c9f7bf196';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}
- if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='updbar';b.setAttribute('role','status');b.innerHTML='<span>新しい版があります。練習の記録はそのまま残ります。</span><button type="button" class="km1-btn">更新する</button>';b.querySelector('button').onclick=()=>upd(v);document.body.append(b)}catch(e){}}
+ newV=v;updShow()}catch(e){}}
+// 新しい版のお知らせ。ボタンに重ならないよう画面の上に場所を取って置き、練習とクイズの途中には出さない
+// The update notice takes its own space at the top and never appears mid-practice, so it cannot cover a button
+let newV=null;function updShow(){const o=$('#upd'),busy=/^(play|quiz|day)$/.test(S.view);if(!newV||busy){o?.remove();return}if(o)return;
+ const b=document.createElement('div');b.id='upd';b.className='updbar';b.setAttribute('role','status');b.innerHTML='<span>新しい版があります。練習の記録はそのまま残ります。</span><button type="button" class="km1-btn">更新する</button>';b.querySelector('button').onclick=()=>upd(newV);document.body.prepend(b)}
+addEventListener('hashchange',()=>setTimeout(updShow));
 verCheck(true);let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>3e4)verCheck()});addEventListener('pageshow',e=>{if(e.persisted)verCheck()});setInterval(()=>{if(!document.hidden)verCheck()},6e5);
 fetch(DP.data+'?v='+VER).then(r=>r.json()).then(d=>{D=d;shelfJoin();P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})
  .catch(()=>{$('#app').innerHTML='<p style="padding:32px">データを読み込めませんでした。ページを開き直してください。</p>'});

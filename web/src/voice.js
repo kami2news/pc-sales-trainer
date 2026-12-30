@@ -54,7 +54,9 @@ function vHear(){const f=$('#in');if(!f)return;vHush();V.armed=true;
  r.onend=()=>{if(V.rec!==r)return;V.rec=null;clearTimeout(V.slow);const m=V.err;V.err='';if(V.again)return vHear();if(V.drop)return;if(V.txt)return vDone();vSet('err',m||'聞き取れませんでした。マイクを押して、もう一度話してください',true)};
  V.err='';try{r.start()}catch(e){V.rec=null;return vSet('err','聞き取りを始められませんでした。もう一度押してください',true)}
  vSet('hear');clearTimeout(V.slow);V.slow=setTimeout(()=>{if(V.rec===r&&!V.txt&&!V.drop){V.alt=true;vPaint()}},7000)}
-function vDone(){clearTimeout(V.tm);const t=V.txt,f=$('#in');vCut();if(!f)return vSet('idle');if(!t)return vSet('idle');f.value=t;grow(f);
+// 指やマウスで押している最中に画面を描き直すと、その押した操作が消える。離すまで待つ / never re-render under a pressed finger
+let vPress=0;for(const [n,v] of[['pointerdown',1],['pointerup',0],['pointercancel',0]])document.addEventListener(n,()=>{v?vPress=Date.now():setTimeout(()=>{vPress=0},60)},true);
+function vDone(){clearTimeout(V.tm);if(vPress&&Date.now()-vPress<3000){V.tm=setTimeout(vDone,120);return}const t=V.txt,f=$('#in');vCut();if(!f)return vSet('idle');if(!t)return vSet('idle');f.value=t;grow(f);
  if(vAuto()){vSet('idle');$('#f').requestSubmit()}else vSet('check')}
 function vQuiet(){vHush();vCut();V.st='idle';V.alt=false}
 
@@ -80,7 +82,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(t.id==='vxTry'){vHush();const j=V.job;vSpeak('こんにちは。声は聞こえていますか？','お母さま',j);if(!SY)toast('この端末では、声を出せません。');else if(SY.getVoices().length&&!vJa().length)toast('この端末に、日本語の声が入っていません。')}
  else if(t.dataset.set==='vin')V.kb=false});
 // キーボードのマイク：文字が止まったら送る / keyboard dictation: send when the text settles
-document.addEventListener('input',e=>{if(e.target.id!=='in'||V.st!=='kb')return;clearTimeout(V.tm);if(vAuto())V.tm=setTimeout(()=>{const f=$('#in');if(V.st==='kb'&&f&&f.value.trim().length>1){vSet('idle');$('#f').requestSubmit()}},2200)});
+document.addEventListener('input',e=>{if(e.target.id!=='in'||V.st!=='kb')return;clearTimeout(V.tm);if(vAuto())V.tm=setTimeout(function go2(){if(vPress&&Date.now()-vPress<3000){V.tm=setTimeout(go2,120);return}const f=$('#in');if(V.st==='kb'&&f&&f.value.trim().length>1){vSet('idle');$('#f').requestSubmit()}},2200)});
 document.addEventListener('focusin',e=>{if(e.target.id==='in'&&vOn()&&vKb()&&V.st==='idle')vSet('kb')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&vOn()){vQuiet();vPaint()}});
 SY?.getVoices();
