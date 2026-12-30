@@ -6,8 +6,8 @@
 <title>PC 接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="km1/tokens.css">
-<link rel="stylesheet" href="km1/bundle.css">
+<link rel="stylesheet" href="km1/tokens.css?v=fc5d2a8e84">
+<link rel="stylesheet" href="km1/bundle.css?v=fc5d2a8e84">
 <style>
 /* VOICE  店頭の練習道具。落ち着いた業務アプリ。評価は短く具体的に
    IDEA   2026-11-30 のデザイン案（キャンバスの 13 画面）をそのまま動かす
@@ -244,13 +244,13 @@ svg.i{width:20px;height:20px;flex:none}
 .note{font-size:12px;line-height:18px;color:var(--ink-secondary)}
 .na{color:var(--ink-secondary)}
 .mpg{background:var(--surface)}.mpg .scroll{padding:24px}.mpg.hastr .scroll{padding-bottom:96px}
-.mh1{margin-bottom:12px}.mpg .search{margin-bottom:12px}
-.muse{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:24px}
-.mu{display:block;text-align:left;padding:8px 12px;border:1px solid var(--stroke);border-radius:4px;background:var(--surface);cursor:pointer;min-height:56px}
+.mtop{display:flex;align-items:center;gap:24px;margin-bottom:12px}.mpg .mh1{margin:0;font:600 28px/36px var(--font-sans)}.mpg .search{margin:0;flex:1;border-radius:4px}
+.muse{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}.muse .mu{flex:1 0 auto}
+.mu{display:block;text-align:left;padding:8px 12px;border:1px solid var(--stroke);border-radius:4px;background:var(--surface);cursor:pointer;min-height:44px}
 .mu:hover{background:var(--surface-hover)}.mu b{display:block;font:600 14px/20px var(--font-sans)}.mu span{display:block;font-size:12px;line-height:18px;color:var(--ink-secondary)}
 .mu.on{background:var(--brand-tint);border-color:var(--brand-stroke);box-shadow:inset 0 0 0 1px var(--brand-stroke)}.mu.on b{color:var(--brand-ink)}
 .mwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-@media(min-width:1200px){.mwrap{grid-template-columns:212px minmax(0,1fr)}}
+@media(min-width:1100px){.mwrap{grid-template-columns:212px minmax(0,1fr)}}
 .mside{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:0 4px 24px 0}
 .mfg{margin-bottom:12px}
 .mfh{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0;border:0;border-bottom:2px solid var(--brand-stroke);background:none;font:600 14px/20px var(--font-sans);cursor:pointer;text-align:left}
@@ -269,12 +269,13 @@ svg.i{width:20px;height:20px;flex:none}
 .mlt th button{display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:0 6px;border:0;background:none;font:600 12px/18px var(--font-sans);color:var(--ink-secondary);cursor:pointer;white-space:nowrap}
 .mlt th[aria-sort] button{color:var(--brand-ink)}.mlt th svg{width:14px;height:14px}.mlt th.r{text-align:right}
 .mlt th button:hover{color:var(--ink);text-decoration:underline}
-.mlt td{padding:8px 6px;border-bottom:1px solid var(--stroke-subtle);vertical-align:top;overflow-wrap:anywhere}
+.mlt td{padding:8px 6px 0;vertical-align:top;overflow-wrap:anywhere}
 .mlt .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mlt .c0{width:40px}.mlt th:nth-child(3){width:148px}.mlt th:nth-child(4){width:64px}.mlt th:nth-child(5){width:68px}.mlt th:nth-child(6){width:68px}.mlt th:nth-child(7){width:80px}.mlt th:nth-child(8){width:80px}.mlt th:nth-child(9){width:88px}
-.mlt td.c0{padding:10px 0 0 4px}.mlt tbody tr:hover:not(.det) td{background:var(--surface-hover)}
-.mlt tr.sel td,.mlt tbody tr.sel:hover td{background:var(--brand-tint)}
-@media(max-width:1199px){.mlt th:nth-child(9),.mlt tr:not(.det) td:nth-child(9){display:none}}
+.mlt .c0{width:40px}.mlt th:nth-child(3){width:148px}.mlt th:nth-child(4){width:64px}.mlt th:nth-child(5){width:68px}.mlt th:nth-child(6){width:68px}.mlt th:nth-child(7){width:80px}.mlt th:nth-child(8){width:80px}
+.mlt tr.ft td{padding:4px 6px 10px;border-bottom:1px solid var(--stroke-subtle);font-size:12px;line-height:18px;color:var(--ink-secondary)}.mlt tr.ft .obadge{margin:0 8px 0 0;vertical-align:middle}
+.mft{margin:6px 0 0;font-size:12px;line-height:18px;color:var(--ink-secondary)}.mft .obadge{margin:0 8px 0 0}
+.mlt td.c0{padding:8px 0 0 4px}
+.mlt tr.sel td{background:var(--brand-tint)}
 .mln{display:block;border:0;background:none;padding:0;text-align:left;cursor:pointer;width:100%}.mln b{display:block;font:600 14px/20px var(--font-sans)}.mln:hover b{text-decoration:underline}
 .mlk{display:block;font-size:12px;line-height:18px;color:var(--ink-secondary)}.mlp{display:block;font:400 12px/18px var(--font-sans-en);color:var(--ink-secondary);overflow-wrap:anywhere}
 .mlg{display:inline-block;margin-top:4px;padding:0 6px;border:1px solid var(--stroke-strong);border-radius:2px;font-size:12px;line-height:18px}
@@ -284,7 +285,7 @@ svg.i{width:20px;height:20px;flex:none}
 .mck{width:24px;height:24px;border-radius:2px;border:1px solid var(--stroke-strong);background:var(--surface);display:grid;place-items:center;cursor:pointer;padding:0;position:relative;flex:none}
 .mck::after{content:"";position:absolute;inset:-10px}.mck.on{background:var(--brand);border-color:var(--brand)}.mck.on .i{color:var(--on-brand);width:16px;height:16px}
 .cbl .km1-icon--b,.cst .km1-icon--b,.cml .km1-icon--b{color:inherit}
-.mlt tr.det td{background:var(--surface-subtle);padding:16px}
+.mlt tr.det td{background:var(--surface-subtle);padding:16px;border-bottom:1px solid var(--stroke-subtle)}
 .mdt{font-size:14px;line-height:20px}.mdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 24px}
 .mdg h3{font:600 14px/20px var(--font-sans);margin:0;padding-bottom:4px;border-bottom:2px solid var(--brand-stroke)}.mdg dl{margin:0}
 .mdg dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:4px 0;border-bottom:1px solid var(--stroke-subtle)}.mdg dt{font-size:12px;color:var(--ink-secondary)}.mdg dd{margin:0;overflow-wrap:anywhere}.mdg dd .note,.mdo .note{display:block}
@@ -307,6 +308,9 @@ svg.i{width:20px;height:20px;flex:none}
 .mrh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.mrh b{font:600 16px/24px var(--font-sans)}
 .mrg{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:start;padding-top:8px;border-top:1px solid var(--stroke-subtle)}
 .mrg .chips{margin-bottom:8px}.mrgl{font:600 12px/18px var(--font-sans);padding-top:4px}.mrg .km1-chip svg{width:14px;height:14px}
+/* 機種の画面は表に幅を使うので、左の移動の列をアイコンだけにする */
+@media(min-width:900px){.app.rail{grid-template-columns:88px minmax(0,1fr)}.app.rail .side{padding:16px 6px}.app.rail .side .t,.app.rail .side .st,.app.rail .side .ft{display:none}.app.rail .side nav a{flex-direction:column;justify-content:center;gap:2px;padding:8px 0;font-size:12px;line-height:16px;white-space:nowrap;text-align:center;height:auto;min-height:56px}.app.rail .mtr{left:88px}}
+.updbar{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:16px;padding:12px 16px;background:var(--surface);border:1px solid var(--stroke-strong);border-radius:6px;box-shadow:var(--shadow-16);font-size:14px;max-width:calc(100vw - 32px)}.updbar .km1-btn{flex:none}
 /* 比べる表 */
 .cmpp{height:100vh;height:100dvh;min-height:0;background:var(--surface)}.cmpp .scroll{overflow:auto;padding:0 24px 32px}.cmpp .bar{gap:12px;flex:none}
 .cmpp .bar h1{font:600 16px/24px var(--font-sans)}
@@ -321,7 +325,7 @@ svg.i{width:20px;height:20px;flex:none}
 .chd{display:flex;align-items:center;justify-content:space-between;min-height:24px}.cho{display:flex}.cx{width:28px;height:28px;border:0;border-radius:4px;background:none;display:grid;place-items:center;cursor:pointer;position:relative}.cx::after{content:"";position:absolute;inset:-6px -2px}.cx:hover{background:var(--surface-hover)}.cx svg{width:16px;height:16px}
 .cnm{font:600 16px/24px var(--font-sans)}
 .csum td,.csum th{background:var(--surface-subtle)!important}.cmpp .csum th[scope=row]{box-shadow:-24px 0 0 var(--surface)!important;padding-left:12px!important}
-.cml{list-style:none;margin:0;padding:0;display:grid;gap:6px}.cml li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px}.cml svg{width:18px;height:18px;margin-top:1px}.cml.ok svg{color:var(--success-ink)}.cml.wa svg{color:var(--warning-ink)}.cml.ok li{font-weight:600}
+.cml{list-style:none;margin:0;padding:0;display:grid;gap:6px}.cml li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px}.cml svg{width:18px;height:18px;margin-top:1px}.cml.ok svg{color:var(--success-ink)}.cml.wa svg{color:var(--warning-ink)}.ckey b{display:block;font:600 16px/24px var(--font-sans)}.ckey span{display:block;font-variant-numeric:tabular-nums}.ctab td .csm{margin-top:6px}
 .csec th{padding:24px 0 4px!important;border-bottom:2px solid var(--brand-stroke)!important}.csec span{position:sticky;left:0;font:600 16px/24px var(--font-sans)}
 .cv{display:block;font:600 16px/24px var(--font-sans);font-variant-numeric:tabular-nums}.ctab td .note{display:block;margin-top:2px}
 .ctab .inh .cv,.ctab .eq .cv{font-weight:400;color:var(--ink-secondary)}
@@ -333,10 +337,9 @@ svg.i{width:20px;height:20px;flex:none}
 .csm{min-height:32px;font-size:12px;padding:0 10px;gap:4px}.csm svg{width:14px;height:14px}
 .cft{margin:16px 0;position:sticky;left:0;max-width:calc(100vw - 48px)}
 .cmpp.show .cnm{font:600 20px/28px var(--font-sans)}.cmpp.show .cv{font:600 20px/28px var(--font-sans)}.cmpp.show .ctab{font-size:16px;line-height:24px;min-width:calc(160px + var(--n)*220px);max-width:calc(160px + var(--n)*400px)}.cmpp.show .ctab th.corner,.cmpp.show .ctab tbody th[scope=row]{width:160px}.cmpp.show .cbar{height:8px}.cmpp.show .note,.cmpp.show .cdf,.cmpp.show .cbl,.cmpp.show .cst{font-size:14px;line-height:20px}
-@media(max-width:1199px){.muse{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:899px){
  .mpg .scroll{padding:16px}.mpg.hastr .scroll{padding-bottom:88px}
- .muse{display:flex;overflow-x:auto;margin:0 -16px 16px;padding:0 16px;scrollbar-width:none}.mu{flex:0 0 164px}
+ .mtop{display:block}.mpg .mh1{margin-bottom:8px}.muse{margin:0 -16px 16px;padding:0 16px}.muse .mu{flex:0 0 auto}
  .mrs{margin-left:0;width:100%}.mrs .km1-btn,.mrs select{flex:1;min-height:44px}
  .mtr{left:0;bottom:56px;padding:8px 16px;gap:8px}.mtri{display:none}.mtra{flex:1}.mtra .km1-btn{min-height:44px}.mtra #mgo{flex:1}
  .cmpp .scroll{padding:0 0 24px}.cmpp .bar{padding-left:4px}
@@ -1150,8 +1153,15 @@ function checks(L,x){const o=[],c=mcpu(x.cpu);if(x.os)o.push(`${x.os}。Windows 
  if(L.length>1&&x.batteryVideoHours&&L.every(y=>y===x||(y.batteryVideoHours&&y.batteryVideoHours-x.batteryVideoHours>=2)))o.push('この中で電池がいちばん短い');
  return o.slice(0,3)}
 
+/* 一覧の 2 行目。開かなくても違いが分かるよう、値が分かっている特徴だけを並べる / the feature line under each row */
+function feats(x){const P=P0(x),o=[],p=px(x);
+ if(p)o.push(p.join('×'));if(x.refreshHz>60)o.push(x.refreshHz+' Hz');if(x.panel==='有機 EL')o.push('有機 EL');if(x.display.touch)o.push('タッチ');if(x.convertible)o.push('2-in-1');
+ if(x.opticalDrive)o.push(x.opticalType||'光学ドライブ');if(x.tenkey)o.push('テンキー');if(x.biometrics&&x.biometrics!=='なし')o.push(x.biometrics);
+ const t=[P.usbC?`USB-C ${P.usbC}`:'',P.usbA?`USB-A ${P.usbA}`:'',P.hdmi?'HDMI':'',P.card||'',x.wiredLanGbps?'有線 LAN':''].filter(Boolean);o.push(...t);if(x.wifi)o.push(x.wifi);
+ if(x.memoryExpandable)o.push(x.memoryMaxGB>x.memoryGB?`メモリ最大 ${x.memoryMaxGB} GB`:'メモリ増設');if(x.replaceableBattery)o.push('電池交換');if(x.copilotPlus)o.push('Copilot+ PC');const f=offK(x);if(f)o.push(f==='なし'?'Office なし':f==='付き'?'Office 付き':'Office 選べる');const w=warrY(x);if(w>1)o.push(`保証 ${w} 年`);return o}
+const SHORT={'ヨドバシカメラ':'ヨドバシ','ビックカメラ':'ビック','ヤマダデンキ':'ヤマダ','ケーズデンキ':'ケーズ'},shop=s=>SHORT[s]||s;
 /* ---------- 部品 / pieces ---------- */
-const badge=x=>x.original?`<span class="obadge${x.original.confirmed===false?' guess':''}">${ic('store')}${esc(x.original.store)}${x.original.confirmed===false?' 専用型番':' オリジナル'}</span>`:'';
+const badge=x=>x.original?`<span class="obadge${x.original.confirmed===false?' guess':''}">${ic('store')}${esc(shop(x.original.store))}${x.original.confirmed===false?' 専用型番':' オリジナル'}</span>`:'';
 const cbox=(on,l,at)=>`<button type="button" class="mck${on?' on':''}" role="checkbox" aria-checked="${on}" aria-label="${esc(l)}" ${at}>${on?ic('check'):''}</button>`;
 function fpanel(n,sheet){const f=mfNow();return `<div class="mfp">${FG().map(g=>{const sel=f[g.k]||[],base=mFilter(g.m==='and'?null:g.k),open=S.mfo?.[g.k]??(!g.c||sel.length>0);
   return `<section class="mfg"><button type="button" class="mfh" data-mfo="${g.k}" aria-expanded="${open}"><span>${g.t}</span>${sel.length?`<span class="mfn">${sel.length} つ選択</span>`:''}${ic(open?'chevron-down':'chevron-right')}</button>${open?`<div role="group" aria-label="${g.t}">${g.o.map(([v,l,p])=>{const on=sel.includes(v),c=base.filter(p).length;if(!c&&!on&&!allModels().some(p))return'';
@@ -1165,21 +1175,20 @@ function specList(x){const G=CSEC.map(s=>[s,CR.filter(r=>r.s===s).map(r=>[r,cell
 const tray=()=>S.msel.length?`<div class="mtr" role="region" aria-label="比べる機種"><div class="mtri">${S.msel.map(id=>{const x=mById(id);return x?`<span class="mtrc"><span>${esc(x.name)}</span><button type="button" data-msel="${id}" aria-label="${esc(x.name)} を外す">${ic('dismiss')}</button></span>`:''}).join('')}</div><div class="mtra">${S.msel.length<2?'<span class="note">あと 1 台選ぶ</span>':''}<button type="button" class="km1-btn km1-btn--subtle" id="mclear">すべて外す</button><button type="button" class="km1-btn km1-btn--primary" id="mgo" ${S.msel.length<2?'aria-disabled="true"':''}>${S.msel.length} 台を比べる</button></div></div>`:'';
 
 /* ---------- 一覧 / list ---------- */
-function mlist(){const f=mfNow(),L=mSorted(mFilter()),narrow=matchMedia('(max-width:899px)').matches,wide=matchMedia('(min-width:1200px)').matches,n=S.mshowN||PAGE,[sk,sd]=S.msort2||['new',-1],N=mCount();
+function mlist(){const f=mfNow(),L=mSorted(mFilter()),narrow=matchMedia('(max-width:899px)').matches,wide=matchMedia('(min-width:1100px)').matches,n=S.mshowN||PAGE,[sk,sd]=S.msort2||['new',-1],N=mCount();
  const act=FG().flatMap(g=>(f[g.k]||[]).map(v=>[g,g.o.find(o=>o[0]===v)])).filter(a=>a[1]);
  // 未確認で外れた台数を断る / say how many were left out because the value is unknown
  const unk=FG().filter(g=>g.u&&f[g.k]?.length).map(g=>{const c=mFilter(g.k).filter(x=>g.u(x)==null&&x.display.inch<20).length;return c?`${g.un}が未確認の ${c} 台`:''}).filter(Boolean);
  const mx=Math.max(...D.cpus.map(c=>c.passmark||0));
  const th=(k,c='')=>`<th scope="col" class="${c}" ${sk===k?`aria-sort="${sd>0?'ascending':'descending'}"`:''}><button type="button" data-msrt="${k}">${MS[k][0]}${sk===k?ic(sd>0?'sort-up':'sort-down'):''}</button></th>`;
  const A=L.slice(0,n),na='<span class="na">—</span>';
- const nm=x=>`<button type="button" class="mln" data-mdet="${x.id}" aria-expanded="${S.mdet===x.id}"><span class="mlk">${esc(x.mk)}</span><b>${esc(x.name)}</b>${x.name.includes(x.partNumber)?'':`<span class="mlp">${esc(x.partNumber)}</span>`}</button>${badge(x)}`;
+ const nm=x=>`<button type="button" class="mln" data-mdet="${x.id}" aria-expanded="${S.mdet===x.id}"><b>${esc(x.name)}</b><span class="mlk">${esc(x.mk)}・${esc(x.season)}${x.name.includes(x.partNumber)?'':`・${esc(x.partNumber)}`}</span></button>`;
  const sc=x=>{const s=scoreOfCpu(x);return s?`<span class="msc" title="CPU の点数 ${s.toLocaleString()}"><i style="width:${Math.max(4,Math.round(100*Math.min(1,s/35000)))}%"></i></span>`:''};
- const list=!L.length?mEmpty():narrow?`<ul class="mcl" role="list">${A.map(x=>`<li class="${S.msel.includes(x.id)?'sel':''}">${cbox(S.msel.includes(x.id),x.name+' を比べる',`data-msel="${x.id}"`)}<div class="mcb">${nm(x)}<div class="mcs"><span>${esc(x.cpu)}</span></div><div class="mcg"><span><small>メモリ</small>${x.memoryGB?x.memoryGB+' GB':'—'}</span><span><small>SSD</small>${x.storageGB?gb(x.storageGB):'—'}</span><span><small>画面</small>${x.display.inch} 型</span><span><small>重さ</small>${x.weightKg?x.weightKg+' kg':'—'}</span><span><small>電池</small>${x.batteryVideoHours?x.batteryVideoHours+' 時間':'—'}</span></div>${S.mdet===x.id?specList(x):''}</div></li>`).join('')}</ul>`
-  :`<table class="mlt"><thead><tr><th class="c0"><span class="vh">比べる</span></th>${th('name')}${th('cpu')}${th('mem','r')}${th('ssd','r')}${th('inch','r')}${th('wt','r')}${th('bt','r')}${th('new','r')}</tr></thead><tbody>${A.map(x=>{const on=S.msel.includes(x.id);return `<tr class="${on?'sel':''}"><td class="c0">${cbox(on,x.name+' を比べる',`data-msel="${x.id}"`)}</td><td class="nm">${nm(x)}</td><td class="cp">${esc(x.cpu)}${sc(x)}${x.gpu?`<span class="mlg">${esc(x.gpu.replace('GeForce ',''))}</span>`:''}</td><td class="r">${x.memoryGB?x.memoryGB+' GB':na}</td><td class="r">${x.storageGB?gb(x.storageGB):na}</td><td class="r">${x.display.inch} 型</td><td class="r">${x.weightKg?x.weightKg+' kg':na}</td><td class="r">${x.batteryVideoHours?x.batteryVideoHours+' 時間':na}</td><td class="r">${esc(x.season)}</td></tr>${S.mdet===x.id?`<tr class="det"><td colspan="9">${specList(x)}</td></tr>`:''}`}).join('')}</tbody></table>`;
+ const list=!L.length?mEmpty():narrow?`<ul class="mcl" role="list">${A.map(x=>`<li class="${S.msel.includes(x.id)?'sel':''}">${cbox(S.msel.includes(x.id),x.name+' を比べる',`data-msel="${x.id}"`)}<div class="mcb">${nm(x)}<div class="mcs"><span>${esc(x.cpu)}${x.gpu?`・${esc(x.gpu.replace(/（.*/,''))}`:''}</span></div><div class="mcg"><span><small>メモリ</small>${x.memoryGB?x.memoryGB+' GB':'—'}</span><span><small>SSD</small>${x.storageGB?gb(x.storageGB):'—'}</span><span><small>画面</small>${x.display.inch} 型</span><span><small>重さ</small>${x.weightKg?x.weightKg+' kg':'—'}</span><span><small>電池</small>${x.batteryVideoHours?x.batteryVideoHours+' 時間':'—'}</span></div><p class="mft">${badge(x)}${feats(x).map(esc).join('・')}</p>${S.mdet===x.id?specList(x):''}</div></li>`).join('')}</ul>`
+  :`<table class="mlt"><thead><tr><th class="c0"><span class="vh">比べる</span></th>${th('name')}${th('cpu')}${th('mem','r')}${th('ssd','r')}${th('inch','r')}${th('wt','r')}${th('bt','r')}</tr></thead><tbody>${A.map(x=>{const on=S.msel.includes(x.id);return `<tr class="${on?'sel':''}"><td class="c0">${cbox(on,x.name+' を比べる',`data-msel="${x.id}"`)}</td><td class="nm">${nm(x)}</td><td class="cp">${esc(x.cpu)}${sc(x)}${x.gpu?`<span class="mlg">${esc(x.gpu.replace('GeForce ','').replace(/（.*/,''))}</span>`:''}</td><td class="r">${x.memoryGB?x.memoryGB+' GB':na}</td><td class="r">${x.storageGB?gb(x.storageGB):na}</td><td class="r">${x.display.inch} 型</td><td class="r">${x.weightKg?x.weightKg+' kg':na}</td><td class="r">${x.batteryVideoHours?x.batteryVideoHours+' 時間':na}</td></tr><tr class="ft${on?' sel':''}"><td></td><td colspan="7">${badge(x)}<span>${feats(x).map(esc).join('・')}</span></td></tr>${S.mdet===x.id?`<tr class="det"><td colspan="8">${specList(x)}</td></tr>`:''}`}).join('')}</tbody></table>`;
  const head=`<div class="mres"><h2 aria-live="polite"><b>${L.length}</b> 台</h2>${act.map(([g,o])=>`<button type="button" class="km1-chip km1-chip--selected" data-mfk="${g.k}" data-v="${esc(o[0])}" aria-label="${esc(o[1])} を外す">${esc(o[1])}${ic('dismiss')}</button>`).join('')}${N?`<button type="button" class="km1-btn km1-btn--subtle" id="mfclr">条件をすべて外す</button>`:''}<span class="mrs">${!wide?`<button type="button" class="km1-btn" id="mfopen">${ic('filter')}条件${N?`（${N}）`:''}</button>`:''}<select class="km1-input" id="msort2" aria-label="並べ順">${Object.entries(MS).map(([k,a])=>`<option value="${k}"${sk===k?' selected':''}>${sk===k&&sd!==a[2]?a[3]+'の逆':a[3]}</option>`).join('')}</select></span></div>${unk.length?`<p class="note" style="margin:0 0 8px">${unk.join('、')}は出していません。</p>`:''}`;
  const sheet=!wide&&S.mfopen?`<div class="msheet" role="dialog" aria-modal="true" aria-label="条件で絞る"><header class="bar"><h1>条件で絞る</h1><button type="button" class="iconbtn" id="mfclose" aria-label="閉じる">${ic('dismiss')}</button></header><div class="msb">${fpanel(L.length,1)}</div><footer class="foot"><button type="button" class="km1-btn" id="mfclr">すべて外す</button><button type="button" class="km1-btn km1-btn--primary" id="mfapply">${L.length?`${L.length} 台を表示`:'当てはまる機種がない'}</button></footer></div>`:'';
- return `<div class="page mpg${S.msel.length?' hastr':''}"><div class="scroll"><h1 class="h1 mh1">機種</h1>
- <div class="search">${ic('search')}<input id="mq" type="search" value="${esc(S.mq||'')}" aria-label="機種を探す" placeholder="機種名・型番・CPU・店名"></div>
+ return `<div class="page mpg${S.msel.length?' hastr':''}"><div class="scroll"><div class="mtop"><h1 class="h1 mh1">機種</h1><div class="search">${ic('search')}<input id="mq" type="search" value="${esc(S.mq||'')}" aria-label="機種を探す" placeholder="機種名・型番・CPU・店名"></div></div>
  <div class="muse" role="group" aria-label="使い方から選ぶ">${USES.map(u=>{const on=useOn(u);return `<button type="button" class="mu${on?' on':''}" data-muse="${u[0]}" aria-pressed="${on}"><b>${u[1]}</b><span>${u[2]}</span></button>`}).join('')}</div>
  <div class="mwrap">${!wide?'':`<aside class="mside" aria-label="条件">${fpanel(L.length)}</aside>`}<div class="mmain">${head}${list}${L.length>n?`<button type="button" class="km1-btn mmore" id="mmore">さらに ${Math.min(PAGE,L.length-n)} 台を表示（残り ${L.length-n} 台）</button>`:''}</div></div></div>${tray()}${sheet}</div>`}
 function mEmpty(){const f=mfNow(),T=FG().filter(g=>f[g.k]?.length).map(g=>[g,mFilter(g.k).length]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).slice(0,3);
@@ -1201,14 +1210,14 @@ function mcompare(){const L=S.msel.map(mById).filter(Boolean),show=!!S.mshow,sta
  const M=L.map(x=>merits(L,x)),K=L.map(x=>checks(L,x));
  const li=(A,i,c,no)=>A.length?`<ul class="cml ${c}">${A.map(t=>`<li>${ic(i,c==='ok'?1:0)}<span>${esc(t)}</span></li>`).join('')}</ul>`:`<span class="na">${no}</span>`;
  const rel=x=>{const b=x.original&&mById(x.original.baseId),k=mKids(x.id).filter(y=>!S.msel.includes(y.id));return show?'':b&&!S.msel.includes(b.id)?`<button type="button" class="km1-btn csm" data-madd="${b.id}">${ic('add')}${x.original.baseExact?'元モデル':'近い通常モデル'}</button>`:k.length&&!x.original?`<button type="button" class="km1-btn csm" data-mpair="${x.id}">${ic('store')}店オリジナル ${k.length} 機種</button>`:''};
- const orig=L.some(x=>x.original)?`<tr><th scope="row">店オリジナル</th>${L.map(x=>{const o=x.original,b=o&&mById(o.baseId);return `<td>${o?`<span class="cv">${esc(o.label)}</span><span class="note">${esc(o.diff||'店の説明では違いを確認できていない')}</span>${b?`<span class="note">${o.baseExact?'元モデル':'近い通常モデル'}：${esc(b.name)}</span>`:''}${staff&&o.baseWhy?`<span class="note">根拠：${esc(o.baseWhy)}</span>`:''}${staff&&o.confirmed===false?'<span class="note">店の表記はなく、型番から判断</span>':''}`:'<span class="cv">通常モデル</span>'}</td>`}).join('')}</tr>`:'';
+ const orig=L.some(x=>x.original||rel(x))?`<tr><th scope="row">店オリジナル</th>${L.map(x=>{const o=x.original,b=o&&mById(o.baseId);return `<td>${o?`<span class="cv">${esc(o.label)}</span><span class="note">${esc(o.diff||'店の説明では違いを確認できていない')}</span>${b&&staff?`<span class="note">${o.baseExact?'元モデル':'近い通常モデル'}：${esc(b.name)}</span>`:''}${staff&&o.baseWhy?`<span class="note">根拠：${esc(o.baseWhy)}</span>`:''}${staff&&o.confirmed===false?'<span class="note">店の表記はなく、型番から判断</span>':''}`:'<span class="cv">通常モデル</span>'}${rel(x)}</td>`}).join('')}</tr>`:'';
  const sr=staff?`<tbody><tr class="csec"><th scope="rowgroup" colspan="${L.length+1}"><span>店員メモ</span></th></tr><tr><th scope="row">型番</th>${L.map(x=>`<td><span class="cv">${esc(x.partNumber)}</span>${x.codes?.length?`<span class="note">${esc(x.codes.join('、'))}</span>`:''}</td>`).join('')}</tr><tr><th scope="row">メモ</th>${L.map(x=>`<td>${x.notes.length?`<ul class="mnotes">${x.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:na}</td>`).join('')}</tr><tr><th scope="row">出典</th>${L.map(x=>`<td>${x.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(' ')}</td>`).join('')}</tr>${unknown.length?`<tr><th scope="row">どれも未確認</th><td colspan="${L.length}">${unknown.join('・')}</td></tr>`:''}</tbody>`:'';
  const picker=S.mrowsOpen?`<section class="mrows" aria-label="表に出す項目"><div class="mrh"><b>表に出す項目</b><span class="note">${pick.size} / ${CR.length}</span><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="km1-btn" data-mrp="basic">おすすめの項目</button><button type="button" class="km1-btn" data-mrp="all">すべて</button><button type="button" class="iconbtn" id="mrowsClose" aria-label="項目の選択を閉じる">${ic('dismiss')}</button></span></div>${CSEC.map(g=>`<div class="mrg"><span class="mrgl">${g}</span><div class="chips">${CR.filter(r=>r.s===g).map(r=>{const on=pick.has(r.k);return `<button type="button" class="km1-chip${on?' km1-chip--selected':''}" data-mrow="${r.k}" aria-pressed="${on}">${on?ic('check'):''}${r.l}</button>`}).join('')}</div></div>`).join('')}</section>`:'';
  const go=`<button type="button" class="km1-btn km1-btn--primary" id="mshowOn">お客様に見せる</button>`,tools=`<button type="button" class="tg" id="mdiff" aria-pressed="${diff}"><i></i>違いだけ</button>${show?'':`<button type="button" class="tg" id="mstaff" aria-pressed="${staff}"><i></i>店員メモ</button>`}<button type="button" class="km1-btn" id="mrowsBtn" aria-expanded="${!!S.mrowsOpen}">${ic('list')}項目</button>${show?'':narrow?'':go}`;
  return `<div class="page full cmpp${show?' show':''}"><header class="bar"><button type="button" class="iconbtn" id="${show?'mshowOff':'mback'}" aria-label="${show?'店員の画面に戻る':'一覧に戻る'}">${ic('arrow-left')}</button><h1>${L.length} 台を比べる</h1><span class="ctools">${narrow?(show?'':go):tools}</span></header>
  ${narrow?`<div class="ctools nr">${tools}</div>`:''}<div class="scroll">${picker}
  ${L.length?`<div class="cwrap"><table class="ctab" style="--n:${L.length}"><thead><tr><th class="corner"><span class="vh">項目</span></th>${L.map((x,i)=>`<th scope="col"><div class="chd"><span class="mlk">${esc(x.mk)}</span>${show?'':`<span class="cho">${i?`<button type="button" class="cx" data-mleft="${x.id}" aria-label="${esc(x.name)} を左へ">${ic('chevron-left')}</button>`:''}<button type="button" class="cx" data-msel="${x.id}" aria-label="${esc(x.name)} を外す">${ic('dismiss')}</button></span>`}</div><div class="cnm">${esc(x.name)}</div>${badge(x)}</th>`).join('')}</tr></thead>
- <tbody class="csum"><tr><th scope="row">よい点</th>${M.map(a=>`<td>${li(a,'status-success','ok','ほかとの差は小さい')}</td>`).join('')}</tr>${K.some(a=>a.length)?`<tr><th scope="row">確かめる点</th>${K.map(a=>`<td>${li(a,'status-warning','wa','とくになし')}</td>`).join('')}</tr>`:''}${orig}${show||!L.some(x=>rel(x))?'':`<tr><th scope="row">並べて見る</th>${L.map(x=>`<td>${rel(x)}</td>`).join('')}</tr>`}</tbody>${sec}${sr}</table></div>
+ <tbody class="csum"><tr><th scope="row">主な仕様</th>${L.map(x=>`<td class="ckey"><b>${esc(x.cpu)}</b>${x.gpu?`<span>${esc(x.gpu)}</span>`:''}<span>${x.memoryGB?x.memoryGB+' GB':'—'}・${x.storageGB?stx(x):'—'}</span><span>${x.display.inch} 型・${x.weightKg?(x.weightKg<1?Math.round(x.weightKg*1000)+' g':x.weightKg+' kg'):'—'}・${x.batteryVideoHours?'電池 '+x.batteryVideoHours+' 時間':kindOf(x)==='desk'?'据え置き':'電池 —'}</span></td>`).join('')}</tr><tr><th scope="row">よい点</th>${M.map(a=>`<td>${li(a,'status-success','ok','ほかとの差は小さい')}</td>`).join('')}</tr>${K.some(a=>a.length)?`<tr><th scope="row">確かめる点</th>${K.map(a=>`<td>${li(a,'status-warning','wa','とくになし')}</td>`).join('')}</tr>`:''}${orig}</tbody>${sec}${sr}</table></div>
  <p class="note cft">棒は、並べた中の最大を 100 % にした長さです。「+」「−」は、いちばんの機種との差です。電池は動画再生時の目安です。</p>${show?'':`<button type="button" class="km1-btn" id="mback2">${ic('add')}一覧から機種を足す</button>`}`:'<p class="empty">比べる機種がありません。</p>'}</div></div>`}
 function models(){return S.mv==='cmp'&&S.msel.length?mcompare():mlist()}
 
@@ -1240,7 +1249,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||S.view!=='models')r
 /* ===== 描画とイベント ===== */
 function render(){const [side,bnav]=navHtml();
  const body=S.view==='home'?home():S.view==='scenes'?scenes():S.view==='play'?play():S.view==='learn'?learn():S.view==='quiz'?quiz():models();
- const pres=S.view==='models'&&!!S.mshow;$('#app').classList.toggle('pres',pres);
+ const pres=S.view==='models'&&!!S.mshow;$('#app').classList.toggle('pres',pres);$('#app').classList.toggle('rail',S.view==='models'&&!pres);
  $('#app').innerHTML=(pres?'':side)+`<main>${body}</main>`+(body.startsWith('<div class="page full')?'':bnav);
  const lg=$('#log');if(lg)window.scrollTo(0,document.documentElement.scrollHeight);
  const inp=$('#in');if(inp)inp.focus({preventScroll:true})}
@@ -1304,8 +1313,15 @@ document.addEventListener('change',e=>{if(e.target.id==='shopSel'){ST.shop=e.tar
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
 document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value.trim();if(!v)return;if(S.view==='quiz')quizWrite(v);else if(R.stage==='close')closeSend(v);else if(R.stage==='approach')apprSend(v);else send(v)});
 document.addEventListener('keydown',e=>{if(e.target.id==='in'&&e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
-let lastW=innerWidth;addEventListener('resize',()=>{if((innerWidth<900)!==(lastW<900)||(innerWidth<1200)!==(lastW<1200)){lastW=innerWidth;render()}});
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})
+let lastW=innerWidth;addEventListener('resize',()=>{if((innerWidth<900)!==(lastW<900)||(innerWidth<1100)!==(lastW<1100)){lastW=innerWidth;render()}});
+/* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
+const VER='fc5d2a8e84';
+const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
+async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
+ if(first&&!location.search.includes(v)){upd(v);return}
+ if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='updbar';b.setAttribute('role','status');b.innerHTML='<span>新しい版があります。練習の記録はそのまま残ります。</span><button type="button" class="km1-btn">更新する</button>';b.querySelector('button').onclick=()=>upd(v);document.body.append(b)}catch(e){}}
+verCheck(true);let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>3e4)verCheck()});addEventListener('pageshow',e=>{if(e.persisted)verCheck()});setInterval(()=>{if(!document.hidden)verCheck()},6e5);
+fetch('data.json?v='+VER).then(r=>r.json()).then(d=>{D=d;P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})
  .catch(()=>{$('#app').innerHTML='<p style="padding:32px">データを読み込めませんでした。ページを開き直してください。</p>'});
 }
 

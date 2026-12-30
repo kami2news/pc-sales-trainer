@@ -4,6 +4,7 @@ Build the web prototype: data.json from db/ and assets/content/, index.html from
 使い方 / Usage: python3 tools/build_web.py
 機種 DB には価格を入れない。念のため data.json からも外す。 / The product DB has no prices; they are also dropped here just in case.
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -34,6 +35,10 @@ def main():
     extra = '<style>.phone-only{display:none}@media(max-width:899px){.phone-only{display:inline}.pc-only{display:none!important}.mets .met{padding:14px}}</style>'
     html = (head.replace('</head>', extra + '</head>') + icons +
             '\n<div class="app" id="app"><p style="padding:32px">読み込んでいます…</p></div>\n<script>\n' + js + '\n</script>\n</body>\n</html>\n')
+    # 版の番号。開いたままのタブが古い版を出し続けないよう、version.json と見比べる / build id for the update check
+    ver = hashlib.sha1((html + (WEB / 'data.json').read_text(encoding='utf-8') + ''.join((WEB / 'km1' / f).read_text(encoding='utf-8') for f in ('tokens.css', 'bundle.css'))).encode()).hexdigest()[:10]
+    html = html.replace('__VER__', ver)
+    (WEB / 'version.json').write_text(json.dumps({'v': ver}) + '\n', encoding='utf-8')
     (WEB / 'index.html').write_text(html, encoding='utf-8')
     print(f"web/index.html と web/data.json を作りました（場面 {len(data['scenarios'])} 件・機種 {sum(len(m['models']) for m in makers)} 件）")
 

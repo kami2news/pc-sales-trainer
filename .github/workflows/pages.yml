@@ -28,7 +28,7 @@ jobs:
       - name: 公開するファイルだけ集める / Collect files
         run: |
           mkdir -p _site/km1
-          cp web/index.html web/data.json _site/
+          cp web/index.html web/data.json web/version.json _site/
           cp web/km1/*.css _site/km1/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

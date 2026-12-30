@@ -614,7 +614,7 @@ function quiz(){const cats=D.knowledge.categories,z=S.quiz;
 /* ===== 描画とイベント ===== */
 function render(){const [side,bnav]=navHtml();
  const body=S.view==='home'?home():S.view==='scenes'?scenes():S.view==='play'?play():S.view==='learn'?learn():S.view==='quiz'?quiz():models();
- const pres=S.view==='models'&&!!S.mshow;$('#app').classList.toggle('pres',pres);
+ const pres=S.view==='models'&&!!S.mshow;$('#app').classList.toggle('pres',pres);$('#app').classList.toggle('rail',S.view==='models'&&!pres);
  $('#app').innerHTML=(pres?'':side)+`<main>${body}</main>`+(body.startsWith('<div class="page full')?'':bnav);
  const lg=$('#log');if(lg)window.scrollTo(0,document.documentElement.scrollHeight);
  const inp=$('#in');if(inp)inp.focus({preventScroll:true})}
@@ -678,7 +678,14 @@ document.addEventListener('change',e=>{if(e.target.id==='shopSel'){ST.shop=e.tar
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
 document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value.trim();if(!v)return;if(S.view==='quiz')quizWrite(v);else if(R.stage==='close')closeSend(v);else if(R.stage==='approach')apprSend(v);else send(v)});
 document.addEventListener('keydown',e=>{if(e.target.id==='in'&&e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
-let lastW=innerWidth;addEventListener('resize',()=>{if((innerWidth<900)!==(lastW<900)||(innerWidth<1200)!==(lastW<1200)){lastW=innerWidth;render()}});
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})
+let lastW=innerWidth;addEventListener('resize',()=>{if((innerWidth<900)!==(lastW<900)||(innerWidth<1100)!==(lastW<1100)){lastW=innerWidth;render()}});
+/* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
+const VER='__VER__';
+const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
+async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
+ if(first&&!location.search.includes(v)){upd(v);return}
+ if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='updbar';b.setAttribute('role','status');b.innerHTML='<span>新しい版があります。練習の記録はそのまま残ります。</span><button type="button" class="km1-btn">更新する</button>';b.querySelector('button').onclick=()=>upd(v);document.body.append(b)}catch(e){}}
+verCheck(true);let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>3e4)verCheck()});addEventListener('pageshow',e=>{if(e.persisted)verCheck()});setInterval(()=>{if(!document.hidden)verCheck()},6e5);
+fetch('data.json?v='+VER).then(r=>r.json()).then(d=>{D=d;P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})
  .catch(()=>{$('#app').innerHTML='<p style="padding:32px">データを読み込めませんでした。ページを開き直してください。</p>'});
 }

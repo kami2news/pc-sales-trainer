@@ -19,11 +19,11 @@ Flutter 版を作る前に、画面の流れと会話 DB の動きを確かめ�
 ## 作り方 / Build
 
 ```
-python3 tools/build_web.py   # web/src/ と db/ から web/index.html と web/data.json を作る
+python3 tools/build_web.py   # web/src/ と db/ から web/index.html・web/data.json・web/version.json を作る
 cd web && python3 -m http.server 8000   # http://localhost:8000 で開く
 ```
 
-直すのは `web/src/`（`head.html` が見た目、`app.js` が動き）。`web/index.html` と `web/data.json` は作られるもの。`web/km1/` は KM1 デザイン標準の写し。
+直すのは `web/src/`（`head.html` が見た目、`app.js` が動き）。`web/index.html`・`web/data.json`・`web/version.json` は作られるもの。`version.json` は版の番号で、開いたままのページがこれと見比べ、古ければ「更新する」を出す。`web/km1/` は KM1 デザイン標準の写し。
 
 ## 公開ページ / Live page
 

@@ -159,7 +159,7 @@
    "codename": "Gorgon Point",
    "arch": "x86",
    "tier": 3,
-   "npuTops": null,
+   "npuTops": 50,
    "copilotCapable": true,
    "passmark": 18181
   },
@@ -170,7 +170,7 @@
    "codename": "Gorgon Point",
    "arch": "x86",
    "tier": 2,
-   "npuTops": null,
+   "npuTops": 50,
    "copilotCapable": true,
    "passmark": 13057
   },
@@ -181,7 +181,7 @@
    "codename": "Krackan Point",
    "arch": "x86",
    "tier": 2,
-   "npuTops": null,
+   "npuTops": 50,
    "copilotCapable": true,
    "passmark": 12760
   },
@@ -192,7 +192,7 @@
    "codename": "Hawk Point",
    "arch": "x86",
    "tier": 2,
-   "npuTops": null,
+   "npuTops": 16,
    "copilotCapable": false,
    "note": "NPU はあるが Copilot+ PC の要件に届かない",
    "passmark": 19482
