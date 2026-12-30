@@ -61,6 +61,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj529n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -123,6 +125,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj929n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -185,6 +189,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj1270n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -247,6 +253,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj1800n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -310,6 +318,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj4250n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -372,6 +382,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj4450n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -431,6 +443,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj4950dn/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -489,6 +503,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj742dn/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -551,6 +567,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj908n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -608,6 +626,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj943dn/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -654,6 +674,7 @@
    "year": 2026,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -670,6 +691,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj5010n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -716,6 +739,7 @@
    "year": 2026,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -731,6 +755,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj5115n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -777,6 +803,7 @@
    "year": 2026,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -792,6 +819,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/hlj5113n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -855,6 +884,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj7110cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
   },
@@ -918,6 +949,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj7310cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
   },
@@ -980,6 +1013,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj7205cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
   },
@@ -1042,6 +1077,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll2400d/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1104,6 +1141,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll2460dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1165,6 +1204,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/dcpl2600dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1226,6 +1267,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/dcpl2660dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1287,6 +1330,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl2860dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1348,6 +1393,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl2880dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1408,6 +1455,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/faxl2800dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1469,6 +1518,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll3240cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1530,6 +1581,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl3780cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1586,6 +1639,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj4543n/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1649,6 +1704,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj7510cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
   },
@@ -1712,6 +1769,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj7610cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
   },
@@ -1774,118 +1833,10 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj7700cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
-  },
-  {
-   "id": "brother-mfc-j5800cdw",
-   "name": "MFC-J5800CDW",
-   "partNumber": "MFC-J5800CDW",
-   "type": "inkjet",
-   "form": "mfp",
-   "supply": "big",
-   "inkKind": "pig",
-   "colors": 4,
-   "mono": false,
-   "maxPaper": "A3",
-   "speedMono": 30,
-   "speedColor": 30,
-   "costMono": 0.8,
-   "costColor": 4.3,
-   "costPhoto": null,
-   "trayFront": 250,
-   "trayBack": 100,
-   "hagaki": 50,
-   "duplex": true,
-   "duplexHagaki": false,
-   "adf": 50,
-   "adfDuplex": false,
-   "fax": true,
-   "disc": false,
-   "sd": false,
-   "lcd": 3.5,
-   "touch": true,
-   "wifi": true,
-   "wifi5": true,
-   "lan": true,
-   "battery": false,
-   "phone": false,
-   "sizeMm": [
-    545,
-    436,
-    305
-   ],
-   "weightKg": 17.7,
-   "released": "2022-11",
-   "year": 2022,
-   "next": null,
-   "shops": [
-    "ケーズ",
-    "直販"
-   ],
-   "notes": [
-    "A3 は刷るだけ。原稿を読むのは A4 まで",
-    "扱う店が少ない"
-   ],
-   "sources": [
-    "https://www.brother.co.jp/product/printer/inkjet/mfcj5800cdw/spec/index.aspx"
-   ],
-   "preorder": false,
-   "scanA3": false
-  },
-  {
-   "id": "brother-hl-j7010cdw",
-   "name": "HL-J7010CDW",
-   "partNumber": "HL-J7010CDW",
-   "type": "inkjet",
-   "form": "single",
-   "supply": "big",
-   "inkKind": "pig",
-   "colors": 4,
-   "mono": false,
-   "maxPaper": "A3",
-   "speedMono": 30,
-   "speedColor": 30,
-   "costMono": 0.8,
-   "costColor": 4.3,
-   "costPhoto": null,
-   "trayFront": 500,
-   "trayBack": 100,
-   "hagaki": 50,
-   "duplex": true,
-   "duplexHagaki": false,
-   "adf": 0,
-   "adfDuplex": false,
-   "fax": false,
-   "disc": false,
-   "sd": false,
-   "lcd": 2.7,
-   "touch": true,
-   "wifi": true,
-   "wifi5": true,
-   "lan": true,
-   "battery": false,
-   "phone": false,
-   "sizeMm": [
-    576,
-    477,
-    315
-   ],
-   "weightKg": 19.6,
-   "released": "2022-11",
-   "year": 2022,
-   "next": null,
-   "shops": [
-    "直販"
-   ],
-   "notes": [
-    "A3 の印刷専用機。直販で扱っている"
-   ],
-   "sources": [
-    "https://www.brother.co.jp/product/printer/inkjet/hlj7010cdw/spec/index.aspx"
-   ],
-   "preorder": false,
-   "scanA3": false
   },
   {
    "id": "brother-hl-l5210dn",
@@ -1946,6 +1897,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll5210dn/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2008,6 +1961,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll5210dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2070,6 +2025,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll6310dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2132,6 +2089,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll8430cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2194,6 +2153,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll8570cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2255,6 +2216,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl5710dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2316,6 +2279,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl6820dw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2377,6 +2342,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl8730cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2438,6 +2405,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl8970cdw/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2500,6 +2469,8 @@
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/fax2840/spec/index.aspx"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   }

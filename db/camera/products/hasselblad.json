@@ -1,0 +1,97 @@
+{
+ "maker": "hasselblad",
+ "makerName": "ハッセルブラッド",
+ "checked": "2026-12-31",
+ "models": [
+  {
+   "id": "hasselblad-x2d-2",
+   "name": "X2D II 100C",
+   "partNumber": "X2D II 100C",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "XCD",
+   "sensor": "中判",
+   "mp": 10000,
+   "weightG": 730,
+   "sizeMm": [
+    148.5,
+    106,
+    75
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 10,
+   "fps": 3,
+   "fpsMech": 3,
+   "videoK": 0,
+   "video4kFps": null,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 327,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "1 億画素の中判。作品や商品の撮影向け。動画は撮れない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001707029/spec/",
+    "https://www.hasselblad.com/ja-jp/x-system/x2d-ii-100c/"
+   ],
+   "subjects": null,
+   "isoMax": 25600,
+   "evfMag": 1.0,
+   "mic": false,
+   "usbCharge": true,
+   "kits": [],
+   "weightNote": "本体のみ"
+  },
+  {
+   "id": "hasselblad-907x",
+   "name": "907X & CFV 100C",
+   "partNumber": "907X & CFV 100C",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "XCD",
+   "sensor": "中判",
+   "mp": 10000,
+   "weightG": 620,
+   "sizeMm": null,
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 3,
+   "fpsMech": 3,
+   "videoK": 0,
+   "video4kFps": null,
+   "screen": "チルト",
+   "touch": true,
+   "evf": false,
+   "shots": 420,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2024,
+   "notes": [
+    "昔のハッセルブラッドにも付けられる、箱型の中判",
+    "ファインダーはない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001601303/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 25600,
+   "evfMag": null,
+   "mic": false,
+   "usbCharge": true,
+   "kits": [],
+   "weightNote": "本体のみ"
+  }
+ ]
+}

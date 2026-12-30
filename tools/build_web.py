@@ -22,8 +22,8 @@ def load(p):
 
 
 PC_MAKERS = ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio', 'dell', 'asus', 'hp', 'apple', 'microsoft', 'msi', 'acer', 'gigabyte']
-CAMERA_MAKERS = ['canon', 'nikon', 'sony', 'fujifilm', 'panasonic', 'omsystem', 'sigma', 'ricoh', 'kodak', 'dji', 'insta360', 'gopro']
-PRINTER_MAKERS = ['epson', 'canon', 'brother']
+CAMERA_MAKERS = ['canon', 'nikon', 'sony', 'fujifilm', 'panasonic', 'omsystem', 'sigma', 'ricoh', 'kodak', 'leica', 'hasselblad', 'dji', 'insta360', 'gopro']
+PRINTER_MAKERS = ['epson', 'canon', 'brother', 'oki', 'ricoh', 'pantum']
 # 棚のある買い場は、棚の札を作る決まりも要る / departments with a practice shelf
 SHELF_RULES = {'pc': rules_pc, 'printer': rules_printer}
 # 買い場：DB の場所・知識の場所・出すファイル / departments and their files

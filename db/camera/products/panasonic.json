@@ -763,6 +763,190 @@
    "sources": [
     "https://panasonic.jp/dc/products/DC-FZ85D/spec.html"
    ]
+  },
+  {
+   "id": "panasonic-gh5m2",
+   "name": "LUMIX GH5 II",
+   "partNumber": "DC-GH5M2",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "マイクロフォーサーズ",
+   "sensor": "4/3 型",
+   "mp": 2033,
+   "weightG": 727,
+   "sizeMm": [
+    138.5,
+    98.1,
+    87.4
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 12,
+   "fpsMech": 12,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 410,
+   "shotsEvf": 410,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2021,
+   "notes": [
+    "動画に強い GH シリーズ。GH7 より手ごろ"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001357379/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 25600,
+   "evfMag": 0.76,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       12,
+       60,
+       210
+      ]
+     ]
+    },
+    {
+     "name": "高倍率",
+     "lenses": [
+      [
+       14,
+       140,
+       265
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panasonic-g100d",
+   "name": "LUMIX G100D",
+   "partNumber": "DC-G100D",
+   "type": "mirrorless",
+   "grade": 1,
+   "mount": "マイクロフォーサーズ",
+   "sensor": "4/3 型",
+   "mp": 2030,
+   "weightG": 346,
+   "sizeMm": [
+    115.6,
+    83.1,
+    54.2
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 10,
+   "fpsMech": 6,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 270,
+   "shotsEvf": 280,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2024,
+   "notes": [
+    "小さくて軽い、動画も撮る入門機。約 346 g",
+    "レンズ付きのセットで売られている"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001589790/spec/",
+    "https://kakaku.com/item/K0001589788/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 25600,
+   "evfMag": 0.74,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       12,
+       32,
+       67
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       12,
+       32,
+       67
+      ],
+      [
+       45,
+       150,
+       200
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panasonic-s1h",
+   "name": "LUMIX S1H",
+   "partNumber": "DC-S1H",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "L",
+   "sensor": "フルサイズ",
+   "mp": 2420,
+   "weightG": 1164,
+   "sizeMm": [
+    151,
+    114.2,
+    110.4
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 9,
+   "fpsMech": 9,
+   "videoK": 6,
+   "video4kFps": 60,
+   "screen": "4 軸（チルト＋バリアングル）",
+   "touch": true,
+   "evf": true,
+   "shots": 400,
+   "shotsEvf": 380,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2019,
+   "notes": [
+    "動画の仕事向け。6K で撮れるが、約 1.2 kg と重い"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001185575/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 51200,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   }
  ],
  "updated": "2026-12-30"

@@ -7,9 +7,9 @@ DIR = Path(__file__).resolve().parent.parent / 'db/camera/products'
 SENSORS = ['中判', 'フルサイズ', 'APS-C', '4/3 型', '1.4 型', '1 型', '1/1.1 型', '1/1.28 型', '1/1.3 型', '1/1.8 型', '1/1.9 型', '1/2 型', '1/2.3 型', '1/2.8 型', '1/3 型']
 FORMS = {'wide', 'mini', '360', 'gimbal'}
 SUBJECTS = {'人', '動物', '鳥', '乗り物'}
-SCREENS = {'バリアングル', 'チルト', '3 方向チルト', '自分撮りチルト', '4 軸（チルト＋バリアングル）', '固定', '前後 2 画面', 'フリップ', '着脱式', '回転式', None}
-MOUNTS = {'RF', 'Z', 'E', 'X', 'G', 'L', 'マイクロフォーサーズ', None}
-RANGE = dict(mp=(900, 16000), weightG=(35, 1500), fps=(3, 120), fpsMech=(3, 16), isSteps=(2, 9), videoK=(2, 8), video4kFps=(24, 240), shots=(150, 2300), shotsEvf=(150, 800), waterM=(5, 30), slots=(0, 2), year=(2017, 2027))
+SCREENS = {'バリアングル', 'チルト', '3 方向チルト', '自分撮りチルト', '4 軸（チルト＋バリアングル）', '固定', '前後 2 画面', 'フリップ', '着脱式', '回転式', 'なし', None}
+MOUNTS = {'RF', 'Z', 'E', 'X', 'G', 'L', 'マイクロフォーサーズ', 'M', 'XCD', None}
+RANGE = dict(mp=(900, 16000), weightG=(35, 1500), fps=(3, 120), fpsMech=(3, 16), isSteps=(2, 10), videoK=(0, 8), video4kFps=(24, 240), shots=(150, 2300), shotsEvf=(150, 800), waterM=(5, 30), slots=(0, 2), year=(2017, 2027))
 
 
 def check():
@@ -40,9 +40,11 @@ def check():
                 if x['runMin'] is not None and not (30 <= x['runMin'] <= 400 and x['runNote']): e.append(f'{w}: 撮れる時間と条件が不正')
                 if x['tempMin'] is not None and not -30 <= x['tempMin'] <= 5: e.append(f'{w}: 使える温度が不正')
             elif 'form' in x: e.append(f'{w}: form はアクションカムだけ')
+            if 'niche' in x and not 8 <= len(x['niche']) <= 40: e.append(f'{w}: niche（使い道の決まった機種の説明）の長さが不正')
             if x['grade'] not in (1, 2, 3, 4): e.append(f'{w}: 位置づけ（grade）が不正')
             for k, (a, b) in RANGE.items():
                 if x.get(k) is not None and not a <= x[k] <= b: e.append(f'{w}: {k} = {x[k]} が範囲外')
+                if k == 'videoK' and x.get(k) == 1: e.append(f'{w}: videoK は 0（動画なし）か 2 以上')
                 if x.get(k) is None: unknown[k] = unknown.get(k, 0) + 1
             L = x['lens']
             if L and not (10 <= L['wide'] <= L['tele'] <= 3000): e.append(f'{w}: レンズの長さが不正')

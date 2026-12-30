@@ -222,6 +222,150 @@
    "sources": [
     "https://www.ricoh-imaging.co.jp/japan/products/wg-1000/"
    ]
+  },
+  {
+   "id": "ricoh-g900-2",
+   "name": "RICOH G900 II",
+   "partNumber": "G900 II",
+   "type": "compact",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 2000,
+   "weightG": 242,
+   "sizeMm": [
+    118.2,
+    65.5,
+    33.1
+   ],
+   "lens": {
+    "wide": 28,
+    "tele": 140,
+    "f": 3.5,
+    "fTele": 5.5,
+    "zoom": 5
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": 340,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": 20,
+   "slots": 1,
+   "flash": true,
+   "year": 2024,
+   "notes": [
+    "工事や点検の現場向け。水深 20 m の防水で、薬品での消毒にも耐える"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001644497/spec/"
+   ],
+   "niche": "工事や点検の記録向け。写りより丈夫さが中心"
+  },
+  {
+   "id": "ricoh-theta-x",
+   "name": "RICOH THETA X",
+   "partNumber": "THETA X",
+   "type": "action",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1/2 型",
+   "mp": 6000,
+   "weightG": 170,
+   "sizeMm": [
+    51.7,
+    136.2,
+    29
+   ],
+   "lens": null,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 5.7,
+   "video4kFps": 30,
+   "screen": "固定",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2022,
+   "notes": [
+    "360 度の写真と動画。物件や現場の記録によく使われる",
+    "電池を交換できる"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001432210/spec/"
+   ],
+   "fov": null,
+   "fNum": 2.4,
+   "runMin": null,
+   "runNote": null,
+   "tempMin": null,
+   "storageGB": 46,
+   "form": "360",
+   "released": "2022-05",
+   "niche": "物件や現場の記録向け。防水ではない"
+  },
+  {
+   "id": "ricoh-theta-z1",
+   "name": "RICOH THETA Z1",
+   "partNumber": "THETA Z1 51GB",
+   "type": "action",
+   "grade": 3,
+   "mount": null,
+   "sensor": "1 型",
+   "mp": 2300,
+   "weightG": 182,
+   "sizeMm": [
+    48,
+    132.5,
+    29.7
+   ],
+   "lens": null,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "なし",
+   "touch": false,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 0,
+   "flash": false,
+   "year": 2021,
+   "notes": [
+    "1 型センサーの 360 度カメラ。写真のきれいさ重視",
+    "カードは入らない。内蔵メモリは約 51 GB"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001344269/spec/"
+   ],
+   "fov": null,
+   "fNum": 2.1,
+   "runMin": null,
+   "runNote": null,
+   "tempMin": null,
+   "storageGB": 51,
+   "form": "360",
+   "released": "2021-04",
+   "niche": "物件や現場の記録向け。防水ではない"
   }
  ],
  "updated": "2026-12-30"

@@ -10,8 +10,8 @@
 <title>プリンター接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap">
-<link rel="stylesheet" href="km1/tokens.css?v=69772d2310">
-<link rel="stylesheet" href="km1/bundle.css?v=69772d2310">
+<link rel="stylesheet" href="km1/tokens.css?v=ddec3d7b98">
+<link rel="stylesheet" href="km1/bundle.css?v=ddec3d7b98">
 <script>
 /* 見た目の設定は、描く前に当てる（あとから当てると、開いた瞬間に白く光る） / apply theme and size before first paint */
 window.look=s=>{const e=document.documentElement,t=s.theme;if(t==='light'||t==='dark')e.dataset.theme=t;else delete e.dataset.theme;e.classList.toggle('big',s.size==='big');
@@ -501,7 +501,7 @@ const phL=x=>laser(x)||x.mono?1:x.colors>=6||x.form==='photo'?3:x.inkKind==='pig
 const yen=v=>v==null?null:`約 ${v} 円`,ipm=v=>v==null?null:`約 ${v} 枚`,spN=x=>laser(x)?'続けて刷るときの速さ':x.speedMono==null?'':'決まった測り方の値（ipm）';
 const trayM=x=>x.trayFront==null&&x.trayBack==null?null:Math.max(x.trayFront||0,x.trayBack||0),trayT=x=>{const f=x.trayFront,b=x.trayBack;return trayM(x)==null?null:[f>1?`前 ${f} 枚`:'',b>1?`後ろ ${b} 枚`:''].filter(Boolean).join('・')},trayN=x=>x.trayFront>1&&x.trayBack===1?'ほかに、1 枚ずつ差し込む口がある':'';
 const dupT=x=>x.duplexHagaki?'普通紙もはがきも自動':x.duplex?'普通紙だけ自動':'手で裏返す',adfT=x=>x.form==='single'||x.form==='photo'?'読み取りなし':x.adf?`${x.adf} 枚`:'1 枚ずつ置く';
-const canScan=x=>x.form==='mfp',wifiT=x=>!x.wifi?'なし':x.wifi5?'2.4・5 GHz':'2.4 GHz だけ',lcdT=x=>x.lcd?`${x.lcd} 型${x.touch?'（タッチ）':''}`:x.touch?'タッチ（大きさは未確認）':null,retail=x=>x.shops.filter(s=>s!=='直販'),shopT=x=>`${x.preorder?'予約だけ：':''}量販店 8 社のうち ${retail(x).length} 社${x.shops.includes('直販')?'・直販':''}`,sizeT=x=>x.sizeMm.some(v=>v==null)?null:x.sizeMm.map(v=>Math.round(v)).join(' × ')+' mm';
+const canScan=x=>x.form==='mfp',wifiT=x=>!x.wifi?'なし':x.wifi5?'2.4・5 GHz':'2.4 GHz だけ',lcdT=x=>x.lcd?`${x.lcd} 型${x.touch?'（タッチ）':''}`:x.touch?'タッチ（大きさは未確認）':null,retail=x=>x.shops.filter(s=>s!=='直販'),shopT=x=>x.shopsPartial?'ヨドバシ（ほかの店は未確認）':`${x.preorder?'予約だけ：':''}量販店 8 社のうち ${retail(x).length} 社${x.shops.includes('直販')?'・直販':''}`,sizeT=x=>x.sizeMm.some(v=>v==null)?null:x.sizeMm.map(v=>Math.round(v)).join(' × ')+' mm';
 const autoDiff=()=>[],le=(g,v)=>x=>g(x)!=null&&g(x)<=v;
 
 /* ---------- 絞る・並べる / filters and sorting ---------- */
@@ -520,7 +520,7 @@ function FG(){return FGC||(FGC=[
  {k:'sp',t:'速さ（モノクロ・1 分）',m:'one',c:1,u:x=>x.speedMono,un:'速さ',o:[['15','15 枚以上',ge(x=>x.speedMono,15)],['20','20 枚以上',ge(x=>x.speedMono,20)],['30','30 枚以上',ge(x=>x.speedMono,30)]]},
  {k:'net',t:'つなぎ方',m:'and',c:1,o:[['wf','Wi-Fi',x=>x.wifi],['w5','5 GHz の Wi-Fi',x=>x.wifi5],['lan','有線 LAN',x=>x.lan],['bat','電池で動く',x=>x.battery]]},
  {k:'yr',t:'発売の時期',m:'or',c:1,o:[['2026','2026 年から',x=>x.year>=2026],['2025','2025 年',x=>x.year===2025],['2023','2023〜2024 年',x=>x.year===2023||x.year===2024],['old','2022 年以前',x=>x.year&&x.year<=2022]]},
- {k:'gen',t:'型の新しさ・売っている店',m:'or',c:1,o:[['prev','旧型（後継が出ている）',x=>!!x.next],['pre','予約だけ',x=>x.preorder],['few','扱う店が少ない（2 社まで）',x=>!x.preorder&&retail(x).length<=2]]}])}
+ {k:'gen',t:'型の新しさ・売っている店',m:'or',c:1,o:[['prev','旧型（後継が出ている）',x=>!!x.next],['pre','予約だけ',x=>x.preorder],['few','扱う店が少ない（2 社まで）',x=>!x.preorder&&!x.shopsPartial&&retail(x).length<=2]]}])}
 const USES=[['nenga','年賀状・写真','6 色・はがきも自動の両面',{col:['six'],use:['duph']}],['study','塾のコピー','続けて読む・モノクロ 1 円まで',{use:['adf'],cm:['1']}],['a3','過去問・A3','A3 が刷れる複合機',{form:['mfp'],use:['a3']}],['docs','書類が中心','黒が顔料・自動の両面・幅 40 cm まで',{form:['mfp'],ink:['hyb','pig'],use:['dup'],w:['400']}],['much','たくさん刷る','大容量・タンク',{sup:['big','tank']}],['office','事務所','ファクス・給紙 250 枚以上',{use:['fax'],tr:['250']}],['rare','たまにしか使わない書類','乾かないレーザー',{sup:['toner'],w:['410']}],['go','持ち運ぶ','電池で動く',{form:['mobile']}]];
 const MS={name:['機種',x=>x.mk+x.name,1,'名前の順'],sup:['インクの形',x=>SRK[x.supply],-1,'インクの形の順'],cm:['黒 1 枚',x=>x.costMono,1,'モノクロの費用が低い順'],cc:['カラー 1 枚',x=>x.costColor,1,'カラーの費用が低い順'],sp:['速さ',x=>x.speedMono,-1,'速い順'],tray:['給紙',trayM,-1,'紙がたくさん入る順'],w:['幅',wid,1,'幅が小さい順'],kg:['重さ',x=>x.weightKg,1,'軽い順'],lphoto:['写真',x=>x.costPhoto,1,'写真の費用が低い順'],new:['発売',x=>x.released||(x.year?String(x.year):null),-1,'新しい順']};
 
@@ -553,7 +553,7 @@ const CR=[
  {k:'kg',s:'置く場所',l:'重さ',t:x=>x.weightKg?`約 ${x.weightKg} kg`:null,v:x=>x.weightKg,d:-1,b:'いちばん軽い',u:' kg',bar:1},
  {k:'year',s:'買うとき',l:'発売',t:x=>x.released?x.released.replace(/-0?/g,'/')+(x.preorder?'（予定）':''):x.year?x.year+' 年':null},
  {k:'next',s:'買うとき',l:'後継の機種',t:x=>x.next?`${x.next}（こちらは旧型）`:'なし'},
- {k:'shop',s:'買うとき',l:'売っている店',t:shopT,n:x=>retail(x).length<=2&&retail(x).length?retail(x).join('・'):'',pop:'2026-12-31 に、各社の公式サイトで確かめた数。在庫は毎日変わる'}];
+ {k:'shop',s:'買うとき',l:'売っている店',t:shopT,n:x=>[!x.shopsPartial&&retail(x).length<=2&&retail(x).length?retail(x).join('・'):'',x.paused?'ヨドバシは品切れで止まっている':''].filter(Boolean).join('。'),pop:'2026-12-31 に、各社の公式サイトで確かめた数。在庫は毎日変わる'}];
 const CRB=CR.map(r=>r.k).filter(k=>!['sd','disc','lcd','lan','size','spc'].includes(k));
 
 /* よいところ・確かめるところ / strengths and things to check */
@@ -563,7 +563,7 @@ function merits(L,x){const o=[],by=(f,d,fmt,min)=>{const V=L.map(f);if(V.some(v=
   if(only(L,x,isA3))o.push('A3 が刷れるのはこの機種だけ');if(only(L,x,y=>y.adf>0))o.push('原稿を続けて読めるのはこの機種だけ');if(only(L,x,y=>y.fax))o.push('ファクスが付くのはこの機種だけ');if(only(L,x,y=>y.duplexHagaki))o.push('はがきの両面が自動なのはこの機種だけ')}
  const AB=x=>[[x.supply==='tank',`ボトルで補充。モノクロ 1 枚 ${yen(x.costMono)||'の費用が低い'}`,'モノクロ 1 枚'],[x.supply==='big','替え方はそのままで、1 枚の費用が低い','1 枚の費用'],[laser(x),'使わない間も詰まらず、水ににじみにくい','詰まら'],[phL(x)===3,'肌や空がなめらかな、写真向け','写真'],[x.inkKind==='pig'&&x.colors<6,x.mono?'黒が顔料で、書類がにじみにくい':'全色が顔料で、書類がにじみにくい','顔料'],[isA3(x),`${x.maxPaper} まで刷れる`,'A3'],[x.adfDuplex,`原稿の両面を続けて読める（${x.adf} 枚）`,'原稿'],[x.adf>0,`原稿を ${x.adf} 枚まで続けて読める`,'原稿'],[x.phone,'電話の子機が付く','電話'],[x.fax,'ファクス付き','ファクス'],[x.duplexHagaki,'はがきの両面も自動','はがき'],[trayM(x)>=250,`紙が ${trayM(x)} 枚入る`,'紙が'],[x.battery,'電池で動き、持ち運べる','電池'],[x.speedMono>=28,`1 分に約 ${x.speedMono} 枚の速さ`,'1 分'],[wid(x)&&wid(x)<=375&&x.form==='mfp',`幅 ${wid(x)} mm の小さめの本体`,'幅'],[x.inkKind==='hyb','黒が顔料で、普通紙の文字がくっきり','文字'],[x.trayFront>1,'前から紙を入れる、棚に置ける形','前から']];
  const T=L.map(AB);AB(x).forEach(([ok,t,k],i)=>{if(o.length<3&&ok&&(L.length===1||!T.every(a=>a[i][0]))&&!o.some(y=>y.includes(k)))o.push(t)});return o.slice(0,4)}
-function checks(L,x){const o=[];if(x.preorder)o.push('まだ発売前。いまは予約だけ');if(x.next)o.push(`旧型。後継は ${x.next}。残りの台数を確かめる`);if(x.form==='photo')o.push('A4 の書類は刷れない。コピーもできない');if(x.form==='single'&&(L.length===1||L.some(canScan)))o.push('コピーとスキャンはできない');if(x.mono&&(L.length===1||!L.every(y=>y.mono)))o.push('カラーは刷れない');if(!x.wifi)o.push('Wi-Fi がない。USB か有線でつなぐ');if(isA3(x)&&canScan(x)&&!x.scanA3)o.push('A3 は刷るだけ。置いて読むのは A4 まで');
+function checks(L,x){const o=[];if(x.preorder)o.push('まだ発売前。いまは予約だけ');if(x.paused)o.push('ヨドバシでは品切れ中（12/31）。在庫を先に確かめる');if(x.next)o.push(`旧型。後継は ${x.next}。残りの台数を確かめる`);if(x.form==='photo')o.push('A4 の書類は刷れない。コピーもできない');if(x.form==='single'&&(L.length===1||L.some(canScan)))o.push('コピーとスキャンはできない');if(x.mono&&(L.length===1||!L.every(y=>y.mono)))o.push('カラーは刷れない');if(!x.wifi)o.push('Wi-Fi がない。USB か有線でつなぐ');if(isA3(x)&&canScan(x)&&!x.scanA3)o.push('A3 は刷るだけ。置いて読むのは A4 まで');
  if(!x.duplex)o.push('両面は手で裏返す');if(x.inkKind==='dye'&&x.form!=='photo')o.push('普通紙の細かい字や蛍光ペンは苦手');if(x.costMono>=7)o.push('1 枚の費用が高め。月の枚数を聞いてから');if(x.trayFront<=1&&x.trayBack>1)o.push('後ろから紙を入れる。後ろと上に空きが要る');if(x.id==='canon-tr163')o.push('電池は別売り');if(x.costMono==null&&x.costColor==null)o.push('公式の 1 枚の費用が見つからない。値札で確かめる');if(x.weightKg>=15)o.push(`約 ${x.weightKg} kg。置く台の強さを確かめる`);if(x.inkKind==='pig'&&!x.mono&&x.colors<6)o.push('つやのある写真には向かない');
  if(L.length>1&&wid(x)&&L.every(y=>y===x||(wid(y)&&wid(x)-wid(y)>=50)))o.push('この中でいちばん幅を取る');return o.slice(0,3)}
 function feats(x){const o=[FORM[x.form],SUP[x.supply],colF(x)];if(isA3(x))o.push(x.maxPaper);if(x.adf)o.push(`原稿を続けて ${x.adf} 枚${x.adfDuplex?'（両面）':''}`);if(x.duplexHagaki)o.push('はがきも自動の両面');else if(x.duplex)o.push('自動の両面');if(trayT(x))o.push('給紙 '+trayT(x));if(x.phone)o.push('電話の子機');if(x.fax)o.push('ファクス');if(x.disc)o.push('CD・DVD に印刷');if(x.sd)o.push('SD カード');if(x.battery)o.push('電池で動く');if(x.lan)o.push('有線 LAN');if(!x.wifi)o.push('Wi-Fi なし');return o}
@@ -607,7 +607,7 @@ function judgeReal(m,k){const o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(k
   else if(key==='bat'&&v)yes(key,'電池',m.battery,'電池で動く','コンセントが要る');
   else if(key==='form')add(key,'形',m.form===v?'ok':'ng',FORM[m.form])}
  // 使い方に対して、大きすぎる機種と費用が余る機種は過剰と見る / flag machines far beyond the need
- if((m.weightKg>17||wid(m)>500)&&!k.needA3&&!(k.minSpeed>=20))add('over','用途とのつり合い','ng',`約 ${m.weightKg} kg・幅 ${wid(m)} mm で、使い方に対して大きすぎる`);
+ if(((m.weightKg>17||wid(m)>500)&&!k.needA3||m.weightKg>30)&&!(k.minSpeed>=20))add('over','用途とのつり合い','ng',`約 ${m.weightKg} kg・幅 ${wid(m)} mm で、使い方に対して大きすぎる`);
  if(m.form==='photo'&&k.form!=='photo'&&(k.needScan||k.needText||k.maxCost))add('a4','A4 の書類','ng','はがきと写真だけで、A4 は刷れない');
  if(m.form==='mobile'&&!k.bat&&k.form!=='mobile')add('mob','用途とのつり合い','ng','持ち運び用で、紙が少なく費用も高め');
  const ng=o.filter(x=>x.st==='ng');return{m,o,fit:!ng.length?2:ng.length===1&&!HARD.has(ng[0].key)?1:0,unk:o.filter(x=>x.st==='unk').length}}
@@ -620,9 +620,9 @@ const DBQ=[
  {id:'pd-cost',cat:'cost',kid:'p-cost',q:'「毎月 200 枚、モノクロの書類を刷ります」。1 枚の費用で選ぶなら？',g:m=>homeMfp(m)&&m.costMono!=null&&m.costMono<=1,b:m=>homeMfp(m)&&m.costMono>=4.5,show:['cm'],why:m=>`モノクロ 1 枚 ${yen(m.costMono)}`,ex:'1 枚の差に 200 枚と 12 か月を掛けると、1 年で 1 万円を超えることもあります。'},
  {id:'pd-photo',cat:'scene',kid:'p-photo',q:'「孫の写真を、L 判できれいに残したい」',g:m=>homeMfp(m)&&phL(m)===3,b:m=>m.form==='mfp'&&phL(m)===1&&!(m.weightKg>16),show:[],why:m=>`${colF(m)}・写真は${PH[phL(m)]}`,ex:'肌や空のなめらかさは、6 色の機種で差が出ます。全色が顔料の機種は、つやのある写真が苦手です。'},
  {id:'pd-adf',cat:'type',kid:'p-adf',q:'「塾のプリント 20 枚を、置いたまま続けてコピーしたい」',g:m=>homeMfp(m)&&m.adf>=20,b:m=>homeMfp(m)&&!m.adf,show:['adf'],why:m=>m.adf?`続けて ${m.adf} 枚`:'1 枚ずつ置く',ex:'束を差しておくと、離れていても終わります。似た型番に、付いていない機種があるので気をつけます。'},
- {id:'pd-a3',cat:'type',kid:'p-a3',q:'「過去問を、A3 の解答用紙の大きさで刷りたい」',g:m=>m.form==='mfp'&&isA3(m),b:m=>homeMfp(m)&&!isA3(m),show:['max'],why:m=>`${m.maxPaper} まで`,ex:'A4 の冊子を拡大するなら、読む台が A4 の家庭用でも足ります。'},
+ {id:'pd-a3',cat:'type',kid:'p-a3',q:'「過去問を、A3 の解答用紙の大きさで刷りたい」',g:m=>m.form==='mfp'&&isA3(m)&&!(m.weightKg>30),b:m=>homeMfp(m)&&!isA3(m),show:['max'],why:m=>`${m.maxPaper} まで`,ex:'A4 の冊子を拡大するなら、読む台が A4 の家庭用でも足ります。'},
  {id:'pd-stamp',cat:'base',kid:'p-ink',q:'「はんこを押す書類です。にじまないのがいい」',g:m=>m.form==='mfp'&&(m.inkKind==='pig'||laser(m))&&!(m.weightKg>16),b:m=>homeMfp(m)&&m.inkKind==='dye',show:['ink'],why:m=>INK[m.inkKind],ex:'顔料は紙の上に残り、トナーは粉を熱でつけるので、水ににじみにくいです。'},
- {id:'pd-rare',cat:'type',kid:'p-laser',q:'「書類だけ。半年使わないこともある」。詰まりの心配がいちばん少ないのは？',g:m=>laser(m)&&m.mono,b:m=>homeMfp(m),show:['sup'],why:m=>laser(m)?'粉のトナーで、乾かない':'インクが固まることがある',ex:'インクジェットを選ぶなら、月に 1 回カラーで刷ってもらいます。'},
+ {id:'pd-rare',cat:'type',kid:'p-laser',q:'「書類だけ。半年使わないこともある」。詰まりの心配がいちばん少ないのは？',g:m=>laser(m)&&m.mono&&!(m.weightKg>12),b:m=>homeMfp(m),show:['sup'],why:m=>laser(m)?'粉のトナーで、乾かない':'インクが固まることがある',ex:'インクジェットを選ぶなら、月に 1 回カラーで刷ってもらいます。'},
  {id:'pd-shelf',cat:'type',kid:'p-place',q:'「幅 38 cm の棚の中に置いて、紙は入れっぱなしにしたい」',g:m=>homeMfp(m)&&wid(m)<=378&&m.trayFront>1,b:m=>homeMfp(m)&&(wid(m)>=400||!(m.trayFront>1)),show:['w','tray'],why:m=>`幅 ${wid(m)} mm・給紙 ${trayT(m)}`,ex:'棚の中なら、前から紙を入れる形を選びます。使うときに前へ伸びる長さも確かめましょう。'},
  {id:'pd-fax',cat:'type',kid:'p-fax',q:'「電話の子機も、これ 1 台で済ませたい」',g:m=>m.phone&&!laser(m),b:m=>homeMfp(m)&&!m.phone,show:['fax'],why:m=>m.phone?'ファクスと電話の子機が付く':m.fax?'ファクスだけ':'ファクスなし',ex:'ブラザーは、MFC-J で始まり末尾が DN の機種に子機が付きます。ファクス付きと、子機付きは別です。'},
  {id:'pd-go',cat:'type',kid:'p-mobile',q:'「訪問先で、コンセントなしで契約書を刷りたい」',g:m=>m.battery,b:m=>m.form==='photo'||(m.form==='single'&&!laser(m)&&m.weightKg<6),show:['kg'],why:m=>m.battery?`電池で動く・約 ${m.weightKg} kg`:'コンセントが要る',ex:'TR163 のように、電池が別売りの機種もあります。値札で確かめます。'},
@@ -641,11 +641,11 @@ const CH0={use:'docs',form:'mfp',size:null};
 const relOf=m=>String(m.released||m.year||'0000');
 // 1 か月 50 枚を刷る見当で、費用と大きさのつり合いがよい順に出す / balance running cost and footprint
 function chPick(){const k=chRules(),A=chJudge(k),G0=A.filter(x=>x.fit===2),G1=G0.filter(x=>!x.unk),G=G1.length>2?G1:G0,N=A.filter(x=>x.fit===1),out=[],used=new Set,key=x=>x.m.id,nw=(a,b)=>relOf(b.m).localeCompare(relOf(a.m)),n0=(v,d)=>v??d,
-  ex=x=>n0(x.m.costMono,6)*.3+n0(x.m.costColor,x.m.mono?0:18)*.06+(n0(wid(x.m),420)-350)/60+n0(x.m.weightKg,8)*.12+Math.max(0,2025-(x.m.year||2020))*.35+x.unk*.3,
+  ex=x=>n0(x.m.costMono,6)*.3+n0(x.m.costColor,x.m.mono?0:18)*.06+(n0(wid(x.m),420)-350)/60+n0(x.m.weightKg,8)*.12+Math.max(0,2025-(x.m.year||2020))*.35+x.unk*.3+(x.m.wifi?0:1.5),
   take=(L,why,f)=>{const x=L.filter(x=>!used.has(key(x))).sort(f)[0];if(x&&out.length<3){used.add(key(x));out.push({...x,why})}};
  take(G,'条件にちょうどよい',(a,b)=>ex(a)-ex(b)||nw(a,b));
  take(G.filter(x=>x.m.costMono!=null),'1 枚の費用で選ぶなら',(a,b)=>a.m.costMono-b.m.costMono||n0(a.m.costColor,99)-n0(b.m.costColor,99));
- take(G.filter(x=>wid(x.m)),'小ささで選ぶなら',(a,b)=>wid(a.m)-wid(b.m)||n0(a.m.weightKg,9)-n0(b.m.weightKg,9));
+ take(G.filter(x=>wid(x.m)&&x.m.wifi),'小ささで選ぶなら',(a,b)=>wid(a.m)-wid(b.m)||n0(a.m.weightKg,9)-n0(b.m.weightKg,9));
  take(G,'新しさで選ぶなら',nw);
  while(out.length<3&&N.some(x=>!used.has(key(x))))take(N,'ひとつ惜しい',(a,b)=>ex(a)-ex(b)||nw(a,b));
  return{out,g:G0.length,n:N.length}}
@@ -1909,7 +1909,7 @@ const vSettings=()=>`<div class="lbl"><span>声で練習</span></div>
  <p class="note" style="margin:8px 0 0">話した声は、文字にするためにブラウザーの会社（Apple・Google など）へ送られることがあります。このアプリに録音は残りません。練習だけに使い、本物のお客様との会話には使わないでください。</p>`;
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='69772d2310';
+const VER='ddec3d7b98';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

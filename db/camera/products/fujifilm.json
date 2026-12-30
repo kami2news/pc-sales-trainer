@@ -239,65 +239,6 @@
    ]
   },
   {
-   "id": "fujifilm-x-s20",
-   "name": "X-S20",
-   "partNumber": "X-S20",
-   "type": "mirrorless",
-   "grade": 2,
-   "mount": "X",
-   "sensor": "APS-C",
-   "mp": 2610,
-   "weightG": 491,
-   "sizeMm": [
-    127.7,
-    85.1,
-    65.4
-   ],
-   "lens": null,
-   "ibis": true,
-   "isSteps": 7.0,
-   "fps": 30,
-   "fpsMech": 8,
-   "videoK": 6,
-   "video4kFps": 60,
-   "screen": "バリアングル",
-   "touch": true,
-   "evf": true,
-   "shots": 750,
-   "shotsEvf": null,
-   "weather": false,
-   "waterM": null,
-   "slots": 1,
-   "flash": true,
-   "year": 2023,
-   "notes": [],
-   "sources": [
-    "https://www.fujifilm-x.com/ja-jp/products/cameras/x-s20/"
-   ],
-   "subjects": [
-    "人",
-    "動物",
-    "鳥",
-    "乗り物"
-   ],
-   "isoMax": 12800,
-   "evfMag": 0.62,
-   "mic": true,
-   "usbCharge": null,
-   "kits": [
-    {
-     "name": "標準",
-     "lenses": [
-      [
-       15,
-       45,
-       135
-      ]
-     ]
-    }
-   ]
-  },
-  {
    "id": "fujifilm-x-t50",
    "name": "X-T50",
    "partNumber": "X-T50",

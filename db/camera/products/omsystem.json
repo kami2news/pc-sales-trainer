@@ -280,51 +280,6 @@
    ]
   },
   {
-   "id": "omsystem-e-m10markiv",
-   "name": "OM-D E-M10 Mark IV",
-   "partNumber": "E-M10MarkIV",
-   "type": "mirrorless",
-   "grade": 1,
-   "mount": "マイクロフォーサーズ",
-   "sensor": "4/3 型",
-   "mp": 2030,
-   "weightG": 383,
-   "sizeMm": [
-    121.7,
-    84.6,
-    49
-   ],
-   "lens": null,
-   "ibis": true,
-   "isSteps": 4.5,
-   "fps": 15,
-   "fpsMech": 8.7,
-   "videoK": 4,
-   "video4kFps": 30,
-   "screen": "自分撮りチルト",
-   "touch": true,
-   "evf": true,
-   "shots": 360,
-   "shotsEvf": null,
-   "weather": false,
-   "waterM": null,
-   "slots": 1,
-   "flash": true,
-   "year": 2020,
-   "notes": [],
-   "sources": [
-    "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk4/"
-   ],
-   "subjects": [
-    "人"
-   ],
-   "isoMax": 6400,
-   "evfMag": 1.23,
-   "mic": false,
-   "usbCharge": true,
-   "kits": []
-  },
-  {
    "id": "omsystem-e-p7",
    "name": "PEN E-P7",
    "partNumber": "E-P7",

@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent / 'db/printer'
 FORMS, SUPPLY, INK = {'mfp', 'single', 'mobile', 'photo'}, {'cart', 'big', 'tank', 'toner'}, {'dye', 'pig', 'hyb', 'toner'}
 PAPER = {'A5', 'A4', 'A3', 'A3 ノビ', 'A2 ノビ'}
 SHOPS = {'ヨドバシ', 'コジマ', 'ビック', 'ヤマダ', 'ノジマ', 'エディオン', 'ケーズ', 'ジョーシン', '直販'}
-RANGE = dict(speedMono=(4, 75), speedColor=(3, 60), costMono=(.2, 15), costColor=(.5, 35), costPhoto=(5, 46), hagaki=(5, 80), adf=(0, 80), lcd=(1, 12), weightKg=(1.5, 33), year=(2013, 2027))
+RANGE = dict(speedMono=(4, 75), speedColor=(3, 60), costMono=(.2, 15), costColor=(.5, 35), costPhoto=(5, 46), hagaki=(5, 100), adf=(0, 100), lcd=(1, 12), weightKg=(1.5, 58), year=(2013, 2027))
 
 
 def check():
@@ -29,12 +29,14 @@ def check():
             if x['adfDuplex'] and not x['adf'] or x['adf'] and x['form'] == 'single': e.append(f'{w}: 原稿を続けて読む値が不正')
             if x['duplexHagaki'] and not x['duplex']: e.append(f'{w}: 両面の値が不正')
             if x['phone'] and not x['fax']: e.append(f'{w}: 電話があるのにファクスがない')
-            if not all(v is None or 80 <= v <= 750 for v in x['sizeMm']) and x['form'] != 'mobile': e.append(f'{w}: 大きさが範囲外')
+            if not all(v is None or 80 <= v <= 810 for v in x['sizeMm']) and x['form'] != 'mobile': e.append(f'{w}: 大きさが範囲外')
             for k, (a, b) in RANGE.items():
                 if x.get(k) is not None and not a <= x[k] <= b and not (k == 'adf' and x[k] == 0): e.append(f'{w}: {k} = {x[k]} が範囲外')
                 if x.get(k) is None and not (x['mono'] and k in ('speedColor', 'costColor', 'costPhoto')): unknown[k] = unknown.get(k, 0) + 1
             # 売っている店と後継。1 店も扱っていない機種は入れない / keep only models that some shop still sells
             if not x['shops'] or set(x['shops']) - SHOPS: e.append(f'{w}: 売っている店が不正')
+            # 仕事向けは、ヨドバシで扱うものだけ（2026-12-31 本人の指定） / business models follow Yodobashi's range
+            if (x['type'] == 'laser' or x['weightKg'] and x['weightKg'] > 12) and 'ヨドバシ' not in x['shops']: e.append(f'{w}: 仕事向けなのに、ヨドバシの扱いがない')
             if x['next']: nexts.append((w, x['next'], x['released']))
             if x['scanA3'] and not (x['form'] == 'mfp' and x['maxPaper'].startswith('A3')): e.append(f'{w}: A3 の読み取りが不正')
             if not x['sources'] or not all(u.startswith('https://') for u in x['sources']): e.append(f'{w}: 出典がない')

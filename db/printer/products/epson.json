@@ -63,6 +63,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ep889a/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -126,6 +128,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ep819a/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -188,6 +192,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ep719a/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -251,6 +257,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ep988a3/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -312,6 +320,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ep315/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -373,6 +383,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ep50v/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -435,6 +447,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ew559a/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -495,6 +509,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ew456a/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -557,6 +573,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ew056a/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -616,6 +634,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/pf81/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -662,6 +682,7 @@
    "year": 2016,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "ノジマ",
     "ケーズ"
    ],
@@ -671,6 +692,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/pf71/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -734,6 +757,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/epm476t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -790,6 +815,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/epm553t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -852,6 +879,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm638t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -914,6 +943,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm678ft/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -975,6 +1006,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm757t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1037,6 +1070,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm873t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1100,6 +1135,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm973a3t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1161,6 +1198,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm5610ft/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1222,6 +1261,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm161t_pxs161t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1282,6 +1323,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm161t_pxs161t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1338,6 +1381,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm270ft_m270t_s270t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1398,6 +1443,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm270ft_m270t_s270t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1459,6 +1506,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/ewm531f/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1520,6 +1569,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxs505/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1566,6 +1617,7 @@
    "year": 2019,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ヤマダ",
     "ノジマ",
@@ -1579,6 +1631,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxs06/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1639,6 +1693,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ep887a/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1698,6 +1754,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ep817a/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1756,6 +1814,8 @@
    "sources": [
     "https://www.epson.jp/products/colorio/ep717a/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1816,6 +1876,8 @@
    "sources": [
     "https://www.epson.jp/products/pro/scpx1v/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1875,6 +1937,8 @@
    "sources": [
     "https://www.epson.jp/products/pro/scpx1vl/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1921,6 +1985,7 @@
    "year": 2026,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -1937,6 +2002,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxm731f/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1999,6 +2066,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxm6011f_m6010f/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
   },
@@ -2061,6 +2130,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxm6011f_m6010f/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
   },
@@ -2122,6 +2193,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxs6010/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2183,6 +2256,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxs5010/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2243,6 +2318,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxs730/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2289,6 +2366,7 @@
    "year": 2023,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -2303,6 +2381,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxs155/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2363,6 +2443,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxm887f_pxs887/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2423,6 +2505,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxm887f_pxs887/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2483,6 +2567,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxm382f_pxs382_pxs383l/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2529,6 +2615,7 @@
    "year": 2023,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -2541,6 +2628,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxm382f_pxs382_pxs383l/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2587,6 +2676,7 @@
    "year": 2023,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -2600,6 +2690,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxm382f_pxs382_pxs383l/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2663,6 +2755,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm6712ft_m6711ft/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
   },
@@ -2726,6 +2820,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm6712ft_m6711ft/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": true
   },
@@ -2788,6 +2884,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm791ft/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2848,6 +2946,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxs6710t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2909,6 +3009,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxs170t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2970,6 +3072,8 @@
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm270ft_m270t_s270t/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3030,6 +3134,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/lps180/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3090,6 +3196,8 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/lps180/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3150,6 +3258,311 @@
    "sources": [
     "https://www.epson.jp/products/bizprinter/lps380dn/spec.htm"
    ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-lp-s3290",
+   "name": "LP-S3290",
+   "partNumber": "LP-S3290",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 35,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 550,
+   "trayBack": 120,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    490,
+    410,
+    335
+   ],
+   "weightKg": 21.0,
+   "released": "2021-04",
+   "year": 2021,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。標準で 670 枚入る。1 分に 35 枚",
+    "Wi-Fi はなく、有線 LAN か USB"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001326592/spec/"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-lp-s3590",
+   "name": "LP-S3590",
+   "partNumber": "LP-S3590",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 40,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 550,
+   "trayBack": 120,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    490,
+    410,
+    335
+   ],
+   "weightKg": 21.0,
+   "released": "2021-04",
+   "year": 2021,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。標準で 670 枚入る。1 分に 40 枚",
+    "Wi-Fi はなく、有線 LAN か USB"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/lps4290_s3590/spec.htm"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-lp-s4290",
+   "name": "LP-S4290",
+   "partNumber": "LP-S4290",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 45,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 550,
+   "trayBack": 120,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    490,
+    410,
+    335
+   ],
+   "weightKg": 21.0,
+   "released": "2021-04",
+   "year": 2021,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ビック",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。標準で 670 枚入る。1 分に 45 枚",
+    "Wi-Fi はなく、有線 LAN か USB"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/lps4290_s3590/spec.htm"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-m7120f",
+   "name": "ビジネス PX-M7120F",
+   "partNumber": "PX-M7120F",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 25,
+   "speedColor": 24,
+   "costMono": 2.3,
+   "costColor": 7.8,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 85,
+   "hagaki": 100,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 5.0,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    613,
+    650,
+    493
+   ],
+   "weightKg": 46.7,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ビック",
+    "ジョーシン"
+   ],
+   "notes": [
+    "事務所に据え置く A3 複合機。約 47 kg",
+    "A3 の原稿も読める。両面を一度に 50 枚まで。ファクス付き"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm7120f_pxs7120/spec.htm"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s7120",
+   "name": "ビジネス PX-S7120",
+   "partNumber": "PX-S7120",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 25,
+   "speedColor": 24,
+   "costMono": 2.3,
+   "costColor": 7.8,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 85,
+   "hagaki": 100,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    613,
+    650,
+    386
+   ],
+   "weightKg": 36.0,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ジョーシン"
+   ],
+   "notes": [
+    "PX-M7120F の、印刷だけの形。約 36 kg",
+    "ヨドバシで扱うのは、PS に対応した PX-S7120P"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm7120f_pxs7120/spec.htm"
+   ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   }

@@ -1,0 +1,64 @@
+{
+ "maker": "pantum",
+ "makerName": "Pantum",
+ "checked": "2026-12-31",
+ "models": [
+  {
+   "id": "pantum-p2500",
+   "name": "Pantum P2500",
+   "partNumber": "P2500",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 22,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 150,
+   "trayBack": 0,
+   "hagaki": null,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    337,
+    220,
+    178
+   ],
+   "weightKg": 4.75,
+   "released": "2025-08",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ"
+   ],
+   "notes": [
+    "USB だけでつなぐ、小さなモノクロレーザー",
+    "両面は自分で裏返す"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001504517/spec/"
+   ],
+   "paused": false,
+   "shopsPartial": true,
+   "preorder": false,
+   "scanA3": false
+  }
+ ]
+}

@@ -1,0 +1,554 @@
+{
+ "maker": "leica",
+ "makerName": "ライカ",
+ "checked": "2026-12-31",
+ "models": [
+  {
+   "id": "leica-q3",
+   "name": "ライカ Q3",
+   "partNumber": "Q3",
+   "type": "compact",
+   "grade": 4,
+   "mount": null,
+   "sensor": "フルサイズ",
+   "mp": 6030,
+   "weightG": 743,
+   "sizeMm": [
+    130,
+    80.3,
+    92.6
+   ],
+   "lens": {
+    "wide": 28,
+    "tele": 28,
+    "f": 1.7,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": "レンズ内",
+   "isSteps": null,
+   "fps": 15,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": null,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 350,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "28 mm・F1.7 の明るい単焦点が付いた、フルサイズのコンパクト"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000050679/spec/"
+   ]
+  },
+  {
+   "id": "leica-q3-43",
+   "name": "ライカ Q3 43",
+   "partNumber": "Q3 43",
+   "type": "compact",
+   "grade": 4,
+   "mount": null,
+   "sensor": "フルサイズ",
+   "mp": 6030,
+   "weightG": 793,
+   "sizeMm": [
+    130,
+    80.3,
+    97.6
+   ],
+   "lens": {
+    "wide": 43,
+    "tele": 43,
+    "f": 2.0,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": "レンズ内",
+   "isSteps": null,
+   "fps": 15,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": null,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 350,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2024,
+   "notes": [
+    "Q3 の 43 mm 版。人物や料理を、見たままに近い広さで撮れる"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001655735/spec/"
+   ]
+  },
+  {
+   "id": "leica-q3-mono",
+   "name": "ライカ Q3 モノクローム",
+   "partNumber": "Q3 MONOCHROM",
+   "type": "compact",
+   "grade": 4,
+   "mount": null,
+   "sensor": "フルサイズ",
+   "mp": 6030,
+   "weightG": 746,
+   "sizeMm": [
+    130,
+    80.3,
+    92.6
+   ],
+   "lens": {
+    "wide": 28,
+    "tele": 28,
+    "f": 1.7,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": "レンズ内",
+   "isSteps": null,
+   "fps": 15,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": null,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 302,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "白黒専用の Q3"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001721092/spec/"
+   ]
+  },
+  {
+   "id": "leica-q3-43-mono",
+   "name": "ライカ Q3 43 モノクローム",
+   "partNumber": "Q3 43 MONOCHROM",
+   "type": "compact",
+   "grade": 4,
+   "mount": null,
+   "sensor": "フルサイズ",
+   "mp": 6030,
+   "weightG": 794,
+   "sizeMm": [
+    130,
+    80.3,
+    97.6
+   ],
+   "lens": {
+    "wide": 43,
+    "tele": 43,
+    "f": 2.0,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": "レンズ内",
+   "isSteps": null,
+   "fps": 15,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": null,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 361,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2026,
+   "notes": [
+    "白黒専用の Q3 43"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001813488/spec/"
+   ]
+  },
+  {
+   "id": "leica-d-lux8",
+   "name": "ライカ D-LUX 8",
+   "partNumber": "D-LUX 8",
+   "type": "compact",
+   "grade": 3,
+   "mount": null,
+   "sensor": "4/3 型",
+   "mp": 1700,
+   "weightG": 397,
+   "sizeMm": [
+    130,
+    69,
+    62
+   ],
+   "lens": {
+    "wide": 24,
+    "tele": 75,
+    "f": 1.7,
+    "fTele": 2.8,
+    "zoom": 3.1
+   },
+   "ibis": "レンズ内",
+   "isSteps": null,
+   "fps": 11,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "固定",
+   "touch": true,
+   "evf": true,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2024,
+   "notes": [
+    "24〜75 mm のズームが付いた、ライカの入り口になる機種"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000050665/spec/"
+   ]
+  },
+  {
+   "id": "leica-sl3",
+   "name": "ライカ SL3",
+   "partNumber": "SL3",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "L",
+   "sensor": "フルサイズ",
+   "mp": 6030,
+   "weightG": 769,
+   "sizeMm": [
+    141.2,
+    108,
+    84.6
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 15,
+   "fpsMech": 7,
+   "videoK": 8,
+   "video4kFps": 60,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 350,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2024,
+   "notes": [
+    "オートフォーカスのフルサイズ。L マウントなので、パナソニックとシグマのレンズも付く"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001718760/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 100000,
+   "evfMag": 0.76,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [],
+   "weightNote": "本体のみ"
+  },
+  {
+   "id": "leica-sl3-s",
+   "name": "ライカ SL3-S",
+   "partNumber": "SL3-S",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "L",
+   "sensor": "フルサイズ",
+   "mp": 2460,
+   "weightG": 768,
+   "sizeMm": [
+    141.2,
+    108,
+    84.6
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 30,
+   "fpsMech": 7,
+   "videoK": 6,
+   "video4kFps": 60,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 315,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "SL3 の画素を抑えて、連写と暗い所を強くした形"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001671363/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 200000,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [],
+   "weightNote": "本体のみ"
+  },
+  {
+   "id": "leica-sl3-p",
+   "name": "ライカ SL3-P",
+   "partNumber": "SL3-P",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "L",
+   "sensor": "フルサイズ",
+   "mp": 4490,
+   "weightG": 768,
+   "sizeMm": [
+    141.2,
+    108,
+    84.6
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 40,
+   "fpsMech": 7,
+   "videoK": 8,
+   "video4kFps": null,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 383,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2026,
+   "notes": [
+    "2026 年の SL。4490 万画素で、秒 40 コマ"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001791655/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 200000,
+   "evfMag": 0.76,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [],
+   "weightNote": "本体のみ"
+  },
+  {
+   "id": "leica-m-ev1",
+   "name": "ライカ M EV1",
+   "partNumber": "M EV1",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "M",
+   "sensor": "フルサイズ",
+   "mp": 6030,
+   "weightG": 484,
+   "sizeMm": [
+    138.8,
+    80.3,
+    38.5
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 4.5,
+   "fpsMech": 4.5,
+   "videoK": 0,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": true,
+   "evf": true,
+   "shots": 244,
+   "shotsEvf": 237,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "M マウントで初めての、電子ファインダーの機種。ピントは手で合わせる"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001716572/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 50000,
+   "evfMag": 0.76,
+   "mic": false,
+   "usbCharge": true,
+   "kits": []
+  },
+  {
+   "id": "leica-m11-p",
+   "name": "ライカ M11-P",
+   "partNumber": "M11-P",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "M",
+   "sensor": "フルサイズ",
+   "mp": 6030,
+   "weightG": 530,
+   "sizeMm": [
+    139,
+    80,
+    38.5
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 4.5,
+   "fpsMech": 4.5,
+   "videoK": 0,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": true,
+   "evf": "光学（レンジファインダー）",
+   "shots": 700,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "二重の像を重ねてピントを合わせる、レンジファインダー。動画は撮れない",
+    "256 GB の内蔵メモリも入っている。シルバーは約 640 g"
+   ],
+   "sources": [
+    "https://leica-camera.com/ja-JP/technical-specs-leica-m11-p"
+   ],
+   "subjects": null,
+   "isoMax": 50000,
+   "evfMag": 0.73,
+   "mic": false,
+   "usbCharge": true,
+   "kits": [],
+   "weightNote": "黒。電池こみ、レンズは別"
+  },
+  {
+   "id": "leica-m11-d",
+   "name": "ライカ M11-D",
+   "partNumber": "M11-D",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "M",
+   "sensor": "フルサイズ",
+   "mp": 6030,
+   "weightG": 457,
+   "sizeMm": [
+    139,
+    80,
+    38.5
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 4.5,
+   "fpsMech": 4.5,
+   "videoK": 0,
+   "video4kFps": null,
+   "screen": "なし",
+   "touch": false,
+   "evf": "光学（レンジファインダー）",
+   "shots": 700,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2024,
+   "notes": [
+    "背面の画面がない M11。撮った写真はスマホで見る"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001653397/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 50000,
+   "evfMag": 0.73,
+   "mic": false,
+   "usbCharge": true,
+   "kits": [],
+   "weightNote": "本体のみ"
+  },
+  {
+   "id": "leica-m11-mono",
+   "name": "ライカ M11 モノクローム",
+   "partNumber": "M11 MONOCHROM",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "M",
+   "sensor": "フルサイズ",
+   "mp": 6030,
+   "weightG": 461,
+   "sizeMm": [
+    139,
+    80,
+    38.5
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 4.5,
+   "fpsMech": 4.5,
+   "videoK": 0,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": true,
+   "evf": "光学（レンジファインダー）",
+   "shots": 700,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "白黒専用の M11"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001529750/spec/"
+   ],
+   "subjects": null,
+   "isoMax": 200000,
+   "evfMag": 0.73,
+   "mic": false,
+   "usbCharge": true,
+   "kits": [],
+   "weightNote": "本体のみ"
+  }
+ ]
+}

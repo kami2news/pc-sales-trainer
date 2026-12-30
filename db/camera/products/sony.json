@@ -1012,51 +1012,6 @@
    ]
   },
   {
-   "id": "sony-dsc-hx99",
-   "name": "Cyber-shot HX99",
-   "partNumber": "DSC-HX99",
-   "type": "compact",
-   "grade": 1,
-   "mount": null,
-   "sensor": "1/2.3 型",
-   "mp": 1820,
-   "weightG": 242,
-   "sizeMm": [
-    102.0,
-    58.1,
-    35.5
-   ],
-   "lens": {
-    "wide": 24,
-    "tele": 720,
-    "f": 3.5,
-    "fTele": 6.4,
-    "zoom": 28
-   },
-   "ibis": "レンズ内",
-   "isSteps": null,
-   "fps": 10,
-   "fpsMech": null,
-   "videoK": 4,
-   "video4kFps": 30,
-   "screen": "自分撮りチルト",
-   "touch": true,
-   "evf": true,
-   "shots": 370,
-   "shotsEvf": 300,
-   "weather": null,
-   "waterM": null,
-   "slots": 1,
-   "flash": true,
-   "year": 2018,
-   "notes": [
-    "カードは microSD かメモリースティック マイクロ"
-   ],
-   "sources": [
-    "https://www.sony.jp/cyber-shot/products/DSC-HX99/"
-   ]
-  },
-  {
    "id": "sony-zv-1f",
    "name": "VLOGCAM ZV-1F",
    "partNumber": "ZV-1F",
@@ -1100,6 +1055,306 @@
    "sources": [
     "https://www.sony.jp/vlogcam/products/ZV-1F/"
    ]
+  },
+  {
+   "id": "sony-ilce-1",
+   "name": "α1",
+   "partNumber": "ILCE-1",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "E",
+   "sensor": "フルサイズ",
+   "mp": 5010,
+   "weightG": 737,
+   "sizeMm": [
+    128.9,
+    96.9,
+    80.8
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 5.5,
+   "fps": 30,
+   "fpsMech": 10,
+   "videoK": 8,
+   "video4kFps": 120,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 530,
+   "shotsEvf": 430,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2021,
+   "notes": [
+    "α1 II の前の世代。秒 30 コマと 8K 動画"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001327822/spec/",
+    "https://www.sony.jp/ichigan/products/ILCE-1/spec.html"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥"
+   ],
+   "isoMax": 32000,
+   "evfMag": 0.9,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
+  },
+  {
+   "id": "sony-ilce-7rm4a",
+   "name": "α7R IV",
+   "partNumber": "ILCE-7RM4A",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "E",
+   "sensor": "フルサイズ",
+   "mp": 6100,
+   "weightG": 665,
+   "sizeMm": [
+    128.9,
+    96.4,
+    77.5
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 5.5,
+   "fps": 10,
+   "fpsMech": 10,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 660,
+   "shotsEvf": 530,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2021,
+   "notes": [
+    "α7R V のひとつ前の世代。6100 万画素の細かさ"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001355125/spec/"
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
+  },
+  {
+   "id": "sony-ilce-7c",
+   "name": "α7C",
+   "partNumber": "ILCE-7C",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "E",
+   "sensor": "フルサイズ",
+   "mp": 2420,
+   "weightG": 509,
+   "sizeMm": [
+    124,
+    71.1,
+    59.7
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 5,
+   "fps": 10,
+   "fpsMech": 10,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 740,
+   "shotsEvf": 680,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2020,
+   "notes": [
+    "α7C II の前の世代。フルサイズで約 509 g"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000033819/spec/"
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.59,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       28,
+       60,
+       167
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sony-ilme-fx2",
+   "name": "Cinema Line FX2",
+   "partNumber": "ILME-FX2B",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "E",
+   "sensor": "フルサイズ",
+   "mp": 3300,
+   "weightG": 679,
+   "sizeMm": [
+    129.7,
+    77.8,
+    103.7
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "動画の仕事向けのカメラ。写真も 3300 万画素で撮れる",
+    "ファインダーは上に起こせる"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001691904/spec/",
+    "https://www.sony.jp/pro-cam/products/ILME-FX2B/feature_4"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.7,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
+  },
+  {
+   "id": "sony-zv-1m2",
+   "name": "VLOGCAM ZV-1 II",
+   "partNumber": "ZV-1M2",
+   "type": "compact",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1 型",
+   "mp": 2010,
+   "weightG": 292,
+   "sizeMm": [
+    105.5,
+    60.0,
+    46.7
+   ],
+   "lens": {
+    "wide": 18,
+    "tele": 50,
+    "f": 1.8,
+    "fTele": 4.0,
+    "zoom": 2.8
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": 24,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": false,
+   "shots": 290,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "動画の自撮り向け。18 mm から写せる広いズーム"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000041556/spec/"
+   ]
+  },
+  {
+   "id": "sony-dsc-rx0m2",
+   "name": "Cyber-shot RX0 II",
+   "partNumber": "DSC-RX0M2",
+   "type": "compact",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1 型",
+   "mp": 1530,
+   "weightG": 132,
+   "sizeMm": [
+    59,
+    40.5,
+    35
+   ],
+   "lens": {
+    "wide": 24,
+    "tele": 24,
+    "f": 4.0,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": 16,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "自分撮りチルト",
+   "touch": false,
+   "evf": false,
+   "shots": 240,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": 10,
+   "slots": 1,
+   "flash": false,
+   "year": 2019,
+   "notes": [
+    "手のひらに乗る 132 g。水深 10 m の防水で、落としても壊れにくい",
+    "ズームはなく、24 mm だけ"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001142683/spec/"
+   ],
+   "niche": "固定して撮るための小型機。画面が約 1.5 型と小さく、ズームもない"
   }
  ],
  "updated": "2026-12-30"

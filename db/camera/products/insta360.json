@@ -462,6 +462,107 @@
    "sources": [
     "https://www.insta360.com/jp/product/compare"
    ]
+  },
+  {
+   "id": "insta360-ace-pro",
+   "name": "Insta360 Ace Pro",
+   "partNumber": "ACE PRO",
+   "type": "action",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1/1.3 型",
+   "mp": 4800,
+   "weightG": 180,
+   "sizeMm": [
+    71.9,
+    52.2,
+    38.5
+   ],
+   "lens": {
+    "wide": 16,
+    "tele": 16,
+    "f": 2.6,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": 120,
+   "screen": "フリップ",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": 10,
+   "slots": 1,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "Ace Pro 2 の前の世代。画面が上に起きて、自分のほうを向く",
+    "ヨドバシでは品切れ中（2026 年 12 月）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001586752/spec/"
+   ],
+   "fov": null,
+   "fNum": 2.6,
+   "runMin": 100,
+   "runNote": "条件は公式で確かめる",
+   "tempMin": -20,
+   "storageGB": 0,
+   "form": "wide",
+   "released": "2023-11"
+  },
+  {
+   "id": "insta360-x3",
+   "name": "Insta360 X3",
+   "partNumber": "X3",
+   "type": "action",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2 型",
+   "mp": 7200,
+   "weightG": 180,
+   "sizeMm": [
+    46,
+    114,
+    33.1
+   ],
+   "lens": null,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 5.7,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": 10,
+   "slots": 1,
+   "flash": false,
+   "year": 2022,
+   "notes": [
+    "X4 の前の世代。360 度の動画は 5.7K まで"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000041904/spec/"
+   ],
+   "fov": null,
+   "fNum": 1.9,
+   "runMin": 81,
+   "runNote": "5.7K 30p のとき",
+   "tempMin": -20,
+   "storageGB": 0,
+   "form": "360",
+   "released": "2022-09"
   }
  ],
  "updated": "2026-12-30"

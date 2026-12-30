@@ -63,6 +63,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/xk510/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -126,6 +128,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/xk140/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -189,6 +193,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts8930/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -248,6 +254,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts8830/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -311,6 +319,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts7630/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -373,6 +383,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts6730/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -435,6 +447,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts6630/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -490,6 +504,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts5630/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -553,6 +569,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts5530/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -607,6 +625,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts5430/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -670,6 +690,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts3730/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -731,6 +753,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts203/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -794,6 +818,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/tr8630a/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -857,6 +883,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/tr9530a/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -919,6 +947,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/tr703a/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -980,6 +1010,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/tr163/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1042,6 +1074,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ix6830/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1105,6 +1139,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/gx2030/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1167,6 +1203,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/gx1030/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1229,6 +1267,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/g5030/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1292,6 +1332,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/g3390/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1354,6 +1396,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/g1330/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1415,6 +1459,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/121-2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1477,6 +1523,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/122-2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1538,6 +1586,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/171/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1600,6 +1650,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/172/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1662,6 +1714,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/646c/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1708,6 +1762,7 @@
    "year": 2026,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -1722,6 +1777,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf272dwa-2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1768,6 +1825,7 @@
    "year": 2026,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -1782,6 +1840,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf273dwa-2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1842,6 +1902,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf286dn/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1903,6 +1965,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf288dw/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -1963,6 +2027,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf289dw/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2024,6 +2090,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf663cdw/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2085,6 +2153,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf665cdw/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2140,6 +2210,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/104780/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2194,6 +2266,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/104382/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2250,6 +2324,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/102798/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2304,6 +2380,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/103294/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2358,6 +2436,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/77261/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2421,6 +2501,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/prog2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2483,6 +2565,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/pros1mk2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2541,6 +2625,8 @@
    "sources": [
     "https://kakaku.com/item/K0001656436/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2587,6 +2673,7 @@
    "year": 2025,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -2603,6 +2690,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/gx7130/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2649,6 +2738,7 @@
    "year": 2023,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -2664,6 +2754,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/gx6530/spec"
    ],
+   "paused": true,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2725,6 +2817,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/gx5530/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2771,6 +2865,7 @@
    "year": 2025,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -2786,6 +2881,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/gx5130/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2849,6 +2946,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/gx4030/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2911,6 +3010,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/gm2030/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -2957,6 +3058,7 @@
    "year": 2016,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -2973,6 +3075,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/mb5430/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3019,6 +3123,7 @@
    "year": 2016,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -3034,6 +3139,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/mb5130/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3080,6 +3187,7 @@
    "year": 2016,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -3095,6 +3203,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/mb2730/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3141,6 +3251,7 @@
    "year": 2016,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "コジマ",
     "ビック",
     "ヤマダ",
@@ -3156,6 +3267,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/mb2130/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3202,6 +3315,7 @@
    "year": 2027,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "ノジマ",
     "エディオン",
     "直販"
@@ -3213,6 +3327,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/mj773cdw/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": true,
    "scanA3": false
   },
@@ -3259,6 +3375,7 @@
    "year": 2027,
    "next": null,
    "shops": [
+    "ヨドバシ",
     "ノジマ",
     "エディオン",
     "直販"
@@ -3270,6 +3387,8 @@
    "sources": [
     "https://personal.canon.jp/product/printer/maxify/lineup/sj713cdw/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": true,
    "scanA3": false
   },
@@ -3327,6 +3446,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/741ci/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3384,6 +3505,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/102998/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3445,6 +3568,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/672c2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3506,6 +3631,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/671c2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3567,6 +3694,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/622c-621c/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3627,6 +3756,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/362i-361i/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3687,6 +3818,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/362i-361i/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3747,6 +3880,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/332i/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3807,6 +3942,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/331/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3853,6 +3990,7 @@
    "year": 2019,
    "next": "LBP332i",
    "shops": [
+    "ヨドバシ",
     "ビック",
     "ヤマダ",
     "ノジマ",
@@ -3866,6 +4004,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/100890/"
    ],
+   "paused": true,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3912,6 +4052,7 @@
    "year": 2019,
    "next": "LBP331",
    "shops": [
+    "ヨドバシ",
     "ビック",
     "ノジマ",
     "エディオン",
@@ -3924,6 +4065,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/100891/"
    ],
+   "paused": true,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -3984,6 +4127,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/244/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4046,6 +4191,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/241/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4105,6 +4252,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/103980/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4162,6 +4311,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/103980/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4224,6 +4375,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/78576/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4284,6 +4437,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf755cdw2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4344,6 +4499,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf753cdw2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4403,6 +4560,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf751cdw2/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4461,6 +4620,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf551dw/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4519,6 +4680,8 @@
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf467dw/spec"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4577,6 +4740,8 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/103982/"
    ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   },
@@ -4635,6 +4800,896 @@
    "sources": [
     "https://faq.canon.jp/app/answers/detail/a_id/103982/"
    ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp411",
+   "name": "Satera LBP411",
+   "partNumber": "LBP411",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 30,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    484,
+    458,
+    297
+   ],
+   "weightKg": 20.8,
+   "released": "2023-05",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "A3 まで刷れるモノクロレーザー。両面は自分で裏返す"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/411/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp451e",
+   "name": "Satera LBP451e",
+   "partNumber": "LBP451e",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 35,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    484,
+    458,
+    297
+   ],
+   "weightKg": 20.8,
+   "released": "2023-05",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。両面は自分で裏返す"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/451e/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp451",
+   "name": "Satera LBP451",
+   "partNumber": "LBP451",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 35,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    484,
+    527,
+    297
+   ],
+   "weightKg": 25.5,
+   "released": "2023-05",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。両面も自動"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/451/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp452",
+   "name": "Satera LBP452",
+   "partNumber": "LBP452",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 40,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    484,
+    527,
+    297
+   ],
+   "weightKg": 25.5,
+   "released": "2023-05",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。1 分に 40 枚"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/452/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp453i",
+   "name": "Satera LBP453i",
+   "partNumber": "LBP453i",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 43,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    484,
+    527,
+    297
+   ],
+   "weightKg": 25.5,
+   "released": "2023-05",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。1 分に 43 枚"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/453i/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp461",
+   "name": "Satera LBP461",
+   "partNumber": "LBP461",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 36,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    499,
+    525,
+    354
+   ],
+   "weightKg": 30.2,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。1 分に 36 枚・約 30 kg"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/461/spec"
+   ],
+   "paused": true,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp462",
+   "name": "Satera LBP462",
+   "partNumber": "LBP462",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 40,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    499,
+    525,
+    354
+   ],
+   "weightKg": 30.2,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ノジマ"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。1 分に 40 枚・約 30 kg"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/462/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp463i",
+   "name": "Satera LBP463i",
+   "partNumber": "LBP463i",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A3",
+   "speedMono": 45,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    499,
+    525,
+    354
+   ],
+   "weightKg": 30.2,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ノジマ"
+   ],
+   "notes": [
+    "A3 のモノクロレーザー。1 分に 45 枚・約 30 kg"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/463i/spec"
+   ],
+   "paused": true,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp811c",
+   "name": "Satera LBP811C",
+   "partNumber": "LBP811C",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 30,
+   "speedColor": 30,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    499,
+    525,
+    354
+   ],
+   "weightKg": 32.5,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のカラーレーザー。1 分に 30 枚・約 33 kg"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/811c/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp812ci",
+   "name": "Satera LBP812Ci",
+   "partNumber": "LBP812Ci",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 36,
+   "speedColor": 36,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    499,
+    525,
+    354
+   ],
+   "weightKg": 32.5,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ノジマ"
+   ],
+   "notes": [
+    "A3 のカラーレーザー。1 分に 36 枚・約 33 kg"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/812ci/spec"
+   ],
+   "paused": true,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp861c",
+   "name": "Satera LBP861C",
+   "partNumber": "LBP861C",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 36,
+   "speedColor": 36,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 120,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    556,
+    585,
+    403
+   ],
+   "weightKg": 38.0,
+   "released": "2023-05",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "A3 のカラーレーザー。1 分に 36 枚・約 38 kg"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/861c/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp862ci",
+   "name": "Satera LBP862Ci",
+   "partNumber": "LBP862Ci",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 36,
+   "speedColor": 36,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 120,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    556,
+    585,
+    403
+   ],
+   "weightKg": 38.0,
+   "released": "2023-05",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のカラーレーザー。1 分に 36 枚・約 38 kg"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/862ci/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp863ci",
+   "name": "Satera LBP863Ci",
+   "partNumber": "LBP863Ci",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 46,
+   "speedColor": 46,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 120,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    556,
+    585,
+    403
+   ],
+   "weightKg": 38.0,
+   "released": "2023-05",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 のカラーレーザー。1 分に 46 枚・約 38 kg"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/863ci/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp732ci",
+   "name": "Satera LBP732Ci",
+   "partNumber": "LBP732Ci",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 38,
+   "speedColor": 38,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    458,
+    464,
+    443
+   ],
+   "weightKg": 25.0,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ノジマ"
+   ],
+   "notes": [
+    "事務所向けのカラーレーザー。前に 640 枚入る。約 25 kg"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001659409/spec/"
+   ],
+   "paused": false,
+   "shopsPartial": false,
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mf842cdw",
+   "name": "Satera MF842Cdw",
+   "partNumber": "MF842Cdw",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 38,
+   "speedColor": 38,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 100,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 7.0,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    500,
+    556,
+    640
+   ],
+   "weightKg": 37.0,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ノジマ"
+   ],
+   "notes": [
+    "事務所向けのカラー複合機。原稿は両面を 100 枚まで一度に読める。約 37 kg"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf842cdw/spec"
+   ],
+   "paused": false,
+   "shopsPartial": false,
    "preorder": false,
    "scanA3": false
   }

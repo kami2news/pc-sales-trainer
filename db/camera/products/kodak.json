@@ -222,6 +222,52 @@
    "sources": [
     "https://kodakpixpro.com/AsiaOceania/jp/cameras/astroZoom/az405/"
    ]
+  },
+  {
+   "id": "kodak-az255",
+   "name": "PIXPRO AZ255",
+   "partNumber": "AZ255",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 1635,
+   "weightG": 336,
+   "sizeMm": [
+    113.6,
+    77.7,
+    69.7
+   ],
+   "lens": {
+    "wide": 24,
+    "tele": 600,
+    "f": 3.7,
+    "fTele": 6.2,
+    "zoom": 25
+   },
+   "ibis": "レンズ内",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": 300,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2023,
+   "notes": [
+    "単 3 電池 4 本で動く。AZ405 より軽くて手ごろ"
+   ],
+   "sources": [
+    "https://kodakpixpro.com/docs/specsheets/az255-specsheet-sc.pdf"
+   ],
+   "weightNote": "本体のみ"
   }
  ],
  "updated": "2026-12-30"

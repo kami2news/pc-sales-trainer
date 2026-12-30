@@ -22,13 +22,34 @@ SUP = {'cart': 'カートリッジ', 'big': '大容量カートリッジ', 'tank
 INK = {'dye': '染料', 'pig': '顔料', 'hyb': '黒は顔料', 'toner': '粉'}
 
 
+def short(x):
+    n = x['name']
+    for w in ('カラリオ ', 'エコタンク ', 'PIXUS ', 'Satera ', 'プリビオ ', 'ビジネス ', 'モバイル ', 'プロセレクション ', 'imagePROGRAF ', 'COREFIDO EX ', 'COREFIDO2 ', 'COREFIDO ', 'RICOH ', 'Pantum '):
+        n = n.replace(w, '')
+    return n
+
+
+def biz(makers, pick=None):
+    """仕事向けの表。費用ではなく、速さ・紙・重さ・つなぎ方を並べる / speed, paper, weight and connection for office models"""
+    out = []
+    for x in MODELS:
+        if x['mk'] not in makers or (pick and not pick(x)):
+            continue
+        tray = f"{x['trayFront']} 枚" if x['trayFront'] else '—'
+        out.append([short(x), f"{x['speedMono']} 枚", tray, f"{x['weightKg']:g} kg", 'あり' if x['wifi'] else 'なし' if x['lan'] else 'USB だけ'])
+    return out
+
+
+BIZHEAD = '機種｜1 分の速さ｜前の給紙｜重さ｜Wi-Fi'
+
+
 def rows(maker, pick=None):
     """機種 DB から、メーカー別の表を作る。 / per-maker tables straight from the product DB"""
     out = []
     for x in MODELS:
         if x['mk'] != maker or (pick and not pick(x)):
             continue
-        n = x['name'].replace('カラリオ ', '').replace('エコタンク ', '').replace('PIXUS ', '').replace('Satera ', '').replace('プリビオ ', '').replace('ビジネス ', '').replace('モバイル ', '').replace('プロセレクション ', '').replace('imagePROGRAF ', '')
+        n = short(x)
         c = '—' if x['costMono'] is None and x['costColor'] is None else f"{x['costMono'] if x['costMono'] is not None else '—'}・{x['costColor'] if x['costColor'] is not None else 'なし' if x['mono'] else '—'}"
         extra = '・'.join(t for t, on in (('旧型', x['next']), ('予約だけ', x['preorder']), (x['maxPaper'][:2], not x['maxPaper'].startswith(('A4', 'A5'))), ('続けて読む', x['adf']), ('ファクス', x['fax']), ('子機', x['phone']), ('印刷だけ', x['form'] == 'single'), ('持ち運び', x['form'] == 'mobile'), ('小型', x['form'] == 'photo')) if on)
         out.append([n, SUP[x['supply']], f"{x['colors']} 色（{INK[x['inkKind']]}）", c, extra or '—'])

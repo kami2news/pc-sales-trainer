@@ -10,8 +10,8 @@
 <title>カメラ接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap">
-<link rel="stylesheet" href="km1/tokens.css?v=69772d2310">
-<link rel="stylesheet" href="km1/bundle.css?v=69772d2310">
+<link rel="stylesheet" href="km1/tokens.css?v=ddec3d7b98">
+<link rel="stylesheet" href="km1/bundle.css?v=ddec3d7b98">
 <script>
 /* 見た目の設定は、描く前に当てる（あとから当てると、開いた瞬間に白く光る） / apply theme and size before first paint */
 window.look=s=>{const e=document.documentElement,t=s.theme;if(t==='light'||t==='dark')e.dataset.theme=t;else delete e.dataset.theme;e.classList.toggle('big',s.size==='big');
@@ -491,7 +491,8 @@ const ACTS=['show_try','show_zoom','show_finder','show_weight','show_tag'],ACTL=
 
 /* ---------- 機種の値の読み方 / reading product values ---------- */
 const kindOf=x=>x.type;
-const mono=m=>/Monochrome/.test(m.name); // 白黒専用は、すすめる 3 台とクイズに出さない
+const noOis=x=>x.mount==='M'||x.mount==='XCD'; // 手ブレ補正付きのレンズがない仲間
+const mono=m=>/Monochrome|モノクローム/.test(m.name); // 白黒専用は、すすめる 3 台とクイズに出さない
 const TYPE={mirrorless:'ミラーレス',compact:'コンパクト',action:'アクションカム'},FORM={wide:'アクションカム',mini:'小型アクションカム','360':'360 度カメラ',gimbal:'ジンバルカメラ'},typeT=x=>x.form?FORM[x.form]:TYPE[x.type],GRADE={1:'入門',2:'標準',3:'上級',4:'プロ向け'};
 const SRANK={'1/3 型':1,'1/2.8 型':1.3,'1/2.3 型':2,'1/2 型':2.2,'1/1.9 型':2.3,'1/1.8 型':2.4,'1/1.3 型':2.7,'1/1.28 型':2.71,'1/1.1 型':2.9,'1 型':3,'1.4 型':4,'4/3 型':5,'APS-C':6,'フルサイズ':7,'中判':8};
 const srk=x=>SRANK[x.sensor]||0,ilc=x=>x.type==='mirrorless',act=x=>x.type==='action',cmp=x=>x.type==='compact',sensT=x=>x.sensor||'センサー 未確認',crop=x=>({'中判':.8,'フルサイズ':1,'APS-C':x.maker==='canon'?1.6:1.5,'4/3 型':2}[x.sensor]||1);
@@ -502,9 +503,9 @@ const kitT=x=>!x.kits?.length?null:x.kits.map(k=>`${k.name} ${kRange(x,k)}（${k
 const viewT=x=>x.form==='360'?'360 度ぜんぶ':x.lens?lensT(x)+' 相当':x.fov?`視野 ${x.fov}°`:x.mount?x.mount+' マウント':null;
 const W=x=>x.weightG,tele=x=>x.lens?x.lens.tele:null,mpx=v=>v==null?null:`約 ${v.toLocaleString()} 万画素`,gr=v=>v==null?null:`約 ${v.toLocaleString()} g`;
 const selfS=x=>x.screen==null?null:/バリアングル|自分撮り|前後|フリップ|着脱|回転/.test(x.screen)||x.form==='360',isHow=x=>x.ibis===true?'ボディ内':x.ibis||'なし',isOk=x=>x.ibis===true||x.ibis==='レンズ内'||(act(x)&&!!x.ibis);
-const vidT=x=>x.videoK==null?null:x.videoK===2?'フル HD まで':`${x.videoK}K${x.videoK>4?'':x.video4kFps?` ${x.video4kFps}p`:''}`,v4=x=>x.videoK==null?null:x.videoK<4?0:x.video4kFps??null;
+const vidT=x=>x.videoK==null?null:x.videoK===0?'撮れない':x.videoK===2?'フル HD まで':`${x.videoK}K${x.videoK>4?'':x.video4kFps?` ${x.video4kFps}p`:''}`,v4=x=>x.videoK==null?null:x.videoK<4?0:x.video4kFps??null;
 const lensT=x=>!x.lens?null:x.lens.wide===x.lens.tele?`${x.lens.wide} mm`:`${x.lens.wide}〜${x.lens.tele} mm`,fT=x=>!x.lens||x.lens.f==null?null:x.lens.fTele?`F${x.lens.f}〜${x.lens.fTele}`:`F${x.lens.f}`;
-const evfT=x=>x.evf===true?'あり':x.evf===false?'なし':null,weaT=x=>x.weather===true?'対応':x.weather===false?'なし':x.weather||null;
+const evfT=x=>x.evf===true?'あり':x.evf===false?'なし':x.evf||null,weaT=x=>x.weather===true?'対応':x.weather===false?'なし':x.weather||null;
 const subT=x=>x.subjects?.length?x.subjects.join('・'):null,runT=x=>x.runMin?`約 ${x.runMin} 分`:null,gbT=x=>x.storageGB?`約 ${x.storageGB} GB`:'なし（カードが要る）';
 const autoDiff=()=>[];
 
@@ -521,7 +522,7 @@ function FG(){return FGC||(FGC=[
  {k:'sub',t:'ピントが見つけるもの',m:'and',c:1,o:[['a','動物',x=>!!x.subjects?.includes('動物')],['b','鳥',x=>!!x.subjects?.includes('鳥')],['c','乗り物',x=>!!x.subjects?.includes('乗り物')]]},
  {k:'mov',t:'動画',m:'one',c:1,o:[['60','4K 60p 以上',ge(v4,60)],['120','4K 120p',ge(v4,120)],['6','5.7K 以上',x=>x.videoK>4]]},
  {k:'fps',t:'連写',m:'one',c:1,u:x=>x.fps??x.fpsMech,un:'連写の速さ',o:[['10','秒 10 コマ以上',ge(x=>x.fps??x.fpsMech,10)],['20','秒 20 コマ以上',ge(x=>x.fps??x.fpsMech,20)],['m10','メカシャッターで秒 10 コマ以上',ge(x=>x.fpsMech,10)]]},
- {k:'mount',t:'マウント',m:'or',c:1,o:['RF','Z','E','X','G','L','マイクロフォーサーズ'].map(v=>[v,v,x=>x.mount===v])},
+ {k:'mount',t:'マウント',m:'or',c:1,o:['RF','Z','E','X','G','L','マイクロフォーサーズ','M','XCD'].map(v=>[v,({M:'M（ライカ）',XCD:'XCD（ハッセルブラッド）'})[v]||v,x=>x.mount===v])},
  {k:'grade',t:'位置づけの目安',m:'or',c:1,o:[1,2,3,4].map(n=>[String(n),GRADE[n],x=>x.grade===n])},
  {k:'yr',t:'発売の時期',m:'or',c:1,o:[['2026','2026 年',x=>x.year===2026],['2025','2025 年',x=>x.year===2025],['2023','2023〜2024 年',x=>x.year===2023||x.year===2024],['old','2022 年以前',x=>x.year&&x.year<=2022]]}])}
 const USES=[['kids','子どもの行事','レンズ交換式・秒 10 コマ以上',{type:['mirrorless'],fps:['10'],grade:['1','2']}],['trip','旅行と普段使い','450 g 未満・1 型以上のセンサー',{sensor:['ff','apsc','m43','one'],wt:['450']}],['vlog','動画・自撮り','画面を自分に・4K 60p',{use:['self'],mov:['60']}],['live','ライブ・舞台','レンズ一体・100 mm 以上・1 型以上',{type:['compact'],sensor:['ff','apsc','m43','one'],tele:['100']}],['bird','野鳥・飛行機','秒 20 コマ以上・ファインダー',{use:['evf'],fps:['20']}],['act','体や自転車に付ける','アクションカム・水に強い',{type:['action'],use:['water']}],['walk','歩きながら動画','揺れにくいジンバル',{form:['gimbal']}],['wet','海・山・現場','水に入れられる',{use:['water']}]];
@@ -534,7 +535,7 @@ const CR=[
  {k:'type',s:'写り',l:'形',t:typeT},
  {k:'sensor',s:'写り',l:'センサー',t:x=>x.sensor,v:srk,d:1,b:'いちばん大きい',u:null,pop:'大きいほど、暗い所とぼけに強い'},
  {k:'mp',s:'写り',l:'画素数',t:x=>mpx(x.mp),v:x=>x.mp,u:null,pop:'スマホやはがきなら、1,000 万画素でも足りる'},
- {k:'ibis',s:'写り',l:'手ブレ補正',t:isHow,n:x=>act(x)?(x.ibis==='3 軸ジンバル'?'カメラごと動いて揺れを消す':'広く撮って、揺れを切り取る'):x.isSteps?`最大 ${x.isSteps} 段`:x.ibis===false&&ilc(x)?'補正付きのレンズなら使える':''},
+ {k:'ibis',s:'写り',l:'手ブレ補正',t:isHow,n:x=>act(x)?(x.ibis==='3 軸ジンバル'?'カメラごと動いて揺れを消す':'広く撮って、揺れを切り取る'):x.isSteps?`最大 ${x.isSteps} 段`:x.ibis===false&&ilc(x)&&!noOis(x)?'補正付きのレンズなら使える':''},
  {k:'iso',s:'写り',l:'暗い所の感度（常用 ISO の上限）',f:ilc,t:x=>x.isoMax?x.isoMax.toLocaleString():null,pop:'センサーが同じ大きさどうしで比べる目安'},
  {k:'sub',s:'動くもの',l:'ピントが見つけるもの',f:ilc,t:subT,pop:'見つけた相手の目や体に、自動でピントを合わせ続ける'},
  {k:'fps',s:'動くもの',f:x=>!act(x),l:'連写（いちばん速い設定）',t:x=>x.fps?`秒 ${x.fps} コマ`:null,v:x=>x.fps,d:1,b:'いちばん速い',u:' コマ',bar:1,pop:'電子シャッターの数字のことが多い'},
@@ -545,10 +546,10 @@ const CR=[
  {k:'zoom',s:'レンズ',l:'光学ズーム',f:x=>!!x.lens,t:x=>!x.lens?null:x.lens.zoom>1?`${x.lens.zoom} 倍`:'ズームなし'},
  {k:'fnum',s:'レンズ',l:'レンズの明るさ',f:x=>!ilc(x),t:x=>fT(x)||(x.fNum?'F'+x.fNum:null),pop:'数字が小さいほど明るい'},
  {k:'vid',s:'動画',l:'動画',t:vidT},
- {k:'v4',s:'動画',l:'4K のなめらかさ',t:x=>v4(x)?`${v4(x)}p`:v4(x)===0?'4K は撮れない':null,v:v4,d:1,b:'いちばんなめらか',u:'p',bar:1,pop:'スローの撮影も含む、いちばん大きい数'},
+ {k:'v4',s:'動画',f:x=>x.videoK!==0,l:'4K のなめらかさ',t:x=>v4(x)?`${v4(x)}p`:v4(x)===0?'4K は撮れない':null,v:v4,d:1,b:'いちばんなめらか',u:'p',bar:1,pop:'スローの撮影も含む、いちばん大きい数'},
  {k:'run',s:'動画',l:'続けて撮れる時間',f:act,t:runT,n:x=>x.runNote||'',v:x=>x.runMin,d:1,b:'いちばん長い',u:' 分',bar:1,pop:'測り方が機種ごとに違うので、条件も見る'},
  {k:'mic',s:'動画',l:'マイク端子',f:ilc,t:x=>yn(x.mic)},
- {k:'screen',s:'画面',l:'画面の動き',t:x=>x.screen,n:x=>selfS(x)?'自分に向けられる':''},
+ {k:'screen',s:'画面',l:'画面の動き',t:x=>x.screen==='なし'?'画面が付いていない':x.screen,n:x=>selfS(x)?'自分に向けられる':''},
  {k:'touch',s:'画面',l:'タッチ',t:x=>yn(x.touch,'対応')},
  {k:'evf',s:'画面',l:'ファインダー',f:x=>!act(x),t:evfT,n:x=>x.evfMag?`倍率 ${x.evfMag.toFixed(2)} 倍`:''},
  {k:'wt',s:'持ち運び',l:'重さ',t:x=>gr(x.weightG),n:x=>x.weightNote||(ilc(x)?'レンズは別':''),v:W,d:-1,b:'いちばん軽い',u:' g',bar:1},
@@ -572,8 +573,8 @@ function merits(L,x){const o=[],by=(f,d,fmt,min)=>{const V=L.map(f);if(V.some(v=
   if(only(L,x,y=>y.ibis===true))o.push('ボディ内手ブレ補正があるのはこの機種だけ');if(only(L,x,y=>selfS(y)))o.push('画面を自分に向けられるのはこの機種だけ');if(only(L,x,y=>!!y.evf))o.push('ファインダーがあるのはこの機種だけ');if(only(L,x,y=>!!y.waterM))o.push('水に入れられるのはこの機種だけ')}
  const AB=x=>[[x.form==='360','全部の向きを一度に撮り、あとから向きを選べる','向き'],[x.form==='gimbal','歩いても揺れにくい 3 軸ジンバル','手ブレ'],[x.form==='mini'&&W(x)<=60,`体に付けても気にならない軽さ（${W(x)} g）`,'軽'],[!!x.waterM,`水深 ${x.waterM} m の防水`,'水'],[ilc(x)&&reach(x)>=300,`遠くまで寄れるレンズのセットがある（${reach(x)} mm 相当）`,'寄れる'],[!!x.subjects?.includes('鳥'),'鳥や動物を見つけてピントを合わせ続ける','ピント'],[srk(x)>=7,'暗い所とぼけに強い大きなセンサー','センサー'],[cmp(x)&&srk(x)>=5,'小さいのに、センサーが大きい','センサー'],[W(x)&&W(x)<=300,`軽い（${x.weightG} g）`,'軽い'],[x.ibis===true,'ボディ内手ブレ補正','手ブレ'],[tele(x)>=600,`遠くまで寄れる（${tele(x)} mm 相当）`,'寄れる'],[(x.fps??0)>=20,`連写が速い（秒 ${x.fps} コマ）`,'連写'],[v4(x)>=60,`4K ${v4(x)}p のなめらかな動画`,'動画'],[selfS(x)===true&&x.form!=='360','画面を自分に向けられる','自分'],[x.runMin>=200,`続けて約 ${x.runMin} 分撮れる`,'続けて'],[x.storageGB>=100,`メモリを ${x.storageGB} GB 内蔵`,'メモリ'],[x.weather===true,'防塵防滴','防塵'],[!!x.evf,'晴れた屋外で見やすいファインダー','ファインダー'],[x.shots>=600,`電池が長持ち（約 ${x.shots} 枚）`,'電池']];
  const T=L.map(AB);AB(x).forEach(([ok,t,k],i)=>{if(o.length<3&&ok&&(L.length===1||!T.every(a=>a[i][0]))&&!o.some(y=>y.includes(k)))o.push(t)});return o.slice(0,4)}
-function checks(L,x){const o=[];if(ilc(x))o.push('「ボディのみ」か「レンズ付き」かを値札で確かめる');if(x.form==='gimbal')o.push('防水ではない。海や雨の中には向かない');if(x.form==='360')o.push('撮ったあとに、スマホなどで向きを選ぶひと手間がある');if(x.form==='mini'&&x.weightNote)o.push('水に入れられるのはカメラだけ。画面の付いた台は水しぶきまで');if(act(x)&&!x.storageGB)o.push('内蔵メモリがない。カードを一緒に用意する');if(x.maker==='gopro'&&x.form==='mini')o.push('手ブレ補正は、スマホのアプリに送ってからかかる');
- if(act(x)&&!(tele(x)>=60)&&(L.length===1||!L.every(act)))o.push('広く写すカメラ。遠くは寄れない');if(cmp(x)&&x.lens.wide===x.lens.tele)o.push('ズームはできない');if(!isOk(x)&&ilc(x))o.push('ボディ内に手ブレ補正がない。補正付きのレンズと組み合わせる');if(srk(x)&&srk(x)<=2.5)o.push('暗い所は苦手');if(x.evf===false&&ilc(x))o.push('ファインダーがない');if(x.videoK===2&&L.some(y=>y.videoK>2))o.push('4K の動画は撮れない');if(x.weather==='条件つき')o.push('防塵防滴には条件がある');
+function checks(L,x){const o=[];if(mono(x))o.push('白黒の写真だけ。カラーは撮れない');if(x.mount==='M')o.push('ピントは手で合わせる');if(x.videoK===0)o.push('動画は撮れない');if(x.screen==='なし')o.push('本体に画面がない。スマホで見る');if(ilc(x))o.push('「ボディのみ」か「レンズ付き」かを値札で確かめる');if(x.form==='gimbal')o.push('防水ではない。海や雨の中には向かない');if(x.form==='360')o.push('撮ったあとに、スマホなどで向きを選ぶひと手間がある');if(x.form==='mini'&&x.weightNote)o.push('水に入れられるのはカメラだけ。画面の付いた台は水しぶきまで');if(act(x)&&!x.storageGB)o.push('内蔵メモリがない。カードを一緒に用意する');if(x.niche)o.unshift(x.niche);if(x.maker==='gopro'&&x.form==='mini')o.push('手ブレ補正は、スマホのアプリに送ってからかかる');
+ if(act(x)&&!(tele(x)>=60)&&(L.length===1||!L.every(act)))o.push('広く写すカメラ。遠くは寄れない');if(cmp(x)&&x.lens.wide===x.lens.tele)o.push('ズームはできない');if(!isOk(x)&&ilc(x))o.push(noOis(x)?'手ブレ補正がない。速いシャッターか三脚で防ぐ':'ボディ内に手ブレ補正がない。補正付きのレンズと組み合わせる');if(srk(x)&&srk(x)<=2.5)o.push('暗い所は苦手');if(x.evf===false&&ilc(x))o.push('ファインダーがない');if(x.videoK===2&&L.some(y=>y.videoK>2))o.push('4K の動画は撮れない');if(x.weather==='条件つき')o.push('防塵防滴には条件がある');
  if(L.length>1&&x.weightG&&L.every(y=>y===x||(y.weightG&&x.weightG-y.weightG>=150)))o.push('この中でいちばん重い');return o.slice(0,3)}
 function feats(x){const o=[typeT(x)];if(x.mount)o.push(x.mount+' マウント');if(isOk(x))o.push(x.ibis===true?'ボディ内手ブレ補正':act(x)?x.ibis+(x.form==='gimbal'?'':'手ブレ補正'):'レンズ内手ブレ補正');if(selfS(x)&&x.form!=='360')o.push('画面を自分に向けられる');if(x.evf)o.push('ファインダー');if(x.kits?.length)o.push('セット：'+x.kits.map(k=>k.name).join('・'));if(runT(x))o.push(runT(x)+'撮れる');if(x.storageGB)o.push(`内蔵 ${x.storageGB} GB`);if(vidT(x))o.push('動画 '+vidT(x));if(x.waterM)o.push(`防水 ${x.waterM} m`);else if(x.weather===true)o.push('防塵防滴');if(x.flash)o.push('内蔵フラッシュ');if(x.slots===2)o.push('カード 2 枚');o.push(GRADE[x.grade]);return o}
 const mkey=x=>[['センサー',x.sensor],['画素数',x.mp?`${x.mp.toLocaleString()} 万`:null],ilc(x)?['マウント',x.mount]:['写せる範囲',viewT(x)],['重さ',x.weightG?x.weightG+' g':null],act(x)?['続けて撮れる時間',runT(x)]:['連写',x.fps||x.fpsMech?`秒 ${x.fps??x.fpsMech} コマ`:null],['動画',vidT(x)]];
@@ -608,7 +609,7 @@ function judgeReal(m,k){const o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(k
   else if(key==='hand'&&v){if(act(m)&&m.form!=='gimbal')add(key,'持ち方','ng','体に付ける形で、手で持つ動画には画面が小さい')}
   else if(key==='maxWeight')I?(()=>{const F=(m.kits||[]).filter(q=>!k.minTele||kFar(m,q)>=k.minTele),q=(F.length?F:m.kits||[]).slice().sort((a,b)=>kWt(m,a)-kWt(m,b))[0];q?num(key,'重さ',m.weightG,kWt(m,q)<=v,`${q.name}のセットで ${kWt(m,q)} g（${v} g まで）`):num(key,'重さ',m.weightG,m.weightG<=v-150,`本体 ${m.weightG} g（レンズこみで ${v} g まで）`)})():num(key,'重さ',m.weightG,m.weightG<=v,`${m.weightG} g（${v} g まで）`);
   else if(key==='bodyMax')num(key,'重さ',m.weightG,m.weightG<=v,`${m.weightG} g（${v} g まで）`);
-  else if(key==='needVari'&&v)num(key,'自撮り',selfS(m),selfS(m),selfS(m)?'画面を自分に向けられる':`画面は${m.screen}`);
+  else if(key==='needVari'&&v)num(key,'自撮り',selfS(m),selfS(m),selfS(m)?'画面を自分に向けられる':m.screen==='なし'?'画面が付いていない':`画面は${m.screen}`);
   else if(key==='need60'&&v)num(key,'動画',v4(m),v4(m)>=60,v4(m)?`4K ${v4(m)}p`:'4K は撮れない');
   else if(key==='needSr'&&v)add(key,'手ブレ補正',isOk(m)?'ok':'ng',isHow(m));
   else if(key==='needWater'&&v)add(key,'防水',(m.waterM||0)>=v?'ok':'ng',m.waterM?`水深 ${m.waterM} m`:'水には入れられない');
@@ -618,6 +619,8 @@ function judgeReal(m,k){const o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(k
   else if(key==='needEasy'&&v)add(key,'簡単さ',I?'ng':'ok',I?'レンズの付け替えがある':'レンズ一体');
   else if(key==='needRuled'&&v)add(key,'会場の決まり',I?'ng':'ok',I?'レンズ交換式':'レンズ一体');
   else if(key==='form')add(key,'形',({ilc:'mirrorless',cmp:'compact',act:'action'})[v]===m.type?'ok':'ng',typeT(m))}
+ // 使い道がはっきり決まった機種（niche）は、丈夫さを求める方以外には「惜しい」にとどめる / special-purpose models
+ if(m.niche&&!k.needWater)add('niche','ふだん使い','ng',m.niche);
  // 撮り方に対して、性能と重さが余る機種は過剰と見る / flag pro bodies for simple needs
  const want=(act(m)||k.minAf>=3||k.minLow>=3||k.minFps>=15||k.need60)?3:2;if(m.grade>want)add('over','用途とのつり合い','ng',`${GRADE[m.grade]}の機種で、撮り方に対して性能と重さが余る`);
  const ng=o.filter(x=>x.st==='ng');return{m,o,fit:!ng.length?2:ng.length===1&&!HARD.has(ng[0].key)?1:0,unk:o.filter(x=>x.st==='unk').length}}
@@ -1920,7 +1923,7 @@ const vSettings=()=>`<div class="lbl"><span>声で練習</span></div>
  <p class="note" style="margin:8px 0 0">話した声は、文字にするためにブラウザーの会社（Apple・Google など）へ送られることがあります。このアプリに録音は残りません。練習だけに使い、本物のお客様との会話には使わないでください。</p>`;
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='69772d2310';
+const VER='ddec3d7b98';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

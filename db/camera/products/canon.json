@@ -1027,6 +1027,53 @@
    "sources": [
     "https://personal.canon.jp/product/compact-digital-camera/powershot/v10"
    ]
+  },
+  {
+   "id": "canon-c50",
+   "name": "EOS C50",
+   "partNumber": "EOS C50",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "RF",
+   "sensor": "フルサイズ",
+   "mp": 3240,
+   "weightG": 670,
+   "sizeMm": [
+    142,
+    88,
+    95
+   ],
+   "lens": null,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 7,
+   "video4kFps": 120,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "動画の仕事向けのカメラ（CINEMA EOS）。写真も撮れる",
+    "ファインダーはない。取っ手を付けてマイクをつなげる"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001709719/spec/"
+   ],
+   "subjects": null,
+   "isoMax": null,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": null,
+   "kits": [],
+   "weightNote": "本体のみ"
   }
  ],
  "updated": "2026-12-30"
