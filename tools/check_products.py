@@ -142,6 +142,11 @@ def check():
             for f in FIELDS:
                 if m.get(f) is None:
                     unknown[f] += 1
+    # 比較用の元モデル（量販店の扱いなし）は、店オリジナルから指されているときだけ持つ / comparison-only base models
+    based = {(m.get('original') or {}).get('baseId') for _, m in models.values()}
+    for mid, (tag, m) in models.items():
+        if 'refOnly' in m and (m['refOnly'] is not True or m.get('original') or mid not in based):
+            errors.append(f'{tag}/{mid}: refOnly は、店オリジナルの元モデルにだけ true で置く')
     # 元モデルへの紐づけ / links from a retailer model to its base model
     for mid, (tag, m) in models.items():
         b = (m.get('original') or {}).get('baseId')
@@ -153,7 +158,7 @@ def check():
             errors.append(f'{tag}/{mid}: 元モデル「{b}」のメーカーが違う')
         elif models[b][1].get('original'):
             errors.append(f'{tag}/{mid}: 元モデル「{b}」が店オリジナルになっている（通常モデルを指す）')
-    report.append(f'機種 {total} 件（うち量販店オリジナル {originals} 件・元モデルと紐づけ {linked} 件、CPU {len(cpus)} 種）。未確認の項目：' +
+    report.append(f'機種 {total} 件（うち比較用の元モデル {sum(m.get('refOnly') is True for _, m in models.values())} 件・量販店オリジナル {originals} 件・元モデルと紐づけ {linked} 件、CPU {len(cpus)} 種）。未確認の項目：' +
                   '、'.join(f'{k} {v}' for k, v in unknown.items() if v))
     return errors, report
 

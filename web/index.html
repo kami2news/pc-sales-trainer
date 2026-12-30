@@ -6,8 +6,8 @@
 <title>PC 接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="km1/tokens.css?v=fc5d2a8e84">
-<link rel="stylesheet" href="km1/bundle.css?v=fc5d2a8e84">
+<link rel="stylesheet" href="km1/tokens.css?v=2af31aa41c">
+<link rel="stylesheet" href="km1/bundle.css?v=2af31aa41c">
 <style>
 /* VOICE  店頭の練習道具。落ち着いた業務アプリ。評価は短く具体的に
    IDEA   2026-11-30 のデザイン案（キャンバスの 13 画面）をそのまま動かす
@@ -1017,8 +1017,10 @@ function quiz(){const cats=D.knowledge.categories,z=S.quiz;
 const seasonDate=x=>{const [y,s]=x.season.split(' ');return`${y}-${{春:'01',夏:'06',秋:'09',秋冬:'10',冬:'10'}[s]||'01'}-01`};
 // 型番の検索は、ハイフン・空白・スラッシュ・+ のあるなしを気にしない / model codes match with or without hyphens, spaces and slashes
 const codeKey=s=>s.normalize('NFKC').toLowerCase().replace(/[-\s\/+]/g,''),mcodes=x=>x._k||(x._k=codeKey([x.name,x.partNumber||'',...(x.codes||[]),...(x.notes||[])].join('|')));
-let AMC=null;const allModels=()=>AMC||(AMC=D.makers.flatMap(m=>m.models.map(x=>({...x,maker:m.maker,mk:m.makerName.split('（')[0]}))));
-let MIX=null;const mById=id=>(MIX||(MIX=new Map(allModels().map(x=>[x.id,x])))).get(id);
+// refOnly は量販店で売っていない元モデル。一覧・検索・練習には出さず、店オリジナルとの比較にだけ使う / base models not sold in stores, kept for comparison only
+let AEV=null;const everyModel=()=>AEV||(AEV=D.makers.flatMap(m=>m.models.map(x=>({...x,maker:m.maker,mk:m.makerName.split('（')[0]}))));
+let AMC=null;const allModels=()=>AMC||(AMC=everyModel().filter(x=>!x.refOnly));
+let MIX=null;const mById=id=>(MIX||(MIX=new Map(everyModel().map(x=>[x.id,x])))).get(id);
 let KIX=null;const mKids=id=>{if(!KIX){KIX=new Map();for(const x of allModels()){const b=x.original?.baseId;if(b)KIX.set(b,[...(KIX.get(b)||[]),x])}}return KIX.get(id)||[]};
 const kindOf=x=>x.display.inch<15?'mobile':x.display.inch<20?'note':'desk';
 const mcpu=n=>D.cpus.find(c=>c.name===n)||{};
@@ -1210,7 +1212,7 @@ function mcompare(){const L=S.msel.map(mById).filter(Boolean),show=!!S.mshow,sta
  const M=L.map(x=>merits(L,x)),K=L.map(x=>checks(L,x));
  const li=(A,i,c,no)=>A.length?`<ul class="cml ${c}">${A.map(t=>`<li>${ic(i,c==='ok'?1:0)}<span>${esc(t)}</span></li>`).join('')}</ul>`:`<span class="na">${no}</span>`;
  const rel=x=>{const b=x.original&&mById(x.original.baseId),k=mKids(x.id).filter(y=>!S.msel.includes(y.id));return show?'':b&&!S.msel.includes(b.id)?`<button type="button" class="km1-btn csm" data-madd="${b.id}">${ic('add')}${x.original.baseExact?'元モデル':'近い通常モデル'}</button>`:k.length&&!x.original?`<button type="button" class="km1-btn csm" data-mpair="${x.id}">${ic('store')}店オリジナル ${k.length} 機種</button>`:''};
- const orig=L.some(x=>x.original||rel(x))?`<tr><th scope="row">店オリジナル</th>${L.map(x=>{const o=x.original,b=o&&mById(o.baseId);return `<td>${o?`<span class="cv">${esc(o.label)}</span><span class="note">${esc(o.diff||'店の説明では違いを確認できていない')}</span>${b&&staff?`<span class="note">${o.baseExact?'元モデル':'近い通常モデル'}：${esc(b.name)}</span>`:''}${staff&&o.baseWhy?`<span class="note">根拠：${esc(o.baseWhy)}</span>`:''}${staff&&o.confirmed===false?'<span class="note">店の表記はなく、型番から判断</span>':''}`:'<span class="cv">通常モデル</span>'}${rel(x)}</td>`}).join('')}</tr>`:'';
+ const orig=L.some(x=>x.original||rel(x))?`<tr><th scope="row">店オリジナル</th>${L.map(x=>{const o=x.original,b=o&&mById(o.baseId);return `<td>${o?`<span class="cv">${esc(o.label)}</span><span class="note">${esc(o.diff||'店の説明では違いを確認できていない')}</span>${b&&staff?`<span class="note">${o.baseExact?'元モデル':'近い通常モデル'}：${esc(b.name)}</span>`:''}${staff&&o.baseWhy?`<span class="note">根拠：${esc(o.baseWhy)}</span>`:''}${staff&&o.confirmed===false?'<span class="note">店の表記はなく、型番から判断</span>':''}`:`<span class="cv">通常モデル</span>${x.refOnly?'<span class="note">量販店では扱いなし（比較用）</span>':''}`}${rel(x)}</td>`}).join('')}</tr>`:'';
  const sr=staff?`<tbody><tr class="csec"><th scope="rowgroup" colspan="${L.length+1}"><span>店員メモ</span></th></tr><tr><th scope="row">型番</th>${L.map(x=>`<td><span class="cv">${esc(x.partNumber)}</span>${x.codes?.length?`<span class="note">${esc(x.codes.join('、'))}</span>`:''}</td>`).join('')}</tr><tr><th scope="row">メモ</th>${L.map(x=>`<td>${x.notes.length?`<ul class="mnotes">${x.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:na}</td>`).join('')}</tr><tr><th scope="row">出典</th>${L.map(x=>`<td>${x.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(' ')}</td>`).join('')}</tr>${unknown.length?`<tr><th scope="row">どれも未確認</th><td colspan="${L.length}">${unknown.join('・')}</td></tr>`:''}</tbody>`:'';
  const picker=S.mrowsOpen?`<section class="mrows" aria-label="表に出す項目"><div class="mrh"><b>表に出す項目</b><span class="note">${pick.size} / ${CR.length}</span><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="km1-btn" data-mrp="basic">おすすめの項目</button><button type="button" class="km1-btn" data-mrp="all">すべて</button><button type="button" class="iconbtn" id="mrowsClose" aria-label="項目の選択を閉じる">${ic('dismiss')}</button></span></div>${CSEC.map(g=>`<div class="mrg"><span class="mrgl">${g}</span><div class="chips">${CR.filter(r=>r.s===g).map(r=>{const on=pick.has(r.k);return `<button type="button" class="km1-chip${on?' km1-chip--selected':''}" data-mrow="${r.k}" aria-pressed="${on}">${on?ic('check'):''}${r.l}</button>`}).join('')}</div></div>`).join('')}</section>`:'';
  const go=`<button type="button" class="km1-btn km1-btn--primary" id="mshowOn">お客様に見せる</button>`,tools=`<button type="button" class="tg" id="mdiff" aria-pressed="${diff}"><i></i>違いだけ</button>${show?'':`<button type="button" class="tg" id="mstaff" aria-pressed="${staff}"><i></i>店員メモ</button>`}<button type="button" class="km1-btn" id="mrowsBtn" aria-expanded="${!!S.mrowsOpen}">${ic('list')}項目</button>${show?'':narrow?'':go}`;
@@ -1315,7 +1317,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value
 document.addEventListener('keydown',e=>{if(e.target.id==='in'&&e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
 let lastW=innerWidth;addEventListener('resize',()=>{if((innerWidth<900)!==(lastW<900)||(innerWidth<1100)!==(lastW<1100)){lastW=innerWidth;render()}});
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='fc5d2a8e84';
+const VER='2af31aa41c';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

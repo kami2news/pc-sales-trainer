@@ -16,8 +16,9 @@ def size(v):
 
 def main():
     data = [json.loads((ROOT / f'db/products/{m}.json').read_text(encoding='utf-8')) for m in MAKERS]
-    rows = [(d['makerName'].split('（')[0], x) for d in data for x in d['models']]
-    by = {x['id']: x for _, x in rows}
+    every = [(d['makerName'].split('（')[0], x) for d in data for x in d['models']]
+    by = {x['id']: x for _, x in every}
+    rows = [r for r in every if not r[1].get('refOnly')]  # 比較用の元モデルは表に出さない
     out = ['| メーカー | 機種 | 型番 | 店 | 元モデル | 時期 | CPU | メモリ / SSD | 画面 | 重さ | GPU | Copilot+ |', '|' + '---|' * 12]
     for maker, x in rows:
         o = x.get('original')

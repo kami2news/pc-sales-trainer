@@ -35,6 +35,7 @@
 | `usb4` `wiredLanGbps` | USB4・Thunderbolt の種類、有線 LAN の速さ（Gbps。端子がなければ 0） |
 | `opticalType` `keyboardBacklight` | 光学ドライブの種類（DVD・ブルーレイ）、キーボードのライト |
 | `original` | 量販店オリジナル（その店だけで売る仕様）のときだけ置く。`store`（量販 7 社のどれか）、`label`（店の呼び方。例：ヨドバシカメラ限定、Joshin オリジナル）、`baseModel`（元の型番。分からなければ `null`）、`baseId`（元モデル＝通常モデルの `id`。比較表で「元モデルと並べる」に使う）、`baseExact`（`true` は元モデルそのもの。`false` は近い通常モデルの仮の紐づけで、いまは 0 件）、`baseWhy`（元モデルと判断した根拠。型番の規則・メーカーや店の資料・同じ筐体と仕様など）、`diff`（通常モデルとの違い。分からなければ `null` にして `notes` に「違いは未確認」と書く）、`confirmed`（店が「オリジナル」「限定」と書いていれば `true`、型番から判断しただけなら `false`）、`points`（通常モデルと違う項目。比較表でそのセルを色で示す：`touch` `mem` `ssd` `warr` `batt` `bio` `cam` `surface` `color`、表にない項目は `os` `kb` `btn` `svc` `made`） |
+| `refOnly` | 量販店で売っていないが、店オリジナルの元モデルなので残している機種だけ `true`。画面の一覧・検索・練習には出さず、店オリジナルとの比較にだけ使う |
 | `gpu` | 専用 GPU があるときだけ、その名前（例：GeForce RTX 5060）。ないときは置かない（CPU に内蔵） |
 | `batteryOther` | 動画再生以外の測り方の電池：`hours` と `how`（例：アイドル時、メーカー測定の最大値）。`batteryVideoHours` には混ぜない |
 | `os` | Mac は `macOS`、Chromebook は `ChromeOS`。ないときは Windows。「売り場の機種で選ぶ」では Mac と Chromebook を出さない |
@@ -57,6 +58,7 @@
 - 2026-12-30 の調べ（3 回目）：Lenovo を 13 件足した（うち Chromebook 3 件）。色違いの Yoga Slim 7i と IdeaPad Vibe は `codes` に入れた。83RS16C705・83RS16C505・82XN000GNJ は、レノボのサポートサイトに型番はあるが構成が載っていないので、CPU はシリーズ名まで、メモリと SSD は `null`
 - 2026-12-30 の調べ（4 回目）：DB 全体と各メーカー・各店を 10 回に分けて捜索し、店オリジナル 105 件・通常モデル 18 件・CPU 6 種を足した。dynabook の店頭カタログで、ヤマダの 6 件も「独自仕様のモデル」と確かめたので `confirmed: true` に変えた
 - 元の通常モデルが見つからなかった 7 件（FMV E51・E53・E55-K3、dynabook P5、Vivobook 14 M1405NAQ 2 件、Cyborg 15 B2RW）は `baseExact: false`（近い通常モデル）にした。画面にも「近い通常モデル」と出る
+- 2026-12-30 の調べ（5 回目）：ASUS・MSI・Acer・GIGABYTE は、量販店で売っている機種だけにした。Acer の 7 件（ANV16-I31-N76Y55・N73Y56・A73Y57、ANV16-I51-N73Y57、ANV16-A71-N73Y56・N73Z57、ANV16S-41-N76Y56）は、メーカーの発表した販路や価格.com の取扱店が Amazon と直販なので消した。ASUS の 7 件は量販店の扱いがないので `refOnly` にした。Acer の新製品は、発表に「量販店」とあるものだけ入れる
 - dynabook の型番の 2 文字目はメーカー保証の年数（P1＝1 年、P2＝2 年、P3＝3 年、P4＝4 年）。店頭カタログの記載と、ビックカメラ・エディオン・ヤマダの店モデルで一致した
 - 2026-12-30 の調べ（価格.com の仕様表）：318 機種の仕様表を型番で突き合わせ、最大メモリ・寸法・リフレッシュレートなど 18 項目を足し、空いていた端子・カメラ・顔認証などを埋めた（合わせて約 3,900 個の値）。載っていない項目は「なし」とせず空のままにした
 - 2026-12-30 の調べ（メーカーと店のサイト）：富士通・dynabook・NEC・Lenovo（PSREF）・Apple・Microsoft・Dell・ASUS の仕様ページと、ヨドバシカメラの仕様欄 355 件を型番で突き合わせ、約 3,400 個の値を足した。メーカーの表と違っていた値（FMV の店モデル 5 件のタッチ対応など）はメーカーに合わせた
@@ -70,7 +72,7 @@
 - 下の一覧表は `python3 tools/build_products_readme.py` で作り直す
 - 検査（`python3 tools/check_products.py`、`tools/check.py` からも呼ばれる）：CPU が `cpus.json` にあるか、`id` の重複、値の範囲、Copilot+ PC の食い違い（CPU が要件を満たさない・メモリ 16 GB 未満）、価格の欄がないこと、機種の出典、`baseId` が同じメーカーの通常モデルを指しているか
 
-## いま入っている機種（619 件、2026-12-30 時点） / Current models
+## いま入っている機種（605 件、2026-12-30 時点） / Current models
 
 | メーカー | 機種 | 型番 | 店 | 元モデル | 時期 | CPU | メモリ / SSD | 画面 | 重さ | GPU | Copilot+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -549,7 +551,7 @@
 | Dell | XPS 13 DX13260 MAX53T-GWSE6 | MAX53T-GWSE6 | オリジナル（エディオン） | MAX53T-GWM3SC | 2026 夏 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg |  | — |
 | Dell | XPS 13 DX13260 MAX43T-GWSE6 | MAX43T-GWSE6 | オリジナル（エディオン） | MAX43T-GWM3SC | 2026 秋冬 | Core 5 320 | 8 GB / 512 GB | 13.4 型 | 1.0 kg |  | — |
 | ASUS | Vivobook 16 M1607GA（Ryzen AI 7） | M1607GA-AI7165BU |  |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
-| ASUS | Vivobook 16 X1607AA（Core Ultra 5） | X1607AA-U5165B |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
+| ASUS | Vivobook 16 X1607AA（Core Ultra 5） | X1607AA-U5165BUS |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
 | ASUS | Vivobook 16 X1607QA（Snapdragon） | X1607QA-PU85W |  |  | 2026 夏 | Snapdragon X X1-26-100 | 8 GB / 256 GB | 16.0 型 | 1.88 kg |  | — |
 | ASUS | Vivobook 15 X1504MA（Core 5） | X1504MA-C5165SL |  |  | 2026 秋冬 | Core 5 315 | 16 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
 | ASUS | Vivobook S 16 S5608QA | S5608QA-PU162BU |  |  | 2026 秋冬 | Snapdragon X X1-26-101 | 16 GB / 256 GB | 16.0 型 | 1.6 kg |  | ○ |
@@ -575,10 +577,6 @@
 | ASUS | Vivobook Go 15 E1504FA-R5165WSBLE6 | E1504FA-R5165WSBLE6 | オリジナル（エディオン） | E1504FA-R5165SIWS | 2026 春 | Ryzen 5 7520U | 16 GB / 512 GB | 15.6 型 | 1.63 kg |  | — |
 | ASUS | Vivobook S 14 M3407KA | M3407KA-AI5165GRS |  |  | 2026 冬 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | ○ |
 | ASUS | Vivobook 16 M1607KA | M1607KA-AI5165WS3 |  |  | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
-| ASUS | Vivobook Go 15 E1504FA | E1504FA-R385SIWS |  |  | 2026 夏 | Ryzen 3 7320U | 8 GB / 512 GB | 15.6 型 | 1.63 kg |  | — |
-| ASUS | Vivobook Go 15 E1504FA | E1504FA-R5165SIWS |  |  | 2026 春 | Ryzen 5 7520U | 16 GB / 512 GB | 15.6 型 | 1.63 kg |  | — |
-| ASUS | Vivobook 15 M1502NAQ | M1502NAQ-R7165SIRAS |  |  | 2026 夏 | Ryzen 7 170 | 16 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
-| ASUS | Vivobook 15 X1504MA（Core 3） | X1504MA-C385BUA |  |  | 2026 夏 | Core 3 304 | 8 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
 | ASUS | TUF Gaming A15 FA506NCG | FA506NCG-R7R3050T16G |  |  | 2026 夏 | Ryzen 7 8845HS | 16 GB / 512 GB | 15.6 型 | 2.3 kg | GeForce RTX 3050 | — |
 | ASUS | TUF Gaming A16 FA608UMI（32 GB） | FA608UMI-R7R5060S |  |  | 2026 夏 | Ryzen 7 260 | 32 GB / 1 TB | 16.0 型 | 2.2 kg | GeForce RTX 5060 | — |
 | ASUS | TUF Gaming A14 FA401UH | FA401UH-R7R505016G |  |  | 2026 春 | Ryzen 7 260 | 16 GB / 512 GB | 14.0 型 | 1.46 kg | GeForce RTX 5050 | — |
@@ -598,9 +596,6 @@
 | ASUS | ASUS V600 AiO VM640GA | VM640GA-WPC006WS |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 23.8 型 | 5.76 kg |  | ○ |
 | ASUS | ASUS V600 AiO VM670GA（Office なし） | VM670GA-WPE047W |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 1 TB | 27.0 型 | 7.82 kg |  | ○ |
 | ASUS | ASUS V600 AiO VM670GA | VM670GA-WPE005WS |  |  | 2026 夏 | Ryzen AI 7 445 | 16 GB / 1 TB | 27.0 型 | 7.82 kg |  | ○ |
-| ASUS | Vivobook Go 14 E1404FA | E1404FA-AR5165SIWS |  |  | 2026 春 | Ryzen 5 40 | 16 GB / 512 GB | 14.0 型 | 1.38 kg |  | — |
-| ASUS | Vivobook Go 14 E1404FA（Ryzen 3） | E1404FA-AR38512SIWS |  |  | 2026 春 | Ryzen 3 30 | 8 GB / 512 GB | 14.0 型 | 1.38 kg |  | — |
-| ASUS | Vivobook 14 X1404VA | X1404VA-C38D42BU |  |  | 2025 夏 | Core 3 100U | 8 GB / 256 GB | 14.0 型 | 1.4 kg |  | — |
 | ASUS | Vivobook Go 14 E1404FA-YR5165W | E1404FA-YR5165W | オリジナル（ヨドバシカメラ） | E1404FA-AR5165SIWS | 2026 春 | Ryzen 5 40 | 16 GB / 512 GB | 14.0 型 | 1.38 kg |  | — |
 | ASUS | Vivobook 14 X1404VA-C38D42SLSY | X1404VA-C38D42SLSY | オリジナル（ヨドバシカメラ） | X1404VA-C38D42BU | 2026 冬 | Core 3 100U | 8 GB / 256 GB | 14.0 型 | 1.4 kg |  | — |
 | ASUS | Vivobook Go 14 E1404FA-A8512BWS | E1404FA-A8512BWS | 専用型番（ビックカメラ） | E1404FA-AR38512SIWS | 2026 春 | Athlon Silver 10 | 8 GB / 512 GB | 14.0 型 | 1.38 kg |  | — |
@@ -669,16 +664,9 @@
 | MSI | Cyborg 15 C13W（エディオン） | Cyborg-15-C13WEO-0355JPNN | オリジナル（エディオン） | Cyborg-15-C13WFO-5899JP | 2026 夏 | Core i5-13420H | 16 GB / 512 GB | 15.6 型 | 1.98 kg | GeForce RTX 5050 | — |
 | MSI | Cyborg 15 B2RW（エディオン） | Cyborg-15-B2RWFKG-0335JP | オリジナル（エディオン） | Cyborg-15-B13WFKG-5066JP | 2025 夏 | Core 7 240H | 32 GB / 512 GB | 15.6 型 | 1.95 kg | GeForce RTX 5060 | — |
 | Acer | Nitro V 15 ANV15-52 | ANV15-52-F76Z45 |  |  | 2026 春 | Core 7 240H | 16 GB / 1 TB | 15.6 型 | 2.16 kg | GeForce RTX 4050 | — |
-| Acer | Nitro V 16 ANV16-I31（RTX 5050） | ANV16-I31-N76Y55 |  |  | 2026 冬 | Core 7 240H | 16 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5050 | — |
-| Acer | Nitro V 16 ANV16-I31（RTX 5060・512 GB） | ANV16-I31-N73Y56 |  |  | 2026 冬 | Core 7 240H | 32 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
 | Acer | Nitro V 16 ANV16-I31（RTX 5060・1 TB） | ANV16-I31-N73Z56 |  |  | 2026 夏 | Core 7 240H | 32 GB / 1 TB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
-| Acer | Nitro V 16 ANV16-I31（RTX 5070） | ANV16-I31-A73Y57 |  |  | 2026 冬 | Core 7 240H | 32 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5070 | — |
 | Acer | Nitro V 16S AI ANV16S-41（春） | ANV16S-41-A76Y56 |  |  | 2026 春 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
-| Acer | Nitro V 16S AI ANV16S-41（冬） | ANV16S-41-N76Y56 |  |  | 2026 冬 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
-| Acer | Nitro V 16 AI ANV16-A71（RTX 5060・512 GB） | ANV16-A71-N73Y56 |  |  | 2026 冬 | Ryzen AI 7 450 | 32 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | ○ |
 | Acer | Nitro V 16 AI ANV16-A71（RTX 5060・1 TB） | ANV16-A71-N73Z56 |  |  | 2026 夏 | Ryzen AI 7 450 | 32 GB / 1 TB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | ○ |
-| Acer | Nitro V 16 AI ANV16-A71（RTX 5070） | ANV16-A71-N73Z57 |  |  | 2026 冬 | Ryzen AI 7 450 | 32 GB / 1 TB | 16.0 型 | 2.1 kg | GeForce RTX 5070 | ○ |
-| Acer | Nitro V 16 AI ANV16-I51 | ANV16-I51-N73Y57 |  |  | 2026 冬 | Core Ultra 7 355 | 32 GB / 512 GB | 16.0 型 | 2.15 kg | GeForce RTX 5070 | ○ |
 | Acer | Predator Helios Neo 16S AI（RTX 5060） | PHN16S-I51-N73Z56 |  |  | 2026 夏 | Core Ultra 7 356H | 32 GB / 1 TB | 16.0 型 | 2.16 kg | GeForce RTX 5060 | ○ |
 | Acer | Predator Helios Neo 16S AI（RTX 5070） | PHN16S-I51-N93Z57 |  |  | 2026 夏 | Core Ultra 9 386H | 32 GB / 1 TB | 16.0 型 | 2.16 kg | GeForce RTX 5070 | ○ |
 | Acer | Predator Helios 18 AI | PH18-I71-A93Z58/E |  |  | 2026 夏 | Core Ultra 9 290HX Plus | 32 GB / 1 TB | 18.0 型 | 3.5 kg | GeForce RTX 5080 | — |

@@ -40,7 +40,7 @@ def main():
     html = html.replace('__VER__', ver)
     (WEB / 'version.json').write_text(json.dumps({'v': ver}) + '\n', encoding='utf-8')
     (WEB / 'index.html').write_text(html, encoding='utf-8')
-    print(f"web/index.html と web/data.json を作りました（場面 {len(data['scenarios'])} 件・機種 {sum(len(m['models']) for m in makers)} 件）")
+    print(f"web/index.html と web/data.json を作りました（場面 {len(data['scenarios'])} 件・機種 {sum(not x.get('refOnly') for m in makers for x in m['models'])} 件）")
 
 
 if __name__ == '__main__':
