@@ -32,7 +32,8 @@
 | `original` | 量販店オリジナル（その店だけで売る仕様）のときだけ置く。`store`（量販 7 社のどれか）、`label`（店の呼び方。例：ヨドバシカメラ限定、Joshin オリジナル）、`baseModel`（元の型番。分からなければ `null`）、`baseId`（元モデル＝通常モデルの `id`。比較表で「元モデルと並べる」に使う）、`baseExact`（`true` は元モデルそのもの。`false` は近い通常モデルの仮の紐づけで、いまは 0 件）、`baseWhy`（元モデルと判断した根拠。型番の規則・メーカーや店の資料・同じ筐体と仕様など）、`diff`（通常モデルとの違い。分からなければ `null` にして `notes` に「違いは未確認」と書く）、`confirmed`（店が「オリジナル」「限定」と書いていれば `true`、型番から判断しただけなら `false`）、`points`（通常モデルと違う項目。比較表でそのセルを色で示す：`touch` `mem` `ssd` `warr` `batt` `bio` `cam` `surface` `color`、表にない項目は `os` `kb` `btn` `svc` `made`） |
 | `gpu` | 専用 GPU があるときだけ、その名前（例：GeForce RTX 5060）。ないときは置かない（CPU に内蔵） |
 | `batteryOther` | 動画再生以外の測り方の電池：`hours` と `how`（例：アイドル時、メーカー測定の最大値）。`batteryVideoHours` には混ぜない |
-| `os` | Mac だけ `macOS`。ないときは Windows。「売り場の機種で選ぶ」では Mac を出さない |
+| `os` | Mac は `macOS`、Chromebook は `ChromeOS`。ないときは Windows。「売り場の機種で選ぶ」では Mac と Chromebook を出さない |
+| `storageType` | 保存する部品が SSD でないときだけ `UFS` か `eMMC`。ないときは SSD |
 | `notes` `sources` | 接客で使える特徴と、出典（https） |
 
 端子から色までの項目は、出典で確かめられたものだけ入れる（ない項目は「分からない」と同じ）。
@@ -48,6 +49,7 @@
 - 2026-12-29 の調べ（ヨドバシカメラの通販サイトの仕様欄）：専用 GPU 付き・一体型・Lenovo・Surface・Mac・MSI・Acer・GIGABYTE を 118 件足した。色違いは 1 件にまとめ、注文時に仕様を選ぶ機種と 8 型の携帯ゲーム機は入れていない。店オリジナルを調べた範囲は下にまとめた
 - 2026-12-30 の調べ（富士通の仕様ページ）：FMV を 33 件足した（通常モデル 23 件・ノジマの専用型番 10 件）。2026 年 10 月以降の FMV は型名が K0 で始まるので、売り場の表記を `codes` に持たせた
 - 2026-12-30 の調べ（2 回目）：Dell 33 件・dynabook 22 件・NEC 11 件を足した。dynabook の店モデルは、メーカーの店頭カタログ（`https://dynabook.com/c/catalog/dbi-番号.pdf`）に「当社とノジマとの独自仕様のモデル」とあるので `confirmed: true` にした
+- 2026-12-30 の調べ（3 回目）：Lenovo を 13 件足した（うち Chromebook 3 件）。色違いの Yoga Slim 7i と IdeaPad Vibe は `codes` に入れた。83RS16C705・83RS16C505・82XN000GNJ は、レノボのサポートサイトに型番はあるが構成が載っていないので、CPU はシリーズ名まで、メモリと SSD は `null`
 - Dell の型番の末尾は、C と D が一般の市販モデル、N がノジマ、YD がヨドバシ、E6 がエディオン、J がジョーシン。D は店専用ではないので、C の機種の `codes` に入れる
 - FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N。J はジャパネット、H は量販 7 社でないため入れていない）。型番だけで判断したものは `confirmed: false`
 - **どの機種にも型番を入れる。** 型番が分からない機種は入れない（`check_products.py` が止める）。色違いの型番はメモに書く
@@ -55,7 +57,7 @@
 - 下の一覧表は `python3 tools/build_products_readme.py` で作り直す
 - 検査（`python3 tools/check_products.py`、`tools/check.py` からも呼ばれる）：CPU が `cpus.json` にあるか、`id` の重複、値の範囲、Copilot+ PC の食い違い（CPU が要件を満たさない・メモリ 16 GB 未満）、価格の欄がないこと、機種の出典、`baseId` が同じメーカーの通常モデルを指しているか
 
-## いま入っている機種（483 件、2026-12-30 時点） / Current models
+## いま入っている機種（496 件、2026-12-30 時点） / Current models
 
 | メーカー | 機種 | 型番 | 店 | 元モデル | 時期 | CPU | メモリ / SSD | 画面 | 重さ | GPU | Copilot+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -338,6 +340,19 @@
 | Lenovo | IdeaPad Vibe Gen 12 14 型（ヤマダ・Ryzen AI 5 430） | 83XK0058JP | オリジナル（ヤマダデンキ） | 83XK0019JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | ? |  | ○ |
 | Lenovo | IdeaPad Vibe Gen 12 15.3 型（ヤマダ・Ryzen AI 5 430） | 83XL004EJP | オリジナル（ヤマダデンキ） | 83XL0012JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 15.3 型 | ? |  | ○ |
 | Lenovo | LOQ 17IRX10（ヨドバシ向け型番） | 83LJ22GWYC | 専用型番（ヨドバシカメラ） | 83JH00EUJP | 2026 冬 | Core i7-14700HX | 32 GB / 1 TB | 17.3 型 | 2.9 kg | GeForce RTX 5070 | — |
+| Lenovo | IdeaPad Slim 5 Gen 10 16 型（32 GB・有機 EL） | 83HY0041JP |  |  | 2025 夏 | Ryzen AI 7 350 | 32 GB / 512 GB | 16.0 型 | 1.69 kg |  | ○ |
+| Lenovo | IdeaPad Slim 3 Gen 10 16 型（Ryzen 7・1 TB） | 83K8007HJP |  |  | 2025 冬 | Ryzen 7 7735HS | 16 GB / 1 TB | 16.0 型 | 1.68 kg |  | — |
+| Lenovo | IdeaPad Slim 3i Gen 10 16 型（Core i7） | 83K20019JP |  |  | 2025 春 | Core i7-13620H | 16 GB / 512 GB | 16.0 型 | 1.68 kg |  | — |
+| Lenovo | Lenovo J13（Windows 11 Pro・5 年保証） | 83NV000SJP |  |  | 2025 秋 | Core 5 210H | 16 GB / 512 GB | 13.3 型 | 1.25 kg |  | — |
+| Lenovo | Yoga Slim 7i Gen 10 Aura Edition（Core Ultra 5） | 83JX004YJP |  |  | 2025 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 1.19 kg |  | ○ |
+| Lenovo | IdeaPad Slim 5 Light Gen 10（Ryzen 7） | 83J20053JP |  |  | 2025 冬 | Ryzen 7 7735HS | 16 GB / 512 GB | 13.3 型 | 1.15 kg |  | — |
+| Lenovo | IdeaPad Slim 5 Light Gen 10（Ryzen 5） | 83J20054JP |  |  | 2025 冬 | Ryzen 5 7535HS | 16 GB / 512 GB | 13.3 型 | 1.15 kg |  | — |
+| Lenovo | Lenovo Chromebook m Gen 10（15.3 型） | 83W70014JP |  |  | 2026 夏 | MediaTek Kompanio 540 | 8 GB / 128 GB | 15.3 型 | 1.56 kg |  | — |
+| Lenovo | Lenovo Chromebook m Gen 11（14 型） | 83SX003HJP |  |  | 2026 夏 | MediaTek Kompanio 540 | 8 GB / 128 GB | 14.0 型 | 1.36 kg |  | — |
+| Lenovo | Lenovo Chromebook Duet Gen 9（10.95 型・2-in-1） | 83HH000UJP |  |  | 2024 秋 | MediaTek Kompanio 838 | 4 GB / 128 GB | 10.95 型 | 0.51 kg |  | — |
+| Lenovo | IdeaPad Slim 3i Gen 11 83RS16C705 | 83RS16C705 |  |  | 2026 夏 | Core（シリーズ3） | ? / ? | 16.0 型 | ? |  | — |
+| Lenovo | IdeaPad Slim 3i Gen 11 83RS16C505 | 83RS16C505 |  |  | 2026 夏 | Core（シリーズ3） | ? / ? | 16.0 型 | ? |  | — |
+| Lenovo | IdeaPad Slim 3 Gen 8 82XN000GNJ | 82XN000GNJ |  |  | 2023 春 | Ryzen（7020 シリーズ） | ? / ? | 14.0 型 | ? |  | — |
 | VAIO | VAIO S13（2026 年 11 月） | VJS13795101B |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 512 GB | 13.3 型 | 0.976 kg |  | — |
 | VAIO | VAIO F16（2026 年 11 月・Core 5） | VJF16395103L |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 512 GB | 16.0 型 | 1.57 kg |  | — |
 | VAIO | VAIO F16（2026 年 11 月・Core 7） | VJF16397301L |  |  | 2026 秋冬 | Core 7 350 | 32 GB / 512 GB | 16.0 型 | 1.57 kg |  | — |

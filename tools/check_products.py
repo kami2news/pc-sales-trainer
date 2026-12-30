@@ -86,10 +86,15 @@ def check():
             if pr.get('card') not in (None, 'SD', 'microSD'):
                 errors.append(f'{where}: カードスロットは SD か microSD')
             t = m.get('thicknessMm')
-            if t is not None and not 8 <= t <= 60:
+            if t is not None and not 5 <= t <= 60:
                 errors.append(f'{where}: 厚さ {t} mm が不自然')
             if m.get('surface') not in (None, '光沢', '非光沢'):
                 errors.append(f'{where}: 画面の表面は 光沢 か 非光沢')
+            # Windows 以外と SSD 以外は決まった書き方で / non-Windows and non-SSD values
+            if m.get('os') not in (None, 'macOS', 'ChromeOS'):
+                errors.append(f'{where}: os は macOS か ChromeOS（Windows なら置かない）')
+            if m.get('storageType') not in (None, 'UFS', 'eMMC'):
+                errors.append(f'{where}: storageType は UFS か eMMC（SSD なら置かない）')
             # 量販店オリジナル / retailer-exclusive models
             o = m.get('original')
             if o is not None:

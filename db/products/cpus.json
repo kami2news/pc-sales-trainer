@@ -930,6 +930,50 @@
    "npuTops": 50,
    "copilotCapable": true,
    "note": "法人向けの管理機能がある PRO 版"
+  },
+  {
+   "name": "Core 5 210H",
+   "vendor": "Intel",
+   "family": "Core シリーズ2",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "NPU なし"
+  },
+  {
+   "name": "Ryzen（7020 シリーズ）",
+   "vendor": "AMD",
+   "family": "Ryzen 7020 シリーズ",
+   "codename": "Mendocino",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "型番が分からない構成用。入門向け。NPU なし"
+  },
+  {
+   "name": "MediaTek Kompanio 540",
+   "vendor": "MediaTek",
+   "family": "Kompanio 500 番台",
+   "codename": "Kompanio 540",
+   "arch": "Arm",
+   "tier": 1,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "Chromebook 用。Windows のソフトは動かない"
+  },
+  {
+   "name": "MediaTek Kompanio 838",
+   "vendor": "MediaTek",
+   "family": "Kompanio 800 番台",
+   "codename": "Kompanio 838",
+   "arch": "Arm",
+   "tier": 1,
+   "npuTops": null,
+   "copilotCapable": false,
+   "note": "Chromebook 用。Windows のソフトは動かない"
   }
  ]
 }

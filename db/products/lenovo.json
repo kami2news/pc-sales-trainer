@@ -1,7 +1,7 @@
 {
  "maker": "lenovo",
  "makerName": "Lenovo（レノボ・ジャパン）",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "series": [
   {
    "id": "ideapad-slim3",
@@ -44,6 +44,20 @@
    "kind": "mobile",
    "summary": "薄くて軽い上位シリーズ",
    "salesPoint": "持ち歩きと質感を両方求める人に"
+  },
+  {
+   "id": "lenovo-j",
+   "name": "Lenovo J",
+   "kind": "mobile",
+   "summary": "Windows 11 Pro と有線 LAN 端子を備えた 13.3 型",
+   "salesPoint": "仕事や個人事業で長く使いたい人に。メーカー 5 年保証のモデルがある"
+  },
+  {
+   "id": "chromebook",
+   "name": "Chromebook",
+   "kind": "mobile",
+   "summary": "ChromeOS のノートと 2-in-1。Windows ではない",
+   "salesPoint": "ネットと動画、Google のサービスが中心の人に。Windows のソフトを使うかを先に確かめる"
   }
  ],
  "models": [
@@ -139,7 +153,9 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "notes": [],
+   "notes": [
+    "型番が 1 番違い：83US0008JP は CPU が Core Ultra 5 322"
+   ],
    "sources": [
     "https://www.yodobashi.com/product/100000001009838723/"
    ],
@@ -521,7 +537,9 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "notes": [],
+   "notes": [
+    "型番が 1 番違い：83US0007JP は CPU が Core Ultra 7 355"
+   ],
    "sources": [
     "https://www.yodobashi.com/product/100000001009838724/"
    ],
@@ -638,13 +656,35 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "色はほかにラディアントコーラル・ムーディーブルー（型番は色ごとに違う）"
+    "型番は色ごとに違う：グレー 83XM001PJP、コーラル（赤系）83XM001NJP、グリーン 83XM001KJP、ゴールド 83XM001LJP、ムーディーブルー 83XM001MJP",
+    "メモリの空きスロットはない（最大 32 GB）"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010358699/"
+    "https://www.yodobashi.com/product/100000001010358699/",
+    "https://kakaku.com/item/K0001814631/spec/",
+    "https://online.nojima.co.jp/commodity/1/4570242041414/"
    ],
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "codes": [
+    "83XM001NJP",
+    "83XM001KJP",
+    "83XM001LJP",
+    "83XM001MJP"
+   ],
+   "colors": [
+    "ローキーグレー",
+    "ラディアントコーラル",
+    "ゼングリーン",
+    "スパイシーゴールド",
+    "ムーディーブルー"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   }
   },
   {
    "id": "leno-83xk0019jp",
@@ -766,12 +806,28 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "色違いのシーシェルは 83QM009MJP"
+    "色違いのシーシェルは 83QM009MJP（仕様は同じ。2026 年 9 月 18 日発売）",
+    "画面は有機 EL"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009950765/"
+    "https://www.yodobashi.com/product/100000001009950765/",
+    "https://kakaku.com/item/K0001804604/spec/"
    ],
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "codes": [
+    "83QM009MJP"
+   ],
+   "surface": "光沢",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "colors": [
+    "ルナグレー",
+    "シーシェル"
+   ]
   },
   {
    "id": "leno-83qm006gjp",
@@ -795,12 +851,28 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "色違いのシーシェルは 83QM009NJP"
+    "色違いのシーシェルは 83QM009NJP（仕様は同じ。2026 年 9 月 18 日発売）",
+    "画面は有機 EL"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009950763/"
+    "https://www.yodobashi.com/product/100000001009950763/",
+    "https://kakaku.com/item/K0001804605/spec/"
    ],
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "codes": [
+    "83QM009NJP"
+   ],
+   "surface": "光沢",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "colors": [
+    "ルナグレー",
+    "シーシェル"
+   ]
   },
   {
    "id": "leno-83n7002bjp",
@@ -965,6 +1037,545 @@
     "baseExact": true,
     "baseWhy": "同じ LOQ 17IRX10 で、CPU・GPU・メモリ・SSD・画面・重さが元モデルと同じ"
    }
+  },
+  {
+   "id": "leno-83hy0041jp",
+   "series": "ideapad-slim5",
+   "name": "IdeaPad Slim 5 Gen 10 16 型（32 GB・有機 EL）",
+   "partNumber": "83HY0041JP",
+   "season": "2025 夏",
+   "released": "2025-05-16",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 350",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": false
+   },
+   "weightKg": 1.69,
+   "batteryVideoHours": 9.3,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": true,
+   "notes": [
+    "画面は有機 EL（120 Hz）",
+    "メモリの空きスロットはない（最大 32 GB）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001691377/spec/",
+    "https://online.nojima.co.jp/commodity/1/4582764781617/",
+    "https://www.e-trend.co.jp/items/1293868"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "ルナグレー"
+   ]
+  },
+  {
+   "id": "leno-83k8007hjp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3 Gen 10 16 型（Ryzen 7・1 TB）",
+   "partNumber": "83K8007HJP",
+   "season": "2025 冬",
+   "released": "2025-12-12",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735HS",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": 8.4,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "メモリの空きスロットはない（最大 24 GB）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001724834/spec/",
+    "https://www.yodobashi.com/product/100000001009579759/",
+    "https://www.sofmap.com/product_detail.aspx?sku=101863564"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "thicknessMm": 16.9,
+   "colors": [
+    "ルナグレー"
+   ]
+  },
+  {
+   "id": "leno-83k20019jp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 10 16 型（Core i7）",
+   "partNumber": "83K20019JP",
+   "season": "2025 春",
+   "released": "2025-02-07",
+   "channel": "店頭",
+   "cpu": "Core i7-13620H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://kakaku.com/item/K0001679219/spec/",
+    "https://review.kakaku.com/review/K0001679219/"
+   ],
+   "wifi": "Wi-Fi 6",
+   "biometrics": "顔認証",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "colors": [
+    "ルナグレー"
+   ]
+  },
+  {
+   "id": "leno-83nv000sjp",
+   "series": "lenovo-j",
+   "name": "Lenovo J13（Windows 11 Pro・5 年保証）",
+   "partNumber": "83NV000SJP",
+   "season": "2025 秋",
+   "released": "2025-09-05",
+   "channel": "店頭",
+   "cpu": "Core 5 210H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.25,
+   "batteryVideoHours": 7.5,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro",
+    "有線 LAN 端子がある",
+    "頑丈さの試験（MIL-STD-810H）を通った本体",
+    "メモリの空きスロットはない（最大 16 GB）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001709264/spec/",
+    "https://p2-ofp.static.pub/ShareResource/JPCatalog/20250902-j13-rt.pdf",
+    "https://www.ksdenki.com/shop/g/g4573680763535/",
+    "https://shop.tsukumo.co.jp/goods/4573680763535/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "biometrics": "指紋認証",
+   "tenkey": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "thicknessMm": 17.95,
+   "warranty": "メーカー 5 年保証",
+   "colors": [
+    "ルナグレー"
+   ]
+  },
+  {
+   "id": "leno-83jx004yjp",
+   "series": "yoga",
+   "name": "Yoga Slim 7i Gen 10 Aura Edition（Core Ultra 5）",
+   "partNumber": "83JX004YJP",
+   "season": "2025 夏",
+   "released": "2025-05-16",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "2880×1800",
+    "touch": null
+   },
+   "weightKg": 1.19,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": true,
+   "notes": [
+    "Aura Edition の前の世代。今の世代は 83QM007WJP など",
+    "画面は有機 EL。解像度は今の世代（WUXGA）より高い",
+    "HDMI・USB-A・microSD がある（今の世代は USB Type-C だけ）"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001691371/spec/",
+    "https://shop.tsukumo.co.jp/goods/4582764681269/"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "シーシェル"
+   ]
+  },
+  {
+   "id": "leno-83j20053jp",
+   "series": "ideapad-slim5",
+   "name": "IdeaPad Slim 5 Light Gen 10（Ryzen 7）",
+   "partNumber": "83J20053JP",
+   "season": "2025 冬",
+   "released": "2025-12-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735HS",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.15,
+   "batteryVideoHours": 11.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "型番が 1 番違い：83J20054JP は CPU が Ryzen 5 7535HS",
+    "メモリは後から増やせない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001725303/spec/",
+    "https://www.yamada-denkiweb.com/9424224016/"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "thicknessMm": 14.3,
+   "colors": [
+    "クラウドグレー"
+   ]
+  },
+  {
+   "id": "leno-83j20054jp",
+   "series": "ideapad-slim5",
+   "name": "IdeaPad Slim 5 Light Gen 10（Ryzen 5）",
+   "partNumber": "83J20054JP",
+   "season": "2025 冬",
+   "released": "2025-12-19",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535HS",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.15,
+   "batteryVideoHours": 11.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "型番が 1 番違い：83J20053JP は CPU が Ryzen 7 7735HS",
+    "メモリは後から増やせない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001725304/spec/",
+    "https://shop.tsukumo.co.jp/goods/4573681463243/",
+    "https://www.e-trend.co.jp/items/1296952"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "thicknessMm": 14.3,
+   "colors": [
+    "クラウドグレー"
+   ]
+  },
+  {
+   "id": "leno-83w70014jp",
+   "series": "chromebook",
+   "name": "Lenovo Chromebook m Gen 10（15.3 型）",
+   "partNumber": "83W70014JP",
+   "season": "2026 夏",
+   "released": "2026-08-06",
+   "channel": "店頭",
+   "cpu": "MediaTek Kompanio 540",
+   "memoryGB": 8,
+   "storageGB": 128,
+   "display": {
+    "inch": 15.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.56,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（ChromeOS）",
+   "copilotPlus": false,
+   "notes": [
+    "ChromeOS。Windows のソフト（デスクトップ版の Office・年賀状ソフトなど）は動かない",
+    "保存は UFS（SSD ではない）",
+    "メモリは後から増やせない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001797917/spec/",
+    "https://helentech.jp/news-lenovo-chromebook-m-15-10-90629/",
+    "https://nttxstore.jp/shop/g/gLV212542/"
+   ],
+   "os": "ChromeOS",
+   "storageType": "UFS",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "camera": "HD（プライバシーシャッター付き）",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "batteryOther": {
+    "hours": 16,
+    "how": "測定方法の記載なし"
+   },
+   "tenkey": true,
+   "thicknessMm": 18.95,
+   "colors": [
+    "ルナグレー"
+   ]
+  },
+  {
+   "id": "leno-83sx003hjp",
+   "series": "chromebook",
+   "name": "Lenovo Chromebook m Gen 11（14 型）",
+   "partNumber": "83SX003HJP",
+   "season": "2026 夏",
+   "released": "2026-06-12",
+   "channel": "店頭",
+   "cpu": "MediaTek Kompanio 540",
+   "memoryGB": 8,
+   "storageGB": 128,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.36,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（ChromeOS）",
+   "copilotPlus": false,
+   "notes": [
+    "ChromeOS。Windows のソフト（デスクトップ版の Office・年賀状ソフトなど）は動かない",
+    "保存は UFS（SSD ではない）",
+    "メモリは後から増やせない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001790480/spec/",
+    "https://www.yamada-denkiweb.com/9427888017/"
+   ],
+   "os": "ChromeOS",
+   "storageType": "UFS",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "camera": "HD",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "batteryOther": {
+    "hours": 18,
+    "how": "測定方法の記載なし"
+   },
+   "colors": [
+    "ルナグレー"
+   ]
+  },
+  {
+   "id": "leno-83hh000ujp",
+   "series": "chromebook",
+   "name": "Lenovo Chromebook Duet Gen 9（10.95 型・2-in-1）",
+   "partNumber": "83HH000UJP",
+   "season": "2024 秋",
+   "released": "2024-10-25",
+   "channel": "店頭",
+   "cpu": "MediaTek Kompanio 838",
+   "memoryGB": 4,
+   "storageGB": 128,
+   "display": {
+    "inch": 10.95,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.51,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（ChromeOS）",
+   "copilotPlus": false,
+   "notes": [
+    "ChromeOS。Windows のソフト（デスクトップ版の Office・年賀状ソフトなど）は動かない",
+    "キーボードが外れてタブレットになる。重さは本体だけの値で、キーボードとカバーを付けると約 1.1 kg",
+    "専用ペン付き",
+    "保存は eMMC（SSD ではない）",
+    "メモリは 4 GB で、後から増やせない"
+   ],
+   "sources": [
+    "https://www.yamada-denkiweb.com/9294463010/",
+    "https://www.e-trend.co.jp/items/1280412",
+    "https://www.sofmap.com/product_detail.aspx?sku=101295535"
+   ],
+   "os": "ChromeOS",
+   "storageType": "eMMC",
+   "wifi": "Wi-Fi 6",
+   "surface": "光沢",
+   "camera": "500 万画素（プライバシーシャッター付き）",
+   "tenkey": false,
+   "thicknessMm": 7.6,
+   "colors": [
+    "ルナグレー"
+   ]
+  },
+  {
+   "id": "leno-83rs16c705",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83RS16C705",
+   "partNumber": "83RS16C705",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core（シリーズ3）",
+   "memoryGB": null,
+   "storageGB": null,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "レノボのサイトでは、シリーズまでしか分からない。メモリ・SSD・Office は値札や展示機で確かめる",
+    "型番の「C7」から、CPU は Core 7 350 と思われる（要確認）",
+    "発売時期は同じシリーズの日本での発売から（要確認）"
+   ],
+   "sources": [
+    "https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/ideapad-s-series-netbooks/ideapad-slim-3-16iwc11/83rs/83rs16c705",
+    "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_16IWC11"
+   ]
+  },
+  {
+   "id": "leno-83rs16c505",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83RS16C505",
+   "partNumber": "83RS16C505",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core（シリーズ3）",
+   "memoryGB": null,
+   "storageGB": null,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "レノボのサイトでは、シリーズまでしか分からない。メモリ・SSD・Office は値札や展示機で確かめる",
+    "型番の「C5」から、CPU は Core 5 と思われる（要確認）",
+    "発売時期は同じシリーズの日本での発売から（要確認）"
+   ],
+   "sources": [
+    "https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/ideapad-s-series-netbooks/ideapad-slim-3-16iwc11/83rs/83rs16c505",
+    "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_16IWC11"
+   ]
+  },
+  {
+   "id": "leno-82xn000gnj",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3 Gen 8 82XN000GNJ",
+   "partNumber": "82XN000GNJ",
+   "season": "2023 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen（7020 シリーズ）",
+   "memoryGB": null,
+   "storageGB": null,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": false,
+   "notes": [
+    "レノボのサイトでは、シリーズまでしか分からない。メモリ・SSD・Office は値札や展示機で確かめる",
+    "CPU は同じシリーズに Ryzen 5 7520U・Ryzen 3 7320U などがあり、どれかは要確認",
+    "メモリは後から増やせない（シリーズ共通）",
+    "発売時期は同じ世代の日本での発売から（要確認）"
+   ],
+   "sources": [
+    "https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/ideapad-s-series-netbooks/ideapad-slim-3-14amn8/82xn/82xn000gnj",
+    "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_14AMN8"
+   ]
   }
  ]
 }

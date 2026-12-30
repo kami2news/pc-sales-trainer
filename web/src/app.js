@@ -334,7 +334,7 @@ function judgeReal(m,k){const c=mcpu(m.cpu),o=[],add=(key,l,st,t)=>o.push({key,l
  if(m.gpu&&!k.needGpu)add('over','用途とのつり合い','ng','専用 GPU 付きで、使い方に対して性能が余る');
  // GPU 付きは数が少ないので、メモリと保存容量だけ届かない機種は「惜しい」とみる（増設や注文時の変更で補えることがある）
  const ng=o.filter(x=>x.st==='ng'),soft=k.needGpu&&ng.every(x=>x.key==='minSsd'||(x.key==='minMem'&&m.memoryGB>=16));return{m,o,fit:!ng.length?(o.some(x=>x.key==='needDisc'&&x.st==='unk')?1:2):soft||(ng.length===1&&!HARD.has(ng[0].key))?1:0,unk:o.filter(x=>x.st==='unk').length}}
-function realPool(){const st=ST.shop||'all';return allModels().filter(x=>x.os!=='macOS').filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
+function realPool(){const st=ST.shop||'all';return allModels().filter(x=>!x.os).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
 const some=(a,n)=>shuf(a.length).slice(0,n).map(i=>a[i]);
 function realNew(){const P=realPool(),g=some(P.filter(x=>x.fit===2),2),near=some(P.filter(x=>x.fit===1),2),bad=some(P.filter(x=>x.fit===0),6-g.length-near.length),L=[...g,...near,...bad];R.real={L:shuf(L.length).map(i=>L[i]),pick:null}}
 const STL={ok:['status-success','合う'],ng:['status-error','合わない'],unk:['status-warning','要確認']};
@@ -344,7 +344,7 @@ function real(){const sc=R.sc,z=R.real,P=realPool(),good=P.filter(x=>x.fit===2),
   <label class="rsel">扱う機種 <select id="shopSel"><option value="all">通常モデルだけ</option>${stores.map(s=>`<option${ST.shop===s?' selected':''} value="${esc(s)}">通常モデルと ${esc(s)} のオリジナル</option>`).join('')}</select></label></div>
   ${x?`<div class="card pad rres ${V[x.fit][2]}" aria-live="polite">${ic(V[x.fit][0],1)}<div><b>${esc(x.m.name)}：${V[x.fit][1]}</b><p>${x.fit===2?'価格と在庫は DB にないので、値札と在庫を確かめてからすすめます。':(x.fit===1?'気になるところは「':'合わない理由は「')+x.o.filter(y=>y.st==='ng'||(x.fit===1&&y.key==='needDisc'&&y.st==='unk')).map(y=>`${y.l}：${y.t}`).join('」「')+'」です。'}${x.unk?' 「要確認」の項目は、実機か仕様表で確かめましょう。':''}</p></div></div>`:'<p class="date" style="margin:0 0 14px;font-size:15px">この 6 台から、最初にお見せする 1 台を選んでください。</p>'}
   <div class="rgrid">${z.L.map((y,i)=>{const m=y.m;return `<button class="card rcard${z.pick===i?' on':''}" data-real="${i}"${done?' disabled':''}><span class="date">${esc(m.mk)}</span><b>${esc(m.name)}</b><span class="rpn">${esc(m.partNumber||'')}${m.original?` ・ ${esc(m.original.store)}${m.original.confirmed===false?'の専用型番':'オリジナル'}`:''}</span>
-   ${done?`<span class="rj">${y.o.map(q=>`<span class="st-${q.st==='unk'?'warn':q.st}">${ic(STL[q.st][0],1)}<span>${esc(q.l)}：${esc(q.t)}</span></span>`).join('')}</span>`:`<span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・SSD ${gb(m.storageGB)}<br>${m.display.inch} 型・${kg(m.weightKg)}<br>CD・DVD ${m.opticalDrive==null?'未確認':m.opticalDrive?'あり':'なし'}${m.gpu?'<br>'+esc(m.gpu):''}</span>`}</button>`}).join('')}</div>
+   ${done?`<span class="rj">${y.o.map(q=>`<span class="st-${q.st==='unk'?'warn':q.st}">${ic(STL[q.st][0],1)}<span>${esc(q.l)}：${esc(q.t)}</span></span>`).join('')}</span>`:`<span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・${stx(m)}<br>${m.display.inch} 型・${kg(m.weightKg)}<br>CD・DVD ${m.opticalDrive==null?'未確認':m.opticalDrive?'あり':'なし'}${m.gpu?'<br>'+esc(m.gpu):''}</span>`}</button>`}).join('')}</div>
   ${!good.length?'<p class="date" style="margin-top:16px;font-size:14px">機種 DB の中に、条件をすべて満たす機種がありません。惜しい機種から、足りないところをどう補うかを考えましょう。</p>':''}</div>
   <div class="foot"><span class="msg">${done?`機種 DB の中で条件に合うのは <b>${good.length}</b> 機種`:''}</span>${done&&good.length?`<button class="km1-btn" id="realAll">合う機種を比べる</button>`:''}<button class="km1-btn km1-btn--primary" id="realNew">${done?'別の 6 台で選ぶ':'6 台を入れ替える'}</button></div></div>`}
 
@@ -545,7 +545,7 @@ const isDue=s=>s.run===0||dayOf(s.t)+GAP[Math.min(s.run,5)]*DAY<=Date.now();
 const wrongIds=()=>new Set(Object.entries(qStat()).filter(([,s])=>!s.run).map(([k])=>k));
 const dueIds=()=>Object.entries(qStat()).filter(([k,s])=>isDue(s)&&qExists(k)).sort((a,b)=>a[1].run-b[1].run||a[1].t-b[1].t).map(([k])=>k);
 /* 売り場の機種で答える：機種 DB の値から、毎回ちがう 4 台を出す。値が分からない機種は使わない */
-const isArm=m=>mcpu(m.cpu).arch==='Arm',win=m=>m.os!=='macOS',lap=m=>m.display.inch<20,yn2=(v,a,b)=>v?a:b;
+const isArm=m=>mcpu(m.cpu).arch==='Arm',win=m=>!m.os,stx=m=>`${m.storageType||'SSD'} ${gb(m.storageGB)}`,lap=m=>m.display.inch<20,yn2=(v,a,b)=>v?a:b;
 const DBQ=[
  {id:'db-disc',cat:'form',kid:'form-types',q:'「年賀状のソフトが CD なんです。そのまま使えるのがいいな」',g:m=>win(m)&&m.opticalDrive===true,b:m=>m.opticalDrive===false&&lap(m),show:['odd'],why:m=>`CD・DVD ${yn2(m.opticalDrive,'あり','なし')}`,ex:'CD を使う方には、まずドライブの有無で絞ります。ない機種でも、外付けのドライブを足す方法があります。'},
  {id:'db-light',cat:'form',kid:'form-size',q:'「毎日、電車で持って歩きます。とにかく軽いのを」',g:m=>win(m)&&m.weightKg&&m.weightKg<=1.05,b:m=>m.weightKg>=1.35&&lap(m),show:['weight'],why:m=>`約 ${m.weightKg} kg`,ex:'毎日持ち運ぶなら 1 kg 前後が楽です。軽い機種は、端子や画面の大きさも一緒に確かめましょう。'},
@@ -560,7 +560,7 @@ const DBQ=[
 function dbMake(id){const T=DBQ.find(x=>x.id===id),A=allModels().filter(m=>m.memoryGB&&m.storageGB),g=pick(A.filter(T.g));if(!g)return null;const L=[g],used=new Set([g.series+g.mk]);
  for(const m of some(A.filter(T.b),400)){if(L.length===4)break;const k=m.series+m.mk;if(used.has(k))continue;used.add(k);L.push(m)}
  if(L.length<4)return null;const o=shuf(4);return{kind:'db',id:T.id,category:T.cat,question:T.q,models:o.map(i=>L[i]),answer:o.indexOf(0),explanation:T.ex,knowledgeId:T.kid,T}}
-const tagHtml=(m,show)=>`<span class="date">${esc(m.mk)}${m.original?`・${esc(m.original.store)}${m.original.confirmed===false?'の専用型番':'オリジナル'}`:''}</span><b>${esc(m.name)}</b><span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・SSD ${gb(m.storageGB)}<br>${m.display.inch} 型${show.includes('weight')?`・${kg(m.weightKg)}`:''}${show.includes('odd')?`<br>CD・DVD ${m.opticalDrive?'あり':'なし'}`:''}${show.includes('touch')?`<br>タッチ ${m.display.touch?'対応':'なし'}`:''}${show.includes('gpu')?`<br>${esc(m.gpu||'CPU に内蔵の GPU')}`:''}${show.includes('batt')?`<br>動画再生時 約 ${m.batteryVideoHours} 時間`:''}</span>`;
+const tagHtml=(m,show)=>`<span class="date">${esc(m.mk)}${m.original?`・${esc(m.original.store)}${m.original.confirmed===false?'の専用型番':'オリジナル'}`:''}</span><b>${esc(m.name)}</b><span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・${stx(m)}<br>${m.display.inch} 型${show.includes('weight')?`・${kg(m.weightKg)}`:''}${show.includes('odd')?`<br>CD・DVD ${m.opticalDrive?'あり':'なし'}`:''}${show.includes('touch')?`<br>タッチ ${m.display.touch?'対応':'なし'}`:''}${show.includes('gpu')?`<br>${esc(m.gpu||'CPU に内蔵の GPU')}`:''}${show.includes('batt')?`<br>動画再生時 約 ${m.batteryVideoHours} 時間`:''}</span>`;
 /* 出題 */
 const WR=()=>(D.quiz.written||[]).map(q=>({...q,kind:'w'}));
 const qAll=()=>[...quizPool(),...WR()];
@@ -648,8 +648,9 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
   ['npu','基本','NPU',x=>T(x,mcpu(x.cpu).npuTops!=null?mcpu(x.cpu).npuTops+' TOPS':null),x=>mcpu(x.cpu).npuTops??null,1,'いちばん高い'],
   ['gpu','基本','GPU',x=>T(x,x.gpu||'CPU に内蔵'),x=>x.gpu||null,0,''],
   ['cp','基本','Copilot+ PC',x=>`<b>${x.copilotPlus===true?'対応':x.copilotPlus===false?'—':unk}</b>`,x=>x.copilotPlus,0,''],
+  ['os','基本','OS',x=>T(x,x.os||'Windows'),x=>x.os||'Windows',0,''],
   ['mem','基本','メモリ',x=>T(x,x.memoryGB?x.memoryGB+' GB':null),x=>x.memoryGB,1,'いちばん多い'],
-  ['ssd','基本','ストレージ',x=>T(x,x.storageGB?'SSD '+gb(x.storageGB):null),x=>x.storageGB,1,'いちばん多い'],
+  ['ssd','基本','ストレージ',x=>T(x,x.storageGB?stx(x):null),x=>x.storageGB,1,'いちばん多い'],
   ['disp','基本','画面',x=>`<b>${x.display.inch} 型</b><div class="note">${[x.display.resolution,!pick.has('touch')&&x.display.touch?'タッチ対応':''].filter(Boolean).map(esc).join('・')}</div>`,x=>x.display.inch+(x.display.resolution||''),0,''],
   ['surface','基本','画面の表面',x=>T(x,x.surface),x=>x.surface??null,0,''],
   ['touch','基本','タッチ',x=>`<b>${yn(x.display.touch,'対応','なし')}</b>`,x=>x.display.touch??null,0,''],
