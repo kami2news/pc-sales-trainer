@@ -875,6 +875,61 @@
    "npuTops": 0,
    "copilotCapable": false,
    "note": "前の世代の設計。NPU なし"
+  },
+  {
+   "name": "Core i5-1340P",
+   "vendor": "Intel",
+   "family": "第 13 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "NPU なし"
+  },
+  {
+   "name": "Core i3-1305U",
+   "vendor": "Intel",
+   "family": "第 13 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "NPU なし"
+  },
+  {
+   "name": "Ryzen 5 7535HS",
+   "vendor": "AMD",
+   "family": "Ryzen 7035 シリーズ",
+   "codename": "Rembrandt-R",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "前の世代の設計。NPU なし"
+  },
+  {
+   "name": "Ryzen 7 7735HS",
+   "vendor": "AMD",
+   "family": "Ryzen 7035 シリーズ",
+   "codename": "Rembrandt-R",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "前の世代の設計。NPU なし"
+  },
+  {
+   "name": "Ryzen AI 5 PRO 340",
+   "vendor": "AMD",
+   "family": "Ryzen AI 300 シリーズ",
+   "codename": "Krackan Point",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 50,
+   "copilotCapable": true,
+   "note": "法人向けの管理機能がある PRO 版"
   }
  ]
 }

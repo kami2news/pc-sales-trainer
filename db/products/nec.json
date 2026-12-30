@@ -1,7 +1,7 @@
 {
  "maker": "nec",
  "makerName": "NEC（NEC パーソナルコンピュータ）",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "series": [
   {
    "id": "x14",
@@ -149,6 +149,11 @@
     "プラチナシルバー",
     "ムーンブラック",
     "アイシーパープル"
+   ],
+   "codes": [
+    "PCS1375NAS",
+    "PCS1375NAB",
+    "PCS1375NAP"
    ]
   },
   {
@@ -197,6 +202,10 @@
    "colors": [
     "ライトシルバー",
     "セージグリーン"
+   ],
+   "codes": [
+    "PCN1355NAS",
+    "PCN1355NAE"
    ]
   },
   {
@@ -305,6 +314,9 @@
     "ネイビーブルー",
     "パールホワイト",
     "オリーブグリーン"
+   ],
+   "codes": [
+    "PCN1675MAL"
    ]
   },
   {
@@ -339,7 +351,12 @@
     "https://www.yodobashi.com/product/100000001010101003/"
    ],
    "wifi": "Wi-Fi 6E",
-   "tenkey": true
+   "tenkey": true,
+   "codes": [
+    "PCN1665MAL",
+    "PCN1665MAS",
+    "PCN1665MAG"
+   ]
   },
   {
    "id": "nec-n1655",
@@ -377,6 +394,10 @@
    "colors": [
     "ネイビーブルー",
     "パールホワイト"
+   ],
+   "codes": [
+    "PCN1655MAL",
+    "PCN1655MAS"
    ]
   },
   {
@@ -385,7 +406,7 @@
    "name": "LAVIE A27 A2795/LA",
    "partNumber": "PC-A2795LAB",
    "season": "2026 春",
-   "released": "2026-08-27",
+   "released": "2026-02-12",
    "channel": "店頭",
    "cpu": "Core i7-1355U",
    "memoryGB": 16,
@@ -400,19 +421,26 @@
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "notes": [],
+   "notes": [
+    "末尾に -B が付く型番は 2026 年 4 月 24 日発売。仕様表の中身は同じ"
+   ],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/",
     "https://news.mynavi.jp/article/20260203-4074596/",
     "https://kakaku.com/item/K0001767422/spec/",
-    "https://www.yodobashi.com/product/100000001009660196/"
+    "https://www.yodobashi.com/product/100000001009660196/",
+    "https://kakaku.com/item/K0001783423/spec/"
    ],
    "ports": {
     "usbC": 1,
     "usbA": 3,
     "card": "SD"
    },
-   "wifi": "Wi-Fi 6E"
+   "wifi": "Wi-Fi 6E",
+   "codes": [
+    "PCA2795LAB",
+    "PCA2795LABB"
+   ]
   },
   {
    "id": "nec-a23",
@@ -420,7 +448,7 @@
    "name": "LAVIE A23 A2355/LA",
    "partNumber": "PC-A2355LAB",
    "season": "2026 春",
-   "released": "2026-08-27",
+   "released": "2026-02-12",
    "channel": "店頭",
    "cpu": "Core i5-1335U",
    "memoryGB": 16,
@@ -430,23 +458,33 @@
     "resolution": "フル HD",
     "touch": null
    },
-   "weightKg": null,
+   "weightKg": 9.6,
    "batteryVideoHours": null,
    "opticalDrive": null,
-   "office": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "notes": [],
+   "notes": [
+    "末尾に -B が付く型番は 2026 年 4 月 24 日発売。仕様表の中身は同じ"
+   ],
    "sources": [
     "https://weekly.ascii.jp/elem/000/004/429/4429229/",
     "https://news.mynavi.jp/article/20260203-4074596/",
-    "https://kakaku.com/item/K0001767424/spec/"
+    "https://kakaku.com/item/K0001767424/spec/",
+    "https://kakaku.com/item/K0001783421/spec/"
    ],
    "ports": {
     "usbC": 1,
     "usbA": 3,
     "card": "SD"
    },
-   "wifi": "Wi-Fi 6E"
+   "wifi": "Wi-Fi 6E",
+   "codes": [
+    "PCA2355LAB",
+    "PCA2355LABB"
+   ],
+   "colors": [
+    "ファインブラック"
+   ]
   },
   {
    "id": "nec-n1685-l",
@@ -1975,6 +2013,10 @@
    "colors": [
     "プルシャンブルー",
     "クラリスゴールド"
+   ],
+   "codes": [
+    "PCN1675MXLN",
+    "PCN1675MXGN"
    ]
   },
   {
@@ -2019,6 +2061,9 @@
    ],
    "colors": [
     "ムーンブラック"
+   ],
+   "codes": [
+    "PCS1376NXB32"
    ]
   },
   {
@@ -2054,7 +2099,12 @@
    ],
    "biometrics": "顔認証",
    "wifi": "Wi-Fi 7",
-   "thicknessMm": 12.9
+   "thicknessMm": 12.9,
+   "codes": [
+    "PCS1355NAS",
+    "PCS1355NAB",
+    "PCS1355NAP"
+   ]
   },
   {
    "id": "nec-sol-s1365-la2",
@@ -2089,7 +2139,12 @@
    ],
    "biometrics": "顔認証",
    "wifi": "Wi-Fi 7",
-   "thicknessMm": 14.3
+   "thicknessMm": 14.3,
+   "codes": [
+    "PCS1365LAS2",
+    "PCS1365LAB2",
+    "PCS1365LAP2"
+   ]
   },
   {
    "id": "nec-n1655-la",
@@ -2112,17 +2167,25 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
-    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
+    "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）",
+    "末尾に -B が付く型番は 2026 年 4 月 24 日発売。仕様表の中身は同じ"
    ],
    "sources": [
-    "https://kakaku.com/item/J0000049859/spec/"
+    "https://kakaku.com/item/J0000049859/spec/",
+    "https://kakaku.com/item/J0000050489/spec/"
    ],
    "colors": [
     "パールホワイト",
     "ネイビーブルー"
    ],
    "wifi": "Wi-Fi 6E",
-   "thicknessMm": 24.6
+   "thicknessMm": 24.6,
+   "codes": [
+    "PCN1655LAL",
+    "PCN1655LAW",
+    "PCN1655LALB",
+    "PCN1655LAWB"
+   ]
   },
   {
    "id": "nec-n1635-la",
@@ -2252,7 +2315,10 @@
    "surface": "光沢",
    "ports": {
     "card": "SD"
-   }
+   },
+   "codes": [
+    "PCA2335LAB2"
+   ]
   },
   {
    "id": "nec-pc-a2355lab2",
@@ -2283,7 +2349,10 @@
    "surface": "光沢",
    "ports": {
     "card": "SD"
-   }
+   },
+   "codes": [
+    "PCA2355LAB2"
+   ]
   },
   {
    "id": "nec-pc-a2765lab2",
@@ -2314,6 +2383,529 @@
    "surface": "光沢",
    "ports": {
     "card": "microSD"
+   },
+   "codes": [
+    "PCA2765LAB2"
+   ]
+  },
+  {
+   "id": "nec-sol-s1375-la",
+   "series": "sol",
+   "name": "LAVIE SOL S1375/LA",
+   "partNumber": "PC-S1375LAS",
+   "season": "2025 秋冬",
+   "released": "2025-10-30",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 258V",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.197,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 14.3,
+   "surface": "非光沢",
+   "camera": "約 200 万画素",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "フェアリーパープル"
+   ],
+   "notes": [
+    "端子は USB Type-C だけ（3 つ）。HDMI や USB-A を使うには変換アダプターがいる",
+    "色ごとの型番：シルバー PC-S1375LAS、黒 PC-S1375LAB、紫 PC-S1375LAP"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000049288/spec/"
+   ],
+   "codes": [
+    "PCS1375LAS",
+    "PCS1375LAB",
+    "PCS1375LAP"
+   ]
+  },
+  {
+   "id": "nec-sol-s1365-la",
+   "series": "sol",
+   "name": "LAVIE SOL S1365/LA",
+   "partNumber": "PC-S1365LAS",
+   "season": "2025 秋冬",
+   "released": "2025-10-30",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.197,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 14.3,
+   "surface": "非光沢",
+   "camera": "約 200 万画素",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "フェアリーパープル"
+   ],
+   "notes": [
+    "端子は USB Type-C だけ（3 つ）。HDMI や USB-A を使うには変換アダプターがいる",
+    "色ごとの型番：シルバー PC-S1365LAS、黒 PC-S1365LAB、紫 PC-S1365LAP"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000049289/spec/"
+   ],
+   "codes": [
+    "PCS1365LAS",
+    "PCS1365LAB",
+    "PCS1365LAP"
+   ]
+  },
+  {
+   "id": "nec-sol-s1355-la",
+   "series": "sol",
+   "name": "LAVIE SOL S1355/LA",
+   "partNumber": "PC-S1355LAS",
+   "season": "2025 秋冬",
+   "released": "2025-10-30",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.197,
+   "batteryVideoHours": 10.8,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 14.3,
+   "surface": "非光沢",
+   "camera": "約 200 万画素",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "フェアリーパープル"
+   ],
+   "notes": [
+    "端子は USB Type-C だけ（3 つ）。HDMI や USB-A を使うには変換アダプターがいる",
+    "色ごとの型番：シルバー PC-S1355LAS、黒 PC-S1355LAB、紫 PC-S1355LAP"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000049290/spec/"
+   ],
+   "codes": [
+    "PCS1355LAS",
+    "PCS1355LAB",
+    "PCS1355LAP"
+   ]
+  },
+  {
+   "id": "nec-n1375-la",
+   "series": "n13",
+   "name": "LAVIE N13 Slim N1375/LA",
+   "partNumber": "PC-N1375LAM",
+   "season": "2025 秋冬",
+   "released": "2025-10-30",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735HS",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.175,
+   "batteryVideoHours": 11.0,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 15.0,
+   "surface": "非光沢",
+   "camera": "約 200 万画素",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "ポーラーブルー"
+   ],
+   "notes": [
+    "メモリは増設できない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001717114/spec/"
+   ],
+   "codes": [
+    "PCN1375LAM"
+   ]
+  },
+  {
+   "id": "nec-n1355-la",
+   "series": "n13",
+   "name": "LAVIE N13 Slim N1355/LA",
+   "partNumber": "PC-N1355LAS",
+   "season": "2025 秋冬",
+   "released": "2025-10-30",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535HS",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.175,
+   "batteryVideoHours": 11.0,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 15.0,
+   "surface": "非光沢",
+   "camera": "約 200 万画素",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "ライトシルバー",
+    "ポーラーブルー"
+   ],
+   "notes": [
+    "メモリは増設できない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000049292/spec/"
+   ],
+   "codes": [
+    "PCN1355LAS"
+   ]
+  },
+  {
+   "id": "nec-n135d-la",
+   "series": "n13",
+   "name": "LAVIE N13 Slim N135D/LA",
+   "partNumber": "PC-N135DLAM",
+   "season": "2026 夏",
+   "released": "2026-07-23",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535HS",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.175,
+   "batteryVideoHours": 11.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 15.0,
+   "surface": "非光沢",
+   "camera": "約 200 万画素",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "ポーラーブルー",
+    "ライトシルバー"
+   ],
+   "notes": [
+    "メモリは増設できない"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000051062/spec/"
+   ],
+   "codes": [
+    "PCN135DLAM"
+   ]
+  },
+  {
+   "id": "nec-a2375-la",
+   "series": "a-series",
+   "name": "LAVIE A23 A2375/LA",
+   "partNumber": "PC-A2375LAB",
+   "season": "2026 春",
+   "released": "2026-02-12",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 9.6,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "ports": {
+    "card": "SD"
+   },
+   "notes": [
+    "末尾に -B が付く型番は 2026 年 4 月 24 日発売。仕様表の中身は同じ"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001767423/spec/",
+    "https://kakaku.com/item/K0001783422/spec/"
+   ],
+   "codes": [
+    "PCA2375LAB",
+    "PCA2375LABB"
+   ],
+   "colors": [
+    "ファインブラック"
+   ]
+  },
+  {
+   "id": "nec-n157c-la",
+   "series": "n15",
+   "name": "LAVIE N15 N157C/LA",
+   "partNumber": "PC-N157CLAW",
+   "season": "2026 夏",
+   "released": "2026-05-28",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 3.6,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 22.8,
+   "tenkey": true,
+   "camera": "約 92 万画素",
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "colors": [
+    "パールホワイト"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001788088/spec/",
+    "https://online.nojima.co.jp/commodity/1/4573640715383/"
+   ],
+   "codes": [
+    "PCN157CLAW"
+   ]
+  },
+  {
+   "id": "nec-n153c-ka",
+   "series": "n15",
+   "name": "LAVIE N15 N153C/KA",
+   "partNumber": "PC-N153CKAL",
+   "season": "2026 秋",
+   "released": "2026-09-03",
+   "channel": "店頭",
+   "cpu": "Core i3-1315U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 2.1,
+   "batteryVideoHours": 3.4,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 22.8,
+   "tenkey": true,
+   "camera": "約 92 万画素",
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "colors": [
+    "ネイビーブルー"
+   ],
+   "notes": [
+    "光学ドライブの記載がなく未確認。本体で確かめる"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001801547/spec/",
+    "https://online.nojima.co.jp/commodity/1/4573640720158/"
+   ],
+   "codes": [
+    "PCN153CKAL"
+   ]
+  },
+  {
+   "id": "nec-n1675lx-nojima",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1675LXL-N",
+   "partNumber": "PC-N1675LXL-N",
+   "season": "2026 春",
+   "released": "2026-02",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 4.2,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "colors": [
+    "ネイビーブルー",
+    "オリーブグリーン"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 24.6,
+   "notes": [
+    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
+    "オリーブグリーンは PC-N1675LXE-N"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4573640693728/",
+    "https://online.nojima.co.jp/commodity/1/4573640693735/"
+   ],
+   "codes": [
+    "PCN1675LXLN",
+    "PCN1675LXEN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1675LAL",
+    "diff": "CPU・メモリ・SSD は元モデルと同じ。ほかの違いは未確認",
+    "points": [],
+    "baseId": "nec-n1675-la",
+    "baseExact": true,
+    "baseWhy": "型番の LA を LX に替え、末尾に店の文字 N が付く。CPU・メモリ・SSD は元モデルと同じ"
+   }
+  },
+  {
+   "id": "nec-n1685lx-nojima",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1685LXL-N",
+   "partNumber": "PC-N1685LXL-N",
+   "season": "2026 春",
+   "released": "2026-02",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 4.1,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "colors": [
+    "ネイビーブルー",
+    "オリーブグリーン"
+   ],
+   "notes": [
+    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
+    "オリーブグリーンは PC-N1685LXE-N"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4573640693605/",
+    "https://online.nojima.co.jp/commodity/1/4573640693735/"
+   ],
+   "codes": [
+    "PCN1685LXLN",
+    "PCN1685LXEN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1685LAL",
+    "diff": "CPU・メモリ・SSD は元モデルと同じ。ほかの違いは未確認",
+    "points": [],
+    "baseId": "nec-n1685-l",
+    "baseExact": true,
+    "baseWhy": "型番の LA を LX に替え、末尾に店の文字 N が付く。CPU・メモリ・SSD は元モデルと同じ"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "maker": "dynabook",
  "makerName": "dynabook（Dynabook）",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "series": [
   {
    "id": "xp",
@@ -2026,26 +2026,28 @@
    "copilotPlus": false,
    "original": {
     "store": "ノジマ",
-    "label": "ノジマ 専用型番",
-    "confirmed": false,
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
     "baseModel": "P1T5A3PL",
-    "diff": null,
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ。どちらも DVD 付き",
     "points": [],
     "baseId": "dyn-t5-a3",
     "baseExact": true,
-    "baseWhy": "T シリーズと同じ筐体・重さ・Core 5 120U・DVD ドライブ"
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。T シリーズと同じ筐体・重さ・Core 5 120U・DVD ドライブ"
    },
    "notes": [
-    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
-    "E シリーズは量販店向けの名前（T・C シリーズに近い構成）",
-    "通常モデルとの違いは出典で未確認",
-    "ノジマ オンラインの仕様表は別機種のものが載っているため、商品名の仕様だけを入れた"
+    "E シリーズは量販店向けの名前（T・C シリーズに近い構成）"
    ],
    "sources": [
+    "https://dynabook.com/c/catalog/dbi-634.pdf",
     "https://online.nojima.co.jp/commodity/1/4571588194482/"
    ],
    "colors": [
     "アッシュゴールド"
+   ],
+   "biometrics": "顔認証・指紋",
+   "codes": [
+    "P1E5A3NG"
    ]
   },
   {
@@ -2071,26 +2073,28 @@
    "copilotPlus": false,
    "original": {
     "store": "ノジマ",
-    "label": "ノジマ 専用型番",
-    "confirmed": false,
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
     "baseModel": "P1T6A3PL",
-    "diff": null,
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ。どちらも DVD 付き",
     "points": [],
     "baseId": "dyn-t6",
     "baseExact": true,
-    "baseWhy": "T シリーズと同じ筐体・重さ・Core 7 150U・DVD ドライブ（ブルーレイの E8 は T7 が元）"
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。T シリーズと同じ筐体・重さ・Core 7 150U・DVD ドライブ"
    },
    "notes": [
-    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
-    "E シリーズは量販店向けの名前（T・C シリーズに近い構成）",
-    "通常モデルとの違いは出典で未確認",
-    "ノジマ オンラインの仕様表は別機種のものが載っているため、商品名の仕様だけを入れた"
+    "E シリーズは量販店向けの名前（T・C シリーズに近い構成）"
    ],
    "sources": [
+    "https://dynabook.com/c/catalog/dbi-634.pdf",
     "https://online.nojima.co.jp/commodity/1/4571588194529/"
    ],
    "colors": [
     "アッシュブルー"
+   ],
+   "biometrics": "顔認証・指紋",
+   "codes": [
+    "P1E7A3NL"
    ]
   },
   {
@@ -2116,27 +2120,29 @@
    "copilotPlus": false,
    "original": {
     "store": "ノジマ",
-    "label": "ノジマ 専用型番",
-    "confirmed": false,
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
     "baseModel": "P2T7A3PL",
-    "diff": null,
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ。どちらもブルーレイ付き",
     "points": [],
     "baseId": "dyn-t7",
     "baseExact": true,
-    "baseWhy": "T シリーズと同じ筐体・重さ・Core 7 150U・ブルーレイドライブ"
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。T シリーズと同じ筐体・重さ・Core 7 150U・ブルーレイドライブ"
    },
    "notes": [
-    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
     "E シリーズは量販店向けの名前（T・C シリーズに近い構成）",
-    "ブルーレイドライブ",
-    "通常モデルとの違いは出典で未確認",
-    "ノジマ オンラインの仕様表は別機種のものが載っているため、商品名の仕様だけを入れた"
+    "ブルーレイドライブ"
    ],
    "sources": [
+    "https://dynabook.com/c/catalog/dbi-634.pdf",
     "https://online.nojima.co.jp/commodity/1/4571588196516/"
    ],
    "colors": [
     "アッシュブルー"
+   ],
+   "biometrics": "顔認証・指紋",
+   "codes": [
+    "P1E8A3NL"
    ]
   },
   {
@@ -2148,41 +2154,48 @@
    "released": null,
    "channel": "店頭",
    "cpu": "Core i7-1355U",
-   "memoryGB": null,
-   "storageGB": null,
+   "memoryGB": 16,
+   "storageGB": 512,
    "display": {
     "inch": 15.6,
-    "resolution": null,
-    "touch": null
+    "resolution": "フル HD",
+    "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.98,
+   "batteryVideoHours": 4.0,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "original": {
     "store": "ノジマ",
-    "label": "ノジマ 専用型番",
-    "confirmed": false,
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
     "baseModel": "P1T6ABPG",
-    "diff": null,
-    "points": [],
+    "diff": "SSD 512 GB（元モデルは 256 GB）・光学ドライブはブルーレイ（元モデルは DVD）",
+    "points": [
+     "ssd"
+    ],
     "baseId": "dyn-t6-ab",
     "baseExact": true,
-    "baseWhy": "15.6 型 T シリーズと同じ筐体・Core i7-1355U・DVD ドライブ"
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。15.6 型 T シリーズと同じ筐体・Core i7-1355U・DVD ドライブ"
    },
    "notes": [
-    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
     "E シリーズは量販店向けの名前（T・C シリーズに近い構成）",
-    "ブルーレイドライブ",
-    "通常モデルとの違いは出典で未確認",
-    "ノジマ オンラインの仕様表は別機種のものが載っているため、商品名の仕様だけを入れた"
+    "ブルーレイドライブ"
    ],
    "sources": [
+    "https://dynabook.com/c/catalog/dbi-605.pdf",
     "https://online.nojima.co.jp/commodity/1/4571588181994/"
    ],
    "colors": [
     "プレシャスブルー"
+   ],
+   "biometrics": "顔認証・指紋",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 23.8,
+   "surface": "非光沢",
+   "codes": [
+    "P1E7ABNL"
    ]
   },
   {
@@ -2194,40 +2207,46 @@
    "released": null,
    "channel": "店頭",
    "cpu": "Core i5-1334U",
-   "memoryGB": null,
-   "storageGB": null,
+   "memoryGB": 16,
+   "storageGB": 256,
    "display": {
     "inch": 15.6,
-    "resolution": null,
-    "touch": null
+    "resolution": "フル HD",
+    "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.98,
+   "batteryVideoHours": 4.0,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "original": {
     "store": "ノジマ",
-    "label": "ノジマ 専用型番",
-    "confirmed": false,
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
     "baseModel": "P1T5ABPG",
-    "diff": null,
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ。どちらも DVD 付き",
     "points": [],
     "baseId": "dyn-t5-ab",
     "baseExact": true,
-    "baseWhy": "15.6 型 T シリーズと同じ筐体・Core i5-1334U・DVD ドライブ"
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。15.6 型 T シリーズと同じ筐体・Core i5-1334U・DVD ドライブ"
    },
    "notes": [
-    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
     "E シリーズは量販店向けの名前（T・C シリーズに近い構成）",
-    "通常モデルとの違いは出典で未確認",
-    "ノジマ オンラインの仕様表は別機種のものが載っているため、商品名の仕様だけを入れた"
+    "DVD スーパーマルチ付き"
    ],
    "sources": [
+    "https://dynabook.com/c/catalog/dbi-605.pdf",
     "https://online.nojima.co.jp/commodity/1/4571588182007/"
    ],
    "colors": [
     "サテンゴールド"
+   ],
+   "biometrics": "顔認証・指紋",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 23.8,
+   "surface": "非光沢",
+   "codes": [
+    "P1E5ABNG"
    ]
   },
   {
@@ -2243,32 +2262,30 @@
    "storageGB": 512,
    "display": {
     "inch": 13.3,
-    "resolution": null,
-    "touch": null
+    "resolution": "WUXGA",
+    "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 0.899,
+   "batteryVideoHours": 17.0,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "original": {
     "store": "ノジマ",
-    "label": "ノジマ 専用型番",
-    "confirmed": false,
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
     "baseModel": "P1G7APEB",
-    "diff": null,
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ",
     "points": [],
     "baseId": "dyn-g7-a",
     "baseExact": true,
-    "baseWhy": "型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。型番の 7 文字目は店の文字。通常モデルは P（例：P1G6ADBL → P1G6AP…）"
    },
    "notes": [
-    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
-    "セレストブルーは P1G7ANEL",
-    "通常モデルとの違いは出典で未確認",
-    "SSD は商品名で 512 GB、ノジマの特設ページでは 256 GB と食い違う（ノジマ オンラインの仕様表は別機種のものが載っている）。要確認"
+    "セレストブルーは P1G7ANEL"
    ],
    "sources": [
+    "https://dynabook.com/c/catalog/dbi-615.pdf",
     "https://online.nojima.co.jp/commodity/1/4571588186036/",
     "https://online.nojima.co.jp/commodity/1/4571588186159/",
     "https://www.nojima.co.jp/campaign/student_pc_2027/"
@@ -2276,6 +2293,15 @@
    "colors": [
     "ネビュラブラック",
     "セレストブルー"
+   ],
+   "biometrics": "顔認証・指紋",
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素（シャッター付き）",
+   "thicknessMm": 18.7,
+   "surface": "非光沢",
+   "codes": [
+    "P1G7ANEB",
+    "P1G7ANEL"
    ]
   },
   {
@@ -2470,13 +2496,15 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001810990/spec/"
+    "https://kakaku.com/item/K0001810990/spec/",
+    "https://pc.watch.impress.co.jp/docs/news/2157285.html"
    ],
    "colors": [
     "スターリンググレー"
    ],
    "wifi": "Wi-Fi 6E",
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "camera": "約 92 万画素"
   },
   {
    "id": "dyn-m6-a",
@@ -2834,6 +2862,1146 @@
    ],
    "wifi": "Wi-Fi 6E",
    "thicknessMm": 19.9
+  },
+  {
+   "id": "dyn-t9-a3",
+   "series": "t",
+   "name": "dynabook T9（Core 7 350）",
+   "partNumber": "P2T9A3PL",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.99,
+   "batteryVideoHours": 7.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "replaceableBattery": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "顔認証",
+   "camera": "約 200 万画素",
+   "surface": "非光沢",
+   "thicknessMm": 25.7,
+   "tenkey": true,
+   "colors": [
+    "アッシュブルー"
+   ],
+   "notes": [
+    "ブルーレイ（BDXL）付き",
+    "メモリは増設できない（32 GB）",
+    "自分で交換できる電池"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/26-fw-lu.pdf",
+    "https://online.nojima.co.jp/commodity/1/4571588187941/"
+   ],
+   "codes": [
+    "P2T9A3PL"
+   ],
+   "warranty": "メーカー 2 年"
+  },
+  {
+   "id": "dyn-c7-y",
+   "series": "c",
+   "name": "dynabook C7/Y",
+   "partNumber": "P1C7YPEL",
+   "season": "2025 春",
+   "released": "2025-02-14",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.85,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "thicknessMm": 21.9,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "surface": "非光沢",
+   "colors": [
+    "アッシュブルー",
+    "アッシュゴールド",
+    "プレシャスシルバー"
+   ],
+   "notes": [
+    "色ごとの型番：ブルー P1C7YPEL、ゴールド P1C7YPEG、シルバー P1C7YPES",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/25-sp-lu.pdf",
+    "https://kakaku.com/item/J0000047268/spec/"
+   ],
+   "codes": []
+  },
+  {
+   "id": "dyn-t5-y",
+   "series": "t",
+   "name": "dynabook T5/Y",
+   "partNumber": "P1T5YPEL",
+   "season": "2025 春",
+   "released": "2025-02-14",
+   "channel": "店頭",
+   "cpu": "Core i3-1305U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.99,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": true,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "thicknessMm": 25.7,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "surface": "非光沢",
+   "colors": [
+    "アッシュブルー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/25-sp-lu.pdf",
+    "https://kakaku.com/item/K0001675947/"
+   ],
+   "codes": []
+  },
+  {
+   "id": "dyn-c5-y",
+   "series": "c",
+   "name": "dynabook C5/Y",
+   "partNumber": "P1C5YPES",
+   "season": "2025 春",
+   "released": "2025-02-14",
+   "channel": "店頭",
+   "cpu": "Core i3-1305U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.77,
+   "batteryVideoHours": 4.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "thicknessMm": 19.9,
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "colors": [
+    "プレシャスシルバー"
+   ],
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/25-sp-lu.pdf",
+    "https://kakaku.com/item/K0001675971/"
+   ],
+   "codes": []
+  },
+  {
+   "id": "dyn-x8-y",
+   "series": "x",
+   "name": "dynabook X8/Y",
+   "partNumber": "P1X8YPBL",
+   "season": "2024 秋冬",
+   "released": "2024-11-15",
+   "channel": "店頭",
+   "cpu": "Core i7-1360P",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.937,
+   "batteryVideoHours": 10.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "replaceableBattery": true,
+   "biometrics": "指紋",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.9,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 3,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "ダークテックブルー",
+    "シルバー"
+   ],
+   "notes": [
+    "自分で交換できる電池",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/25-sp-lu.pdf",
+    "https://kakaku.com/item/J0000046626/spec/"
+   ],
+   "codes": []
+  },
+  {
+   "id": "dyn-g6-y",
+   "series": "g",
+   "name": "dynabook G6/Y",
+   "partNumber": "P1G6YPBL",
+   "season": "2024 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1340P",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 0.875,
+   "batteryVideoHours": 7.5,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 17.9,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "オニキスブルー",
+    "ホワイト"
+   ],
+   "notes": [
+    "重さは青が約 875 g、白が約 879 g",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/25-sp-lu.pdf",
+    "https://kakaku.com/item/J0000046625/spec/"
+   ],
+   "codes": []
+  },
+  {
+   "id": "dyn-g6-z",
+   "series": "g",
+   "name": "dynabook G6/Z",
+   "partNumber": "P1G6ZPEB",
+   "season": "2025 秋冬",
+   "released": "2025-10",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 125U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.849,
+   "batteryVideoHours": 11.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.7,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "ネビュラブラック",
+    "セレストブルー"
+   ],
+   "notes": [
+    "色ごとの型番：黒 P1G6ZPEB、青 P1G6ZPEL",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://kakaku.com/item/J0000048691/spec/",
+    "https://dynabook.com/c/catalog/26-sp-lu.pdf"
+   ],
+   "codes": []
+  },
+  {
+   "id": "dyn-m7-y",
+   "series": "m",
+   "name": "dynabook M7/Y",
+   "partNumber": "P1M7YPEL",
+   "season": "2025 夏",
+   "released": "2025-05-16",
+   "channel": "店頭",
+   "cpu": "Core i7-1360P",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.75,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "オニキスブルー"
+   ],
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/25-sm-lu.pdf",
+    "https://kakaku.com/item/K0001689553/spec/"
+   ],
+   "codes": []
+  },
+  {
+   "id": "dyn-m7-a",
+   "series": "m",
+   "name": "dynabook M7/A",
+   "partNumber": "P1M7APEL",
+   "season": "2026 春",
+   "released": "2026-02-27",
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 5.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.75,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "オニキスブルー"
+   ],
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001769954/spec/",
+    "https://joshinweb.jp/pc/73664/4571588160333.html"
+   ],
+   "codes": []
+  },
+  {
+   "id": "dyn-c8-y-nojima",
+   "series": "c",
+   "name": "dynabook C8 P1C8YNEG",
+   "partNumber": "P1C8YNEG",
+   "season": "2025 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.85,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "thicknessMm": 21.9,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "surface": "非光沢",
+   "colors": [
+    "アッシュゴールド"
+   ],
+   "notes": [
+    "自分で交換できる電池"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-555.pdf"
+   ],
+   "codes": [
+    "P1C8YNEG"
+   ],
+   "camera": "約 200 万画素（シャッター付き）",
+   "replaceableBattery": true,
+   "biometrics": "顔認証",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1C7YPEL",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）",
+    "points": [
+     "mem"
+    ],
+    "baseId": "dyn-c7-y",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。C7/Y と同じ Core i7-1355U・16 型・重さ"
+   }
+  },
+  {
+   "id": "dyn-c7-y-nojima",
+   "series": "c",
+   "name": "dynabook C7 P1C7YNEG",
+   "partNumber": "P1C7YNEG",
+   "season": "2025 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.85,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "thicknessMm": 21.9,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "surface": "非光沢",
+   "colors": [
+    "アッシュゴールド"
+   ],
+   "notes": [],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-521.pdf"
+   ],
+   "codes": [
+    "P1C7YNEG"
+   ],
+   "camera": "約 200 万画素（シャッター付き）",
+   "biometrics": "顔認証",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1C7YPEL",
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ",
+    "points": [],
+    "baseId": "dyn-c7-y",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。品名も同じ C7"
+   }
+  },
+  {
+   "id": "dyn-e6-y-nojima",
+   "series": "e",
+   "name": "dynabook E6 P1E6YNEL",
+   "partNumber": "P1E6YNEL",
+   "season": "2025 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.99,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": true,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "thicknessMm": 25.7,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "surface": "非光沢",
+   "colors": [
+    "アッシュブルー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き",
+    "E シリーズはノジマ向けの名前"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-521.pdf"
+   ],
+   "codes": [
+    "P1E6YNEL"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1T5YPEL",
+    "diff": "CPU が Core i5-1334U（元モデルは Core i3-1305U）",
+    "points": [],
+    "baseId": "dyn-t5-y",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。T5/Y と同じ筐体・重さ・256 GB・DVD ドライブ"
+   }
+  },
+  {
+   "id": "dyn-c5-y-nojima",
+   "series": "c",
+   "name": "dynabook C5 P1C5YNES",
+   "partNumber": "P1C5YNES",
+   "season": "2025 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i3-1305U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.77,
+   "batteryVideoHours": 4.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "thicknessMm": 19.9,
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "colors": [
+    "プレシャスシルバー"
+   ],
+   "notes": [],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-537.pdf"
+   ],
+   "codes": [
+    "P1C5YNES"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1C5YPES",
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ",
+    "points": [],
+    "baseId": "dyn-c5-y",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。品名も同じ C5"
+   }
+  },
+  {
+   "id": "dyn-x8-y-nojima",
+   "series": "x",
+   "name": "dynabook X8 P1X8YNBL",
+   "partNumber": "P1X8YNBL",
+   "season": "2025 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1360P",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.937,
+   "batteryVideoHours": 10.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "replaceableBattery": true,
+   "biometrics": "指紋",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.9,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 3,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "ダークテックブルー"
+   ],
+   "notes": [],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-553.pdf"
+   ],
+   "codes": [
+    "P1X8YNBL"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1X8YPBL",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）",
+    "points": [
+     "mem"
+    ],
+    "baseId": "dyn-x8-y",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。品名も同じ X8"
+   }
+  },
+  {
+   "id": "dyn-g6-a-nojima",
+   "series": "g",
+   "name": "dynabook G6 P1G6ANEB",
+   "partNumber": "P1G6ANEB",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 125U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.849,
+   "batteryVideoHours": 11.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "colors": [
+    "ネビュラブラック",
+    "セレストブルー"
+   ],
+   "biometrics": "顔認証・指紋",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 18.7,
+   "notes": [
+    "セレストブルーは P1G6ANEL"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-615.pdf"
+   ],
+   "codes": [
+    "P1G6ANEB",
+    "P1G6ANEL"
+   ],
+   "camera": "約 200 万画素（シャッター付き）",
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1G6APEB",
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ",
+    "points": [],
+    "baseId": "dyn-g6-a",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。品名も同じ G6"
+   }
+  },
+  {
+   "id": "dyn-g6-z-nojima",
+   "series": "g",
+   "name": "dynabook G6 P1G6ZNBB",
+   "partNumber": "P1G6ZNBB",
+   "season": "2025 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 125U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.849,
+   "batteryVideoHours": 11.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.7,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "ネビュラブラック",
+    "セレストブルー"
+   ],
+   "notes": [
+    "セレストブルーは P1G6ZNBL"
+   ],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-567.pdf"
+   ],
+   "codes": [
+    "P1G6ZNBB",
+    "P1G6ZNBL"
+   ],
+   "camera": "約 200 万画素（シャッター付き）",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1G6ZPEB",
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ",
+    "points": [],
+    "baseId": "dyn-g6-z",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。品名も同じ G6"
+   }
+  },
+  {
+   "id": "dyn-g6-y-nojima",
+   "series": "g",
+   "name": "dynabook G6 P1G6YNBL",
+   "partNumber": "P1G6YNBL",
+   "season": "2024 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1340P",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 0.875,
+   "batteryVideoHours": 7.5,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 17.9,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "オニキスブルー"
+   ],
+   "notes": [],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-506.pdf"
+   ],
+   "codes": [
+    "P1G6YNBL"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1G6YPBL",
+    "diff": "SSD 512 GB（元モデルは 256 GB）",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "dyn-g6-y",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。品名も同じ G6"
+   }
+  },
+  {
+   "id": "dyn-m8-y-nojima",
+   "series": "m",
+   "name": "dynabook M8 P1M8YNEL",
+   "partNumber": "P1M8YNEL",
+   "season": "2025 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1360P",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.75,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "オニキスブルー"
+   ],
+   "notes": [],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-542.pdf"
+   ],
+   "codes": [
+    "P1M8YNEL"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1M7YPEL",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）",
+    "points": [
+     "mem"
+    ],
+    "baseId": "dyn-m7-y",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。M7/Y と同じ Core i7-1360P・14 型・重さ"
+   }
+  },
+  {
+   "id": "dyn-m7-y-nojima",
+   "series": "m",
+   "name": "dynabook M7 P1M7YNEL",
+   "partNumber": "P1M7YNEL",
+   "season": "2025 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1360P",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": 5.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.75,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "オニキスブルー"
+   ],
+   "notes": [],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-542.pdf"
+   ],
+   "codes": [
+    "P1M7YNEL"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1M7YPEL",
+    "diff": "カタログの仕様表では、CPU・メモリ・SSD・重さ・電池は元モデルと同じ",
+    "points": [],
+    "baseId": "dyn-m7-y",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。品名も同じ M7"
+   }
+  },
+  {
+   "id": "dyn-m7-a-nojima",
+   "series": "m",
+   "name": "dynabook M7 P1M7ANEL",
+   "partNumber": "P1M7ANEL",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 5.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.75,
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "colors": [
+    "オニキスブルー"
+   ],
+   "notes": [],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-610.pdf"
+   ],
+   "codes": [
+    "P1M7ANEL"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "biometrics": "顔認証",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1M7APEL",
+    "diff": "SSD 256 GB（元モデルは 512 GB で、店モデルの方が少ない）",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "dyn-m7-a",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。品名も同じ M7"
+   }
+  },
+  {
+   "id": "dyn-m5-a-nojima",
+   "series": "m",
+   "name": "dynabook M5 P1M5A3NL",
+   "partNumber": "P1M5A3NL",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 5.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "colors": [
+    "オニキスブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.75,
+   "notes": [],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-675.pdf"
+   ],
+   "codes": [
+    "P1M5A3NL"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "biometrics": "顔認証",
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1M6APEL",
+    "diff": "SSD 512 GB（元モデルは 256 GB）",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "dyn-m6-a",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。M6 と同じ Core 5 120U・14 型・重さ・電池"
+   }
+  },
+  {
+   "id": "dyn-m6-a2-nojima",
+   "series": "m",
+   "name": "dynabook M6 P1M6A2NH",
+   "partNumber": "P1M6A2NH",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.199,
+   "batteryVideoHours": 12.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "colors": [
+    "スターリンググレー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 19.9,
+   "notes": [],
+   "sources": [
+    "https://dynabook.com/c/catalog/dbi-652.pdf",
+    "https://online.nojima.co.jp/commodity/1/4571588203061/",
+    "https://pc.watch.impress.co.jp/docs/news/2157285.html"
+   ],
+   "codes": [
+    "P1M6A2NH"
+   ],
+   "camera": "約 200 万画素（シャッター付き）",
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "biometrics": "顔認証",
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ オリジナル",
+    "confirmed": true,
+    "baseModel": "P1M6A2PH",
+    "diff": "Wi-Fi 7（元モデルは Wi-Fi 6E）・カメラ 約 200 万画素（元モデルは約 92 万画素）",
+    "points": [
+     "cam"
+    ],
+    "baseId": "dyn-m6-a2",
+    "baseExact": true,
+    "baseWhy": "dynabook の店頭カタログに「当社とノジマとの独自仕様のモデル」とある。品名も同じ M6"
+   }
   }
  ]
 }

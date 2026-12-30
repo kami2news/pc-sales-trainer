@@ -1,6 +1,6 @@
 # 機種 DB / Product DB
 
-量販店で売られている 2026 年以降のノート PC を、メーカーごとに 1 ファイルで持つ。FMV は、売り場にまだ並ぶ 2023〜2025 年のモデルも入れている。接客練習の候補、比較ページ、知識カードの例に使う。少しずつ足していく。
+量販店で売られている 2026 年以降のノート PC を、メーカーごとに 1 ファイルで持つ。FMV・Dell・dynabook・NEC は、売り場にまだ並ぶ 2025 年以前のモデルも入れている。接客練習の候補、比較ページ、知識カードの例に使う。少しずつ足していく。
 
 *Retail laptops sold in Japanese electronics stores from 2026 on, one file per maker. Used for role-play candidates, the comparison page and knowledge cards. Grown in small batches.*
 
@@ -47,13 +47,15 @@
 - 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ、富士通の仕様ページの店向け型番）：ヨドバシカメラ 40 件、エディオン 37 件、ヤマダデンキ 15 件、ジョーシン 15 件、ノジマ 13 件、ビックカメラ 11 件、ケーズデンキ 7 件。価格は入れていない
 - 2026-12-29 の調べ（ヨドバシカメラの通販サイトの仕様欄）：専用 GPU 付き・一体型・Lenovo・Surface・Mac・MSI・Acer・GIGABYTE を 118 件足した。色違いは 1 件にまとめ、注文時に仕様を選ぶ機種と 8 型の携帯ゲーム機は入れていない。店オリジナルを調べた範囲は下にまとめた
 - 2026-12-30 の調べ（富士通の仕様ページ）：FMV を 33 件足した（通常モデル 23 件・ノジマの専用型番 10 件）。2026 年 10 月以降の FMV は型名が K0 で始まるので、売り場の表記を `codes` に持たせた
+- 2026-12-30 の調べ（2 回目）：Dell 33 件・dynabook 22 件・NEC 11 件を足した。dynabook の店モデルは、メーカーの店頭カタログ（`https://dynabook.com/c/catalog/dbi-番号.pdf`）に「当社とノジマとの独自仕様のモデル」とあるので `confirmed: true` にした
+- Dell の型番の末尾は、C と D が一般の市販モデル、N がノジマ、YD がヨドバシ、E6 がエディオン、J がジョーシン。D は店専用ではないので、C の機種の `codes` に入れる
 - FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N。J はジャパネット、H は量販 7 社でないため入れていない）。型番だけで判断したものは `confirmed: false`
 - **どの機種にも型番を入れる。** 型番が分からない機種は入れない（`check_products.py` が止める）。色違いの型番はメモに書く
 - **店オリジナルは元モデル（通常モデル）と `baseId` で紐づける。** 元モデルはメーカーや店の資料で確かめる（FMV は富士通の仕様ページに店頭向けの品名と型名が並ぶ。dynabook は型番の 7 文字目が店の文字で、P にすると通常モデル。NEC は番号に 1 を足して店向けにする〈N1675 → N1676〉。エディオンは商品説明に「一般の市販モデル〈型番〉をベースに」と書く） 元モデルが DB になければ、通常モデルとして足してから紐づける（2026-12-04 は価格.com の仕様表から 34 機種を足した）。`baseExact: true` のときは、CPU・メモリ・SSD・タッチ・光学ドライブの違いを比較表が自動で出し、そのセルも色を付ける
 - 下の一覧表は `python3 tools/build_products_readme.py` で作り直す
 - 検査（`python3 tools/check_products.py`、`tools/check.py` からも呼ばれる）：CPU が `cpus.json` にあるか、`id` の重複、値の範囲、Copilot+ PC の食い違い（CPU が要件を満たさない・メモリ 16 GB 未満）、価格の欄がないこと、機種の出典、`baseId` が同じメーカーの通常モデルを指しているか
 
-## いま入っている機種（417 件、2026-12-30 時点） / Current models
+## いま入っている機種（483 件、2026-12-30 時点） / Current models
 
 | メーカー | 機種 | 型番 | 店 | 元モデル | 時期 | CPU | メモリ / SSD | 画面 | 重さ | GPU | Copilot+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -169,7 +171,7 @@
 | NEC | LAVIE N16 N1665 | PC-N1665MAL |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 256 GB | 16.0 型 | 2.0 kg |  | ○ |
 | NEC | LAVIE N16 N1655 | PC-N1655MAL |  |  | 2026 夏 | Ryzen 5 230 | 16 GB / 256 GB | 16.0 型 | 2.0 kg |  | — |
 | NEC | LAVIE A27 A2795/LA | PC-A2795LAB |  |  | 2026 春 | Core i7-1355U | 16 GB / 512 GB | 27.0 型 | 11.0 kg |  | — |
-| NEC | LAVIE A23 A2355/LA | PC-A2355LAB |  |  | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 23.8 型 | ? |  | — |
+| NEC | LAVIE A23 A2355/LA | PC-A2355LAB |  |  | 2026 春 | Core i5-1335U | 16 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
 | NEC | LAVIE N16 N1685/L | PC-N1685LAL |  |  | 2026 春 | Ryzen 7 7735U | 32 GB / 1 TB | 16.0 型 | 2.2 kg |  | — |
 | NEC | LAVIE SOL PC-S1365LAS2-YC | PC-S1365LAS2-YC | オリジナル（ヨドバシカメラ） | PC-S1365LAS2 | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 13.3 型 | 1.197 kg |  | ○ |
 | NEC | LAVIE S13 PC-S1355NAS-YC | PC-S1355NAS-YC | オリジナル（ヨドバシカメラ） | PC-S1355NAS | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
@@ -212,6 +214,17 @@
 | NEC | LAVIE A23 A2335/LA2 | PC-A2335LAB2 |  |  | 2026 夏 | Core i3-1315U | 16 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
 | NEC | LAVIE A23 A2355/LA2 | PC-A2355LAB2 |  |  | 2026 夏 | Core i5-1335U | 16 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
 | NEC | LAVIE A27 A2765/LA2 | PC-A2765LAB2 |  |  | 2026 夏 | Core i5-1335U | 16 GB / 512 GB | 27.0 型 | 11.0 kg |  | — |
+| NEC | LAVIE SOL S1375/LA | PC-S1375LAS |  |  | 2025 秋冬 | Core Ultra 7 258V | 32 GB / 512 GB | 13.3 型 | 1.197 kg |  | ○ |
+| NEC | LAVIE SOL S1365/LA | PC-S1365LAS |  |  | 2025 秋冬 | Core Ultra 5 226V | 16 GB / 512 GB | 13.3 型 | 1.197 kg |  | ○ |
+| NEC | LAVIE SOL S1355/LA | PC-S1355LAS |  |  | 2025 秋冬 | Core i5-1335U | 16 GB / 512 GB | 13.3 型 | 1.197 kg |  | — |
+| NEC | LAVIE N13 Slim N1375/LA | PC-N1375LAM |  |  | 2025 秋冬 | Ryzen 7 7735HS | 16 GB / 512 GB | 13.3 型 | 1.175 kg |  | — |
+| NEC | LAVIE N13 Slim N1355/LA | PC-N1355LAS |  |  | 2025 秋冬 | Ryzen 5 7535HS | 16 GB / 512 GB | 13.3 型 | 1.175 kg |  | — |
+| NEC | LAVIE N13 Slim N135D/LA | PC-N135DLAM |  |  | 2026 夏 | Ryzen 5 7535HS | 16 GB / 512 GB | 13.3 型 | 1.175 kg |  | — |
+| NEC | LAVIE A23 A2375/LA | PC-A2375LAB |  |  | 2026 春 | Core i7-1355U | 16 GB / 512 GB | 23.8 型 | 9.6 kg |  | — |
+| NEC | LAVIE N15 N157C/LA | PC-N157CLAW |  |  | 2026 夏 | Core i7-1355U | 16 GB / 256 GB | 15.6 型 | 2.2 kg |  | — |
+| NEC | LAVIE N15 N153C/KA | PC-N153CKAL |  |  | 2026 秋 | Core i3-1315U | 16 GB / 256 GB | 15.6 型 | 2.1 kg |  | — |
+| NEC | LAVIE N16 PC-N1675LXL-N | PC-N1675LXL-N | 専用型番（ノジマ） | PC-N1675LAL | 2026 春 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.2 kg |  | — |
+| NEC | LAVIE N16 PC-N1685LXL-N | PC-N1685LXL-N | 専用型番（ノジマ） | PC-N1685LAL | 2026 春 | Ryzen 7 7735U | 32 GB / 1 TB | 16.0 型 | 2.2 kg |  | — |
 | dynabook | dynabook XP9 P1P9ARBL | P1P9ARBL |  |  | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 14.0 型 | 0.999 kg |  | ○ |
 | dynabook | dynabook XP7 P1P7ARBL | P1P7ARBL |  |  | 2026 秋冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 0.999 kg |  | ○ |
 | dynabook | dynabook X9 | P1X9APBL |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 0.948 kg |  | ○ |
@@ -253,12 +266,12 @@
 | dynabook | dynabook T6 P2T6ABBG | P2T6ABBG | 専用型番（ビックカメラ） | P1T6ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.98 kg |  | — |
 | dynabook | dynabook G6 P2G6ABBB | P2G6ABBB | 専用型番（ビックカメラ） | P1G6APEB | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
 | dynabook | dynabook V6 P2V6ABBL | P2V6ABBL | 専用型番（ビックカメラ） | P1V6APBL | 2026 夏 | Core Ultra 5 225U | 16 GB / 512 GB | 13.3 型 | 0.979 kg |  | — |
-| dynabook | dynabook E5 P1E5A3NG | P1E5A3NG | 専用型番（ノジマ） | P1T5A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
-| dynabook | dynabook E7 P1E7A3NL | P1E7A3NL | 専用型番（ノジマ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
-| dynabook | dynabook E8 P1E8A3NL | P1E8A3NL | 専用型番（ノジマ） | P2T7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
-| dynabook | dynabook E7 P1E7ABNL | P1E7ABNL | 専用型番（ノジマ） | P1T6ABPG | 2026 夏 | Core i7-1355U | ? / ? | 15.6 型 | ? |  | — |
-| dynabook | dynabook E5 P1E5ABNG | P1E5ABNG | 専用型番（ノジマ） | P1T5ABPG | 2026 夏 | Core i5-1334U | ? / ? | 15.6 型 | ? |  | — |
-| dynabook | dynabook G7 P1G7ANEB | P1G7ANEB | 専用型番（ノジマ） | P1G7APEB | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | ? |  | ○ |
+| dynabook | dynabook E5 P1E5A3NG | P1E5A3NG | オリジナル（ノジマ） | P1T5A3PL | 2026 秋冬 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook E7 P1E7A3NL | P1E7A3NL | オリジナル（ノジマ） | P1T6A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook E8 P1E8A3NL | P1E8A3NL | オリジナル（ノジマ） | P2T7A3PL | 2026 秋冬 | Core 7 150U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook E7 P1E7ABNL | P1E7ABNL | オリジナル（ノジマ） | P1T6ABPG | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.98 kg |  | — |
+| dynabook | dynabook E5 P1E5ABNG | P1E5ABNG | オリジナル（ノジマ） | P1T5ABPG | 2026 夏 | Core i5-1334U | 16 GB / 256 GB | 15.6 型 | 1.98 kg |  | — |
+| dynabook | dynabook G7 P1G7ANEB | P1G7ANEB | オリジナル（ノジマ） | P1G7APEB | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.899 kg |  | ○ |
 | dynabook | dynabook G6 | P1G6APEB |  |  | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
 | dynabook | dynabook G8 | P1G8APEB |  |  | 2026 夏 | Core Ultra 7 155U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
 | dynabook | dynabook G7 | P1G7APEB |  |  | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 13.3 型 | 0.899 kg |  | ○ |
@@ -276,6 +289,28 @@
 | dynabook | dynabook S6 P1S6APES | P1S6APES |  |  | 2026 春 | Core 5 120U | 16 GB / 256 GB | 13.3 型 | 1.21 kg |  | — |
 | dynabook | dynabook C6/AB P1C6ABPL | P1C6ABPL |  |  | 2026 夏 | Core i5-1334U | 16 GB / 256 GB | 15.6 型 | 1.77 kg |  | — |
 | dynabook | dynabook C7/AB P1C7ABPG | P1C7ABPG |  |  | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 15.6 型 | 1.77 kg |  | — |
+| dynabook | dynabook T9（Core 7 350） | P2T9A3PL |  |  | 2026 秋冬 | Core 7 350 | 32 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook C7/Y | P1C7YPEL |  |  | 2025 春 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook T5/Y | P1T5YPEL |  |  | 2025 春 | Core i3-1305U | 16 GB / 256 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook C5/Y | P1C5YPES |  |  | 2025 春 | Core i3-1305U | 16 GB / 256 GB | 15.6 型 | 1.77 kg |  | — |
+| dynabook | dynabook X8/Y | P1X8YPBL |  |  | 2024 秋冬 | Core i7-1360P | 16 GB / 512 GB | 13.3 型 | 0.937 kg |  | — |
+| dynabook | dynabook G6/Y | P1G6YPBL |  |  | 2024 秋冬 | Core i5-1340P | 16 GB / 256 GB | 13.3 型 | 0.875 kg |  | — |
+| dynabook | dynabook G6/Z | P1G6ZPEB |  |  | 2025 秋冬 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
+| dynabook | dynabook M7/Y | P1M7YPEL |  |  | 2025 夏 | Core i7-1360P | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | — |
+| dynabook | dynabook M7/A | P1M7APEL |  |  | 2026 春 | Core 7 150U | 16 GB / 512 GB | 14.0 型 | 1.38 kg |  | — |
+| dynabook | dynabook C8 P1C8YNEG | P1C8YNEG | オリジナル（ノジマ） | P1C7YPEL | 2025 夏 | Core i7-1355U | 32 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook C7 P1C7YNEG | P1C7YNEG | オリジナル（ノジマ） | P1C7YPEL | 2025 春 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
+| dynabook | dynabook E6 P1E6YNEL | P1E6YNEL | オリジナル（ノジマ） | P1T5YPEL | 2025 春 | Core i5-1334U | 16 GB / 256 GB | 16.0 型 | 1.99 kg |  | — |
+| dynabook | dynabook C5 P1C5YNES | P1C5YNES | オリジナル（ノジマ） | P1C5YPES | 2025 春 | Core i3-1305U | 16 GB / 256 GB | 15.6 型 | 1.77 kg |  | — |
+| dynabook | dynabook X8 P1X8YNBL | P1X8YNBL | オリジナル（ノジマ） | P1X8YPBL | 2025 夏 | Core i7-1360P | 32 GB / 512 GB | 13.3 型 | 0.937 kg |  | — |
+| dynabook | dynabook G6 P1G6ANEB | P1G6ANEB | オリジナル（ノジマ） | P1G6APEB | 2026 夏 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
+| dynabook | dynabook G6 P1G6ZNBB | P1G6ZNBB | オリジナル（ノジマ） | P1G6ZPEB | 2025 秋冬 | Core Ultra 5 125U | 16 GB / 512 GB | 13.3 型 | 0.849 kg |  | — |
+| dynabook | dynabook G6 P1G6YNBL | P1G6YNBL | オリジナル（ノジマ） | P1G6YPBL | 2024 秋冬 | Core i5-1340P | 16 GB / 512 GB | 13.3 型 | 0.875 kg |  | — |
+| dynabook | dynabook M8 P1M8YNEL | P1M8YNEL | オリジナル（ノジマ） | P1M7YPEL | 2025 夏 | Core i7-1360P | 32 GB / 512 GB | 14.0 型 | 1.4 kg |  | — |
+| dynabook | dynabook M7 P1M7YNEL | P1M7YNEL | オリジナル（ノジマ） | P1M7YPEL | 2025 夏 | Core i7-1360P | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | — |
+| dynabook | dynabook M7 P1M7ANEL | P1M7ANEL | オリジナル（ノジマ） | P1M7APEL | 2026 春 | Core 7 150U | 16 GB / 256 GB | 14.0 型 | 1.38 kg |  | — |
+| dynabook | dynabook M5 P1M5A3NL | P1M5A3NL | オリジナル（ノジマ） | P1M6APEL | 2026 冬 | Core 5 120U | 16 GB / 512 GB | 14.0 型 | 1.38 kg |  | — |
+| dynabook | dynabook M6 P1M6A2NH | P1M6A2NH | オリジナル（ノジマ） | P1M6A2PH | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.199 kg |  | — |
 | Lenovo | IdeaPad Slim 5 Gen 10 83HX00CVJP | 83HX00CVJP |  |  | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | ? |  | ○ |
 | Lenovo | IdeaPad Slim 3i Gen 11 83UQ003MJP | 83UQ003MJP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 1.43 kg |  | ○ |
 | Lenovo | IdeaPad Slim 3i Gen 11 83US0007JP | 83US0007JP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 16.0 型 | 1.73 kg |  | ○ |
@@ -336,7 +371,7 @@
 | Dell | Dell 14 Plus MCL54-FNC | MCL54-FNC |  |  | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 14.0 型 | 1.52 kg |  | ○ |
 | Dell | Dell 16 Plus NCL56-FNC | NCL56-FNC |  |  | 2026 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 16.0 型 | 1.83 kg |  | ○ |
 | Dell | Dell 16 DC16250（直販） | ND56-GNM3SC |  |  | 2026 春 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.98 kg |  | — |
-| Dell | Dell 14 DC14255 | MCD44-FWM3SC |  |  | 2026 夏 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | ? |  | ○ |
+| Dell | Dell 14 DC14255 | MCD44-FWM3SC |  |  | 2026 夏 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.56 kg |  | ○ |
 | Dell | XPS 13 DX13260 MAX53T-GWM3SC | MAX53T-GWM3SC |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 512 GB | 13.4 型 | 1.0 kg |  | — |
 | Dell | XPS 13 DX13260 MAX43T-GWM3SC | MAX43T-GWM3SC |  |  | 2026 秋冬 | Core 5 320 | 8 GB / 512 GB | 13.4 型 | 1.0 kg |  | — |
 | Dell | Alienware 15 DA15265 | NAA65-GNC |  |  | 2026 夏 | Ryzen 7 260 | 16 GB / 512 GB | 15.3 型 | 2.25 kg | GeForce RTX 5050 | — |
@@ -344,6 +379,39 @@
 | Dell | Alienware 18 Area-51 AA18250 | NAA108-GNC |  |  | 2026 夏 | Core Ultra 9 290HX Plus | 32 GB / 1 TB | 18.0 型 | 4.34 kg | GeForce RTX 5080 | — |
 | Dell | Dell 24 オールインワン EC24250 | AD47-GHM3BC |  |  | 2026 春 | Core i5-1334U | 16 GB / 512 GB | 23.8 型 | 5.28 kg |  | — |
 | Dell | Dell 15 ND55-GWM3BN | ND55-GWM3BN | 専用型番（ノジマ） | ND55-GWM3SC | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | ? |  | — |
+| Dell | Dell 14S DS14265（32 GB・1 TB） | MCS94T-GWM3C |  |  | 2026 夏 | Ryzen AI 7 445 | 32 GB / 1 TB | 14.0 型 | 1.51 kg |  | ○ |
+| Dell | Dell 16S DS16265（32 GB・1 TB） | NCS96T-GWM3C |  |  | 2026 夏 | Ryzen AI 7 445 | 32 GB / 1 TB | 16.0 型 | 1.81 kg |  | ○ |
+| Dell | Dell 16 Plus DB16255（Ryzen AI 5・Office 付き） | NCL56-FNHBC |  |  | 2025 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 16.0 型 | 1.83 kg |  | ○ |
+| Dell | Dell 16 Plus DB16255（Ryzen AI 7・Office 付き） | NCL76-FNHBC |  |  | 2025 夏 | Ryzen AI 7 350 | 32 GB / 1 TB | 16.0 型 | 1.83 kg |  | ○ |
+| Dell | Dell 14 Plus 2-in-1 DB04255（Ryzen AI 5・Office 付き） | CCL54P-FNHBC |  |  | 2025 夏 | Ryzen AI 5 340 | 16 GB / 512 GB | 14.0 型 | 1.59 kg |  | ○ |
+| Dell | Alienware 15 DA15265（RTX 5060） | NAA75-GND |  |  | 2026 夏 | Ryzen 7 260 | 16 GB / 512 GB | 15.3 型 | 2.25 kg | GeForce RTX 5060 | — |
+| Dell | Dell 16 DC16256（Ryzen AI 5） | NCD46-GWM3MD |  |  | 2026 夏 | Ryzen AI 5 330 | 16 GB / 512 GB | 16.0 型 | ? |  | ○ |
+| Dell | Dell Pro 14 PC14255 | MCR54-GHHB |  |  | 2026 春 | Ryzen AI 5 PRO 340 | 16 GB / 512 GB | 14.0 型 | 1.37 kg |  | ○ |
+| Dell | Dell 15 DC15250（Core i7・1 TB、2025 年） | ND85-FWHBB |  |  | 2025 秋 | Core i7-1355U | 16 GB / 1 TB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 DC15250（Core i5、2025 年） | ND65-FWHBB |  |  | 2025 秋 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 DC15250（Core 3・8 GB、2025 年） | ND25-FWHBB |  |  | 2025 秋 | Core 3 100U | 8 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 DC15250（Core i5、2025 年冬） | ND65-GHM3B |  |  | 2025 冬 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 DC15250（Core 3・8 GB、2025 年冬） | ND25-GHM3B |  |  | 2025 冬 | Core 3 100U | 8 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 ND65-GNYHBB | ND65-GNYHBB |  |  | 2026 夏 | Core i5-1334U | 16 GB / ? | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 D15260（Core Ultra 7・32 GB・1 TB） | ND95-GWM3SC |  |  | 2026 夏 | Core Ultra 7 255H | 32 GB / 1 TB | 15.6 型 | 1.66 kg |  | — |
+| Dell | Dell 15 D15260（Core Ultra 7、2026 年春） | ND85-GNM3SC |  |  | 2026 春 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | 1.66 kg |  | — |
+| Dell | XPS 13 DX13260（Core Ultra 7・32 GB・1 TB） | MCX83T-GW1M3SC |  |  | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 1 TB | 13.4 型 | 1.0 kg |  | ○ |
+| Dell | XPS 13 DX13260（Core Ultra 7・32 GB・1 TB・Office なし） | MCX83T-GW1SC |  |  | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 1 TB | 13.4 型 | 1.0 kg |  | ○ |
+| Dell | XPS 13 DX13260（Core Ultra 7・16 GB・512 GB） | MCX73T-GW1M3SC |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.4 型 | 1.0 kg |  | ○ |
+| Dell | XPS 13 DX13260（Core Ultra 7・16 GB・512 GB・Office なし） | MCX73T-GW1SC |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.4 型 | 1.0 kg |  | ○ |
+| Dell | Dell 15 D15260 ND95-GWM3SN | ND95-GWM3SN | 専用型番（ノジマ） | ND95-GWM3SC | 2026 夏 | Core Ultra 7 255H | 32 GB / 1 TB | 15.6 型 | 1.66 kg |  | — |
+| Dell | Dell 15 D15260 ND85-GWM3SN | ND85-GWM3SN | 専用型番（ノジマ） | ND85-GWM3SC | 2026 夏 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | 1.66 kg |  | — |
+| Dell | Dell 15 D15260 ND85-GNM3SN | ND85-GNM3SN | 専用型番（ノジマ） | ND85-GNM3SC | 2026 春 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | 1.66 kg |  | — |
+| Dell | Dell 15 DC15250 ND85-FWHBBN | ND85-FWHBBN | 専用型番（ノジマ） | ND85-FWHBB | 2025 秋 | Core i7-1355U | 16 GB / 1 TB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 DC15250 ND65-FWHBBN | ND65-FWHBBN | 専用型番（ノジマ） | ND65-FWHBB | 2025 秋 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 DC15250 ND25-FWHBBN | ND25-FWHBBN | 専用型番（ノジマ） | ND25-FWHBB | 2025 秋 | Core 3 100U | 8 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 DC15250 ND65-GHM3BN | ND65-GHM3BN | 専用型番（ノジマ） | ND65-GHM3B | 2025 冬 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | Dell 15 DC15250 ND25-GHM3BN | ND25-GHM3BN | 専用型番（ノジマ） | ND25-GHM3B | 2025 冬 | Core 3 100U | 8 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
+| Dell | XPS 13 DX13260 MCX83T-GW1M3SN | MCX83T-GW1M3SN | 専用型番（ノジマ） | MCX83T-GW1M3SC | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 1 TB | 13.4 型 | 1.0 kg |  | ○ |
+| Dell | XPS 13 DX13260 MCX83T-GW1SN | MCX83T-GW1SN | 専用型番（ノジマ） | MCX83T-GW1SC | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 1 TB | 13.4 型 | 1.0 kg |  | ○ |
+| Dell | XPS 13 DX13260 MCX73T-GW1M3SN | MCX73T-GW1M3SN | 専用型番（ノジマ） | MCX73T-GW1M3SC | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.4 型 | 1.0 kg |  | ○ |
+| Dell | XPS 13 DX13260 MCX73T-GW1SN | MCX73T-GW1SN | 専用型番（ノジマ） | MCX73T-GW1SC | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.4 型 | 1.0 kg |  | ○ |
+| Dell | Dell 14S DS14270 MAS54-GW1M3LIN | MAS54-GW1M3LIN | 専用型番（ノジマ） | MAS54-GW1M3LIC | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.15 kg |  | — |
 | ASUS | Vivobook 16 M1607GA（Ryzen AI 7） | M1607GA-AI7165BU |  |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
 | ASUS | Vivobook 16 X1607AA（Core Ultra 5） | X1607AA-U5165B |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
 | ASUS | Vivobook 16 X1607QA（Snapdragon） | X1607QA-PU85W |  |  | 2026 夏 | Snapdragon X X1-26-100 | 8 GB / 256 GB | 16.0 型 | 1.88 kg |  | — |
