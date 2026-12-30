@@ -126,6 +126,10 @@ async def main():
         await p.evaluate('T.hang=false'); k = await p.evaluate('T.say.length'); await p.click('#vxTog'); await p.wait_for_timeout(120)
         check('ボタンでオフにできる', await p.locator('#vxMic').count() == 0 and await p.evaluate('!T.rec')); await p.evaluate("T.queue=['何に使いますか']"); await p.click('#vxTog'); await p.wait_for_function('__s.R.utt.length>0', timeout=5000); await p.wait_for_timeout(100)
         S = [x['t'] for x in await p.evaluate('T.say')]; check('途中でオンにしても、前の返事を読み直さない', len(S) == len(set(S)), S)
+        # 押している最中に自動で送られても、押した操作が消えない / a press survives an automatic send
+        p = await page(setv=TALK); await begin(p, 'student-a'); await p.evaluate("T.queue=['そちら軽いんですよ','何に使いますか']"); await p.click('#vxMic'); await p.wait_for_function("__s.R.stage==='hear'&&__s.V.st==='hear'", timeout=8000)
+        bx = await p.locator('#toCmp').bounding_box(); await p.mouse.move(bx['x'] + 20, bx['y'] + 20); await p.mouse.down(); await p.wait_for_timeout(420); await p.mouse.up(); await p.wait_for_timeout(80)
+        check('声の途中で「提案に進む」を長めに押しても進む', await stage(p) == 'compare', await stage(p))
         # 5. 声の選び方・読み方
         W = await p.evaluate("__s.D.scenarios.map(s=>{const r=__s.R;r.sc=s;return [s.id,s.approach.look.slice(0,18),__s.vWho(s.persona.defaultSpeaker)]})")
         for i, look, w in W:

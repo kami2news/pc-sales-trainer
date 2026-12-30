@@ -18,3 +18,9 @@ python3 tools/sim/report.py /tmp/sim -v     # まとめ。-v で、直す用の�
 ## 声の対話の検査 / Voice tests
 
 `python3 tools/sim/voice_test.py [画面を残す場所]` は、マイクと読み上げを模した部品で、交互に話す流れ・許可がないとき・反応しないとき・途中の操作・画面の崩れを確かめる。本物の声と端末は確かめられない。
+
+## ボタンの検査 / Button tests
+
+- `python3 tools/sim/tap_test.py [chromium webkit]`：各段階のボタンを 1 つずつ指でタップし、何も起きない・ほかの物が重なる・キーボードに隠れるボタンを見つける
+- `python3 tools/sim/walk_test.py [webkit-393 webkit-820 chromium-393]`：全部の場面を、タップ 1 回ずつで結果まで進める
+- WebKit は `python3 -m playwright install webkit` で入れる。キーボードは模したもので、本物の iPhone・iPad は確かめられない
