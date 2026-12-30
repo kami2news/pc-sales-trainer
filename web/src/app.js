@@ -39,7 +39,6 @@ function splitParts(t){const bits=t.split(/([。！？!?\n]+)/),out=[];for(let i
 const isAskS=(t,m='')=>{if(/[?？]/.test(m))return true;const s=norm(t,false);return /(か|かね|かな|でしょう|っけ|かしら)$/.test(s)||D.dict.askWords.some(w=>s.includes(norm(w,false)))};
 // 聞き取りが外れたとき、言いたかったことを選び直す。会話はそこからやり直し、言葉は「伝わらなかった言葉」に残す
 // When a line is misread, pick what was meant: the turn is replayed with that topic and the phrase is kept
-const CHOICES=['purpose','purpose_more','user','carry','place','budget','deadline','years','current_pc','pain','experience','data','setup','peripherals','software','office','game','screen','battery','preference','school_info','internet','worry','warranty','security'];
 const chooseHtml=ap=>`<div class="fix" role="group" aria-label="言いたかったことを選ぶ"><b>${ap?'どんな声かけでしたか':'何を聞きましたか'}</b><div class="acts">${(ap?APK:CHOICES).map(c=>`<button type="button" class="act" data-fix="${c}">${esc(ap?D.approach.kinds[c].label:lab(c))}</button>`).join('')}</div></div>`;
 function fixAs(id){const m=R.log.filter(m=>m.t==='me').pop(),text=m.text;if(m.appr){Object.assign(R,R.back);keepWord(text,`声かけ → 正しくは「${D.approach.kinds[id].label}」`);apprSend(text,id);const x=R.log.filter(m=>m.t==='me').pop();x.fixed=true;return render()}
  const got=m.got&&m.got.length?m.got.map(lab).join('・'):'聞き取れず';Object.assign(R,R.back);send(text,id);keepWord(text,`「${got}」→ 正しくは「${lab(id)}」`);R.log.filter(m=>m.t==='me').pop().fixed=true;render()}
@@ -47,7 +46,7 @@ const askPart=t=>splitParts(t).filter(([p,m])=>isAskS(p,m)).map(([p,m])=>p+(m||'
 const TAIL=/^.*(?:けど|けれど|ので|んで|が|から)、/;
 function askHits(p){const tail=p.replace(TAIL,'');for(const t of [...(tail!==p&&[...norm(tail)].length>=4?[tail]:[]),p]){const h=matchOne(t,isAskI);if(h.length)return h}return[]}
 // 質問の文があれば、そこだけで聞きたいことを決める（tools/matcher.py の match と同じ）
-const HEARING=new Set(['purpose','purpose_more','carry','place','current_pc','pain','user','budget','deadline','years','data','peripherals','software','screen','experience','preference','worry','internet','game']);
+const HEARING=new Set(['subject_far','current_cam','lens','edit','video','selfie','purpose','purpose_more','carry','place','current_pc','pain','user','budget','deadline','years','data','peripherals','software','screen','experience','preference','worry','internet','game']);
 const flat=t=>{let s=t.normalize('NFKC');for(const [a,b] of D.dict.polite||[])s=s.replaceAll(a,b);return s};
 const TELLS=/(ます|です|ました|でした|ません|ですね|ますね|ましたね|ですよ|ますよ|ですよね|ますよね|ください|くださいね)$/;
 const isTelling=t=>{const P=splitParts(t);return P.length>0&&P.every(([p,m])=>!isAskS(p,m)&&TELLS.test(flat(p).replace(PUNCT,'')))};
@@ -124,9 +123,9 @@ function judge(a,ans){const n=norm(ans,false),has=k=>{const x=norm(k,false);retu
 
 /* ===== 記録（この端末だけ） ===== */
 let ST={records:[],read:{},quiz:[],mastered:{}};
-try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('pst1')||'{}'))}catch(e){}
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(DP.store)||'{}'))}catch(e){}
 // 会話は新しい 120 回ぶんだけ残す。入りきらないときは、古い会話から手放して点数を守る / keep scores even when storage is full
-const save=()=>{const put=()=>localStorage.setItem('pst1',JSON.stringify(ST));try{put()}catch(e){const L=ST.records.filter(r=>r.log);L.slice(0,Math.ceil(L.length*.7)).forEach(r=>delete r.log);try{put()}catch(e){}}};
+const save=()=>{const put=()=>localStorage.setItem(DP.store,JSON.stringify(ST));try{put()}catch(e){const L=ST.records.filter(r=>r.log);L.slice(0,Math.ceil(L.length*.7)).forEach(r=>delete r.log);try{put()}catch(e){}}};
 /* 6 つの段：見出し・満点・アイコン。合格は 100 点中 70 点 / the six graded steps and the pass mark */
 const PASS=70,PARTS={ap:['声かけ',10,'people'],h:['ヒアリング',30,'chat'],pr:['機種の提案',25,'product'],ex:['説明の順番',15,'list'],co:['不安への対応',10,'status-success'],cl:['締め',10,'chat']};
 // 会話を [だれ, 言葉] で残す（0 店員・1 お客様・2 様子） / compact transcript
@@ -137,14 +136,11 @@ function talkLog(){const c=R.close,L=R.log.filter(m=>m.t!=='sys').map(m=>[m.t===
 const keepScroll=f=>{const els=[...document.querySelectorAll('.kdet,.scroll')],tops=els.map(e=>e.scrollTop),y=window.scrollY;f();[...document.querySelectorAll('.kdet,.scroll')].forEach((e,i)=>{if(tops[i]!=null)e.scrollTop=tops[i]});window.scrollTo(0,y)};
 
 /* ===== 見た目の部品 ===== */
-const BASE={student:['#038387','people'],senior:['#ca5010','person'],video:['#4f6bed','person'],family:['#c239b3','people'],aipc:['#8764b8','person'],urgent:['#8e562e','person'],gaming:['#107c10','people'],biz:['#005b70','person'],photo:['#986f0b','person']};
 const DIFF=['','やさしい','ふつう','むずかしい'];
-const NEED={use:'使い道',carry:'持ち運び',school:'大学の案内',years:'使う年数',budget:'予算',first:'パソコンの経験',place:'置き場所',eyes:'困っていること',printer:'プリンター',data:'写真やメール',disc:'CD・DVD',call:'ビデオ通話',support:'設定の手助け',office:'Office',users:'使う人',kids:'子どものこと',current:'今のパソコン',urgent:'いつまでに',setup:'設定',monitor:'モニター',storage:'保存する量',software:'使うソフト',interest:'AI への関心',apps:'仕事のソフトと機器',reason:'買い替えの理由',story:'打ち解けると聞ける話',who:'使う人',network:'会社のネットワーク',deadline:'必要な日',receipt:'領収書',parent:'親御さんの心配',study:'勉強での使い方'};
 const av=(b,size=40)=>{const [c,i]=BASE[b]||['#7a7574','person'];return `<span class="av" style="width:${size}px;height:${size}px;background:color-mix(in srgb,${c} 16%,var(--surface));border-color:color-mix(in srgb,${c} 45%,transparent);--is:${Math.round(size*.46)}px">${ic(i)}</span>`};
 function ring(v,size=40,sw=4,col){const r=(size-sw)/2,c=2*Math.PI*r,p=Math.max(0,Math.min(1,(v||0)/100));col=col||(v>=80?'var(--brand)':v>=60?'var(--brand)':'var(--warning-ink)');
  return `<span class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-pressed)" stroke-width="${sw}"/>${v==null?'':`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c*p} ${c}"/>`}</svg><b class="num" style="font-size:${Math.round(size*.3)}px">${v==null?'':Math.round(v)}</b></span>`}
 const meter=(v,cls='')=>`<div class="meter ${cls}"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
-const ORDER=['student','senior','video','family','aipc','urgent','gaming','biz','photo'];
 const bases=()=>ORDER.map(b=>D.scenarios.find(s=>s.id===b+'-a')).filter(Boolean);
 const recs=b=>ST.records.filter(r=>r.base===b);
 const best=b=>{const r=recs(b);return r.length?Math.max(...r.map(x=>x.score)):null};
@@ -164,6 +160,9 @@ const toolBtns=(find,un,c='hdt')=>{if(typeof openFind!=='function')return '';con
 // 画面の題名。スマホでは右に、探す・元に戻す / page title row
 const ttl=(t,sub='',find=1)=>`<div class="hd1"><h1 class="h1">${t}${sub?`<span>${sub}</span>`:''}</h1>${isPhone()?toolBtns(find,1):''}</div>`;
 // 最高点。輪のグラフをやめ、数字だけを右にそろえる / best score as a plain right-aligned number
+/* 売り場の切り替え：ページは分かれているが、行き先は同じ画面。記録は売り場ごとに分かれる / jump to the same screen in another department */
+const DEPTS=[['pc','PC','./'],['camera','カメラ','camera.html']];
+const deptSeg=h=>PLUS?`<nav class="dseg" aria-label="売り場">${DEPTS.map(([id,l,u])=>id===DP.id?`<span aria-current="page">${l}</span>`:`<a href="${u}#${h}">${l}</a>`).join('')}</nav>`:'';
 const score=v=>v==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><b class="num">${Math.round(v)}</b> 点</span>`;
 /* 画面の幅：スマホ／iPad 縦／iPad 横 / breakpoints shared with the CSS */
 const PHONE='(max-width:699px)',isPhone=()=>matchMedia(PHONE).matches,TOUCH=matchMedia('(pointer:coarse)').matches;
@@ -199,8 +198,8 @@ function home(){const now=new Date(),wd='日月火水木金土'[now.getDay()],ns
   return `<button class="rowi" data-base="${s.base}"><span class="tx"><span class="tt">${esc(s.title)}</span><span class="ss">${DIFF[s.difficulty]}・${m} 場面${n?`・${n} 回練習`:''}</span></span>${score(b)}${ic('chevron-right')}</button>`}).join('')}</div>`;
  const next=`<section class="band"><div class="tx"><small>次の練習</small><div class="ttl">${esc(ns.title)}</div><p>${bs!=null?`最高 ${bs} 点。${mi.length?`<b>${mi.map(esc).join('</b>と<b>')}</b>を聞き逃しがちです。`:''}`:esc(ns.summary)}（${esc(ns.persona.mood.label)}・約 5 分）</p></div><div class="go"><button class="km1-btn" data-start="${ns.id}">練習を始める</button>${canResume()?'<a class="km1-btn sec" href="#play">途中の練習に戻る</a>':''}</div></section>
   <div class="quick" role="group" aria-label="短い練習"><button type="button" class="d3" id="dayGo"><b>今日の 3 分</b><span>${dayDone()?`${ic('status-success',1)}おわりました`:'復習・知識・声かけ'}</span></button><button type="button" id="apDrill"><b>声かけだけ</b><span>1 分</span></button><button type="button" id="toDrill"><b>締めだけ</b><span>1 分</span></button>${due?`<button type="button" data-qs="__rev"><b>今日の復習</b><span>${due} 問</span></button>`:`<button type="button" data-qs=""><b>クイズ</b><span>${QN()} 問</span></button>`}</div>`;
- return `<div class="page"><div class="scroll">${ttl('今日の練習',`${now.getMonth()+1}/${now.getDate()}（${wd}）`)}${next}
-  <div class="two" style="margin-top:32px"><div>${list}</div><div>${wcard}${kcard}${qcard}${wordsCard()}<p class="note" style="margin:32px 0 0">PC 接客トレーナー　designed by KM1　<a class="klink" style="font-size:12px" href="km2.html#home">KM2 版</a></p></div></div></div></div>`}
+ return `<div class="page"><div class="scroll">${deptSeg('home')}${ttl('今日の練習',`${now.getMonth()+1}/${now.getDate()}（${wd}）`)}${next}
+  <div class="two" style="margin-top:32px"><div>${list}</div><div>${wcard}${kcard}${qcard}${wordsCard()}<p class="note" style="margin:32px 0 0">${DP.title}　designed by KM1${DP.foot}</p></div></div></div></div>`}
 
 /* ===== 場面を選ぶ ===== */
 function scenes(){const b=S.base||bases()[0].base,L=D.scenarios.filter(s=>s.base===b),ph=isPhone(),cur=bases().find(s=>s.base===b);
@@ -249,7 +248,7 @@ function apprSend(text,kind){const sc=R.sc,ap=sc.approach,K=D.approach.kinds;sna
  if(X.act)act(X.act.replace('{target}',ap.target));if(k==='leave')act('少しすると、'+ap.signal);render()}
 const APK=['touch','leave','chat','greet','search','ask','push'];
 function apprView(){const sc=R.sc,ap=sc.approach,a=R.appr,e=a.end,pts=apprPts();
- const scene=`<div class="scene"><div class="date">${a.work?'PC コーナーで作業中':'PC コーナーを見回っているところ'}</div><p>${esc(a.scene)}${ap.cue?esc(ap.cue):''}</p><div class="look">${ic('people')}<span>${esc(ap.look)}</span></div>${R.log.length?'':'<p class="lead">お客様は、まだこちらに話しかけていません。様子を見て、あなたから声をかけましょう。</p>'}</div>`;
+ const scene=`<div class="scene"><div class="date">${DP.corner}${a.work?'で作業中':'を見回っているところ'}</div><p>${esc(a.scene)}${ap.cue?esc(ap.cue):''}</p><div class="look">${ic('people')}<span>${esc(ap.look)}</span></div>${R.log.length?'':'<p class="lead">お客様は、まだこちらに話しかけていません。様子を見て、あなたから声をかけましょう。</p>'}</div>`;
  const end=e?`<div class="card pad rres ${e==='open'?(pts>=8?'ok':'wa'):'ng'}" id="cEnd" style="margin-top:16px">${ic(e==='open'?(pts>=8?'status-success':'status-warning'):'status-error',1)}<div><b>${e==='open'?`話してもらえました（${pts} / 10 点）`:'声をかける機会を逃しました'}</b><p>${esc(e==='open'?a.said[a.said.length-1].fb:D.approach.lost.tip)}</p><div class="tell"><b>言い方の例</b>「${esc(ap.model)}」</div></div></div>`:'';
  return `<div class="page full">${playBar(a.day?'今日の 3 分<span class="sub">3 / 3 声かけ</span>':a.drill?'声かけの練習':'売り場','',a.drill)}${a.drill?'':segsHtml()}<div class="hear"><div class="hmain">${scene}
   <div class="log" id="log" aria-live="polite">${logHtml()}${end}</div>
@@ -336,50 +335,26 @@ const wordsText=()=>(ST.words||[]).map(w=>`${w.text}\t${w.got}\t${w.scene}`).joi
 function wordsCard(){const W=ST.words||[];if(!W.length)return '';return `<div class="lbl"><span>伝わらなかった言葉</span><span>${W.length} 件</span></div><div class="words" style="margin-top:0"><ul>${W.slice(-3).reverse().map(w=>`<li>「${esc(w.text)}」<span>${esc(w.got)}</span></li>`).join('')}</ul><p class="date">この端末にだけ残っています。まとめて写して開発側に渡すと、聞き取れるようになります。</p><div class="btns"><button class="km1-btn" id="wcopy">${ic('document')}まとめて写す</button><button class="km1-btn km1-btn--subtle" id="wclear">一覧を空にする</button></div></div>`}
 
 /* 見せる・触ってもらう */
-const ACTS=['show_task','show_tag','show_screen','show_touch','show_weight'],ACTL={show_task:'タスクマネージャーを見せる',show_tag:'値札を一緒に見る',show_screen:'画面を見比べてもらう',show_touch:'キーボードを触ってもらう',show_weight:'実機を持ってもらう'};
 const actsHtml=()=>`<div class="acts" role="group" aria-label="ヒントと、見せる・触ってもらう"><button type="button" class="act" id="hint">${ic('sparkle')}ヒント</button>${ACTS.map(a=>`<button type="button" class="act${R.asked.has(a)?' did':''}" data-act="${a}">${ACTL[a]}</button>`).join('')}</div>`;
 
 /* 売り場の機種で選ぶ：機種 DB の本物の機種を、お客様の条件に当てる（価格は DB にないので値札で確かめる） */
-const HARD=new Set(['minMem','minTier','needGpu','office','needIntel','needCopilot','needPro']);
-function judgeReal(m,k){const c=mcpu(m.cpu),o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(key,l,v,ok,t)=>add(key,l,v==null?'unk':ok?'ok':'ng',v==null?'未確認（店頭で確かめる）':t);
- for(const [key,v] of Object.entries(k)){
-  if(key==='minMem')num(key,'メモリ',m.memoryGB,m.memoryGB>=v,`${m.memoryGB} GB（${v} GB 以上）`);
-  else if(key==='minTier')num(key,'性能',c.tier,c.tier>=v,m.cpu);
-  else if(key==='minSsd')num(key,'保存容量',m.storageGB,m.storageGB>=v,`${gb(m.storageGB)}（${gb(v>=1000?1024:v)} 以上）`);
-  else if(key==='maxWeight')kindOf(m)==='desk'?add(key,'重さ','ng','持ち運べない形'):num(key,'重さ',m.weightKg,m.weightKg<=v,`約 ${m.weightKg} kg（${v} kg まで）`);
-  else if(key==='minSize')num(key,'画面',m.display.inch,m.display.inch>=v,`${m.display.inch} 型（${v} 型以上）`);
-  else if(key==='maxSize')num(key,'大きさ',m.display.inch,m.display.inch<=v,`${m.display.inch} 型（${v} 型まで）`);
-  else if(key==='needGpu'&&v)m.gpu&&c.arch==='Arm'?add(key,'GPU','unk',m.gpu+'。Arm なので、使うソフトが動くか確かめる'):add(key,'GPU',m.gpu?'ok':'ng',m.gpu||'専用 GPU なし');
-  else if(key==='needDisc'&&v)num(key,'CD・DVD',m.opticalDrive,m.opticalDrive,m.opticalDrive?'ドライブあり':'ドライブなし');
-  else if(key==='needTouch'&&v)num(key,'タッチ',m.display.touch,m.display.touch,m.display.touch?'対応':'なし');
-  else if(key==='needCopilot'&&v)num(key,'Copilot+ PC',m.copilotPlus,m.copilotPlus,m.copilotPlus?'対応':'対応なし');
-  else if(key==='needIntel'&&v)num(key,'CPU のメーカー',c.vendor,c.vendor==='Intel',m.cpu);
-  else if(key==='appsCheck'&&v)num(key,'ソフトの動作',c.arch,c.arch!=='Arm',c.arch==='Arm'?'Arm なので動作を確かめる':'Intel・AMD');
-  else if(key==='minBattery')m.batteryVideoHours==null&&m.batteryOther?add(key,'電池','unk',`${m.batteryOther.hours} 時間（${m.batteryOther.how}）。測り方が違うので比べにくい`):num(key,'電池',m.batteryVideoHours,m.batteryVideoHours>=v,`約 ${m.batteryVideoHours} 時間（${v} 時間以上）`);
-  else if(key==='office'&&v!=='none')num(key,'Office',m.office,!/^なし/.test(m.office||''),m.office);
-  else if(key==='needPro'&&v)add(key,'Windows','unk','Home か Pro かを店頭で確かめる')}
- // 用途に専用 GPU が要らないお客様には、ゲーミングや制作向けは過剰と見る
- if(m.gpu&&!k.needGpu)add('over','用途とのつり合い','ng','専用 GPU 付きで、使い方に対して性能が余る');
- // GPU 付きは数が少ないので、メモリと保存容量だけ届かない機種は「惜しい」とみる（増設や注文時の変更で補えることがある）
- const ng=o.filter(x=>x.st==='ng'),soft=k.needGpu&&ng.every(x=>x.key==='minSsd'||(x.key==='minMem'&&m.memoryGB>=16));return{m,o,fit:!ng.length?(o.some(x=>x.key==='needDisc'&&x.st==='unk')?1:2):soft||(ng.length===1&&!HARD.has(ng[0].key))?1:0,unk:o.filter(x=>x.st==='unk').length}}
-function realPool(){const st=ST.shop||'all';return allModels().filter(x=>!x.os).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
+function realPool(){const st=ST.shop||'all';return allModels().filter(DP.pool).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
 const some=(a,n)=>shuf(a.length).slice(0,n).map(i=>a[i]);
 function realNew(){const P=realPool(),g=some(P.filter(x=>x.fit===2),2),near=some(P.filter(x=>x.fit===1),2),bad=some(P.filter(x=>x.fit===0),6-g.length-near.length),L=[...g,...near,...bad];R.real={L:shuf(L.length).map(i=>L[i]),pick:null}}
 const STL={ok:['status-success','合う'],ng:['status-error','合わない'],unk:['status-warning','要確認']};
 function real(){const sc=R.sc,z=R.real,P=realPool(),good=P.filter(x=>x.fit===2),done=z.pick!=null,x=done?z.L[z.pick]:null,V={2:['status-success','条件に合います','ok'],1:['status-warning','ひとつ惜しいところがあります','wa'],0:['status-error','このお客様には合いません','ng']};
  const stores=[...new Set(allModels().map(m=>m.original?.store).filter(Boolean))];
  return `<div class="page full"><header class="bar"><button class="iconbtn" id="realBack" aria-label="結果に戻る">${ic('arrow-left')}</button><h1>売り場の機種で選ぶ</h1></header><div class="scroll"><div class="conds">${(sc.proposal.conditions||[]).filter(c=>c.key!=='budget'&&c.key!=='stock').map(condChip).join('')}</div>
-  <label class="rsel">扱う機種 <select id="shopSel"><option value="all">通常モデルだけ</option>${stores.map(s=>`<option${ST.shop===s?' selected':''} value="${esc(s)}">通常モデルと ${esc(s)} のオリジナル</option>`).join('')}</select></label>
-  ${x?`<div class="card pad rres ${V[x.fit][2]}" aria-live="polite">${ic(V[x.fit][0],1)}<div><b>${esc(x.m.name)}：${V[x.fit][1]}</b><p>${x.fit===2?'価格と在庫は DB にないので、値札と在庫を確かめてからすすめます。':(x.fit===1?'気になるところは「':'合わない理由は「')+x.o.filter(y=>y.st==='ng'||(x.fit===1&&y.key==='needDisc'&&y.st==='unk')).map(y=>`${y.l}：${y.t}`).join('」「')+'」です。'}${x.unk?' 「要確認」の項目は、実機か仕様表で確かめましょう。':''}</p></div></div>`:'<h2 class="h2" style="margin-bottom:12px">最初にお見せする 1 台を選んでください</h2>'}
+  ${stores.length?`<label class="rsel">扱う機種 <select id="shopSel"><option value="all">通常モデルだけ</option>${stores.map(s=>`<option${ST.shop===s?' selected':''} value="${esc(s)}">通常モデルと ${esc(s)} のオリジナル</option>`).join('')}</select></label>`:''}
+  ${x?`<div class="card pad rres ${V[x.fit][2]}" aria-live="polite">${ic(V[x.fit][0],1)}<div><b>${esc(x.m.name)}：${V[x.fit][1]}</b><p>${x.fit===2?'価格と在庫は DB にないので、値札と在庫を確かめてからすすめます。':(x.fit===1?'気になるところは「':'合わない理由は「')+x.o.filter(y=>y.st==='ng'||(x.fit===1&&y.key===DP.soft&&y.st==='unk')).map(y=>`${y.l}：${y.t}`).join('」「')+'」です。'}${x.unk?' 「要確認」の項目は、実機か仕様表で確かめましょう。':''}</p></div></div>`:'<h2 class="h2" style="margin-bottom:12px">最初にお見せする 1 台を選んでください</h2>'}
   <div class="rgrid">${z.L.map((y,i)=>{const m=y.m;return `<button class="card rcard${z.pick===i?' on':''}" data-real="${i}"${done?' disabled':''}><span class="date">${esc(m.mk)}</span><b>${esc(m.name)}</b><span class="rpn">${esc(m.partNumber||'')}${m.original?` ・ ${esc(m.original.store)}${m.original.confirmed===false?'の専用型番':'オリジナル'}`:''}</span>
-   ${done?`<span class="rj">${y.o.map(q=>`<span class="st-${q.st==='unk'?'warn':q.st}">${ic(STL[q.st][0],1)}<span>${esc(q.l)}：${esc(q.t)}</span></span>`).join('')}</span>`:`<span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・${stx(m)}<br>${m.display.inch} 型・${kg(m.weightKg)}<br>CD・DVD ${m.opticalDrive==null?'未確認':m.opticalDrive?'あり':'なし'}${m.gpu?'<br>'+esc(m.gpu):''}</span>`}</button>`}).join('')}</div>
+   ${done?`<span class="rj">${y.o.map(q=>`<span class="st-${q.st==='unk'?'warn':q.st}">${ic(STL[q.st][0],1)}<span>${esc(q.l)}：${esc(q.t)}</span></span>`).join('')}</span>`:realRs(m)}</button>`}).join('')}</div>
   ${!good.length?'<p class="date" style="margin-top:16px">機種 DB の中に、条件をすべて満たす機種がありません。惜しい機種から、足りないところをどう補うかを考えましょう。</p>':''}</div>
   <div class="foot"><span class="msg">${done?`機種 DB の中で条件に合うのは <b>${good.length}</b> 機種`:''}</span>${done&&good.length?`<button class="km1-btn" id="realAll">合う機種を比べる</button>`:''}<button class="km1-btn km1-btn--primary" id="realNew">${done?'別の 6 台で選ぶ':'6 台を入れ替える'}</button></div></div>`}
 
 /* 比べる */
 // 比べる条件が、どの要望から来ているか。聞けていなければ、その条件は「まだ聞けていない」と見せる
 // Which need each condition comes from; an unheard one is shown as such instead of giving the answer away
-const FROM={budget:['budget'],weight:['carry','place','who'],office:['office','use','school'],size:['eyes','carry','school'],sizemax:['place'],arm:['printer','apps','software'],battery:['carry'],copilot:['interest'],stock:['urgent','deadline'],disc:['disc'],ssd:['storage','use'],gpu:['use'],monitor:['monitor'],pro:['network'],touch:['kids','school','use'],mem:['use','users'],tier:['use','users']};
 const heard=c=>{const L=(FROM[c.key]||[]).filter(x=>R.sc.needs.some(n=>n.id===x));return !L.length||L.some(x=>R.rev.has(x))};
 const condText=c=>heard(c)?c.text:'まだ聞けていません';
 const condChip=c=>heard(c)?`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`:`<span class="cond off">${ic('status-warning',1)}${esc(c.label)}：まだ聞けていません</span>`;
@@ -397,7 +372,7 @@ function compare(){const sc=R.sc,C=sc.proposal.candidates,conds=sc.proposal.cond
   return (narrow?`<div class="c rh full"><b>${esc(cd.label)}</b><span>${esc(condText(cd))}</span></div>`:`<div class="c rh"><b>${esc(cd.label)}</b><span>${esc(condText(cd))}</span></div>`)+cells}).join('');
  const p=C.find(c=>c.id===R.pickId);const sh=p?p.name.split(' ').pop():'';
  const msg=p?`<b>${esc(sh)}</b> は ${n} つの条件${okc(p)===n?'すべてに合います。':`のうち ${okc(p)} つに合います。`}`:'上の機種名を押して、本命を選んでください。';
- return `<div class="page full">${playBar(`${narrow?cols.length+' 台を比べる':'パソコンを比べる'}<span class="sub">${narrow?'':C.length+' 台'}</span>`,`${narrow?`<button class="km1-btn" id="swap">入れ替える</button>`:`<button class="tg" id="diffOnly" aria-pressed="${R.diffOnly}"><i></i>違いがある行だけ</button><button class="tg" id="staffMemo" aria-pressed="${R.staffMemo}"><i></i>店員メモ</button>`}`,!narrow)}${segsHtml()}
+ return `<div class="page full">${playBar(`${narrow?cols.length+' 台を比べる':DP.item+'を比べる'}<span class="sub">${narrow?'':C.length+' 台'}</span>`,`${narrow?`<button class="km1-btn" id="swap">入れ替える</button>`:`<button class="tg" id="diffOnly" aria-pressed="${R.diffOnly}"><i></i>違いがある行だけ</button><button class="tg" id="staffMemo" aria-pressed="${R.staffMemo}"><i></i>店員メモ</button>`}`,!narrow)}${segsHtml()}
  <div class="scroll"><div class="conds">${conds.map(condChip).join('')}</div>
  <div class="cmp" style="${tmpl}">${head}${rows}</div>
  <div class="legend"><span class="st-ok">${ic('status-success',1)}合う</span><span class="st-warn">${ic('status-warning',1)}注意</span><span class="st-ng">${ic('status-error',1)}合わない</span></div></div>
@@ -484,7 +459,6 @@ function result(){const sc=R.sc,s=R.score,d=R.prev==null?null:s.tot-R.prev;
  <div class="foot"><button class="km1-btn${wk?'':' km1-btn--primary'}" data-start="${sc.id}">最初からもう一度</button>${wk?`<button class="km1-btn km1-btn--primary" data-part="${wk}">${PARTS[wk][0]}だけやり直す</button>`:''}</div></div>`}
 /* ふりかえり */
 const kByTitle=t=>D.knowledge.items.find(k=>k.title.includes(t));
-const KMAP={purpose:'聞く 7',purpose_more:'聞く 7',carry:'画面サイズ',office:'Office',spec_jargon:'専門用語',budget:'聞く 7',school_info:'聞く 7',ai_interest:'Copilot+',summarize:'聞く 7',explain:'専門用語',push_product:'説明の順番'};
 function review(){const sc=R.sc,s=R.score;
  const card=(lab,text,q,model,ex,kid)=>{const kk=kid&&D.knowledge.items.find(k=>k.id===kid);return `<div class="rv"><div class="k"><span>${lab?`お客様「${esc(lab)}」への答え`:'あなたの言葉'}</span><span class="qb ${{lost:'miss',again:'weak'}[q]||q}">${{good:'良い',weak:'もう一歩',miss:'聞き逃し',lost:'伝わらず',again:'くり返し'}[q]}</span></div><div class="w">${esc(text)}</div>${model?`<div class="tell"><b>こう言うと伝わる</b>「${esc(model)}」</div>`:''}<p>${esc(ex)}</p>${kk?`<a href="#learn" class="klink" data-kcard="${kk.id}">${ic('book')}知識：${esc(kk.title)}</a>`:''}</div>`};
  // 質問を先に見る。通じたか・くり返しか・気をつけたいことがあるかで分ける / judge each line by its question first
@@ -505,8 +479,6 @@ function review(){const sc=R.sc,s=R.score;
 function play(){return R.stage==='approach'?apprView():R.stage==='hear'?hear():R.stage==='compare'?compare():R.stage==='explain'?explain():R.stage==='concern'?concern():R.stage==='close'?close():R.stage==='review'?review():R.stage==='real'?real():R.stage==='part'?partView():result()}
 
 /* ===== 知識 ===== */
-const KIC={flow:'people',spec:'product',ai:'sparkle',now:'star',form:'keyboard',soft:'document',connect:'link',after:'shield'};
-const KCOL={flow:'#038387',spec:'#4f6bed',ai:'#8764b8',now:'#eaa300',form:'#ca5010',soft:'#c239b3',connect:'#0099bc',after:'#8e562e'};
 const kav=c=>`<span class="av" style="width:40px;height:40px;background:color-mix(in srgb,${KCOL[c]} 14%,var(--surface));border-color:color-mix(in srgb,${KCOL[c]} 40%,transparent)">${ic(KIC[c]||'book')}</span>`;
 const itemsOf=c=>D.knowledge.items.filter(k=>k.category===c);
 // 進捗は「習得」だけで数える：確認問題にすべて正解したカード。読んだだけでは進まない
@@ -578,22 +550,9 @@ const isDue=s=>s.run===0||dayOf(s.t)+GAP[Math.min(s.run,5)]*DAY<=Date.now();
 const wrongIds=()=>new Set(Object.entries(qStat()).filter(([,s])=>!s.run).map(([k])=>k));
 const dueIds=()=>Object.entries(qStat()).filter(([k,s])=>isDue(s)&&qExists(k)).sort((a,b)=>a[1].run-b[1].run||a[1].t-b[1].t).map(([k])=>k);
 /* 売り場の機種で答える：機種 DB の値から、毎回ちがう 4 台を出す。値が分からない機種は使わない */
-const isArm=m=>mcpu(m.cpu).arch==='Arm',win=m=>!m.os,stx=m=>`${m.storageType||'SSD'} ${gb(m.storageGB)}`,lap=m=>m.display.inch<20,yn2=(v,a,b)=>v?a:b;
-const DBQ=[
- {id:'db-disc',cat:'form',kid:'form-types',q:'「年賀状のソフトが CD なんです。そのまま使えるのがいいな」',g:m=>win(m)&&m.opticalDrive===true,b:m=>m.opticalDrive===false&&lap(m),show:['odd'],why:m=>`CD・DVD ${yn2(m.opticalDrive,'あり','なし')}`,ex:'CD を使う方には、まずドライブの有無で絞ります。ない機種でも、外付けのドライブを足す方法があります。'},
- {id:'db-light',cat:'form',kid:'form-size',q:'「毎日、電車で持って歩きます。とにかく軽いのを」',g:m=>win(m)&&m.weightKg&&m.weightKg<=1.05,b:m=>m.weightKg>=1.35&&lap(m),show:['weight'],why:m=>`約 ${m.weightKg} kg`,ex:'毎日持ち運ぶなら 1 kg 前後が楽です。軽い機種は、端子や画面の大きさも一緒に確かめましょう。'},
- {id:'db-cp',cat:'ai',kid:'ai-copilotplus',q:'「Copilot+ PC がいいって聞いたんですけど、この中だとどれですか？」',g:m=>m.copilotPlus===true&&!m.gpu,b:m=>m.copilotPlus===false&&win(m)&&!m.gpu,show:[],why:m=>`${m.cpu}・${m.memoryGB} GB → ${m.copilotPlus?'要件を満たす':'満たさない'}`,ex:'NPU 40 TOPS 以上の CPU・メモリ 16 GB 以上・SSD 256 GB 以上がそろう機種です。値札では CPU の名前で見分けます。'},
- {id:'db-gpu',cat:'spec',kid:'spec-gaming',q:'「息子が 3D のゲームをしたいって。ちゃんと動くのはどれですか？」',g:m=>!!m.gpu&&!isArm(m),b:m=>!m.gpu&&win(m)&&lap(m),show:['gpu'],why:m=>m.gpu||'専用 GPU なし',ex:'重い 3D ゲームは専用 GPU 付きから選びます。遊ぶゲームの名前を聞いて、必要な性能も確かめましょう。'},
- {id:'db-touch',cat:'form',kid:'form-types',q:'「画面をさわって使えるのがいいんですけど」',g:m=>m.display.touch===true&&win(m),b:m=>m.display.touch===false&&win(m),show:['touch'],why:m=>`タッチ ${yn2(m.display.touch,'対応','なし')}`,ex:'見た目では分からないので、仕様で確かめます。展示機でさわってもらうのがいちばん早いです。'},
- {id:'db-mem',cat:'spec',kid:'spec-memory',q:'「4K の動画を編集します。いくつもソフトを開くので、机は広めがいいです」',g:m=>win(m)&&!isArm(m)&&m.memoryGB>=32&&!!m.gpu,b:m=>win(m)&&m.memoryGB<=16&&!m.gpu,show:['gpu'],why:m=>`メモリ ${m.memoryGB} GB・${m.gpu||'専用 GPU なし'}`,ex:'4K の編集は、専用 GPU と 32 GB 以上のメモリが目安です。どちらも後から足しにくい部分です。'},
- {id:'db-desk',cat:'form',kid:'form-types',q:'「リビングに置きっぱなしで、家族みんなで大きい画面で使いたい」',g:m=>win(m)&&m.display.inch>=23,b:m=>win(m)&&m.display.inch<=16.5,show:[],why:m=>`${m.display.inch} 型${m.display.inch>=20?'の一体型':''}`,ex:'持ち運ばないなら、一体型はモニターもスピーカーも 1 つにまとまります。'},
- {id:'db-arm',cat:'ai',kid:'ai-snapdragon',q:'「古いスキャナーと、会社の専用ソフトを使い続けたい」。動くかどうかの確認が、いちばん要るのは？',g:m=>win(m)&&isArm(m),b:m=>win(m)&&!isArm(m)&&!m.gpu,show:[],why:m=>`${m.cpu}（${isArm(m)?'Arm':'Intel・AMD'}）`,ex:'Snapdragon などの Arm の機種は、古いドライバや一部のソフトが動かないことがあります。CPU の名前で気づけるようにしましょう。'},
- {id:'db-over',cat:'spec',kid:'spec-gpu',q:'「ネットと写真を見るくらいです」。使い方に対して、性能が余りやすいのは？',g:m=>!!m.gpu&&m.weightKg>=1.9,b:m=>win(m)&&!m.gpu&&m.weightKg&&m.weightKg<1.9&&lap(m),show:['weight','gpu'],why:m=>`${m.gpu||'専用 GPU なし'}・約 ${m.weightKg} kg`,ex:'専用 GPU は、使わない方には重さと電池の短さになります。別の機種で、費用も抑えられます。'},
- {id:'db-batt',cat:'form',kid:'form-battery',q:'「コンセントのない所で使います」。動画再生時の電池が、いちばん長いのは？',max:m=>m.batteryVideoHours,g:m=>win(m)&&lap(m)&&m.batteryVideoHours>=18,b:m=>win(m)&&lap(m)&&m.batteryVideoHours&&m.batteryVideoHours<=12,show:['batt'],why:m=>`動画再生時 約 ${m.batteryVideoHours} 時間`,ex:'同じ測り方の数字どうしで比べます。実際の使い方では短くなることも伝えましょう。'}];
-function dbMake(id){const T=DBQ.find(x=>x.id===id),A=allModels().filter(m=>m.memoryGB&&m.storageGB),g=pick(A.filter(T.g));if(!g)return null;const L=[g],used=new Set([g.series+g.mk]);
- for(const m of some(A.filter(T.b),400)){if(L.length===4)break;const k=m.series+m.mk;if(used.has(k))continue;used.add(k);L.push(m)}
+function dbMake(id){const T=DBQ.find(x=>x.id===id),A=allModels().filter(DP.quizOk),g=pick(A.filter(T.g));if(!g)return null;const L=[g],used=new Set([DP.ser(g)]);
+ for(const m of some(A.filter(T.b),400)){if(L.length===4)break;const k=DP.ser(m);if(used.has(k))continue;used.add(k);L.push(m)}
  if(L.length<4)return null;const o=shuf(4);return{kind:'db',id:T.id,category:T.cat,question:T.q,models:o.map(i=>L[i]),answer:o.indexOf(0),explanation:T.ex,knowledgeId:T.kid,T}}
-const tagHtml=(m,show)=>`<span class="date">${esc(m.mk)}${m.original?`・${esc(m.original.store)}${m.original.confirmed===false?'の専用型番':'オリジナル'}`:''}</span><b>${esc(m.name)}</b><span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・${stx(m)}<br>${m.display.inch} 型${show.includes('weight')?`・${kg(m.weightKg)}`:''}${show.includes('odd')?`<br>CD・DVD ${m.opticalDrive?'あり':'なし'}`:''}${show.includes('touch')?`<br>タッチ ${m.display.touch?'対応':'なし'}`:''}${show.includes('gpu')?`<br>${esc(m.gpu||'CPU に内蔵の GPU')}`:''}${show.includes('batt')?`<br>動画再生時 約 ${m.batteryVideoHours} 時間`:''}</span>`;
 /* 出題 */
 const WR=()=>(D.quiz.written||[]).map(q=>({...q,kind:'w'}));
 const qAll=()=>[...quizPool(),...WR()];
@@ -624,7 +583,7 @@ function quiz(){const cats=D.knowledge.categories,z=S.quiz;
   return `<div class="page"><div class="scroll">${ttl('クイズ')}<div class="two eq"><div>
   <div class="accent" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1 1 200px"><div class="eyebrow">今日の復習</div><b style="font-size:20px;line-height:28px">${due.length?`${due.length} 問`:'ありません'}</b><div class="date">${due.length?'忘れたころに、もう一度出します。正解が続くと、次に出る日が延びます。':Object.keys(st).length?'次の復習の日まで、新しい問題を解きましょう。':'問題を解くと、復習の日が決まります。'}</div></div><button class="km1-btn km1-btn--primary" data-qs="${due.length?'__rev':''}">${due.length?'復習する':`おまかせで ${QN()} 問解く`}</button></div>
   <div class="lbl"><span>出し方を選ぶ</span></div><div class="qtop" style="margin-top:8px"><span class="date">1 回の問題数</span>${seg()}</div>
-  <div class="rows">${row('','','おまかせ','4 択・売り場の機種・自分の言葉をまぜて出す')}${row('__db','','売り場の機種で答える',`お客様のひと言に合う 1 台を選ぶ。毎回ちがう機種（${DBQ.length} 種類）`)}${row('__w','','自分の言葉で答える',`「メモリって何？」に、書いて答える（${WR().length} 問）`)}${PLUS?row('__new','','新しい機種の変わった点',`同じ名前の前の機種と、何が変わったかを答える（${newPairs().length} 機種）`):''}</div></div>
+  <div class="rows">${row('','','おまかせ','4 択・売り場の機種・自分の言葉をまぜて出す')}${row('__db','','売り場の機種で答える',`お客様のひと言に合う 1 台を選ぶ。毎回ちがう機種（${DBQ.length} 種類）`)}${row('__w','','自分の言葉で答える',`${DP.wq}に、書いて答える（${WR().length} 問）`)}${PLUS&&newPairs().length?row('__new','','新しい機種の変わった点',`同じ名前の前の機種と、何が変わったかを答える（${newPairs().length} 機種）`):''}</div></div>
   <div><div class="lbl"><span>分類から選ぶ</span><span>${all} 問中 ${fix} 問が定着</span></div>
   <div class="rows">${cats.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id).slice(-30),r=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null;return row(c.id,c.id,esc(c.name),`${qAll().filter(q=>q.category===c.id).length} 問`,r==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><b class="num">${r}</b> %</span>`)}).join('')}</div>
   <p class="date" style="margin-top:12px">右は最近の正答率です。「定着」は、日を空けて 3 回続けて正解した問題です。</p></div></div></div></div>`}
@@ -742,6 +701,6 @@ async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.
  if(first&&!location.search.includes(v)){upd(v);return}
  if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='updbar';b.setAttribute('role','status');b.innerHTML='<span>新しい版があります。練習の記録はそのまま残ります。</span><button type="button" class="km1-btn">更新する</button>';b.querySelector('button').onclick=()=>upd(v);document.body.append(b)}catch(e){}}
 verCheck(true);let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>3e4)verCheck()});addEventListener('pageshow',e=>{if(e.persisted)verCheck()});setInterval(()=>{if(!document.hidden)verCheck()},6e5);
-fetch('data.json?v='+VER).then(r=>r.json()).then(d=>{D=d;P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})
+fetch(DP.data+'?v='+VER).then(r=>r.json()).then(d=>{D=d;P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})
  .catch(()=>{$('#app').innerHTML='<p style="padding:32px">データを読み込めませんでした。ページを開き直してください。</p>'});
 }

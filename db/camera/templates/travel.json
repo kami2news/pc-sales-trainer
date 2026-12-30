@@ -1,0 +1,1015 @@
+{
+ "id": "travel",
+ "title": "旅行と普段使いで、スマホから一歩進みたい方",
+ "difficulty": 2,
+ "maxTurns": 9,
+ "summary": "20 代の女性。小さくて写りのよいカメラを探している",
+ "situation": "土曜の夕方。小さなカメラの棚の前で、いくつか手に取っては戻している。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "SNS"
+ ],
+ "knows": "友だちの写真が、空気感があってすてきだった",
+ "doesNotKnow": "その写真が何で撮られたか、センサーの大きさの意味",
+ "honestWorry": "重くて、結局スマホで撮るようになること",
+ "opening": [
+  "見てるだけなんですけど…旅行に持っていくのに、いいのがあればなって。",
+  "友だちの写真がすごくよくて、私もちゃんとしたのがほしくなって。"
+ ],
+ "params": {
+  "who": {
+   "label": "写る人",
+   "options": {
+    "duo": {
+     "label": "友だちと一緒に写る",
+     "values": {
+      "selfLine": "友だちと行くので、2 人で一緒に写りたいです。いつも腕が限界で（笑）",
+      "selfNeed": "友だちと 2 人で一緒に写りたい",
+      "variShort": "友だちと 2 人の自撮り"
+     },
+     "constraints": {
+      "needVari": true
+     }
+    },
+    "solo": {
+     "label": "景色や街を撮る",
+     "values": {
+      "selfLine": "自分はいいです。景色とか、街の感じとか、ごはんを撮りたくて。",
+      "selfNeed": "自分は写らない。景色・街・ごはんを撮る"
+     }
+    }
+   }
+  },
+  "light": {
+   "label": "撮る時間",
+   "options": {
+    "day": {
+     "label": "昼が中心。カフェの中も",
+     "values": {
+      "placeLine": "昼間が多いです。あとは、カフェの中とか。",
+      "placeNeed": "昼の屋外とカフェの中",
+      "lowShort": "カフェの中"
+     },
+     "constraints": {
+      "minLow": 2
+     }
+    },
+    "night": {
+     "label": "夜の街も撮りたい",
+     "values": {
+      "placeLine": "夜の街が好きなんです。ネオンとか、雨の日の道路とか。スマホだと、明るくなりすぎちゃって。",
+      "placeNeed": "夜の街を、雰囲気のまま撮りたい",
+      "lowShort": "夜の街"
+     },
+     "constraints": {
+      "minLow": 3
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b14": {
+     "label": "14 万円まで",
+     "values": {
+      "budgetLine": "ボーナスで買うので…14 万円くらいまでかな。",
+      "budgetNeed": "予算：14 万円くらいまで"
+     },
+     "constraints": {
+      "budget": 14
+     }
+    },
+    "b20": {
+     "label": "20 万円まで",
+     "values": {
+      "budgetLine": "長く使えるなら、20 万円くらいまでは出してもいいかなって。",
+      "budgetNeed": "予算：長く使えるなら 20 万円まで"
+     },
+     "constraints": {
+      "budget": 20
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "customer",
+   "name": "お客様",
+   "profile": "20 代の女性。やわらかい話し方。感覚で選ぶが、納得してから買いたい。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "旅行と、休みの日のおでかけで使う",
+   "weight": 2
+  },
+  {
+   "id": "self",
+   "label": "{selfNeed}",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "{placeNeed}",
+   "weight": 2
+  },
+  {
+   "id": "carry",
+   "label": "小さなバッグに入れて、一日持ち歩く",
+   "weight": 2
+  },
+  {
+   "id": "pain",
+   "label": "スマホの写真は、きれいだけど全部同じに見える",
+   "weight": 1
+  },
+  {
+   "id": "after",
+   "label": "撮ったらすぐスマホに送って、SNS に載せる",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "{budgetNeed}",
+   "weight": 2
+  },
+  {
+   "id": "look",
+   "label": "見た目も大事。持っていて気分が上がるもの",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "payment": [
+   {
+    "text": "カードで払います。ポイントも使えますか。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "下取りに出せるようなものは、持ってないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "stock": [
+   {
+    "text": "今日持って帰れたらうれしいですけど、急ぎではないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "人気のコンパクト、どこも売り切れって聞いて。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "slr_vs": [
+   {
+    "text": "違いがよく分かってなくて。今はどっちがいいんですか？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「今はミラーレスが主流です」とひと言で答え、撮りたいものの話に戻しましょう。"
+   }
+  ],
+  "propose": [
+   {
+    "text": "かわいい…。これ、スマホにはすぐ送れるんですか？",
+    "reveals": [
+     "after"
+    ],
+    "quality": "good"
+   }
+  ],
+  "closing": [
+   {
+    "text": "うん、これがよさそうです。カードとかも要るんですよね？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "え…そういう数字は、ちょっと分からないです。",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "撮りたいものと距離を聞けば、必要な性能は店員が判断できます。"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "えっと…これは、何がいいんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "撮りたいものを聞く前だと、距離や重さの条件を見落とします。"
+   }
+  ],
+  "show_tag": [
+   {
+    "text": "あ、ボディだけの値段だったんですね。レンズ付きのを見ないといけないのか。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "値段の誤解を先に防げました。"
+   }
+  ],
+  "show_try": [
+   {
+    "text": "わ…後ろがふわってしてる。スマホと全然違う。",
+    "reveals": [
+     "pain"
+    ],
+    "quality": "good",
+    "feedback": "求めていた「空気感」が、1 枚で伝わりました。"
+   }
+  ],
+  "show_zoom": [
+   {
+    "text": "へえ。でも、そんなに遠くは撮らないかな。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "ズームは決め手にならないと分かりました。"
+   }
+  ],
+  "show_finder": [
+   {
+    "text": "のぞくと、ちゃんとカメラって感じがしますね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "show_weight": [
+   {
+    "text": "軽い！これならバッグに入りそう。…こっちは、ちょっと無理かも。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "good"
+   }
+  ],
+  "explain": [
+   {
+    "text": [
+     "へえ、そういう意味だったんですね。",
+     "なるほど、それなら分かります。"
+    ],
+    "reveals": [],
+    "quality": "good",
+    "feedback": "身近な言葉で伝わりました。次に「お客様の撮り方だと、ここが効きます」まで話しましょう。"
+   }
+  ],
+  "tell_enough": [
+   {
+    "text": "よかった。高いのを買わないとだめなのかと思ってました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「いらない」と言えると信頼されます。代わりに何が大事かを続けて話しましょう。"
+   }
+  ],
+  "tell_norm": [
+   {
+    "text": "そうなんですね。じゃあミラーレスで見てみます。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "tell_lens": [
+   {
+    "text": "あとから足せるんですね。最初から全部そろえなくていいのは助かります。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「今いるもの」と「あとで足せるもの」が分かれて、予算の話がしやすくなりました。"
+   }
+  ],
+  "tell_phone": [
+   {
+    "text": "そうなんですね。だから夜とか、なんか違うなって思ってたのか。",
+    "reveals": [
+     "pain"
+    ],
+    "quality": "good"
+   }
+  ],
+  "next_step": [
+   {
+    "text": "はい、お願いします。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "offer_service": [
+   {
+    "text": "お店で一緒にやってもらえるなら、安心です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_weather": [
+   {
+    "text": [
+     "ほんと、寒いですね。",
+     "外、風が強かったです。"
+    ],
+    "reveals": []
+   }
+  ],
+  "chat_congrats": [
+   {
+    "text": "ありがとうございます。",
+    "reveals": []
+   }
+  ],
+  "chat_self": [
+   {
+    "text": "へえ、そうなんですね。どんなのを撮るんですか？",
+    "reveals": []
+   }
+  ],
+  "warranty": [
+   {
+    "text": "落としそうなので、保証はちょっと気になります。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "years": [
+   {
+    "text": "せっかく買うので、長く使いたいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "battery": [
+   {
+    "text": "朝から晩まで歩くので、途中で切れるのは困ります。モバイルバッテリーは持ってます。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "USB で充電できる機種なら、モバイルバッテリーが使えると案内できます。"
+   }
+  ],
+  "smartphone": [
+   {
+    "text": "iPhone です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "greet": [
+   {
+    "text": [
+     "旅行に持っていくカメラを、なんとなく見てて。",
+     "小さいのがいいなと思って見てました。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "春に旅行に行くんです。あとは、休みの日におでかけして撮ったりとか。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "使う場面が分かると、毎日持てる大きさかどうかが大事だと見えてきます。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "ごはんと、街の感じと…。{selfLine}",
+    "reveals": [
+     "self"
+    ],
+    "quality": "key",
+    "feedback": "もう一歩聞くと、画面を自分に向けられる形が要るかが分かります。"
+   }
+  ],
+  "selfie": [
+   {
+    "text": "{selfLine}",
+    "reveals": [
+     "self"
+    ],
+    "quality": "key",
+    "feedback": "一緒に写るかどうかで、画面の向きの条件が決まります。"
+   }
+  ],
+  "place": [
+   {
+    "text": "{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "撮る明るさが分かると、センサーの大きさの話につなげられます。"
+   }
+  ],
+  "subject_far": [
+   {
+    "text": "遠くはあんまり撮らないです。近くか、景色全体か。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "望遠は要らないと分かりました。その分、小ささと写りに予算を使えます。"
+   }
+  ],
+  "pain": [
+   {
+    "text": "スマホって、きれいなんですけど、なんか全部同じ感じになりません？もうちょっと空気感がほしくて。",
+    "reveals": [
+     "pain"
+    ],
+    "quality": "key",
+    "feedback": "「空気感」は、背景のぼけや光の残り方のことが多いです。作例で確かめましょう。"
+   }
+  ],
+  "current_cam": [
+   {
+    "text": "ずっとスマホです。カメラは初めてです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "carry": [
+   {
+    "text": "小さいバッグしか持たないので、それに入るのがいいです。重いと、たぶん家に置いてきちゃう。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "key",
+    "feedback": "「置いてきちゃう」が本音です。バッグに入る大きさを、実物で確かめましょう。"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key"
+   }
+  ],
+  "edit": [
+   {
+    "text": "すぐスマホに送って、インスタに上げたいです。加工はあんまりしないかな。",
+    "reveals": [
+     "after"
+    ],
+    "quality": "key",
+    "feedback": "送りやすさと、撮ったままの色が決め手になります。"
+   }
+  ],
+  "preference": [
+   {
+    "text": "見た目、大事です。ちょっとレトロな感じが好きかも。",
+    "reveals": [
+     "look"
+    ],
+    "quality": "key",
+    "feedback": "好みは遠慮なく聞いて大丈夫です。持ち歩く気持ちにつながります。"
+   }
+  ],
+  "lens": [
+   {
+    "text": "付け替えるのは、たぶんしないです。荷物になるし。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "good",
+    "feedback": "レンズ一体の形が候補に入ります。"
+   }
+  ],
+  "video": [
+   {
+    "text": "動画は、短いのをたまに。メインは写真です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "experience": [
+   {
+    "text": "全然です。友だちは設定とか言ってましたけど、私はさっぱりで。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "setup": [
+   {
+    "text": "スマホとつなぐのだけ、できるか不安です。",
+    "reveals": [
+     "after"
+    ],
+    "quality": "good"
+   }
+  ],
+  "user": [
+   {
+    "text": "私だけです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "deadline": [
+   {
+    "text": "春までにあれば。でも、早く慣れたい気もします。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "worry": [
+   {
+    "text": "買っても、結局スマホで撮っちゃいそうで…。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "key",
+    "feedback": "持ち出したくなる大きさと見た目が、この方の決め手です。"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "そうです。あ、あと、見た目もけっこう大事で…。",
+    "reveals": [
+     "look"
+    ],
+    "quality": "key",
+    "feedback": "まとめると、言いにくかった希望を足してくれます。"
+   }
+  ],
+  "chat_day": [
+   {
+    "text": "友だちと待ち合わせまで時間があって、寄ってみました。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_life": [
+   {
+    "text": "カフェめぐりが好きで、休みの日はだいたいどこか行ってます。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "chat_family": [
+   {
+    "text": "実家は遠くて。たまに写真を送ると、母が喜ぶんです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "name": "小型ミラーレス A",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 75,
+   "weight": 480,
+   "af": 2,
+   "low": 2,
+   "price": 13.8,
+   "priceLabel": "13 万円台",
+   "ruled": false,
+   "vari": true,
+   "mount": "A"
+  },
+  {
+   "id": "b",
+   "name": "1 型コンパクト B",
+   "kind": "コンパクト",
+   "sensor": "1 型",
+   "tele": 100,
+   "weight": 300,
+   "af": 1,
+   "low": 2,
+   "price": 12.8,
+   "priceLabel": "12 万円台",
+   "easy": true,
+   "ruled": true,
+   "vari": true
+  },
+  {
+   "id": "c",
+   "name": "大きなセンサーの単焦点コンパクト C",
+   "kind": "コンパクト",
+   "sensor": "APS-C",
+   "tele": 28,
+   "weight": 262,
+   "af": 1,
+   "low": 3,
+   "price": 19.8,
+   "priceLabel": "19 万円台",
+   "easy": true,
+   "ruled": true,
+   "video": "フル HD 60p",
+   "sr": true
+  },
+  {
+   "id": "d",
+   "name": "レトロ調ミラーレス D",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 75,
+   "weight": 690,
+   "af": 2,
+   "low": 2,
+   "price": 18.8,
+   "priceLabel": "18 万円台",
+   "ruled": false,
+   "vari": true,
+   "evf": true,
+   "mount": "B"
+  },
+  {
+   "id": "e",
+   "name": "フルサイズ標準キット E",
+   "kind": "ミラーレス",
+   "sensor": "フルサイズ",
+   "tele": 105,
+   "weight": 1090,
+   "af": 3,
+   "low": 3,
+   "price": 32.8,
+   "priceLabel": "32 万円台",
+   "ruled": false,
+   "vari": true,
+   "evf": true,
+   "sr": true,
+   "mount": "A"
+  },
+  {
+   "id": "f",
+   "name": "高倍率コンパクト F",
+   "kind": "コンパクト",
+   "sensor": "1/2.3 型",
+   "tele": 720,
+   "weight": 322,
+   "af": 1,
+   "low": 1,
+   "price": 6.8,
+   "priceLabel": "6 万円台",
+   "easy": true,
+   "ruled": true,
+   "vari": true
+  }
+ ],
+ "constraints": {
+  "maxWeight": 500
+ },
+ "values": {
+  "teleShort": "離れた所の撮影",
+  "afShort": "動くものの撮影",
+  "lowShort": "暗い所の撮影",
+  "carryShort": "小さなバッグでの一日の持ち歩き",
+  "variShort": "自分も入れて撮ること",
+  "videoShort": "動きのある動画",
+  "srShort": "手持ちの撮影",
+  "waterShort": "ぬれる場所",
+  "evfShort": "明るい屋外",
+  "mountShort": "お持ちのレンズ",
+  "easyShort": "カメラが初めての方",
+  "ruledShort": "会場の決まり",
+  "deadlineShort": "使う日"
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：友だちと一緒に写る・昼が中心・14 万円まで",
+   "difficulty": 2,
+   "params": {
+    "who": "duo",
+    "light": "day",
+    "budget": "b14"
+   },
+   "concern": "phone",
+   "firstKeys": [
+    "vari",
+    "weight"
+   ]
+  },
+  {
+   "id": "b",
+   "title": "夜の街・20 万円まで",
+   "difficulty": 2,
+   "params": {
+    "who": "solo",
+    "light": "night",
+    "budget": "b20"
+   },
+   "concern": "zoom",
+   "firstKeys": [
+    "low",
+    "weight"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "友だちと一緒に写る・口数少なめ",
+   "difficulty": 3,
+   "params": {
+    "who": "duo",
+    "light": "day",
+    "budget": "b20"
+   },
+   "concern": "phone",
+   "firstKeys": [
+    "vari"
+   ],
+   "mood": "quiet"
+  },
+  {
+   "id": "d",
+   "title": "夜の街・下調べ済み",
+   "difficulty": 3,
+   "params": {
+    "who": "solo",
+    "light": "night",
+    "budget": "b20"
+   },
+   "concern": "wait",
+   "firstKeys": [
+    "low"
+   ],
+   "mood": "researched"
+  }
+ ],
+ "researched": {
+  "text": "センサーが大きいと夜に強いって読みました。でも、大きいカメラは持ち歩けないなって。",
+  "reveals": [
+   "place",
+   "carry"
+  ],
+  "quality": "good",
+  "feedback": "調べてきた知識を認めたうえで、「小さくてセンサーが大きい」機種に話をつなげましょう。"
+ },
+ "concerns": {
+  "phone": {
+   "line": "これ買っても、結局スマホで撮っちゃうかも…って思うんですけど。",
+   "options": [
+    {
+     "id": "c1",
+     "text": "分かります。だからこそ、出すのが面倒でない大きさを選びましょう。今のバッグに一度入れてみませんか？ スマホは記録用、カメラは「残したい 1 枚」用と分けている方も多いです。",
+     "score": 2,
+     "feedback": "本音を受け止めて、実物で確かめ、使い分けの形まで見せています。"
+    },
+    {
+     "id": "c2",
+     "text": "カメラの方がきれいなので、使いたくなると思います。",
+     "score": 1,
+     "feedback": "気持ちは分かりますが、「持ち出さなくなる」不安に答えていません。"
+    },
+    {
+     "id": "c3",
+     "text": "それだと、ちょっともったいないですね。",
+     "score": 0,
+     "feedback": "不安をそのまま返してしまい、買う気持ちがしぼみます。"
+    }
+   ]
+  },
+  "zoom": {
+   "line": "これ、ズームできないんですよね？困らないですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "遠くの鳥や運動会には向きません。お客様が撮りたいのは街とごはんなので、足で一歩寄れば足ります。その分、小さくて夜に強いのがこの機種です。",
+     "score": 2,
+     "feedback": "できないことを正直に言い、お客様の撮り方なら困らない理由を話せています。"
+    },
+    {
+     "id": "c2",
+     "text": "あとで切り抜けば、ズームしたのと同じようになります。",
+     "score": 1,
+     "feedback": "助けにはなりますが、できないことへの不安が残ります。"
+    },
+    {
+     "id": "c3",
+     "text": "みなさん、そんなに困っていないみたいですよ。",
+     "score": 0,
+     "feedback": "お客様の場合にどうなのかが分かりません。"
+    }
+   ]
+  },
+  "wait": {
+   "line": "新しいのが出るまで、待った方がいいんですかね？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "この種類は、新しいものが出るまで数年あくことが多いです。春の旅行で撮りたいなら、今から慣れておく方が写真は残ります。待つ場合も、何が変わったら買うかを決めておくと迷いません。",
+     "score": 2,
+     "feedback": "旅行という目的に戻し、待つ道も示せています。"
+    },
+    {
+     "id": "c2",
+     "text": "カメラは、欲しいときが買い時ですよ。",
+     "score": 1,
+     "feedback": "よく聞く言葉ですが、決める理由にはなりません。"
+    },
+    {
+     "id": "c3",
+     "text": "今買わないと、すぐ売り切れますよ。",
+     "score": 0,
+     "feedback": "急がせる言い方です。あとで後悔につながります。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "使う場面、自分も写るか、撮る明るさ、持ち歩くバッグ、スマホへの送り方、見た目の好みを聞く。",
+ "closing": "スマホとのつなぎ方をその場で一度やり、カードとケースを合わせて総額を出す。",
+ "remember": [
+  {
+   "key": "持ち出せる大きさ",
+   "text": "「バッグに入るか」を実物で確かめる。写りの差より、持ち出すかどうかが先",
+   "knowledgeId": "c-types"
+  },
+  {
+   "key": "空気感",
+   "text": "大きなセンサーと明るいレンズで、後ろがぼけて夜も雰囲気が残る",
+   "knowledgeId": "c-sensor"
+  },
+  {
+   "key": "送る",
+   "text": "買う前に、スマホへの送り方を一度見せる",
+   "knowledgeId": "c-send"
+  },
+  {
+   "key": "自撮り",
+   "text": "画面が横に開く形なら、写りを見ながら 2 人で撮れる",
+   "knowledgeId": "c-screen",
+   "when": {
+    "who": "duo"
+   }
+  }
+ ],
+ "customerAsks": [
+  {
+   "id": "sensor",
+   "line": "センサーが大きいと、何がいいんですか？",
+   "trigger": {
+    "afterIntent": "explain"
+   },
+   "points": [
+    {
+     "label": "身近なたとえを使う",
+     "keywords": [
+      "窓",
+      "バケツ",
+      "光",
+      "入れ物",
+      "目"
+     ]
+    },
+    {
+     "label": "暗い所や雰囲気の違いを言う",
+     "keywords": [
+      "夜",
+      "暗い",
+      "ざらつ",
+      "雰囲気",
+      "カフェ"
+     ]
+    },
+    {
+     "label": "ぼけの違いを言う",
+     "keywords": [
+      "ぼけ",
+      "ボケ",
+      "ふわ",
+      "背景",
+      "後ろ"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "数字だけで答える",
+     "keywords": [
+      "35ミリ",
+      "36ミリ",
+      "23.5",
+      "クロップ"
+     ],
+     "feedback": "数字ではイメージできません。写り方の違いで話しましょう。"
+    }
+   ],
+   "model": "センサーは光を受ける窓のようなものです。窓が大きいと、夜でもざらつきにくく、後ろがふわっとぼけやすくなります。",
+   "need": 2
+  },
+  {
+   "id": "send",
+   "line": "スマホにはどうやって送るんですか？難しいですか？",
+   "trigger": {
+    "afterTurn": 5
+   },
+   "points": [
+    {
+     "label": "専用アプリで無線で送る",
+     "keywords": [
+      "アプリ",
+      "wifi",
+      "ワイファイ",
+      "bluetooth",
+      "ブルートゥース",
+      "無線"
+     ]
+    },
+    {
+     "label": "最初だけ設定が要ると言う",
+     "keywords": [
+      "最初",
+      "一度",
+      "初回",
+      "つなぐ設定",
+      "登録"
+     ]
+    },
+    {
+     "label": "一緒にやると申し出る",
+     "keywords": [
+      "一緒に",
+      "ここで",
+      "お店で",
+      "お手伝い",
+      "やってみ"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "メーカーのアプリを入れて、無線で送れます。最初に一度だけつなぐ設定が要るので、ここで一緒にやってしまいましょう。",
+   "need": 2
+  },
+  {
+   "id": "small",
+   "line": "コンパクトと、レンズが替わるのって、どっちがいいんですか？",
+   "trigger": {
+    "afterTurn": 3
+   },
+   "points": [
+    {
+     "label": "コンパクトの良さを言う",
+     "keywords": [
+      "小さ",
+      "軽",
+      "ポケット",
+      "すぐ撮",
+      "バッグ",
+      "レンズが付いた"
+     ]
+    },
+    {
+     "label": "レンズ交換の良さを言う",
+     "keywords": [
+      "レンズを替え",
+      "付け替え",
+      "あとから",
+      "広がる",
+      "足せ",
+      "望遠"
+     ]
+    },
+    {
+     "label": "お客様の使い方で決める",
+     "keywords": [
+      "旅行",
+      "持ち歩",
+      "カフェ",
+      "街",
+      "お客様"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "付け替えないなら、小さくてバッグに入るコンパクトが旅行向きです。あとからレンズを足して楽しみたいなら、付け替えられる形がいいですね。",
+   "need": 2
+  }
+ ],
+ "asides": [
+  {
+   "text": "こういうの見てると、全部ほしくなっちゃいますね。",
+   "follow": "ほんとに（笑）。危ないです、この棚。"
+  },
+  {
+   "text": "この前、フィルムのカメラも借りて撮ってみたんですよ。",
+   "follow": "36 枚しかないから、逆に大事に撮るんですよね。"
+  },
+  {
+   "text": "友だちの写真、なんであんなにいい感じなんだろう。",
+   "follow": "センスかなあ、とか思っちゃうんですけど。"
+  }
+ ],
+ "story": {
+  "label": "離れて暮らす母に、旅行のアルバムを作って渡したい（雑談から）",
+  "line": "実は、母がなかなか旅行に行けなくて。撮った写真を小さい本にして、渡せたらいいなって思ってるんです。"
+ },
+ "cues": {
+  "act": "（スマホの通知を見て、少しだけ入口のほうを向いた）",
+  "wrap": "なんとなく分かってきました。私だと、どれが合いそうですか？",
+  "over": "あ、友だちが着いたみたいで…。おすすめだけ聞いてもいいですか？"
+ }
+}

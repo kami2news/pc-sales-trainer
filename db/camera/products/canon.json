@@ -1,0 +1,736 @@
+{
+ "maker": "canon",
+ "makerName": "キヤノン",
+ "checked": "2026-12-30",
+ "models": [
+  {
+   "id": "canon-r1",
+   "name": "EOS R1",
+   "partNumber": "R1",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "RF",
+   "sensor": "フルサイズ",
+   "mp": 2420,
+   "weightG": 1115,
+   "sizeMm": [
+    157.6,
+    149.5,
+    87.3
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 40,
+   "fpsMech": 12,
+   "videoK": 6,
+   "video4kFps": 120,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 1330,
+   "shotsEvf": 700,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2024,
+   "notes": [
+    "プロ向けの最上位。CFexpress カードを 2 枚使う"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r1"
+   ]
+  },
+  {
+   "id": "canon-r5mk2",
+   "name": "EOS R5 Mark II",
+   "partNumber": "R5mk2",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "RF",
+   "sensor": "フルサイズ",
+   "mp": 4500,
+   "weightG": 746,
+   "sizeMm": [
+    138.5,
+    101.2,
+    93.5
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 30,
+   "fpsMech": 12,
+   "videoK": 8,
+   "video4kFps": 120,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 630,
+   "shotsEvf": 340,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2024,
+   "notes": [
+    "カードは CFexpress と SD の 1 枚ずつ"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r5mk2"
+   ]
+  },
+  {
+   "id": "canon-r6mk3",
+   "name": "EOS R6 Mark III",
+   "partNumber": "R6mk3",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "RF",
+   "sensor": "フルサイズ",
+   "mp": 3250,
+   "weightG": 699,
+   "sizeMm": [
+    138.4,
+    98.4,
+    88.4
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 40,
+   "fpsMech": 12,
+   "videoK": 7,
+   "video4kFps": 120,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 620,
+   "shotsEvf": 390,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "カードは CFexpress と SD の 1 枚ずつ"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r6mk3"
+   ]
+  },
+  {
+   "id": "canon-r6mk2",
+   "name": "EOS R6 Mark II",
+   "partNumber": "R6mk2",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "RF",
+   "sensor": "フルサイズ",
+   "mp": 2420,
+   "weightG": 670,
+   "sizeMm": [
+    138.4,
+    98.4,
+    88.4
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 40,
+   "fpsMech": 12,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 760,
+   "shotsEvf": 450,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2022,
+   "notes": [],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r6mk2"
+   ]
+  },
+  {
+   "id": "canon-r6v",
+   "name": "EOS R6 V",
+   "partNumber": "R6V",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "RF",
+   "sensor": "フルサイズ",
+   "mp": 3250,
+   "weightG": 688,
+   "sizeMm": [
+    141.8,
+    83.3,
+    79.7
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 40,
+   "fpsMech": null,
+   "videoK": 7,
+   "video4kFps": 120,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": false,
+   "shots": 640,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2026,
+   "notes": [
+    "動画向け。冷却ファンを内蔵",
+    "ファインダーはない"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r6v"
+   ]
+  },
+  {
+   "id": "canon-r8mk2",
+   "name": "EOS R8 Mark II",
+   "partNumber": "R8mk2",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "RF",
+   "sensor": "フルサイズ",
+   "mp": 2420,
+   "weightG": 546,
+   "sizeMm": [
+    131.4,
+    90.0,
+    79.7
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 7.5,
+   "fps": 40,
+   "fpsMech": 6,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 340,
+   "shotsEvf": 220,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2026,
+   "notes": [
+    "R8 から、ボディ内手ブレ補正が付いた"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r8mk2"
+   ]
+  },
+  {
+   "id": "canon-r8",
+   "name": "EOS R8",
+   "partNumber": "R8",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "RF",
+   "sensor": "フルサイズ",
+   "mp": 2420,
+   "weightG": 461,
+   "sizeMm": [
+    132.5,
+    86.1,
+    70.0
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 40,
+   "fpsMech": 6,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 370,
+   "shotsEvf": 220,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "ボディ内手ブレ補正はない。手ブレ補正付きのレンズ（IS）と組み合わせる"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r8"
+   ]
+  },
+  {
+   "id": "canon-r7",
+   "name": "EOS R7",
+   "partNumber": "R7",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "RF",
+   "sensor": "APS-C",
+   "mp": 3250,
+   "weightG": 612,
+   "sizeMm": [
+    132.0,
+    90.4,
+    91.7
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 8.0,
+   "fps": 30,
+   "fpsMech": 15,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 770,
+   "shotsEvf": 500,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2022,
+   "notes": [
+    "APS-C で望遠に強く、野鳥やスポーツに向く"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r7"
+   ]
+  },
+  {
+   "id": "canon-r10",
+   "name": "EOS R10",
+   "partNumber": "R10",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "RF",
+   "sensor": "APS-C",
+   "mp": 2420,
+   "weightG": 429,
+   "sizeMm": [
+    122.5,
+    87.8,
+    83.4
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 23,
+   "fpsMech": 15,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 430,
+   "shotsEvf": 260,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2022,
+   "notes": [
+    "4K 60p は画面の中央を切り出して撮る"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r10"
+   ]
+  },
+  {
+   "id": "canon-r50v",
+   "name": "EOS R50 V",
+   "partNumber": "R50V",
+   "type": "mirrorless",
+   "grade": 1,
+   "mount": "RF",
+   "sensor": "APS-C",
+   "mp": 2420,
+   "weightG": 370,
+   "sizeMm": [
+    119.3,
+    73.7,
+    45.2
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 15,
+   "fpsMech": 12,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": false,
+   "shots": 480,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "動画向け。ファインダーはない",
+    "白は約 373 g",
+    "4K 60p は画面の中央を切り出して撮る"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r50v"
+   ]
+  },
+  {
+   "id": "canon-r50",
+   "name": "EOS R50",
+   "partNumber": "R50",
+   "type": "mirrorless",
+   "grade": 1,
+   "mount": "RF",
+   "sensor": "APS-C",
+   "mp": 2420,
+   "weightG": 375,
+   "sizeMm": [
+    116.3,
+    85.5,
+    68.8
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 15,
+   "fpsMech": 12,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 440,
+   "shotsEvf": 310,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2023,
+   "notes": [
+    "白は約 376 g"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r50"
+   ]
+  },
+  {
+   "id": "canon-r100",
+   "name": "EOS R100",
+   "partNumber": "R100",
+   "type": "mirrorless",
+   "grade": 1,
+   "mount": "RF",
+   "sensor": "APS-C",
+   "mp": 2410,
+   "weightG": 356,
+   "sizeMm": [
+    116.3,
+    85.5,
+    68.8
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 6.5,
+   "fpsMech": 6.5,
+   "videoK": 4,
+   "video4kFps": 24,
+   "screen": "固定",
+   "touch": false,
+   "evf": true,
+   "shots": 400,
+   "shotsEvf": 320,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2023,
+   "notes": [
+    "画面は動かず、タッチもできない。そのぶん手ごろ"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/r100"
+   ]
+  },
+  {
+   "id": "canon-kissx90",
+   "name": "EOS Kiss X90",
+   "partNumber": "KISSX90",
+   "type": "dslr",
+   "grade": 1,
+   "mount": "EF",
+   "sensor": "APS-C",
+   "mp": 2410,
+   "weightG": 475,
+   "sizeMm": [
+    129.0,
+    101.3,
+    77.6
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 3,
+   "fpsMech": 3,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": false,
+   "evf": "光学",
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2018,
+   "notes": [
+    "一眼レフ。レンズは EF・EF-S マウント"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/camera/eos/kissx90"
+   ]
+  },
+  {
+   "id": "canon-psv1",
+   "name": "PowerShot V1",
+   "partNumber": "PSV1",
+   "type": "compact",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1.4 型",
+   "mp": 2230,
+   "weightG": 426,
+   "sizeMm": [
+    118.3,
+    68.0,
+    52.5
+   ],
+   "lens": {
+    "wide": 16,
+    "tele": 50,
+    "f": 2.8,
+    "fTele": 4.5,
+    "zoom": 3.1
+   },
+   "ibis": "レンズ内",
+   "isSteps": 5.0,
+   "fps": 30,
+   "fpsMech": 15,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": false,
+   "shots": 400,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "動画向けのコンパクト。静止画と動画で写る広さが少し違い、動画では約 17〜52 mm 相当"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/compact-digital-camera/powershot/v1"
+   ]
+  },
+  {
+   "id": "canon-psg7xmarkiii",
+   "name": "PowerShot G7 X Mark III",
+   "partNumber": "PSG7XMARKIII",
+   "type": "compact",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1 型",
+   "mp": 2010,
+   "weightG": 304,
+   "sizeMm": [
+    105.0,
+    60.9,
+    41.4
+   ],
+   "lens": {
+    "wide": 24,
+    "tele": 100,
+    "f": 1.8,
+    "fTele": 2.8,
+    "zoom": 4.2
+   },
+   "ibis": "レンズ内",
+   "isSteps": 4.0,
+   "fps": 20,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "自分撮りチルト",
+   "touch": true,
+   "evf": false,
+   "shots": 235,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2019,
+   "notes": [],
+   "sources": [
+    "https://personal.canon.jp/product/compact-digital-camera/powershot/g7xmk3"
+   ]
+  },
+  {
+   "id": "canon-pssx740hs",
+   "name": "PowerShot SX740 HS",
+   "partNumber": "PSSX740HS",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 2030,
+   "weightG": 299,
+   "sizeMm": [
+    110.1,
+    63.8,
+    39.9
+   ],
+   "lens": {
+    "wide": 24,
+    "tele": 960,
+    "f": 3.3,
+    "fTele": 6.9,
+    "zoom": 40
+   },
+   "ibis": "レンズ内",
+   "isSteps": 3.5,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "チルト",
+   "touch": false,
+   "evf": false,
+   "shots": 265,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2018,
+   "notes": [],
+   "sources": [
+    "https://personal.canon.jp/product/compact-digital-camera/powershot/sx740hs"
+   ]
+  },
+  {
+   "id": "canon-ixy650m",
+   "name": "IXY 650 m",
+   "partNumber": "IXY650M",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 2020,
+   "weightG": 146,
+   "sizeMm": [
+    99.6,
+    58.0,
+    22.8
+   ],
+   "lens": {
+    "wide": 25,
+    "tele": 300,
+    "f": 3.6,
+    "fTele": 7.0,
+    "zoom": 12
+   },
+   "ibis": "レンズ内",
+   "isSteps": 2.5,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": 180,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2025,
+   "notes": [
+    "カードは microSD"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/compact-digital-camera/powershot/ixy650m"
+   ]
+  },
+  {
+   "id": "canon-psv10",
+   "name": "PowerShot V10",
+   "partNumber": "PSV10",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1 型",
+   "mp": 1520,
+   "weightG": 211,
+   "sizeMm": [
+    63.4,
+    90.0,
+    34.3
+   ],
+   "lens": {
+    "wide": 18,
+    "tele": 18,
+    "f": 2.8,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "自分撮りチルト",
+   "touch": true,
+   "evf": false,
+   "shots": 290,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "自撮り動画向けの縦型。スタンド付き。カードは microSD"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/compact-digital-camera/powershot/v10"
+   ]
+  }
+ ]
+}

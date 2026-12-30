@@ -1,0 +1,1043 @@
+{
+ "id": "kids",
+ "title": "子どもの行事を撮りたいお母さん",
+ "difficulty": 1,
+ "maxTurns": 9,
+ "summary": "30 代の女性。スマホで撮った運動会の写真に納得がいかない",
+ "situation": "日曜の午前。レンズが 2 本付いたセットの前で、箱の写真を見ている。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "ズーム",
+  "4K"
+ ],
+ "knows": "ママ友が「一眼は全然違うよ」と言っていた",
+ "doesNotKnow": "一眼レフとミラーレスの違い、レンズの数字の意味",
+ "honestWorry": "買っても使いこなせず、しまい込むこと",
+ "opening": [
+  "あ、子どもの行事用に、そろそろちゃんとしたカメラがほしいなと思ってて。",
+  "スマホだと、うちの子が米粒みたいにしか写らないんですよね。"
+ ],
+ "params": {
+  "event": {
+   "label": "行事",
+   "options": {
+    "field": {
+     "label": "運動会とサッカー（屋外）",
+     "values": {
+      "eventLine": "来月、幼稚園の運動会があって。あと、上の子がサッカーをやってるので、その試合もです。",
+      "eventNeed": "運動会とサッカーの試合（屋外で動きが速い）",
+      "distLine": "保護者席からなので、けっこう離れてます。グラウンドの反対側だと、もう全然です。",
+      "distNeed": "保護者席から撮る。グラウンドの反対側まで届いてほしい",
+      "placeLine": "ほとんど外です。晴れてるとスマホの画面も見えなくて、適当に撮ってます。",
+      "placeNeed": "晴れた屋外が多い",
+      "teleShort": "グラウンドの反対側",
+      "afShort": "走っている子の撮影",
+      "evfShort": "晴れた日の運動会"
+     },
+     "constraints": {
+      "minTele": 300,
+      "minAf": 2,
+      "needEvf": true
+     }
+    },
+    "stage": {
+     "label": "発表会（暗いホール）",
+     "values": {
+      "eventLine": "年明けに、ピアノとバレエの発表会があるんです。去年は真っ暗で、誰だか分からない写真ばっかりで。",
+      "eventNeed": "ピアノとバレエの発表会（暗い舞台）",
+      "distLine": "ホールの真ん中くらいの席です。立って撮るのはだめなので、座ったままですね。",
+      "distNeed": "ホールの真ん中の席から、座ったまま撮る",
+      "placeLine": "ホールの中です。客席は真っ暗で、舞台だけ照明が当たってる感じです。",
+      "placeNeed": "暗いホール。フラッシュは使えない",
+      "teleShort": "客席から舞台",
+      "afShort": "踊っている子の撮影",
+      "lowShort": "暗い舞台",
+      "srShort": "座ったままの手持ち撮影"
+     },
+     "constraints": {
+      "minTele": 200,
+      "minLow": 2,
+      "minAf": 2,
+      "needSr": true
+     }
+    }
+   }
+  },
+  "carry": {
+   "label": "荷物",
+   "options": {
+    "light": {
+     "label": "荷物が多く、軽いほうがよい",
+     "values": {
+      "carryLine": "下の子の荷物もあるので、軽いほうが絶対いいです。重いと、たぶん置いていっちゃいます。",
+      "carryNeed": "荷物が多いので軽いほうがよい",
+      "carryShort": "下の子を連れての移動"
+     },
+     "constraints": {
+      "maxWeight": 750
+     }
+    },
+    "car": {
+     "label": "車で行くので重さは気にしない",
+     "values": {
+      "carryLine": "行事はだいたい車で行くので、そんなに気にならないです。",
+      "carryNeed": "車移動なので、重さはあまり気にしない"
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b13": {
+     "label": "13 万円まで",
+     "values": {
+      "budgetLine": "夫と話して、レンズも入れて 13 万円までって決めてきました。",
+      "budgetNeed": "予算：レンズこみで 13 万円まで"
+     },
+     "constraints": {
+      "budget": 13
+     }
+    },
+    "b18": {
+     "label": "18 万円まで",
+     "values": {
+      "budgetLine": "長く使うつもりなので、18 万円くらいまでなら。",
+      "budgetNeed": "予算：18 万円まで"
+     },
+     "constraints": {
+      "budget": 18
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "customer",
+   "name": "お客様",
+   "profile": "30 代の女性。はきはき話す。機械は苦手ではないが、設定は面倒。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "撮るもの：{eventNeed}",
+   "weight": 2
+  },
+  {
+   "id": "far",
+   "label": "{distNeed}",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "{placeNeed}",
+   "weight": 1
+  },
+  {
+   "id": "pain",
+   "label": "スマホだと小さくて、動くとブレる",
+   "weight": 1
+  },
+  {
+   "id": "carry",
+   "label": "{carryNeed}",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "{budgetNeed}",
+   "weight": 2
+  },
+  {
+   "id": "first",
+   "label": "カメラは初めて。オートで撮りたい",
+   "weight": 1
+  },
+  {
+   "id": "after",
+   "label": "撮ったその日に、スマホで祖父母へ送りたい",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "payment": [
+   {
+    "text": "カードで払います。ポイントも使えますか。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "下取りに出せるようなものは、持ってないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "stock": [
+   {
+    "text": "今日持って帰れたらうれしいですけど、急ぎではないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "ネットのおすすめ記事は見たんですけど、書いてあることが全部違ってて。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "slr_vs": [
+   {
+    "text": "違いがよく分かってなくて。今はどっちがいいんですか？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「今はミラーレスが主流です」とひと言で答え、撮りたいものの話に戻しましょう。"
+   }
+  ],
+  "propose": [
+   {
+    "text": "これなら、うちの子がどこにいても撮れそう。設定って難しくないですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "closing": [
+   {
+    "text": "うん、これがよさそうです。カードとかも要るんですよね？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "え…そういう数字は、ちょっと分からないです。",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "撮りたいものと距離を聞けば、必要な性能は店員が判断できます。"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "えっと…これは、何がいいんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "撮りたいものを聞く前だと、距離や重さの条件を見落とします。"
+   }
+  ],
+  "show_tag": [
+   {
+    "text": "あ、ボディだけの値段だったんですね。レンズ付きのを見ないといけないのか。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "値段の誤解を先に防げました。"
+   }
+  ],
+  "show_try": [
+   {
+    "text": "わ、シャッター速い。何枚も撮れるんですね。これなら 1 枚くらい当たりそう（笑）",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "show_zoom": [
+   {
+    "text": "えっ、あんな遠くまで？これなら運動場の反対側でも顔が分かりそう。",
+    "reveals": [
+     "far"
+    ],
+    "quality": "good",
+    "feedback": "距離の不安が、目の前で解けました。"
+   }
+  ],
+  "show_finder": [
+   {
+    "text": "あ、外だとこっちの方が見やすそう。スマホ、まぶしくて見えないんですよね。",
+    "reveals": [
+     "place"
+    ],
+    "quality": "good"
+   }
+  ],
+  "show_weight": [
+   {
+    "text": "あ、思ったより軽い。こっちのレンズを付けると…うん、これならまだいけます。",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "good",
+    "feedback": "レンズを付けた重さで確かめてもらえました。"
+   }
+  ],
+  "explain": [
+   {
+    "text": [
+     "へえ、そういう意味だったんですね。",
+     "なるほど、それなら分かります。"
+    ],
+    "reveals": [],
+    "quality": "good",
+    "feedback": "身近な言葉で伝わりました。次に「お客様の撮り方だと、ここが効きます」まで話しましょう。"
+   }
+  ],
+  "tell_enough": [
+   {
+    "text": "よかった。高いのを買わないとだめなのかと思ってました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「いらない」と言えると信頼されます。代わりに何が大事かを続けて話しましょう。"
+   }
+  ],
+  "tell_norm": [
+   {
+    "text": "そうなんですね。じゃあミラーレスで見てみます。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "tell_lens": [
+   {
+    "text": "あとから足せるんですね。最初から全部そろえなくていいのは助かります。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「今いるもの」と「あとで足せるもの」が分かれて、予算の話がしやすくなりました。"
+   }
+  ],
+  "tell_phone": [
+   {
+    "text": "そうなんです、スマホで大きくするとざらざらで…。",
+    "reveals": [
+     "pain"
+    ],
+    "quality": "good"
+   }
+  ],
+  "next_step": [
+   {
+    "text": "はい、お願いします。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "offer_service": [
+   {
+    "text": "お店で一緒にやってもらえるなら、安心です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_weather": [
+   {
+    "text": [
+     "ほんと、寒いですね。",
+     "外、風が強かったです。"
+    ],
+    "reveals": []
+   }
+  ],
+  "chat_congrats": [
+   {
+    "text": "ありがとうございます。",
+    "reveals": []
+   }
+  ],
+  "chat_self": [
+   {
+    "text": "へえ、そうなんですね。どんなのを撮るんですか？",
+    "reveals": []
+   }
+  ],
+  "warranty": [
+   {
+    "text": "下の子が落としそうなので、保証はほしいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "years": [
+   {
+    "text": "せっかく買うので、長く使いたいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "battery": [
+   {
+    "text": "朝から昼過ぎまでなので、それだけもてば大丈夫です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "smartphone": [
+   {
+    "text": "iPhone です。写真はすぐ容量いっぱいになります。",
+    "reveals": [
+     "after"
+    ],
+    "quality": "good"
+   }
+  ],
+  "greet": [
+   {
+    "text": [
+     "子どもを撮るカメラを見に来ました。",
+     "幼稚園の行事用に、ちょっと見てて。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "{eventLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "行事の中身が分かると、屋外か屋内か、動きが速いかが見えてきます。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "普段の公園とか、誕生日とかですかね。でも、いちばんは行事です。{eventLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "subject_far": [
+   {
+    "text": "{distLine}",
+    "reveals": [
+     "far"
+    ],
+    "quality": "key",
+    "feedback": "撮る距離は、レンズを決めるいちばん大事な条件です。"
+   }
+  ],
+  "place": [
+   {
+    "text": "{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "明るさが分かると、暗い所の強さが要るかを判断できます。"
+   }
+  ],
+  "pain": [
+   {
+    "text": [
+     "スマホだと小さくしか写らないし、大きくするとざらざらで。走ってるとブレちゃうんです。",
+     "去年の写真、うちの子がどこにいるか分からないんですよ（笑）"
+    ],
+    "reveals": [
+     "pain"
+    ],
+    "quality": "key",
+    "feedback": "スマホで困った場面が、そのままカメラの選び方になります。"
+   }
+  ],
+  "current_cam": [
+   {
+    "text": "今はスマホだけです。独身のころにコンデジは持ってました。",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good"
+   }
+  ],
+  "carry": [
+   {
+    "text": "{carryLine}",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "key",
+    "feedback": "行事の日の荷物まで聞けると、重さの条件が決まります。"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key",
+    "feedback": "レンズこみかどうかまで確かめると、値札の見方の話ができます。"
+   }
+  ],
+  "experience": [
+   {
+    "text": "全然です。オートで撮れれば十分かな。",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good",
+    "feedback": "設定が少なくて済む機種と、最初の使い方の説明がすすめやすくなります。"
+   }
+  ],
+  "setup": [
+   {
+    "text": "ボタンが多いと、それだけで不安になります…。",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good"
+   }
+  ],
+  "lens": [
+   {
+    "text": "レンズ、2 本付いてるのを見てたんですけど、付け替えるのって難しいですか？",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good",
+    "feedback": "付け替えを見せながら「行事はこっち、普段はこっち」と伝えると安心してもらえます。"
+   }
+  ],
+  "edit": [
+   {
+    "text": "その日のうちに、うちの母に送りたいんです。スマホに入れられますか？",
+    "reveals": [
+     "after"
+    ],
+    "quality": "key",
+    "feedback": "撮ったあとの使い方が分かりました。スマホへの送り方を見せると喜ばれます。"
+   }
+  ],
+  "video": [
+   {
+    "text": "動画も撮りたいです。夫がビデオ係なんですけど、当てにならなくて（笑）",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "selfie": [
+   {
+    "text": "自分は写らなくていいです（笑）。子どもだけで。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "user": [
+   {
+    "text": "ほとんど私です。たまに夫も使うかな。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "deadline": [
+   {
+    "text": "行事の 1 週間前には、練習しておきたいです。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "練習の時間を取りたいお客様です。「公園で一度撮っておくと安心です」と添えましょう。"
+   }
+  ],
+  "worry": [
+   {
+    "text": "買っても使わなくなったらどうしようって。うち、そういうのが多いんですよ（笑）",
+    "reveals": [
+     "first"
+    ],
+    "quality": "key",
+    "feedback": "本音が出ました。最初の使い方を一緒にやると、しまい込みを防げます。"
+   }
+  ],
+  "preference": [
+   {
+    "text": "見た目は別に。子どもがさわっても平気そうなのがいいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "そうです、そうです。あと、{carryLine}",
+    "reveals": [
+     "carry"
+    ],
+    "quality": "key",
+    "feedback": "まとめると、言い忘れていた条件を足してくれます。"
+   }
+  ],
+  "chat_day": [
+   {
+    "text": "下の子を夫に見てもらってて、今のうちにと思って。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_life": [
+   {
+    "text": "休みの日は、だいたいサッカーの送り迎えで終わります（笑）",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_family": [
+   {
+    "text": "上が 6 歳で、下が 3 歳です。上の子がもうすぐ卒園なので、最後の行事なんです。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "家族の話から、今撮っておきたい理由が見えてきました。"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "name": "ダブルズームキット A",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 320,
+   "weight": 690,
+   "af": 2,
+   "low": 2,
+   "price": 12.8,
+   "priceLabel": "12 万円台",
+   "ruled": false,
+   "evf": true,
+   "vari": true,
+   "mount": "A"
+  },
+  {
+   "id": "b",
+   "name": "高倍率ズームキット B",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 220,
+   "weight": 640,
+   "af": 2,
+   "low": 2,
+   "price": 14.8,
+   "priceLabel": "14 万円台",
+   "ruled": false,
+   "evf": true,
+   "vari": true,
+   "mount": "B"
+  },
+  {
+   "id": "c",
+   "name": "上位機 望遠キット C",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 400,
+   "weight": 1180,
+   "af": 3,
+   "low": 2,
+   "price": 22.8,
+   "priceLabel": "22 万円台",
+   "ruled": false,
+   "evf": true,
+   "vari": true,
+   "sr": true,
+   "video": "4K 60p",
+   "mount": "A"
+  },
+  {
+   "id": "d",
+   "name": "高倍率コンパクト D",
+   "kind": "コンパクト",
+   "sensor": "1/2.3 型",
+   "tele": 720,
+   "weight": 320,
+   "af": 1,
+   "low": 1,
+   "price": 6.8,
+   "priceLabel": "6 万円台",
+   "easy": true,
+   "ruled": true,
+   "vari": true
+  },
+  {
+   "id": "e",
+   "name": "標準ズームキット E",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 75,
+   "weight": 470,
+   "af": 2,
+   "low": 2,
+   "price": 9.8,
+   "priceLabel": "9 万円台",
+   "ruled": false,
+   "evf": true,
+   "vari": true,
+   "mount": "A"
+  },
+  {
+   "id": "f",
+   "name": "手ブレ補正付きダブルズーム F",
+   "kind": "ミラーレス",
+   "sensor": "4/3 型",
+   "tele": 300,
+   "weight": 720,
+   "af": 2,
+   "low": 2,
+   "price": 16.8,
+   "priceLabel": "16 万円台",
+   "ruled": false,
+   "evf": true,
+   "vari": true,
+   "sr": true,
+   "mount": "C"
+  }
+ ],
+ "constraints": {},
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：運動会・荷物が多い・13 万円まで",
+   "difficulty": 1,
+   "params": {
+    "event": "field",
+    "carry": "light",
+    "budget": "b13"
+   },
+   "concern": "use",
+   "firstKeys": [
+    "tele"
+   ]
+  },
+  {
+   "id": "b",
+   "title": "発表会・暗いホール・18 万円まで",
+   "difficulty": 2,
+   "params": {
+    "event": "stage",
+    "carry": "light",
+    "budget": "b18"
+   },
+   "concern": "price",
+   "firstKeys": [
+    "low",
+    "tele"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "運動会・車移動・話好き",
+   "difficulty": 2,
+   "params": {
+    "event": "field",
+    "carry": "car",
+    "budget": "b18"
+   },
+   "concern": "swap",
+   "firstKeys": [
+    "tele",
+    "af"
+   ],
+   "mood": "chatty"
+  },
+  {
+   "id": "d",
+   "title": "発表会・時間がない",
+   "difficulty": 3,
+   "params": {
+    "event": "stage",
+    "carry": "car",
+    "budget": "b18"
+   },
+   "concern": "use",
+   "firstKeys": [
+    "low"
+   ],
+   "mood": "hurried"
+  }
+ ],
+ "concerns": {
+  "use": {
+   "line": "でも、買っても使いこなせなかったら、もったいないですよね…？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "そこがいちばん心配ですよね。最初はオートのままで大丈夫です。行事の前に一度、公園で走っているところを撮ってみてください。ここで一緒に、よく使う 2 つのボタンだけ確かめておきましょう。",
+     "score": 2,
+     "feedback": "不安を受け止めて、最初の一歩を小さく区切れています。"
+    },
+    {
+     "id": "c2",
+     "text": "オートで撮れるので、誰でも簡単に使えますよ。",
+     "score": 1,
+     "feedback": "安心はしますが、「行事の当日に困らないか」という不安は残ります。"
+    },
+    {
+     "id": "c3",
+     "text": "使っていれば、そのうち慣れますよ。",
+     "score": 0,
+     "feedback": "使いこなせないことを心配している方には、突き放して聞こえます。"
+    }
+   ]
+  },
+  "price": {
+   "line": "ネットで見たら、もっと安いのもあったんですけど…何が違うんですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "安いものは、レンズが付いていないか、寄れる長さが短いセットのことが多いです。お客様は客席からお子さまを大きく撮りたいので、このレンズが付いているかを先に見てください。",
+     "score": 2,
+     "feedback": "違いを、お客様の撮り方に結びつけて説明できています。"
+    },
+    {
+     "id": "c2",
+     "text": "性能が違うので、こちらの方がきれいに撮れます。",
+     "score": 1,
+     "feedback": "何が違うのかが分からず、値段の差に納得できません。"
+    },
+    {
+     "id": "c3",
+     "text": "ネットは保証がちゃんとしていないことが多いので。",
+     "score": 0,
+     "feedback": "ほかの店を悪く言うと、かえって信用を失います。"
+    }
+   ]
+  },
+  "swap": {
+   "line": "レンズの付け替えって、外でやると大変じゃないですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "運動会の日は、望遠を付けたままで大丈夫です。付け替えるのは家で。やり方はここで一度、一緒にやってみましょう。カチッと鳴るまで回すだけです。",
+     "score": 2,
+     "feedback": "「当日は付け替えなくていい」と場面で答え、その場で体験してもらえています。"
+    },
+    {
+     "id": "c2",
+     "text": "すぐ慣れますよ。30 秒くらいでできます。",
+     "score": 1,
+     "feedback": "時間は伝わりますが、外で砂が入る心配や、いつ替えるかが残ります。"
+    },
+    {
+     "id": "c3",
+     "text": "でしたら、ズームのコンパクトの方がいいですね。",
+     "score": 0,
+     "feedback": "走る子を追う力が足りず、いちばんの目的が果たせなくなります。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "撮る行事、席からの距離、明るさ、当日の荷物を聞く。予算はレンズこみかどうかまで確かめる。",
+ "closing": "カードと予備の電池を合わせて総額を出し、オートの撮り方とスマホへの送り方をその場で一緒に確かめる。",
+ "remember": [
+  {
+   "key": "距離",
+   "text": "運動場の反対側なら 300 mm 相当以上、ホールの真ん中なら 200 mm 相当くらいが目安",
+   "knowledgeId": "c-tele"
+  },
+  {
+   "key": "暗い舞台",
+   "text": "フラッシュは使えない。暗い所に強いセンサーと、手ブレ補正で補う",
+   "knowledgeId": "c-dark",
+   "when": {
+    "event": "stage"
+   }
+  },
+  {
+   "key": "動く子",
+   "text": "人物や瞳を追うピントと、連写を使うと「当たり」が増える",
+   "knowledgeId": "c-af",
+   "when": {
+    "event": "field"
+   }
+  },
+  {
+   "key": "しまい込み防止",
+   "text": "最初はオートで。行事の前に、公園で一度練習してもらう",
+   "knowledgeId": "c-first"
+  }
+ ],
+ "customerAsks": [
+  {
+   "id": "phone",
+   "line": "スマホも最近すごいじゃないですか。やっぱりカメラの方がきれいに撮れます？",
+   "trigger": {
+    "afterTurn": 3
+   },
+   "points": [
+    {
+     "label": "スマホの得意なことも認める",
+     "keywords": [
+      "近く",
+      "明るい",
+      "普段",
+      "手軽",
+      "得意",
+      "十分"
+     ]
+    },
+    {
+     "label": "遠く・動き・暗い所の違いを言う",
+     "keywords": [
+      "遠く",
+      "離れ",
+      "望遠",
+      "ズーム",
+      "動き",
+      "走",
+      "暗い",
+      "ブレ",
+      "ホール"
+     ]
+    },
+    {
+     "label": "お客様の場面に結びつける",
+     "keywords": [
+      "運動会",
+      "発表会",
+      "お子",
+      "行事",
+      "試合",
+      "客席",
+      "保護者席"
+     ]
+    }
+   ],
+   "ng": [
+    {
+     "label": "スマホを悪く言う",
+     "keywords": [
+      "スマホじゃ無理",
+      "スマホはだめ",
+      "スマホはダメ",
+      "スマホなんか"
+     ],
+     "feedback": "普段使っているものを否定されると、いい気持ちはしません。得意なことの違いで話しましょう。"
+    }
+   ],
+   "model": "普段の近い写真なら、スマホで十分きれいです。離れた席から走っているお子さまを撮るのは、ズームレンズの付いたカメラが得意です。",
+   "need": 2
+  },
+  {
+   "id": "zoom2",
+   "line": "この「ダブルズーム」って、何が 2 つなんですか？",
+   "trigger": {
+    "afterIntent": "lens"
+   },
+   "points": [
+    {
+     "label": "近くや普段用のレンズがある",
+     "keywords": [
+      "普段",
+      "近く",
+      "標準",
+      "室内",
+      "広く"
+     ]
+    },
+    {
+     "label": "遠く用のレンズがある",
+     "keywords": [
+      "遠く",
+      "望遠",
+      "運動会",
+      "離れ",
+      "大きく"
+     ]
+    },
+    {
+     "label": "使い分けの場面を言う",
+     "keywords": [
+      "付け替え",
+      "行事の日",
+      "公園",
+      "誕生日",
+      "お出かけ"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "レンズが 2 本付いています。1 本は普段や室内用、もう 1 本は運動会のような遠く用です。行事の日だけ付け替えれば大丈夫です。",
+   "need": 2
+  },
+  {
+   "id": "card",
+   "line": "カードって、どれを買えばいいんですか？",
+   "trigger": {
+    "afterIntent": "closing"
+   },
+   "points": [
+    {
+     "label": "容量の目安を言う",
+     "keywords": [
+      "64",
+      "128",
+      "32",
+      "ギガ",
+      "gb",
+      "枚"
+     ]
+    },
+    {
+     "label": "速さや対応の話をする",
+     "keywords": [
+      "速い",
+      "連写",
+      "v30",
+      "uhs",
+      "書き込み",
+      "対応"
+     ]
+    },
+    {
+     "label": "予備や使い分けにふれる",
+     "keywords": [
+      "予備",
+      "2 枚",
+      "2枚",
+      "もう一枚",
+      "入れ替え"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "連写や動画を撮るなら、128 GB で書き込みの速いものが安心です。行事の日は、予備をもう一枚入れておくと慌てません。",
+   "need": 2
+  }
+ ],
+ "asides": [
+  {
+   "text": "去年の運動会、隣のお父さんの三脚がじゃまで、ほとんど撮れなかったんですよ。",
+   "follow": "そうなんです。今年は早起きしなきゃ（笑）"
+  },
+  {
+   "text": "子どもって、撮ろうとすると変な顔するんですよね。",
+   "follow": "でも、あとで見ると、それがいちばんかわいいんですけどね。"
+  },
+  {
+   "text": "ママ友がすごいカメラ持ってて、もうプロみたいなんですよ。",
+   "follow": "あそこまでは無理ですけど（笑）"
+  }
+ ],
+ "story": {
+  "label": "上の子の最後の行事なので、どうしても 1 枚ちゃんと残したい（雑談から）",
+  "line": "実は、上の子が春に卒園で、幼稚園の行事はこれが最後なんです。だから 1 枚だけでも、ちゃんと残したくて。"
+ },
+ "cues": {
+  "act": "（スマホを取り出して、時間を確かめた）",
+  "wrap": "だいたい分かりました。うちだと、どれがいいですか？",
+  "over": "すみません、そろそろ下の子のお迎えなので…。おすすめだけ教えてもらえますか？"
+ },
+ "values": {
+  "teleShort": "離れた所の撮影",
+  "afShort": "動くものの撮影",
+  "lowShort": "暗い所の撮影",
+  "carryShort": "持ち歩き",
+  "variShort": "自分も入れて撮ること",
+  "videoShort": "動きのある動画",
+  "srShort": "手持ちの撮影",
+  "waterShort": "ぬれる場所",
+  "evfShort": "明るい屋外",
+  "mountShort": "お持ちのレンズ",
+  "easyShort": "カメラが初めての方",
+  "ruledShort": "会場の決まり",
+  "deadlineShort": "使う日"
+ }
+}

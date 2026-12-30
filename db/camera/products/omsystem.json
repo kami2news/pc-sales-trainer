@@ -1,0 +1,284 @@
+{
+ "maker": "omsystem",
+ "makerName": "OM SYSTEM",
+ "checked": "2026-12-30",
+ "models": [
+  {
+   "id": "omsystem-om-1markii",
+   "name": "OM-1 Mark II",
+   "partNumber": "OM-1MarkII",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "マイクロフォーサーズ",
+   "sensor": "4/3 型",
+   "mp": 2037,
+   "weightG": 599,
+   "sizeMm": [
+    134.8,
+    91.6,
+    72.7
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 8.5,
+   "fps": 120,
+   "fpsMech": 10,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 500,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2024,
+   "notes": [
+    "防塵防滴は IP53（対応レンズと組み合わせたとき）"
+   ],
+   "sources": [
+    "https://jp.omsystem.com/product/dslr/om-omd/om/om1mk2/"
+   ]
+  },
+  {
+   "id": "omsystem-om-3",
+   "name": "OM-3",
+   "partNumber": "OM-3",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "マイクロフォーサーズ",
+   "sensor": "4/3 型",
+   "mp": 2037,
+   "weightG": 496,
+   "sizeMm": [
+    139.3,
+    88.9,
+    45.8
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 6.5,
+   "fps": 120,
+   "fpsMech": 6,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 590,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "防塵防滴は IP53（対応レンズと組み合わせたとき）",
+    "ダイヤルで色味を選べる、フィルムカメラ風の形"
+   ],
+   "sources": [
+    "https://jp.omsystem.com/product/dslr/om-omd/om/om3/"
+   ]
+  },
+  {
+   "id": "omsystem-om-5markii",
+   "name": "OM-5 Mark II",
+   "partNumber": "OM-5MarkII",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "マイクロフォーサーズ",
+   "sensor": "4/3 型",
+   "mp": 2037,
+   "weightG": 418,
+   "sizeMm": [
+    125.3,
+    85.2,
+    52.0
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 6.5,
+   "fps": 30,
+   "fpsMech": 6,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "防塵防滴は IP53（対応レンズと組み合わせたとき）。小さくて山に向く"
+   ],
+   "sources": [
+    "https://jp.omsystem.com/product/dslr/om-omd/om/om5mk2/"
+   ]
+  },
+  {
+   "id": "omsystem-pen",
+   "name": "PEN",
+   "partNumber": "PEN",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "マイクロフォーサーズ",
+   "sensor": "4/3 型",
+   "mp": 2037,
+   "weightG": 393,
+   "sizeMm": [
+    125.8,
+    74.5,
+    43.3
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 5.5,
+   "fps": 30,
+   "fpsMech": 5,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 410,
+   "shotsEvf": 410,
+   "weather": "条件つき",
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2026,
+   "released": "2026-11-28",
+   "notes": [
+    "防滴は IPX1（対応レンズと組み合わせたとき）"
+   ],
+   "sources": [
+    "https://jp.omsystem.com/product/dslr/pen/pen/"
+   ]
+  },
+  {
+   "id": "omsystem-e-m10markiv",
+   "name": "OM-D E-M10 Mark IV",
+   "partNumber": "E-M10MarkIV",
+   "type": "mirrorless",
+   "grade": 1,
+   "mount": "マイクロフォーサーズ",
+   "sensor": "4/3 型",
+   "mp": 2030,
+   "weightG": 383,
+   "sizeMm": [
+    121.7,
+    84.6,
+    49
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 4.5,
+   "fps": 15,
+   "fpsMech": 8.7,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "自分撮りチルト",
+   "touch": true,
+   "evf": true,
+   "shots": 360,
+   "shotsEvf": null,
+   "weather": false,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2020,
+   "notes": [],
+   "sources": [
+    "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk4/"
+   ]
+  },
+  {
+   "id": "omsystem-e-p7",
+   "name": "PEN E-P7",
+   "partNumber": "E-P7",
+   "type": "mirrorless",
+   "grade": 1,
+   "mount": "マイクロフォーサーズ",
+   "sensor": "4/3 型",
+   "mp": 2030,
+   "weightG": 337,
+   "sizeMm": [
+    118.3,
+    68.5,
+    38.1
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 4.5,
+   "fps": 15,
+   "fpsMech": 8.7,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "自分撮りチルト",
+   "touch": true,
+   "evf": false,
+   "shots": 360,
+   "shotsEvf": null,
+   "weather": false,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2021,
+   "notes": [],
+   "sources": [
+    "https://jp.omsystem.com/product/dslr/pen/ep7/"
+   ]
+  },
+  {
+   "id": "omsystem-tg-7",
+   "name": "Tough TG-7",
+   "partNumber": "TG-7",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 1200,
+   "weightG": 249,
+   "sizeMm": [
+    113.9,
+    65.8,
+    32.7
+   ],
+   "lens": {
+    "wide": 25,
+    "tele": 100,
+    "f": 2.0,
+    "fTele": 4.9,
+    "zoom": 4
+   },
+   "ibis": true,
+   "isSteps": null,
+   "fps": 20,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": 330,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": 15,
+   "slots": 1,
+   "flash": true,
+   "year": 2023,
+   "notes": [
+    "そのまま水深 15 m まで使える。ごく近くまで寄って大きく撮れる"
+   ],
+   "sources": [
+    "https://jp.omsystem.com/product/compact/tg7/"
+   ]
+  }
+ ]
+}

@@ -42,14 +42,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
    機種・知識・場面を 1 か所で。型番、カタカナとひらがなの違い、全角・半角は気にしない */
 const skey=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 let FD=null,fq='';
-let FR=[];try{FR=JSON.parse(localStorage.getItem('pst2.found')||'[]')}catch(e){}
+let FR=[];try{FR=JSON.parse(localStorage.getItem(DP.pre+'found')||'[]')}catch(e){}
 const frow=(at,t,s,r='')=>`<button type="button" class="rowi" ${at}><span class="tx"><span class="tt">${esc(t)}</span><span class="ss">${s}</span></span>${r}${ic('chevron-right')}</button>`;
-const F={m:x=>frow(`data-fm="${x.id}"`,x.name,`${ogt(x)}${esc(x.mk)}・${esc(x.cpu)}・${x.display.inch} 型・${esc(x.partNumber)}`),
+const F={m:x=>frow(`data-fm="${x.id}"`,x.name,`${ogt(x)}${mOne(x)}`),
  k:k=>frow(`data-kcard="${k.id}" data-fr="k:${k.id}"`,k.title,esc(k.summary)),
  s:s=>frow(`data-base="${s.base}" data-fr="s:${s.id}"`,s.title,`${esc(s.variant)}・${DIFF[s.difficulty]}`)};
 const fget=r=>{const [k,i]=r.split(':'),x=k==='m'?mById(i):(k==='k'?D.knowledge.items:D.scenarios).find(y=>y.id===i);return x?F[k](x):''};
 function findHtml(){const q=fq.trim(),sec=(t,n,L,f,more='')=>n?`<div class="lbl"><span>${t}</span><span>${n} 件</span></div><div class="rows">${L.map(f).join('')}${more}</div>`:'';
- if(!q)return FR.length?`<div class="lbl"><span>前に探したもの</span></div><div class="rows">${FR.map(fget).join('')}</div>`:'<p class="date" style="margin:16px 0 0">例：C77-L3、Ryzen AI 7、メモリ、写真</p>';
+ if(!q)return FR.length?`<div class="lbl"><span>前に探したもの</span></div><div class="rows">${FR.map(fget).join('')}</div>`:`<p class="date" style="margin:16px 0 0">${DP.eg}</p>`;
  if(!FD)FD={k:D.knowledge.items.map(k=>[skey([k.title,k.summary,...(k.points||[]),...(k.sections||[]).flatMap(x=>[x.h,x.p,...(x.list||[]),...((x.table||{}).rows||[]).flat()]),...(k.faq||[]).flatMap(f=>[f.q,f.a])].join(' ')),skey(k.title),k]),s:D.scenarios.map(s=>[skey(`${s.title} ${s.variant} ${s.summary}`),s])};
  const W=skey(q).split(/\s+/),has=t=>W.every(w=>t.includes(w)),q0=S.mq;S.mq=q.normalize('NFKC');const M=mSorted(mSearch(allModels()));S.mq=q0;
  const K=FD.k.filter(a=>has(a[0])).sort((a,b)=>has(b[1])-has(a[1])).map(a=>a[2]),Z=[...new Map(FD.s.filter(a=>has(a[0])).map(a=>[a[1].base,a[1]])).values()];
@@ -64,7 +64,7 @@ function shutFind(back){const e=$('#find');if(!e)return;e.remove();$('#app').ine
 document.addEventListener('input',e=>{if(e.target.id==='fq'){fq=e.target.value;$('#fr').innerHTML=findHtml();$('#fr').scrollTop=0}});
 // 選んだら先に閉じる。移る先の処理は、ふだんのボタンと同じ / close first, then let the normal handlers navigate
 document.addEventListener('click',e=>{const t=e.target.closest('#find button');if(!t)return;const d=t.dataset;if(t.id==='findX'||t.id==='findC')return shutFind(true);
- const r=d.fm?'m:'+d.fm:d.fr;if(r){FR=[r,...FR.filter(x=>x!==r)].slice(0,6);try{localStorage.setItem('pst2.found',JSON.stringify(FR))}catch(e){}}
+ const r=d.fm?'m:'+d.fm:d.fr;if(r){FR=[r,...FR.filter(x=>x!==r)].slice(0,6);try{localStorage.setItem(DP.pre+'found',JSON.stringify(FR))}catch(e){}}
  const q=fq.trim(),live=S.view==='play'&&canResume();shutFind();
  if(d.fm){S.mv='list';mDet(d.fm);if(!isPhone())setTimeout(mShowRow,60)}
  if(d.fall==='m'){if(S.view==='models')undoPush('探した機種を一覧で見る');S.mq=q;S.mf={};S.mdet=null;S.mv='list';if(location.hash!=='#models')location.hash='models';else render();window.scrollTo(0,0)}

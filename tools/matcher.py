@@ -6,10 +6,12 @@ Reference matcher for the conversation DB. The Dart app follows the same steps.
   python3 tools/matcher.py --reply student-a "毎日大学に持っていきますか"  お客様の返事まで
   python3 tools/matcher.py --ask student-a mac "大学の案内を一緒に確認しましょう"  逆質問への答えの採点
 """
-import json, re, sys, unicodedata
+import json, os, re, sys, unicodedata
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / 'db'
+# 売り場は環境変数 DEPT で選ぶ（pc・camera） / choose the department with the DEPT variable
+DEPT = os.environ.get('DEPT', 'pc')
+ROOT = Path(__file__).resolve().parent.parent / ('db' if DEPT == 'pc' else 'db/' + DEPT)
 
 def load_json(p):
     return json.loads(Path(p).read_text(encoding='utf-8'))
@@ -181,7 +183,7 @@ def _ask_hits(sentence):
 
 # お客様から聞き出すための話題。説明や共感の文に言葉が出ただけでは、聞いたことにしない
 # Topics that only make sense as questions: a statement that mentions them does not count as asking
-HEARING = {'purpose', 'purpose_more', 'carry', 'place', 'current_pc', 'pain', 'user', 'budget', 'deadline', 'years', 'data',
+HEARING = {'subject_far', 'current_cam', 'lens', 'edit', 'video', 'selfie', 'purpose', 'purpose_more', 'carry', 'place', 'current_pc', 'pain', 'user', 'budget', 'deadline', 'years', 'data',
            'peripherals', 'software', 'screen', 'experience', 'preference', 'worry', 'internet', 'game'}
 _TELLS = re.compile(r'(ます|です|ました|でした|ません|ですね|ますね|ましたね|ですよ|ますよ|ですよね|ますよね|ください|くださいね)$')
 

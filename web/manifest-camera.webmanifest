@@ -1,0 +1,24 @@
+{
+ "name": "カメラ接客トレーナー",
+ "short_name": "カメラ接客",
+ "lang": "ja",
+ "start_url": "./camera.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#10218b",
+ "icons": [
+  {
+   "src": "icon-camera-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-camera-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./camera.html"
+}

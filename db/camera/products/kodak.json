@@ -1,0 +1,227 @@
+{
+ "maker": "kodak",
+ "makerName": "コダック",
+ "checked": "2026-12-30",
+ "models": [
+  {
+   "id": "kodak-fz55",
+   "name": "PIXPRO FZ55",
+   "partNumber": "FZ55",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 1635,
+   "weightG": 106,
+   "weightNote": "本体のみ",
+   "sizeMm": [
+    91.5,
+    56.5,
+    22.9
+   ],
+   "lens": {
+    "wide": 28,
+    "tele": 140,
+    "f": 3.9,
+    "fTele": 6.3,
+    "zoom": 5
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2022,
+   "notes": [],
+   "sources": [
+    "https://kodakpixpro.com/AsiaOceania/jp/cameras/friendlyZoom/fz55/"
+   ]
+  },
+  {
+   "id": "kodak-fz45",
+   "name": "PIXPRO FZ45",
+   "partNumber": "FZ45",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 1635,
+   "weightG": 117,
+   "weightNote": "本体のみ",
+   "sizeMm": [
+    93.0,
+    60.2,
+    28.7
+   ],
+   "lens": {
+    "wide": 27,
+    "tele": 108,
+    "f": 3.0,
+    "fTele": 6.6,
+    "zoom": 4
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2022,
+   "notes": [
+    "単 3 電池 2 本で動く"
+   ],
+   "sources": [
+    "https://kodakpixpro.com/AsiaOceania/jp/cameras/friendlyZoom/fz45/"
+   ]
+  },
+  {
+   "id": "kodak-c1",
+   "name": "PIXPRO C1",
+   "partNumber": "C1",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/3 型",
+   "mp": 1300,
+   "weightG": 115,
+   "sizeMm": [
+    103.0,
+    60.0,
+    20.3
+   ],
+   "lens": {
+    "wide": 26,
+    "tele": 26,
+    "f": 2.0,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": false,
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "自分撮りチルト",
+   "touch": false,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2025,
+   "notes": [
+    "カードは microSD（32 GB まで）"
+   ],
+   "sources": [
+    "https://kodakpixpro.com/AsiaOceania/jp/cameras/ClassicSeries/c1/"
+   ]
+  },
+  {
+   "id": "kodak-wpz2",
+   "name": "PIXPRO WPZ2",
+   "partNumber": "WPZ2",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 1635,
+   "weightG": null,
+   "sizeMm": null,
+   "lens": {
+    "wide": 27,
+    "tele": 108,
+    "f": 3.0,
+    "fTele": 6.6,
+    "zoom": 4
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": 15,
+   "slots": 1,
+   "flash": true,
+   "year": 2020,
+   "notes": [],
+   "sources": [
+    "https://kodakpixpro.com/AsiaOceania/jp/cameras/sportcamera/wpz2/"
+   ]
+  },
+  {
+   "id": "kodak-az405",
+   "name": "PIXPRO AZ405",
+   "partNumber": "AZ405",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 2068,
+   "weightG": 436,
+   "weightNote": "本体のみ",
+   "sizeMm": [
+    114.3,
+    81.6,
+    84.4
+   ],
+   "lens": {
+    "wide": 24,
+    "tele": 960,
+    "f": 3.0,
+    "fTele": 6.8,
+    "zoom": 40
+   },
+   "ibis": "レンズ内",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2023,
+   "notes": [
+    "単 3 電池 4 本で動く"
+   ],
+   "sources": [
+    "https://kodakpixpro.com/AsiaOceania/jp/cameras/astroZoom/az405/"
+   ]
+  }
+ ]
+}

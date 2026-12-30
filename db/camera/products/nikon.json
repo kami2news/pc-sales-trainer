@@ -1,0 +1,708 @@
+{
+ "maker": "nikon",
+ "makerName": "ニコン",
+ "checked": "2026-12-30",
+ "models": [
+  {
+   "id": "nikon-z-9",
+   "name": "Z9",
+   "partNumber": "Z 9",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 4571,
+   "weightG": 1340,
+   "sizeMm": [
+    149,
+    149.5,
+    90.5
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 30,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": 120,
+   "screen": "3 方向チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 770,
+   "shotsEvf": 740,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2021,
+   "notes": [
+    "プロ向けの最上位。メカシャッターはない"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z9/"
+   ]
+  },
+  {
+   "id": "nikon-z-8",
+   "name": "Z8",
+   "partNumber": "Z 8",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 4571,
+   "weightG": 910,
+   "sizeMm": [
+    144,
+    118.5,
+    83
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 30,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": 120,
+   "screen": "3 方向チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 370,
+   "shotsEvf": 340,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "メカシャッターはない。カードは CFexpress と SD の 1 枚ずつ"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z8/"
+   ]
+  },
+  {
+   "id": "nikon-z-7ii",
+   "name": "Z7II",
+   "partNumber": "Z 7II",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 4575,
+   "weightG": 705,
+   "sizeMm": [
+    134,
+    100.5,
+    69.5
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 10,
+   "fpsMech": 10,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 440,
+   "shotsEvf": 380,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2020,
+   "notes": [],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z7_2/"
+   ]
+  },
+  {
+   "id": "nikon-z6iii",
+   "name": "Z6III",
+   "partNumber": "Z6III",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 2450,
+   "weightG": 760,
+   "sizeMm": [
+    138.5,
+    101.5,
+    74
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 20,
+   "fpsMech": 14,
+   "videoK": 6,
+   "video4kFps": 120,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 410,
+   "shotsEvf": 380,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2024,
+   "notes": [
+    "JPEG だけなら秒 60 コマでも撮れる"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z6_3/"
+   ]
+  },
+  {
+   "id": "nikon-z-6ii",
+   "name": "Z6II",
+   "partNumber": "Z 6II",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 2450,
+   "weightG": 705,
+   "sizeMm": [
+    134,
+    100.5,
+    69.5
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 14,
+   "fpsMech": 14,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 450,
+   "shotsEvf": 400,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2020,
+   "notes": [],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z6_2/"
+   ]
+  },
+  {
+   "id": "nikon-z5ii",
+   "name": "Z5II",
+   "partNumber": "Z5II",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 2450,
+   "weightG": 700,
+   "sizeMm": [
+    134,
+    100.5,
+    72
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 30,
+   "fpsMech": 14,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 390,
+   "shotsEvf": 380,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2025,
+   "notes": [],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z5_2/"
+   ]
+  },
+  {
+   "id": "nikon-z5iic",
+   "name": "Z5IIC",
+   "partNumber": "Z5IIC",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 2450,
+   "weightG": 620,
+   "sizeMm": [
+    134.0,
+    80.5,
+    72.0
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": false,
+   "shots": 390,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2026,
+   "notes": [
+    "Z5II から、ファインダーを省いて低くした形"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z5_2c/"
+   ]
+  },
+  {
+   "id": "nikon-z-5",
+   "name": "Z5",
+   "partNumber": "Z 5",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 2432,
+   "weightG": 675,
+   "sizeMm": [
+    134,
+    100.5,
+    69.5
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 4.5,
+   "fpsMech": 4.5,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 470,
+   "shotsEvf": 390,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2020,
+   "notes": [],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z5/"
+   ]
+  },
+  {
+   "id": "nikon-zf",
+   "name": "Zf",
+   "partNumber": "Zf",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 2450,
+   "weightG": 710,
+   "sizeMm": [
+    144,
+    103,
+    49
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 30,
+   "fpsMech": 14,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 430,
+   "shotsEvf": 410,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "ダイヤルで操作する、昔のフィルムカメラ風の形",
+    "カードは SD と microSD の 1 枚ずつ"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/zf/"
+   ]
+  },
+  {
+   "id": "nikon-zr",
+   "name": "ZR",
+   "partNumber": "ZR",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "Z",
+   "sensor": "フルサイズ",
+   "mp": 2450,
+   "weightG": 630,
+   "sizeMm": [
+    134,
+    80.5,
+    49
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 30,
+   "fpsMech": null,
+   "videoK": 6,
+   "video4kFps": 120,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": false,
+   "shots": 370,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "動画向け。画面は 4 型と大きい。ファインダーはない",
+    "カードは CFexpress と microSD の 1 枚ずつ"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/z_cinema/zr/"
+   ]
+  },
+  {
+   "id": "nikon-z70",
+   "name": "Z70",
+   "partNumber": "Z70",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "Z",
+   "sensor": "APS-C",
+   "mp": 4102,
+   "weightG": 682,
+   "sizeMm": [
+    131.9,
+    98.9,
+    88.8
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": null,
+   "fps": 17,
+   "fpsMech": 11,
+   "videoK": 8,
+   "video4kFps": 120,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 400,
+   "shotsEvf": 360,
+   "weather": null,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2026,
+   "released": "2026-12-25",
+   "notes": [
+    "APS-C でボディ内手ブレ補正付き"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z70/"
+   ]
+  },
+  {
+   "id": "nikon-z50ii",
+   "name": "Z50II",
+   "partNumber": "Z50II",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "Z",
+   "sensor": "APS-C",
+   "mp": 2088,
+   "weightG": 550,
+   "sizeMm": [
+    127,
+    96.8,
+    66.5
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 30,
+   "fpsMech": 11,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 250,
+   "shotsEvf": 240,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2024,
+   "notes": [],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z50_2/"
+   ]
+  },
+  {
+   "id": "nikon-z-30",
+   "name": "Z30",
+   "partNumber": "Z 30",
+   "type": "mirrorless",
+   "grade": 1,
+   "mount": "Z",
+   "sensor": "APS-C",
+   "mp": 2088,
+   "weightG": 405,
+   "sizeMm": [
+    128,
+    73.5,
+    59.5
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 11,
+   "fpsMech": 11,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": false,
+   "shots": 330,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2022,
+   "notes": [
+    "ファインダーはない。動画の自撮りもしやすい"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/z30/"
+   ]
+  },
+  {
+   "id": "nikon-z-fc",
+   "name": "Z fc",
+   "partNumber": "Z fc",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "Z",
+   "sensor": "APS-C",
+   "mp": 2088,
+   "weightG": 445,
+   "sizeMm": [
+    134.5,
+    93.5,
+    43.5
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 11,
+   "fpsMech": 11,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "バリアングル",
+   "touch": true,
+   "evf": true,
+   "shots": 360,
+   "shotsEvf": 310,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2021,
+   "notes": [
+    "ダイヤルで操作する、昔のフィルムカメラ風の形"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/mirrorless/zfc/"
+   ]
+  },
+  {
+   "id": "nikon-d850",
+   "name": "D850",
+   "partNumber": "D850",
+   "type": "dslr",
+   "grade": 3,
+   "mount": "F",
+   "sensor": "フルサイズ",
+   "mp": 4575,
+   "weightG": 1005,
+   "sizeMm": [
+    146,
+    124,
+    78.5
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": 7,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "チルト",
+   "touch": true,
+   "evf": "光学",
+   "shots": 1840,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2017,
+   "notes": [
+    "一眼レフ。電池の枚数はファインダーで撮るとき"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/slr/d850/"
+   ]
+  },
+  {
+   "id": "nikon-d780",
+   "name": "D780",
+   "partNumber": "D780",
+   "type": "dslr",
+   "grade": 3,
+   "mount": "F",
+   "sensor": "フルサイズ",
+   "mp": 2450,
+   "weightG": 840,
+   "sizeMm": [
+    143.5,
+    115.5,
+    76
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 12,
+   "fpsMech": 7,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "チルト",
+   "touch": true,
+   "evf": "光学",
+   "shots": 2260,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2020,
+   "notes": [
+    "一眼レフ。電池の枚数はファインダーで撮るとき"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/slr/d780/"
+   ]
+  },
+  {
+   "id": "nikon-d7500",
+   "name": "D7500",
+   "partNumber": "D7500",
+   "type": "dslr",
+   "grade": 2,
+   "mount": "F",
+   "sensor": "APS-C",
+   "mp": 2088,
+   "weightG": 720,
+   "sizeMm": [
+    135.5,
+    104,
+    72.5
+   ],
+   "lens": null,
+   "ibis": false,
+   "isSteps": null,
+   "fps": 8,
+   "fpsMech": 8,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "チルト",
+   "touch": true,
+   "evf": "光学",
+   "shots": 950,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2017,
+   "notes": [
+    "一眼レフ。電池の枚数はファインダーで撮るとき"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/slr/d7500/"
+   ]
+  },
+  {
+   "id": "nikon-p1100",
+   "name": "COOLPIX P1100",
+   "partNumber": "P1100",
+   "type": "compact",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 1605,
+   "weightG": 1410,
+   "sizeMm": [
+    146.3,
+    118.8,
+    181.3
+   ],
+   "lens": {
+    "wide": 24,
+    "tele": 3000,
+    "f": 2.8,
+    "fTele": 8,
+    "zoom": 125
+   },
+   "ibis": "レンズ内",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "バリアングル",
+   "touch": false,
+   "evf": true,
+   "shots": null,
+   "shotsEvf": null,
+   "weather": null,
+   "waterM": null,
+   "slots": 1,
+   "flash": true,
+   "year": 2025,
+   "notes": [
+    "3000 mm 相当まで寄れる。月や野鳥向け"
+   ],
+   "sources": [
+    "https://nij.nikon.com/products/lineup/cdsc/p1100/"
+   ]
+  }
+ ]
+}

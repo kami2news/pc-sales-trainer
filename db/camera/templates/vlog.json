@@ -1,0 +1,991 @@
+{
+ "id": "vlog",
+ "title": "動画の発信を始めたい方",
+ "difficulty": 2,
+ "maxTurns": 9,
+ "summary": "20 代の男性。スマホの動画から一歩進みたい",
+ "situation": "平日の夜。動画向けのカメラの前で、スマホの動画と見比べている。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "4K",
+  "SNS",
+  "マイク",
+  "フレームレート"
+ ],
+ "knows": "好きな配信者が使っている機種の名前",
+ "doesNotKnow": "その機種が自分の撮り方に合うか、レンズが別に要ること",
+ "honestWorry": "道具だけそろえて続かないこと",
+ "opening": [
+  "動画を始めたくて、ちょっと見てました。スマホだと限界かなと思って。",
+  "好きな配信者が使ってるのを見に来たんですけど、似たのが多くて。"
+ ],
+ "params": {
+  "style": {
+   "label": "撮り方",
+   "options": {
+    "walk": {
+     "label": "歩きながら話す",
+     "values": {
+      "styleLine": "街とか旅先を、歩きながらしゃべる感じです。スマホだと、けっこう揺れちゃって。",
+      "styleNeed": "歩きながら話して撮る（揺れが気になる）",
+      "placeLine": "外が多いです。人通りのある所とか。",
+      "placeNeed": "屋外で歩きながら",
+      "srShort": "歩きながらの撮影",
+      "videoShort": "歩く場面の動画"
+     },
+     "constraints": {
+      "needSr": true,
+      "need60": true
+     }
+    },
+    "desk": {
+     "label": "部屋で座って話す・手元を撮る",
+     "values": {
+      "styleLine": "部屋で座って話すのと、料理の手元を撮りたいです。固定で置いて。",
+      "styleNeed": "部屋で固定して話す・料理の手元を撮る",
+      "placeLine": "自分の部屋です。夜に撮ることが多いので、ちょっと暗いかも。",
+      "placeNeed": "夜の部屋（少し暗い）",
+      "lowShort": "夜の部屋",
+      "videoShort": "手元のスロー動画"
+     },
+     "constraints": {
+      "minLow": 2,
+      "need60": true
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b15": {
+     "label": "15 万円まで",
+     "values": {
+      "budgetLine": "カメラに出せるのは、15 万円までかなと思ってます。",
+      "budgetNeed": "予算：カメラに 15 万円まで"
+     },
+     "constraints": {
+      "budget": 15
+     }
+    },
+    "b20": {
+     "label": "20 万円まで",
+     "values": {
+      "budgetLine": "マイクとかも入れて、25 万円くらい。カメラには 20 万円までですね。",
+      "budgetNeed": "予算：カメラに 20 万円、全部で 25 万円まで"
+     },
+     "constraints": {
+      "budget": 20
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "customer",
+   "name": "お客様",
+   "profile": "20 代の男性。ネットで調べる習慣があるが、実物は初めて見る。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "動画の発信を始めたい。写真はおまけ",
+   "weight": 2
+  },
+  {
+   "id": "style",
+   "label": "{styleNeed}",
+   "weight": 2
+  },
+  {
+   "id": "self",
+   "label": "自分が画面に映る。写りを見ながら話したい",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "{placeNeed}",
+   "weight": 1
+  },
+  {
+   "id": "sound",
+   "label": "音が悪いと言われた。マイクを付けたい",
+   "weight": 2
+  },
+  {
+   "id": "length",
+   "label": "1 回に 15 分くらい続けて撮る",
+   "weight": 1
+  },
+  {
+   "id": "after",
+   "label": "スマホで編集して、その日に投稿する",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "{budgetNeed}",
+   "weight": 2
+  }
+ ],
+ "responses": {
+  "payment": [
+   {
+    "text": "カードで払います。ポイントも使えますか。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "下取りに出せるようなものは、持ってないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "stock": [
+   {
+    "text": "今日持って帰れたらうれしいですけど、急ぎではないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "ネットのおすすめ記事は見たんですけど、書いてあることが全部違ってて。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "slr_vs": [
+   {
+    "text": "違いがよく分かってなくて。今はどっちがいいんですか？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「今はミラーレスが主流です」とひと言で答え、撮りたいものの話に戻しましょう。"
+   }
+  ],
+  "propose": [
+   {
+    "text": "画面、こっちに向くんですね。いいな。マイクはどこに付けるんですか？",
+    "reveals": [
+     "sound"
+    ],
+    "quality": "good"
+   }
+  ],
+  "closing": [
+   {
+    "text": "うん、これがよさそうです。カードとかも要るんですよね？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "4K 60p ってやつは聞いたことあります。要るんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "数字の要否ではなく、どんな動画を撮るかを聞いて判断しましょう。"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "えっと…これは、何がいいんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "撮りたいものを聞く前だと、距離や重さの条件を見落とします。"
+   }
+  ],
+  "show_tag": [
+   {
+    "text": "あ、ボディだけの値段だったんですね。レンズ付きのを見ないといけないのか。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "値段の誤解を先に防げました。"
+   }
+  ],
+  "show_try": [
+   {
+    "text": "え、自分の顔にずっとピントが合ってる。動いても付いてくるんですね。",
+    "reveals": [
+     "self"
+    ],
+    "quality": "good"
+   }
+  ],
+  "show_zoom": [
+   {
+    "text": "自分を撮るなら、逆に広く写る方がいいですよね。",
+    "reveals": [
+     "self"
+    ],
+    "quality": "good"
+   }
+  ],
+  "show_finder": [
+   {
+    "text": "のぞくと、ちゃんとカメラって感じがしますね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "show_weight": [
+   {
+    "text": "手を伸ばして持つと…あ、これは腕に来ますね。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "動画は、腕を伸ばした状態で重さを確かめるのがコツです。"
+   }
+  ],
+  "explain": [
+   {
+    "text": [
+     "へえ、そういう意味だったんですね。",
+     "なるほど、それなら分かります。"
+    ],
+    "reveals": [],
+    "quality": "good",
+    "feedback": "身近な言葉で伝わりました。次に「お客様の撮り方だと、ここが効きます」まで話しましょう。"
+   }
+  ],
+  "tell_enough": [
+   {
+    "text": "よかった。高いのを買わないとだめなのかと思ってました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「いらない」と言えると信頼されます。代わりに何が大事かを続けて話しましょう。"
+   }
+  ],
+  "tell_norm": [
+   {
+    "text": "そうなんですね。じゃあミラーレスで見てみます。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "tell_lens": [
+   {
+    "text": "最初は付いてるレンズだけで始めて、あとで考えればいいんですね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "tell_phone": [
+   {
+    "text": "背景がぼけるのは、やっぱりカメラっぽくていいですね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "next_step": [
+   {
+    "text": "はい、お願いします。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "offer_service": [
+   {
+    "text": "お店で一緒にやってもらえるなら、安心です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_weather": [
+   {
+    "text": [
+     "ほんと、寒いですね。",
+     "外、風が強かったです。"
+    ],
+    "reveals": []
+   }
+  ],
+  "chat_congrats": [
+   {
+    "text": "ありがとうございます。",
+    "reveals": []
+   }
+  ],
+  "chat_self": [
+   {
+    "text": "へえ、そうなんですね。どんなのを撮るんですか？",
+    "reveals": []
+   }
+  ],
+  "warranty": [
+   {
+    "text": "落としそうなので、保証はちょっと気になります。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "years": [
+   {
+    "text": "せっかく買うので、長く使いたいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "battery": [
+   {
+    "text": "1 本 15 分くらい回します。途中で止まるのは困りますね。",
+    "reveals": [
+     "length"
+    ],
+    "quality": "key",
+    "feedback": "続けて撮る時間が分かると、熱で止まらないかと、予備電池の話ができます。"
+   }
+  ],
+  "smartphone": [
+   {
+    "text": "Android です。編集アプリもそれで使ってます。",
+    "reveals": [
+     "after"
+    ],
+    "quality": "good"
+   }
+  ],
+  "greet": [
+   {
+    "text": [
+     "動画用のカメラを見に来ました。",
+     "これ、配信者が使ってるやつですよね。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "YouTube を始めたいんです。写真は、ついでに撮れたらいいくらいで。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "動画が中心だと分かれば、写真向けの性能より、画面の向きや音の話が先です。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "{styleLine}",
+    "reveals": [
+     "style"
+    ],
+    "quality": "key",
+    "feedback": "撮り方まで聞けると、手ブレ補正が要るか、暗い所の強さが要るかが分かれます。"
+   }
+  ],
+  "video": [
+   {
+    "text": "はい、動画がメインです。{styleLine}",
+    "reveals": [
+     "use",
+     "style"
+    ],
+    "quality": "key",
+    "feedback": "動画の中身を聞けました。続けて、自分が映るか、音はどうするかを聞きましょう。"
+   }
+  ],
+  "place": [
+   {
+    "text": "{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key"
+   }
+  ],
+  "subject_far": [
+   {
+    "text": "腕を伸ばしたくらいの距離で、自分を撮る感じです。",
+    "reveals": [
+     "self"
+    ],
+    "quality": "good",
+    "feedback": "近くを広く撮るので、広角のレンズが要ると分かります。"
+   }
+  ],
+  "selfie": [
+   {
+    "text": "自分が映ります。画面を見ながら話せないと、変なとこ見ちゃうんですよね。",
+    "reveals": [
+     "self"
+    ],
+    "quality": "key",
+    "feedback": "画面を自分に向けられることが、必須の条件になりました。"
+   }
+  ],
+  "pain": [
+   {
+    "text": [
+     "スマホだと、音が悪いってコメントが来て。風の音がすごいんです。",
+     "音ですね。画質より、聞きづらいって言われちゃって。"
+    ],
+    "reveals": [
+     "sound"
+    ],
+    "quality": "key",
+    "feedback": "動画では、画質より先に音で離れられます。マイク端子の話につなげましょう。"
+   }
+  ],
+  "edit": [
+   {
+    "text": "スマホで編集して、その日のうちに上げたいです。",
+    "reveals": [
+     "after"
+    ],
+    "quality": "key",
+    "feedback": "送る速さと、スマホで扱える形式の話ができます。"
+   }
+  ],
+  "current_cam": [
+   {
+    "text": "スマホだけです。三脚は 2,000 円くらいのを持ってます。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "lens": [
+   {
+    "text": "レンズって、別に買うんですか？付いてくるのかと思ってました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "ボディだけの値段に気づいていないお客様です。レンズ付きの総額で話しましょう。"
+   }
+  ],
+  "carry": [
+   {
+    "text": "外に持って行くなら軽い方がいいです。腕が疲れるので。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key",
+    "feedback": "マイクや三脚も要るので、カメラだけの予算か、全部での予算かを確かめましょう。"
+   }
+  ],
+  "experience": [
+   {
+    "text": "カメラは初めてです。編集はスマホでちょっとだけ。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "setup": [
+   {
+    "text": "設定は、動画の人が言ってるのをまねすればいけるかなって。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "user": [
+   {
+    "text": "自分だけです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "deadline": [
+   {
+    "text": "特に決めてないです。でも、買ったらすぐ始めたいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "preference": [
+   {
+    "text": "好きな人と同じメーカーがいいなとは思ってます。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "worry": [
+   {
+    "text": "買って満足して、続かないのがいちばん怖いです（笑）",
+    "reveals": [],
+    "quality": "key",
+    "feedback": "本音です。最初の 1 本を撮るまでの段取りを一緒に決めると、背中を押せます。"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "そうです。あと、音なんですよ。マイクって付けられます？",
+    "reveals": [
+     "sound"
+    ],
+    "quality": "key",
+    "feedback": "まとめると、いちばん困っていたことが出てきました。"
+   }
+  ],
+  "chat_day": [
+   {
+    "text": "仕事帰りです。いつもこの時間しか来られなくて。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_life": [
+   {
+    "text": "料理が好きで。自炊の動画、けっこう見るんですよ。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "chat_family": [
+   {
+    "text": "一人暮らしです。だから、撮ってても誰にも怒られないです（笑）",
+    "reveals": [],
+    "quality": "good"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "name": "動画向けミラーレス A",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 75,
+   "weight": 480,
+   "af": 2,
+   "low": 2,
+   "price": 14.8,
+   "priceLabel": "14 万円台",
+   "ruled": false,
+   "vari": true,
+   "video": "4K 60p",
+   "mount": "A"
+  },
+  {
+   "id": "b",
+   "name": "動画向けコンパクト B",
+   "kind": "コンパクト",
+   "sensor": "1.4 型",
+   "tele": 50,
+   "weight": 426,
+   "af": 2,
+   "low": 2,
+   "price": 14.2,
+   "priceLabel": "14 万円台",
+   "easy": true,
+   "ruled": true,
+   "vari": true,
+   "video": "4K 60p"
+  },
+  {
+   "id": "c",
+   "name": "動画向けフルサイズ C",
+   "kind": "ミラーレス",
+   "sensor": "フルサイズ",
+   "tele": 60,
+   "weight": 780,
+   "af": 3,
+   "low": 3,
+   "price": 31.8,
+   "priceLabel": "31 万円台",
+   "ruled": false,
+   "vari": true,
+   "video": "4K 120p",
+   "sr": true,
+   "mount": "A"
+  },
+  {
+   "id": "d",
+   "name": "手ブレ補正付きミラーレス D",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 75,
+   "weight": 690,
+   "af": 2,
+   "low": 2,
+   "price": 19.8,
+   "priceLabel": "19 万円台",
+   "ruled": false,
+   "vari": true,
+   "video": "4K 60p",
+   "sr": true,
+   "evf": true,
+   "mount": "B"
+  },
+  {
+   "id": "e",
+   "name": "入門ミラーレス E",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 72,
+   "weight": 480,
+   "af": 2,
+   "low": 2,
+   "price": 8.8,
+   "priceLabel": "8 万円台",
+   "ruled": false,
+   "vari": false,
+   "evf": true,
+   "mount": "A"
+  },
+  {
+   "id": "f",
+   "name": "縦型の小型カメラ F",
+   "kind": "コンパクト",
+   "sensor": "1 型",
+   "tele": 18,
+   "weight": 211,
+   "af": 1,
+   "low": 1,
+   "price": 5.8,
+   "priceLabel": "5 万円台",
+   "easy": true,
+   "ruled": true,
+   "vari": true
+  }
+ ],
+ "constraints": {
+  "needVari": true
+ },
+ "values": {
+  "teleShort": "離れた所の撮影",
+  "afShort": "動くものの撮影",
+  "lowShort": "暗い所の撮影",
+  "carryShort": "持ち歩き",
+  "variShort": "自分を見ながらの撮影",
+  "videoShort": "動きのある動画",
+  "srShort": "手持ちの撮影",
+  "waterShort": "ぬれる場所",
+  "evfShort": "明るい屋外",
+  "mountShort": "お持ちのレンズ",
+  "easyShort": "カメラが初めての方",
+  "ruledShort": "会場の決まり",
+  "deadlineShort": "使う日"
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：部屋で話す・15 万円まで",
+   "difficulty": 2,
+   "params": {
+    "style": "desk",
+    "budget": "b15"
+   },
+   "concern": "quit",
+   "firstKeys": [
+    "vari",
+    "video"
+   ]
+  },
+  {
+   "id": "b",
+   "title": "歩きながら話す・20 万円まで",
+   "difficulty": 2,
+   "params": {
+    "style": "walk",
+    "budget": "b20"
+   },
+   "concern": "phone",
+   "firstKeys": [
+    "sr",
+    "vari"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "部屋で話す・下調べ済み",
+   "difficulty": 3,
+   "params": {
+    "style": "desk",
+    "budget": "b20"
+   },
+   "concern": "same",
+   "firstKeys": [
+    "vari"
+   ],
+   "mood": "researched"
+  },
+  {
+   "id": "d",
+   "title": "歩きながら話す・話好き",
+   "difficulty": 3,
+   "params": {
+    "style": "walk",
+    "budget": "b20"
+   },
+   "concern": "quit",
+   "firstKeys": [
+    "sr"
+   ],
+   "mood": "chatty"
+  }
+ ],
+ "researched": {
+  "text": "4K 60p で撮れて、10bit がいいって聞きました。でも、編集はスマホなんですよね。",
+  "reveals": [
+   "after"
+  ],
+  "quality": "good",
+  "feedback": "調べてきたことを認めつつ、スマホ編集なら重いデータはかえって扱いにくい、と使い方に戻しましょう。"
+ },
+ "concerns": {
+  "quit": {
+   "line": "これ、買っても続かなかったらって思うと…。",
+   "options": [
+    {
+     "id": "c1",
+     "text": "その心配はよく聞きます。最初はカメラとマイクだけで、三脚は今お持ちのもので始めましょう。1 本撮ってみて、足りないと感じたものだけ足せば無駄になりません。写真や旅行にも使える機種なので、使い道も残ります。",
+     "score": 2,
+     "feedback": "始める道具を絞り、続かなかったときの使い道まで示せています。"
+    },
+    {
+     "id": "c2",
+     "text": "いいカメラを買うと、やる気が出ますよ。",
+     "score": 1,
+     "feedback": "前向きですが、不安の答えにはなっていません。"
+    },
+    {
+     "id": "c3",
+     "text": "本気でやるなら、フルサイズから始めた方がいいです。",
+     "score": 0,
+     "feedback": "続くか不安な方に、いちばん高い道をすすめています。"
+    }
+   ]
+  },
+  "phone": {
+   "line": "正直、スマホにジンバルを付けるのと、どっちがいいんですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "揺れを減らすだけなら、スマホとジンバルでも十分です。カメラにすると、背景のぼけと、夜の写り、マイクの付けやすさが変わります。どれをいちばん直したいですか？",
+     "score": 2,
+     "feedback": "別の道の良さも認めて、お客様に選んでもらっています。"
+    },
+    {
+     "id": "c2",
+     "text": "カメラの方が画質がいいので、おすすめです。",
+     "score": 1,
+     "feedback": "画質のほかに何が変わるかが分からず、比べられません。"
+    },
+    {
+     "id": "c3",
+     "text": "ジンバルは面倒なので、やめた方がいいですよ。",
+     "score": 0,
+     "feedback": "選択肢を悪く言うと、売りたいだけに聞こえます。"
+    }
+   ]
+  },
+  "same": {
+   "line": "好きな配信者と同じ機種じゃなくても、大丈夫ですかね？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "その方は、たぶん撮り方が違います。お客様は部屋で固定して撮るので、手ブレ補正より、夜の写りとマイクが大事です。同じメーカーで選べば、使い方の動画は参考にできますよ。",
+     "score": 2,
+     "feedback": "憧れを否定せず、撮り方の違いで説明できています。"
+    },
+    {
+     "id": "c2",
+     "text": "こちらでも、同じくらいきれいに撮れます。",
+     "score": 1,
+     "feedback": "安心はしますが、なぜこちらなのかが伝わりません。"
+    },
+    {
+     "id": "c3",
+     "text": "あれは高いだけですよ。",
+     "score": 0,
+     "feedback": "好きな人の道具を悪く言うと、気持ちが離れます。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "どんな動画か、自分が映るか、音の悩み、続けて撮る長さ、編集のしかたを聞く。予算はマイクなど全部での額を確かめる。",
+ "closing": "カメラ・マイク・カード・予備電池を分けて総額を出す。最初の 1 本を撮るまでの段取りを一緒に決める。",
+ "remember": [
+  {
+   "key": "音が先",
+   "text": "動画は画質より音で離れられる。マイク端子の有無を必ず見る",
+   "knowledgeId": "c-video"
+  },
+  {
+   "key": "自分に向く画面",
+   "text": "横に開く画面なら、三脚に付けても写りを見ながら話せる",
+   "knowledgeId": "c-screen"
+  },
+  {
+   "key": "歩き撮り",
+   "text": "歩くなら、ボディ内の手ブレ補正と広く写るレンズ",
+   "knowledgeId": "c-blur",
+   "when": {
+    "style": "walk"
+   }
+  },
+  {
+   "key": "部屋の夜",
+   "text": "明るいレンズか照明を足す。照明は数千円で大きく変わる",
+   "knowledgeId": "c-dark",
+   "when": {
+    "style": "desk"
+   }
+  }
+ ],
+ "customerAsks": [
+  {
+   "id": "mic",
+   "line": "マイクって、カメラに付いてるやつじゃだめなんですか？",
+   "trigger": {
+    "afterIntent": "pain"
+   },
+   "points": [
+    {
+     "label": "内蔵マイクの弱い所を言う",
+     "keywords": [
+      "風",
+      "周り",
+      "遠く",
+      "反響",
+      "雑音",
+      "部屋の音"
+     ]
+    },
+    {
+     "label": "外付けの良さを言う",
+     "keywords": [
+      "近く",
+      "はっきり",
+      "胸元",
+      "口元",
+      "ワイヤレス",
+      "外付け"
+     ]
+    },
+    {
+     "label": "お客様の撮り方に合わせる",
+     "keywords": [
+      "歩",
+      "部屋",
+      "料理",
+      "話す",
+      "外"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "内蔵のマイクは周りの音や風も拾います。胸元に付ける外付けマイクだと、声がはっきり入ります。外で歩きながら話すなら、効果が大きいです。",
+   "need": 2
+  },
+  {
+   "id": "fps",
+   "line": "60p とか 30p って、何が違うんですか？",
+   "trigger": {
+    "afterTurn": 4
+   },
+   "points": [
+    {
+     "label": "1 秒の枚数だと説明する",
+     "keywords": [
+      "1秒",
+      "一秒",
+      "枚",
+      "コマ",
+      "パラパラ"
+     ]
+    },
+    {
+     "label": "60p の使いどころを言う",
+     "keywords": [
+      "なめらか",
+      "スロー",
+      "動き",
+      "歩"
+     ]
+    },
+    {
+     "label": "30p でも足りる場面を言う",
+     "keywords": [
+      "30で十分",
+      "30pで十分",
+      "座って",
+      "投稿",
+      "容量",
+      "データが軽"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "1 秒に何枚で見せるかの違いです。60 枚だと動きがなめらかで、スローにもできます。座って話すだけなら 30 枚で十分です。",
+   "need": 2
+  },
+  {
+   "id": "heat",
+   "line": "長く撮ると、熱くなって止まるって聞いたんですけど。",
+   "trigger": {
+    "afterIntent": "battery"
+   },
+   "points": [
+    {
+     "label": "起こることを認める",
+     "keywords": [
+      "あります",
+      "止まることが",
+      "熱く",
+      "熱が"
+     ]
+    },
+    {
+     "label": "対策を言う",
+     "keywords": [
+      "フルhd",
+      "30p",
+      "日陰",
+      "画面を開",
+      "冷却",
+      "ファン",
+      "給電"
+     ]
+    },
+    {
+     "label": "撮る長さに当てはめる",
+     "keywords": [
+      "15分",
+      "15 分",
+      "短く",
+      "分け",
+      "20分"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "4K で長く回すと、熱くなって止まることはあります。画面を開いて風を通すか、フル HD にすると安定します。15 分ずつなら、多くの機種で大丈夫です。",
+   "need": 2
+  }
+ ],
+ "asides": [
+  {
+   "text": "最初の動画、再生 12 回だったんですよ。",
+   "follow": "たぶん半分は自分です（笑）"
+  },
+  {
+   "text": "この前、公園で一人でしゃべってたら、すごい見られました。",
+   "follow": "慣れるしかないですよね、あれは。"
+  },
+  {
+   "text": "配信者の人って、機材いくつ持ってるんですかね。",
+   "follow": "部屋がカメラ屋みたいですもんね。"
+  }
+ ],
+ "story": {
+  "label": "地元の小さなお店を紹介する動画を作りたい（雑談から）",
+  "line": "実は、地元のお店を紹介する動画を作りたいんです。親が店をやってたんですけど、去年閉めちゃって。残しておけばよかったなって。"
+ },
+ "cues": {
+  "act": "（スマホで、別の機種の値段を調べ始めた）",
+  "wrap": "けっこう絞れてきました。結局、どれから始めるのがいいですか？",
+  "over": "すみません、終電もあるので…。おすすめだけ教えてもらえますか？"
+ }
+}

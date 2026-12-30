@@ -70,7 +70,7 @@ function recPage(r){const s=scOf(r),who=s?.persona.defaultSpeaker||'お客様',P
   <div class="foot"><button class="km1-btn${wk?'':' km1-btn--primary'}" data-start="${r.sid}">同じ場面を最初から</button>${wk?`<button class="km1-btn km1-btn--primary" data-part="${wk}" data-sid="${r.sid}">${PARTS[wk][0]}だけやり直す</button>`:''}</div></div>`}
 
 /* 書き出し・読み込み：ファイルは自分の手元だけ。読み込みは足し合わせで、今の記録は消さない / backup is a local file; import merges, never overwrites */
-async function bkOut(){const d=new Date(),nm=`pc-trainer-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,f=new File([JSON.stringify({app:'pc-sales-trainer',v:1,at:Date.now(),data:ST})],nm,{type:'application/json'});
+async function bkOut(){const d=new Date(),nm=`${DP.file}-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,f=new File([JSON.stringify({app:DP.app,v:1,at:Date.now(),data:ST})],nm,{type:'application/json'});
  try{if(TOUCH&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:nm});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=nm;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e4)}}catch(e){if(e.name!=='AbortError')toast('書き出せませんでした。もう一度押してください。');return}
  ST.bk=Date.now();save();render();toast(`練習 ${ST.records.length} 回ぶんを書き出しました。`)}
 function bkMerge(x){const T=v=>Number.isFinite(+v)?Math.max(0,+v):0,str=(v,n=600)=>String(v??'').slice(0,n),arr=v=>Array.isArray(v)?v.filter(y=>y&&typeof y==='object'):[],n0=ST.records.length,uni=(a,b,key)=>{const m=new Map([...a,...b].map(y=>[key(y),y]));a.forEach(y=>m.set(key(y),y));return[...m.values()].sort((p,q)=>p.t-q.t)},sid=y=>D.scenarios.find(s=>s.id===y.sid),kn=id=>D.knowledge.items.some(k=>k.id===id);
@@ -82,57 +82,22 @@ function bkMerge(x){const T=v=>Number.isFinite(+v)?Math.max(0,+v):0,str=(v,n=600
  ST.days=[...new Set([...(ST.days||[]),...(Array.isArray(x.days)?x.days.map(T):[])])].sort();
  for(const k of Object.keys(x.read||{}))if(kn(k))ST.read[k]=1;for(const [k,v] of Object.entries(x.mastered||{}))if(kn(k)&&!ST.mastered[k])ST.mastered[k]=T(v)||1;
  save();return ST.records.length-n0}
-async function bkRead(f){try{const j=JSON.parse(await f.text());if(j?.app!=='pc-sales-trainer'||!j.data||typeof j.data!=='object')throw 0;const n=bkMerge(j.data);render();toast(n?`練習 ${n} 回ぶんを足しました。`:'新しい記録はありませんでした。今の記録はそのままです。')}catch(e){toast('このアプリの記録ファイルではないようです。今の記録はそのままです。')}}
+async function bkRead(f){try{const j=JSON.parse(await f.text());if(j?.app!==DP.app||!j.data||typeof j.data!=='object')throw 0;const n=bkMerge(j.data);render();toast(n?`練習 ${n} 回ぶんを足しました。`:'新しい記録はありませんでした。今の記録はそのままです。')}catch(e){toast('このアプリの記録ファイルではないようです。今の記録はそのままです。')}}
 
 /* ---------- 条件から 3 台 / three picks from the customer's conditions ----------
    仕様はそのまま並べる。お客様の言葉への言い換えは店員の仕事。価格は DB にないので扱わない */
-const CH={use:['使い道',[['net','ネット・動画','メモリ 8 GB 以上',{minMem:8}],['work','仕事・大学','16 GB 以上・性能は標準以上',{minMem:16,minTier:2}],['photo','写真の編集','16 GB・1 TB 以上',{minMem:16,minTier:2,minSsd:1000}],['video','動画の編集','32 GB 以上・専用 GPU',{minMem:32,minTier:2,needGpu:true}],['game','3D のゲーム','16 GB 以上・専用 GPU',{minMem:16,minTier:2,needGpu:true}]]],
- carry:['持ち運び',[['day','毎日','1.3 kg まで',{maxWeight:1.3}],['some','ときどき','1.6 kg まで',{maxWeight:1.6}]]],
- size:['画面',[['s','小さめ','14 型まで',{maxSize:14}],['l','大きめ','15 型以上',{minSize:15}],['d','一体型','20 型以上',{minSize:20}]]],
- need:['必要なもの',[['disc','CD・DVD','',{needDisc:true}],['office','Office 付き','',{office:'need'}],['touch','タッチ','',{needTouch:true}],['batt','電池 10 時間以上','',{minBattery:10}],['cp','Copilot+ PC','',{needCopilot:true}],['apps','古い機器・専用ソフト','Arm を避ける',{appsCheck:true}]]]};
-const chS=()=>S.ch||(S.ch={use:'work',carry:null,size:null,need:[]});
+const chS=()=>S.ch||(S.ch={...CH0,need:[]});
 const chOn=(g,k)=>g==='need'?chS().need.includes(k):chS()[g]===k;
 const chRules=(skip)=>Object.assign({},...Object.entries(CH).flatMap(([g,[,O]])=>O.filter(o=>chOn(g,o[0])&&skip!==g+':'+o[0]).map(o=>o[3])));
-function chJudge(rules){const st=ST.shop||'all';return allModels().filter(x=>!x.os&&(!x.original||(st!=='all'&&x.original.store===st))).map(m=>judgeReal(m,rules))}
-const relOf=m=>(m.released||seasonDate(m)).slice(0,7);
-function chPick(){const k=chRules(),A=chJudge(k),G=A.filter(x=>x.fit===2),N=A.filter(x=>x.fit===1),out=[],used=new Set,key=x=>x.m.mk+x.m.series,
-  ex=x=>(x.m.memoryGB-(k.minMem||8))/8+((mcpu(x.m.cpu).tier||1)-(k.minTier||1))+(x.m.gpu&&!k.needGpu?3:0)+Math.max(0,(x.m.storageGB||0)-(k.minSsd||512))/512+x.unk*1.5,
-  take=(L,why,f)=>{const x=L.filter(x=>!used.has(key(x))).sort(f)[0];if(x&&out.length<3){used.add(key(x));out.push({...x,why})}},nw=(a,b)=>relOf(b.m).localeCompare(relOf(a.m)),big=v=>v??-1;
- // 新しい機種から選び、足りなければ前の年の機種も使う / prefer this year's machines
- const y=String(new Date().getFullYear()),fr=L=>{const n=L.filter(x=>relOf(x.m)>=y);return n.length>=3?n:L},g0=fr(G),g=g0.filter(x=>!x.unk).length>=3?g0.filter(x=>!x.unk):g0;
- take(g,'条件にちょうどよい',(a,b)=>ex(a)-ex(b)||nw(a,b));
- if(chS().carry||chS().size==='s'){take(g.filter(x=>x.m.weightKg),'軽さで選ぶなら',(a,b)=>a.m.weightKg-b.m.weightKg);take(g.filter(x=>x.m.batteryVideoHours),'電池の長さで選ぶなら',(a,b)=>b.m.batteryVideoHours-a.m.batteryVideoHours)}
- take(g,'性能の余裕で選ぶなら',(a,b)=>big(mcpu(b.m.cpu).passmark)-big(mcpu(a.m.cpu).passmark)||nw(a,b));take(g,'新しさで選ぶなら',nw);
- while(out.length<3&&N.some(x=>!used.has(key(x))))take(fr(N).some(x=>!used.has(key(x)))?fr(N):N,'ひとつ惜しい',(a,b)=>ex(a)-ex(b)||nw(a,b));
- return{out,g:G.length,n:N.length}}
+function chJudge(rules){const st=ST.shop||'all';return allModels().filter(x=>DP.pool(x)&&(!x.original||(st!=='all'&&x.original.store===st))).map(m=>judgeReal(m,rules))}
 function choosePage(){const {out,g,n}=chPick(),stores=[...new Set(allModels().map(m=>m.original?.store).filter(Boolean))],
   grp=Object.entries(CH).map(([gk,[t,O]])=>`<div class="lbl"><span>${t}</span>${gk==='need'?'<span>いくつでも</span>':''}</div><div class="chg" role="group" aria-label="${t}">${O.map(([k,l,s])=>{const on=chOn(gk,k);return `<button type="button" class="act${on?' sel':''}" data-ch="${gk}:${k}" aria-pressed="${on}"><span><b>${l}</b>${s?`<small>${s}</small>`:''}</span></button>`}).join('')}</div>`).join(''),
   loose=g?[]:Object.entries(CH).flatMap(([gk,[,O]])=>O.filter(o=>gk!=='use'&&chOn(gk,o[0])).map(o=>[gk+':'+o[0],o[1],chJudge(chRules(gk+':'+o[0])).filter(x=>x.fit===2).length])).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]).slice(0,2);
- const card=x=>{const m=x.m,ng=x.o.filter(o=>o.st!=='ok');return `<section class="pk"><div class="eyebrow">${x.why}</div><h3>${esc(m.name)}</h3><p class="date">${mline(m)}</p><p class="pks">${[m.cpu,m.memoryGB?m.memoryGB+' GB':'',stx(m),m.display.inch+' 型',m.weightKg?m.weightKg+' kg':'',m.batteryVideoHours?`電池 ${m.batteryVideoHours} 時間`:''].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('・')}</p>
+ const card=x=>{const m=x.m,ng=x.o.filter(o=>o.st!=='ok');return `<section class="pk"><div class="eyebrow">${x.why}</div><h3>${esc(m.name)}</h3><p class="date">${mline(m)}</p><p class="pks">${mPick(m).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('・')}</p>
    <ul class="pko">${ng.map(o=>`<li class="st-${o.st==='ng'?'warn':'warn'}">${ic('status-warning',1)}<span>${o.st==='ng'?'惜しい点':'要確認'}：${esc(o.l)}　${esc(o.t)}</span></li>`).join('')}${x.o.filter(o=>o.st==='ok').map(o=>`<li class="st-ok">${ic('status-success',1)}<span>${esc(o.l)}　${esc(o.t)}</span></li>`).join('')}</ul><a class="klink" href="#model=${encodeURIComponent(m.id)}">仕様をすべて見る</a></section>`};
- return `<div class="page full"><header class="bar"><a class="iconbtn" href="#models" aria-label="機種の一覧に戻る">${ic('arrow-left')}</a><h1 class="one">条件から 3 台を選ぶ</h1></header><div class="scroll"><div class="chw"><div class="chl">${grp}<label class="rsel" style="margin-top:24px">扱う機種 <select id="chShop"><option value="all">通常モデルだけ</option>${stores.map(s=>`<option${ST.shop===s?' selected':''} value="${esc(s)}">通常モデルと ${esc(s)} のオリジナル</option>`).join('')}</select></label></div>
-  <div class="chr" aria-live="polite"><div class="lbl"><span>${g?`条件に合う機種は ${g} 台`:'すべてに合う機種はありません'}</span><span>${n?`惜しい機種 ${n} 台`:''}</span></div>${loose.length?`<div class="btns" style="margin:12px 0">${loose.map(l=>`<button type="button" class="km1-btn" data-ch="${l[0]}">「${l[1]}」を外すと ${l[2]} 台</button>`).join('')}</div>`:''}${out.map(card).join('')||'<p class="empty">条件をゆるめると、候補が出ます。</p>'}<p class="date" style="margin:16px 0 0">Windows の機種から選んでいます。価格と在庫は、値札で確かめてください。</p></div></div></div>
+ return `<div class="page full"><header class="bar"><a class="iconbtn" href="#models" aria-label="機種の一覧に戻る">${ic('arrow-left')}</a><h1 class="one">条件から 3 台を選ぶ</h1></header><div class="scroll"><div class="chw"><div class="chl">${grp}${stores.length?`<label class="rsel" style="margin-top:24px">扱う機種 <select id="chShop"><option value="all">通常モデルだけ</option>${stores.map(s=>`<option${ST.shop===s?' selected':''} value="${esc(s)}">通常モデルと ${esc(s)} のオリジナル</option>`).join('')}</select></label>`:''}</div>
+  <div class="chr" aria-live="polite"><div class="lbl"><span>${g?`条件に合う機種は ${g} 台`:'すべてに合う機種はありません'}</span><span>${n?`惜しい機種 ${n} 台`:''}</span></div>${loose.length?`<div class="btns" style="margin:12px 0">${loose.map(l=>`<button type="button" class="km1-btn" data-ch="${l[0]}">「${l[1]}」を外すと ${l[2]} 台</button>`).join('')}</div>`:''}${out.map(card).join('')||'<p class="empty">条件をゆるめると、候補が出ます。</p>'}<p class="date" style="margin:16px 0 0">${DP.chn}</p></div></div></div>
   ${out.length>1?`<div class="foot"><button class="km1-btn km1-btn--primary" id="chCmp">この ${out.length} 台を比べる</button></div>`:''}</div>`}
-
-/* ---------- 新しい機種の変わった点 / what changed since the previous generation ----------
-   名前の付け方で前の世代がはっきり分かる FMV・NEC・dynabook だけを使う。メモリと保存容量は構成の差かもしれないので、答えにはしない */
-const genKey=m=>{const p=m.partNumber||'';let r;if(m.name.startsWith('FMV Note')||m.name.startsWith('FMV Desktop'))return(r=m.name.match(/ ([A-Z]{1,2}\d{0,3})-[A-Z]\d$/))?'f'+r[1]:null;if(r=p.match(/^PC-([A-Z]{1,2}\d{2}[0-9A-Z]{2})[A-Z]A/))return'n'+r[1];if(/^dynabook/.test(m.name)&&(r=p.match(/^P\d([A-Z]{1,2}\d)/)))return'd'+r[1];return null};
-let NEWP=null;
-function newPairs(){if(NEWP)return NEWP;const G={};for(const m of allModels()){if(m.original||!m.memoryGB)continue;const k=genKey(m);if(k)(G[m.mk+m.series+m.display.inch+k]||(G[m.mk+m.series+m.display.inch+k]=[])).push(m)}
- const mo=m=>{const [y,n]=relOf(m).split('-');return y*12+ +n};
- return NEWP=Object.values(G).flatMap(L=>{L.sort((a,b)=>mo(a)-mo(b));const x=L.at(-1),p=L.filter(m=>mo(m)<=mo(x)-3).at(-1);return p&&relOf(x)>='2026-04'&&newDiff(x,p).yes.length&&newDiff(x,p).no.length>2?[{x,p}]:[]})}
-function newDiff(x,p){const yes=[],cfg=[],same=[],no=[],both=f=>f(x)!=null&&f(p)!=null,w=m=>m.weightKg,b=m=>m.batteryVideoHours,t=m=>m.display.touch,c=m=>m.copilotPlus,o=m=>m.opticalDrive;
- if(x.cpu!==p.cpu)yes.push(`CPU が ${p.cpu} から ${x.cpu} に`);else{same.push('CPU');no.push('CPU が新しい世代に')}
- if(x.memoryGB!==p.memoryGB)cfg.push(`メモリが ${p.memoryGB} GB から ${x.memoryGB} GB に`);else{same.push(`メモリ ${x.memoryGB} GB`);no.push(`メモリが ${x.memoryGB} GB から ${x.memoryGB*2} GB に`)}
- if(x.storageGB&&p.storageGB){if(x.storageGB!==p.storageGB)cfg.push(`保存容量が ${gb(p.storageGB)} から ${gb(x.storageGB)} に`);else{same.push(`保存容量 ${gb(x.storageGB)}`);no.push(`保存容量が ${gb(x.storageGB)} から ${gb(x.storageGB*2)} に`)}}
- if(both(w)){const d=x.weightKg-p.weightKg;if(Math.abs(d)>=.03)yes.push(`重さが 約 ${p.weightKg} kg から 約 ${x.weightKg} kg に`);else{same.push('重さ');no.push('重さが 約 300 g 軽く')}}
- if(both(b)){const d=x.batteryVideoHours-p.batteryVideoHours;if(Math.abs(d)>=1)yes.push(`動画再生時の電池が 約 ${p.batteryVideoHours} 時間から 約 ${x.batteryVideoHours} 時間に`);else{same.push('電池の長さ');no.push(`動画再生時の電池が 約 ${x.batteryVideoHours} 時間から 約 ${x.batteryVideoHours+6} 時間に`)}}
- if(both(t)){if(t(x)!==t(p))yes.push(t(x)?'タッチパネルが付いた':'タッチパネルがなくなった');else no.push(t(x)?'タッチパネルがなくなった':'タッチパネルが付いた')}
- if(both(c)){if(c(x)!==c(p))yes.push(c(x)?'Copilot+ PC になった':'Copilot+ PC ではなくなった');else no.push(c(x)?'Copilot+ PC ではなくなった':'Copilot+ PC になった')}
- if(both(o)){if(o(x)!==o(p))yes.push(o(x)?'CD・DVD ドライブが付いた':'CD・DVD ドライブがなくなった');else no.push(o(x)?'CD・DVD ドライブがなくなった':'CD・DVD ドライブが付いた')}
- return{yes,cfg,same,no}}
-function newMake(id){const q=newPairs().find(p=>'new-'+p.x.id===id);if(!q)return null;const {x,p}=q,{yes,cfg,same,no}=newDiff(x,p),a=pick(yes),C=[a,...some(no,3)],o=shuf(4);
- return{kind:'mc',id,category:'now',question:`「${x.name}」（${x.season}）は、「${p.name}」（${p.season}）から何が変わりましたか`,choices:o.map(i=>C[i]),answer:o.indexOf(0),explanation:`変わった点：${[...yes,...cfg].join('、')}。${same.length?`変わらない点：${same.join('・')}。`:''}`}}
 
 /* ---------- 操作 / events ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('#find'))return;const d=t.dataset,stop=()=>e.stopImmediatePropagation();

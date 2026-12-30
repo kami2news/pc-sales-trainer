@@ -418,6 +418,13 @@ a.mu{text-decoration:none;color:inherit}.mu.ch{border-color:var(--brand-stroke);
 /* 背の低い画面（スマホ横） / short screens */
 @media(max-height:480px){.side{padding-top:4px;padding-bottom:4px}.side nav,.rtl{gap:0}.rtl{padding-top:4px}.side nav a,.rtb{min-height:48px;gap:0}.scene p{font:600 16px/24px var(--font-sans)}.comp .top{min-height:0}.memobar,.persona{display:none!important}}
 @media(prefers-reduced-motion:no-preference){.lr:last-child{animation:in var(--duration-normal) ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+/* 売り場の切り替え / department switch */
+.dseg{display:inline-flex;margin:0 0 12px;border:1px solid var(--stroke);border-radius:4px;overflow:hidden}
+.dseg>*{display:flex;align-items:center;justify-content:center;min-width:88px;min-height:44px;padding:0 16px;font-size:14px;text-decoration:none;color:var(--ink)}
+.dseg>*+*{border-left:1px solid var(--stroke)}
+.dseg>[aria-current]{background:var(--brand-tint);font-weight:600;box-shadow:inset 0 -2px 0 var(--brand-stroke)}
+@media(hover:hover){.dseg a:hover{background:var(--surface-hover)}}
+.dseg a:focus-visible{outline:2px solid var(--brand-stroke);outline-offset:-3px}
 </style>
 </head>
 <body>

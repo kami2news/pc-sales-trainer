@@ -4,7 +4,9 @@
 2. 当てはめの検査：db/tests/match_cases.json の正解率（下限 MIN_ACCURACY）
 3. 言い方の例の一人抜き検査（参考の数字）
 """
+import os
 import re
+import subprocess
 import unicodedata
 import json, sys
 from pathlib import Path
@@ -27,13 +29,13 @@ def strings(v):
 ROOT = m.ROOT
 errors = []
 try:
-    generate.main(check=True)
+    generate.main(check=True, dept=m.DEPT)
 except SystemExit as e:
     errors.append(str(e))
 
 intent_ids = {i['id'] for i in m.INTENTS}
 answer_keys = intent_ids | {i['afterHearing']['answerKey'] for i in m.INTENTS if i.get('afterHearing')}
-REQUIRED = ['propose', 'summarize', 'closing', 'mac', 'payment', 'trade_in', 'stock', 'compare_other']
+REQUIRED = ['propose', 'summarize', 'closing', 'mac' if m.DEPT == 'pc' else 'slr_vs', 'payment', 'trade_in', 'stock', 'compare_other']
 generic_total = 0
 ask_total = 0
 for it in m.INTENTS:
@@ -155,20 +157,30 @@ print(f'当てはめの正解率 {acc:.1%}（{ok} / {len(cases)}）')
 for x in misses: print(x)
 if acc < MIN_ACCURACY: errors.append(f'当てはめの正解率が {MIN_ACCURACY:.0%} を下回った')
 # 機種 DB / product DB
-import check_products  # noqa: E402
-_pe, _pr = check_products.check()
+if m.DEPT == 'pc':
+    import check_products as cp  # noqa: E402
+else:
+    import check_camera as cp  # noqa: E402
+_pe, _pr = cp.check()
 print('\n'.join(_pr))
 errors += _pe
+import check_knowledge  # noqa: E402
 # 場面の「覚えておくこと」が知識カードを指しているか / remember items point at real cards
-_kids = {i['id'] for i in json.loads((ROOT.parent / 'assets/content/knowledge.json').read_text(encoding='utf-8'))['items']}
+_kids = {i['id'] for i in json.loads((check_knowledge.ROOT / check_knowledge.CONTENT[m.DEPT] / 'knowledge.json').read_text(encoding='utf-8'))['items']}
 for e in index['scenarios']:
     for r in m.load_json(ROOT / 'scenarios' / f'{e["id"]}.json').get('remember', []):
         if r.get('knowledgeId') and r['knowledgeId'] not in _kids: errors.append(f'{e["id"]}: 知識カード「{r["knowledgeId"]}」がない')
 # 知識カードとクイズ / knowledge cards and quiz
-import check_knowledge  # noqa: E402
-errors += check_knowledge.check()
+errors += check_knowledge.check(m.DEPT)
 
 if errors:
     print('\n'.join(['', '問題:'] + ['  ' + x for x in errors]))
     sys.exit(1)
 print('検査に合格しました。')
+# PC のあとに、ほかの売り場も同じ検査にかける / run the same checks for the other departments
+if 'DEPT' not in os.environ:
+    for d in [x for x in generate.DEPTS if x != 'pc']:
+        print(f'\n--- {d} ---', flush=True)
+        r = subprocess.run([sys.executable, __file__, *sys.argv[1:]], env={**os.environ, 'DEPT': d})
+        if r.returncode:
+            sys.exit(r.returncode)

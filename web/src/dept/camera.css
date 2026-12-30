@@ -1,0 +1,2 @@
+/* カメラの一覧の列の幅 / camera list column widths */
+.mlt th:nth-child(3){width:92px}.mlt th:nth-child(4){width:84px}.mlt th:nth-child(5){width:116px}.mlt th:nth-child(6){width:76px}.mlt th:nth-child(7){width:76px}.mlt th:nth-child(8){width:84px}

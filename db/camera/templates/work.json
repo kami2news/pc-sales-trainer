@@ -1,0 +1,992 @@
+{
+ "id": "work",
+ "title": "現場の記録に使う、会社の方",
+ "difficulty": 2,
+ "maxTurns": 8,
+ "summary": "40 代の男性。水道工事の会社で、現場用のカメラを買いに来た",
+ "situation": "平日の朝。作業着の胸ポケットに手を当てながら、丈夫そうなカメラを順に持っている。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "防水",
+  "SDカード"
+ ],
+ "knows": "前のカメラは、泥水に落として動かなくなった",
+ "doesNotKnow": "防水と防滴の違い、工事写真に向いた設定があること",
+ "honestWorry": "若い人が雑に扱って、またすぐ壊すこと",
+ "opening": [
+  "現場で使うやつを探してるんですよ。前のが壊れちゃってね。",
+  "スマホで撮れって言われるんだけど、手が泥だらけでね。"
+ ],
+ "params": {
+  "site": {
+   "label": "現場",
+   "options": {
+    "wet": {
+     "label": "水道工事。水と泥",
+     "values": {
+      "siteLine": "水道の工事なんで、水と泥だね。前のは水たまりに落として、それっきり。",
+      "siteNeed": "水と泥の現場。水たまりに落とすこともある",
+      "waterShort": "水と泥の現場",
+      "placeLine": "だいたい昼間の外だよ。",
+      "placeNeed": "昼の屋外"
+     },
+     "constraints": {
+      "needWater": 5
+     }
+    },
+    "under": {
+     "label": "床下や管の中。水もあり暗い",
+     "values": {
+      "siteLine": "床下とか、管の中とか。暗くて、じめじめして、水もあるよ。",
+      "siteNeed": "床下や管の中。水気があり暗い",
+      "waterShort": "水気のある床下",
+      "placeLine": "床下は真っ暗。ライトは使うけど、近くを撮るから影になるんだよ。",
+      "placeNeed": "暗い所で、近くを撮る",
+      "lowShort": "床下の暗さ"
+     },
+     "constraints": {
+      "needWater": 5,
+      "minLow": 2
+     }
+    }
+   }
+  },
+  "when": {
+   "label": "いつ要るか",
+   "options": {
+    "today": {
+     "label": "明日の現場で使う",
+     "values": {
+      "whenLine": "明日の朝の現場で、もう要るんだ。今日持って帰れるかな。",
+      "whenNeed": "明日の朝の現場で使う",
+      "deadlineShort": "明日の朝の現場"
+     },
+     "constraints": {
+      "needStock": true
+     }
+    },
+    "later": {
+     "label": "来月までに 3 台",
+     "values": {
+      "whenLine": "急ぎは 1 台だけど、来月までに 3 台そろえたい。",
+      "whenNeed": "来月までに 3 台そろえたい"
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b7": {
+     "label": "1 台 7 万円まで",
+     "values": {
+      "budgetLine": "1 台 7 万円までって言われてる。",
+      "budgetNeed": "予算：1 台 7 万円まで"
+     },
+     "constraints": {
+      "budget": 7
+     }
+    },
+    "b5": {
+     "label": "1 台 5 万円まで",
+     "values": {
+      "budgetLine": "台数がいるから、1 台 5 万円までだね。",
+      "budgetNeed": "予算：台数がいるので 1 台 5 万円まで"
+     },
+     "constraints": {
+      "budget": 5
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "customer",
+   "name": "お客様",
+   "profile": "40 代の男性。ざっくばらん。時間はないが、要点は率直に話す。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "工事の前・途中・後の記録写真",
+   "weight": 2
+  },
+  {
+   "id": "site",
+   "label": "{siteNeed}",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "{placeNeed}",
+   "weight": 1
+  },
+  {
+   "id": "users",
+   "label": "何人かで回して使う。機械が苦手な人もいる",
+   "weight": 2
+  },
+  {
+   "id": "glove",
+   "label": "手袋のまま押したい",
+   "weight": 1
+  },
+  {
+   "id": "date",
+   "label": "日付が入らないと、書類に使えない",
+   "weight": 2
+  },
+  {
+   "id": "when",
+   "label": "{whenNeed}",
+   "weight": 2
+  },
+  {
+   "id": "budget",
+   "label": "{budgetNeed}",
+   "weight": 2
+  }
+ ],
+ "responses": {
+  "payment": [
+   {
+    "text": "会社の名前で領収書をもらえるかな。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "壊れたのは、もう事務所で捨てたよ。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "stock": [
+   {
+    "text": "{whenLine}",
+    "reveals": [
+     "when"
+    ],
+    "quality": "key",
+    "feedback": "在庫は、この方にはいちばん大事な条件です。"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "ネットで買えば早いって言われたけど、触らないと分からないからね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "slr_vs": [
+   {
+    "text": "そういう立派なのはいらないよ。壊れないのがいちばん。",
+    "reveals": [
+     "site"
+    ],
+    "quality": "good"
+   }
+  ],
+  "propose": [
+   {
+    "text": "丈夫そうだね。日付は入れられる？",
+    "reveals": [
+     "date"
+    ],
+    "quality": "good"
+   }
+  ],
+  "closing": [
+   {
+    "text": "うん、これがよさそうです。カードとかも要るんですよね？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "そういうのは分からん。写ってりゃいいんだ。",
+    "reveals": [],
+    "quality": "weak"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "それ、水に落としても平気なの？",
+    "reveals": [
+     "site"
+    ],
+    "quality": "weak",
+    "feedback": "使う場所を先に聞けば、防水の話から始められます。"
+   }
+  ],
+  "show_tag": [
+   {
+    "text": "あ、ボディだけの値段だったんですね。レンズ付きのを見ないといけないのか。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "値段の誤解を先に防げました。"
+   }
+  ],
+  "show_try": [
+   {
+    "text": "お、手袋でも押せるね。これはいい。",
+    "reveals": [
+     "glove"
+    ],
+    "quality": "good",
+    "feedback": "手袋のまま試してもらうのが、いちばんの説明になりました。"
+   }
+  ],
+  "show_zoom": [
+   {
+    "text": "遠くはいいんだ。近くは、どこまで寄れるの？",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good",
+    "feedback": "近くの撮影が大事だと分かりました。近接のモードを見せましょう。"
+   }
+  ],
+  "show_finder": [
+   {
+    "text": "のぞくやつは、ヘルメットだと使いにくいなあ。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "show_weight": [
+   {
+    "text": "ごついけど、このくらいなら腰に下げられるな。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "explain": [
+   {
+    "text": [
+     "へえ、そういう意味だったんですね。",
+     "なるほど、それなら分かります。"
+    ],
+    "reveals": [],
+    "quality": "good",
+    "feedback": "身近な言葉で伝わりました。次に「お客様の撮り方だと、ここが効きます」まで話しましょう。"
+   }
+  ],
+  "tell_enough": [
+   {
+    "text": "よかった。高いのを買わないとだめなのかと思ってました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「いらない」と言えると信頼されます。代わりに何が大事かを続けて話しましょう。"
+   }
+  ],
+  "tell_norm": [
+   {
+    "text": "そうなんですね。じゃあミラーレスで見てみます。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "tell_lens": [
+   {
+    "text": "あとから足せるんですね。最初から全部そろえなくていいのは助かります。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「今いるもの」と「あとで足せるもの」が分かれて、予算の話がしやすくなりました。"
+   }
+  ],
+  "tell_phone": [
+   {
+    "text": "だろ？スマホは手袋だとだめなんだよ。",
+    "reveals": [
+     "glove"
+    ],
+    "quality": "good"
+   }
+  ],
+  "next_step": [
+   {
+    "text": "はい、お願いします。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "offer_service": [
+   {
+    "text": "お店で一緒にやってもらえるなら、安心です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_weather": [
+   {
+    "text": [
+     "ほんと、寒いですね。",
+     "外、風が強かったです。"
+    ],
+    "reveals": []
+   }
+  ],
+  "chat_congrats": [
+   {
+    "text": "ありがとうございます。",
+    "reveals": []
+   }
+  ],
+  "chat_self": [
+   {
+    "text": "へえ、そうなんですね。どんなのを撮るんですか？",
+    "reveals": []
+   }
+  ],
+  "warranty": [
+   {
+    "text": "現場で落とすからね。保証はどこまで見てもらえるの？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "対象になる壊れ方と、ならない壊れ方を分けて伝えましょう。"
+   }
+  ],
+  "years": [
+   {
+    "text": "せっかく買うので、長く使いたいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "battery": [
+   {
+    "text": "朝から夕方まで。手袋してるから、電池の交換も面倒でね。",
+    "reveals": [
+     "glove"
+    ],
+    "quality": "good"
+   }
+  ],
+  "smartphone": [
+   {
+    "text": "会社のスマホはあるけど、手袋だと反応しなくてね。",
+    "reveals": [
+     "glove"
+    ],
+    "quality": "key",
+    "feedback": "スマホではだめな理由が分かりました。ボタンの大きさの話につなげましょう。"
+   }
+  ],
+  "greet": [
+   {
+    "text": [
+     "現場用の、丈夫なやつを見に来たんだ。",
+     "会社で使うカメラをね。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "工事の記録だよ。始める前と、途中と、終わったあと。役所に出す書類に使うんだ。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "書類に使うと分かれば、日付や画像の大きさの決まりも確かめられます。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "黒板を持って写すこともあるよ。日付が入ってないと、書類で突き返されるんだ。",
+    "reveals": [
+     "date"
+    ],
+    "quality": "key",
+    "feedback": "もう一歩聞くと、書類の決まりが出てきます。"
+   }
+  ],
+  "place": [
+   {
+    "text": "{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key"
+   }
+  ],
+  "subject_far": [
+   {
+    "text": "近くだね。管のつなぎ目とか、メーターの数字とか。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good",
+    "feedback": "ズームより、近くにピントが合うことが大事だと分かります。"
+   }
+  ],
+  "pain": [
+   {
+    "text": "前のは防水じゃなかったんだ。{siteLine}",
+    "reveals": [
+     "site"
+    ],
+    "quality": "key",
+    "feedback": "壊れた理由がそのまま条件になります。"
+   }
+  ],
+  "current_cam": [
+   {
+    "text": "普通の薄いやつだった。3 年くらい使ったかな。{siteLine}",
+    "reveals": [
+     "site"
+    ],
+    "quality": "good"
+   }
+  ],
+  "user": [
+   {
+    "text": "5 人くらいで回して使う。若いのもいれば、機械がだめなのもいるよ。",
+    "reveals": [
+     "users"
+    ],
+    "quality": "key",
+    "feedback": "複数人で使うなら、簡単さと、設定が変わらない工夫が大事です。"
+   }
+  ],
+  "experience": [
+   {
+    "text": "押したら撮れる、それだけでいい。モードがいろいろあると、誰かが変えちゃうんだ。",
+    "reveals": [
+     "users"
+    ],
+    "quality": "key"
+   }
+  ],
+  "setup": [
+   {
+    "text": "日付の設定だけは、ちゃんとしといてほしい。前に 1 年ずれててね（笑）",
+    "reveals": [
+     "date"
+    ],
+    "quality": "key",
+    "feedback": "渡す前に日付を一緒に合わせると、書類の失敗を防げます。"
+   }
+  ],
+  "carry": [
+   {
+    "text": "胸ポケットか、腰の袋だね。ひもが付いてると助かる。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "deadline": [
+   {
+    "text": "{whenLine}",
+    "reveals": [
+     "when"
+    ],
+    "quality": "key",
+    "feedback": "必要な日と台数を聞けました。在庫の確認を先にしましょう。"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key"
+   }
+  ],
+  "edit": [
+   {
+    "text": "事務所のパソコンに入れて、書類に貼るだけ。日付が写ってないと困るんだ。",
+    "reveals": [
+     "date"
+    ],
+    "quality": "key"
+   }
+  ],
+  "lens": [
+   {
+    "text": "レンズの付け替え？いやいや、現場でそんなの無理だよ。",
+    "reveals": [
+     "users"
+    ],
+    "quality": "good"
+   }
+  ],
+  "video": [
+   {
+    "text": "動画はたまに。水の漏れ方を見せるときくらいだね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "selfie": [
+   {
+    "text": "自分は撮らないよ（笑）",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "preference": [
+   {
+    "text": "目立つ色がいいね。草むらに落としても見つかるように。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "worry": [
+   {
+    "text": "若いのが雑に使うから、またすぐ壊すんじゃないかってね。",
+    "reveals": [
+     "users"
+    ],
+    "quality": "key"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "そうそう。あと、日付が入ることね。これだけは頼むよ。",
+    "reveals": [
+     "date"
+    ],
+    "quality": "key"
+   }
+  ],
+  "chat_day": [
+   {
+    "text": "現場に行く途中でね。朝のうちに寄ったんだ。",
+    "reveals": [
+     "when"
+    ],
+    "quality": "good"
+   }
+  ],
+  "chat_life": [
+   {
+    "text": "朝が早いからね。5 時起きだよ。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_family": [
+   {
+    "text": "子どもが 2 人。上のが「お父さんの会社に入る」なんて言っててね（笑）",
+    "reveals": [],
+    "quality": "good"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "name": "タフコンパクト A（明るいレンズ）",
+   "kind": "コンパクト",
+   "sensor": "1/2.3 型",
+   "tele": 100,
+   "weight": 249,
+   "af": 1,
+   "low": 2,
+   "price": 6.8,
+   "priceLabel": "6 万円台",
+   "easy": true,
+   "ruled": true,
+   "water": 15,
+   "stock": true
+  },
+  {
+   "id": "b",
+   "name": "タフコンパクト B",
+   "kind": "コンパクト",
+   "sensor": "1/2.3 型",
+   "tele": 140,
+   "weight": 194,
+   "af": 1,
+   "low": 1,
+   "price": 4.4,
+   "priceLabel": "4 万円台",
+   "easy": true,
+   "ruled": true,
+   "water": 14,
+   "stock": false,
+   "arrive": "1 週間",
+   "video": "フル HD 30p"
+  },
+  {
+   "id": "c",
+   "name": "薄型コンパクト C",
+   "kind": "コンパクト",
+   "sensor": "1/2.3 型",
+   "tele": 300,
+   "weight": 146,
+   "af": 1,
+   "low": 1,
+   "price": 4.8,
+   "priceLabel": "4 万円台",
+   "easy": true,
+   "ruled": true,
+   "stock": true,
+   "video": "フル HD 30p"
+  },
+  {
+   "id": "d",
+   "name": "入門ミラーレス D",
+   "kind": "ミラーレス",
+   "sensor": "APS-C",
+   "tele": 72,
+   "weight": 480,
+   "af": 2,
+   "low": 2,
+   "price": 8.8,
+   "priceLabel": "8 万円台",
+   "ruled": false,
+   "stock": true,
+   "evf": true,
+   "mount": "A"
+  },
+  {
+   "id": "e",
+   "name": "タフコンパクト E（4K 対応）",
+   "kind": "コンパクト",
+   "sensor": "1/2.3 型",
+   "tele": 140,
+   "weight": 242,
+   "af": 1,
+   "low": 1,
+   "price": 5.8,
+   "priceLabel": "5 万円台",
+   "easy": true,
+   "ruled": true,
+   "water": 20,
+   "stock": true
+  }
+ ],
+ "constraints": {
+  "needEasy": true
+ },
+ "values": {
+  "teleShort": "離れた所の撮影",
+  "afShort": "動くものの撮影",
+  "lowShort": "暗い所の撮影",
+  "carryShort": "持ち歩き",
+  "variShort": "自分も入れて撮ること",
+  "videoShort": "動きのある動画",
+  "srShort": "手持ちの撮影",
+  "waterShort": "ぬれる場所",
+  "evfShort": "明るい屋外",
+  "mountShort": "お持ちのレンズ",
+  "easyShort": "何人かで回して使う職場",
+  "ruledShort": "会場の決まり",
+  "deadlineShort": "使う日"
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：水道工事・明日使う・7 万円まで",
+   "difficulty": 1,
+   "params": {
+    "site": "wet",
+    "when": "today",
+    "budget": "b7"
+   },
+   "concern": "break",
+   "firstKeys": [
+    "water",
+    "stock"
+   ],
+   "mood": "hurried"
+  },
+  {
+   "id": "b",
+   "title": "床下・暗い・7 万円まで",
+   "difficulty": 2,
+   "params": {
+    "site": "under",
+    "when": "later",
+    "budget": "b7"
+   },
+   "concern": "cheap",
+   "firstKeys": [
+    "low",
+    "water"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "水道工事・来月までに 3 台・5 万円まで",
+   "difficulty": 2,
+   "params": {
+    "site": "wet",
+    "when": "later",
+    "budget": "b5"
+   },
+   "concern": "phone",
+   "firstKeys": [
+    "water"
+   ]
+  },
+  {
+   "id": "d",
+   "title": "床下・明日使う・話好き",
+   "difficulty": 3,
+   "params": {
+    "site": "under",
+    "when": "today",
+    "budget": "b7"
+   },
+   "concern": "break",
+   "firstKeys": [
+    "water"
+   ],
+   "mood": "chatty"
+  }
+ ],
+ "concerns": {
+  "break": {
+   "line": "丈夫って言っても、うちの連中、本当に雑に使うからなあ。",
+   "options": [
+    {
+     "id": "c1",
+     "text": "それを見込んで選びましょう。この機種は水に落としても、2 メートルから落としても使えるように作られています。ふたの砂だけは水が入る原因になるので、使ったあとに水で流して、ふたを確かめる。この 1 つだけ、皆さんに伝えてください。",
+     "score": 2,
+     "feedback": "強い所と弱い所を分けて、守ることを 1 つに絞れています。"
+    },
+    {
+     "id": "c2",
+     "text": "タフモデルなので、かなり丈夫ですよ。",
+     "score": 1,
+     "feedback": "安心材料にはなりますが、どこまで平気かが分かりません。"
+    },
+    {
+     "id": "c3",
+     "text": "何をしても壊れませんよ。",
+     "score": 0,
+     "feedback": "言い切ると、壊れたときに信頼を失います。ふたの閉め忘れで水は入ります。"
+    }
+   ]
+  },
+  "cheap": {
+   "line": "もっと安いやつで、いいんじゃないの？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "防水だけなら、もっと手ごろな機種もあります。ただ、床下は暗いので、レンズの明るいこちらの方が撮り直しが減ります。やり直しに行く手間と比べてみてください。",
+     "score": 2,
+     "feedback": "安い道も示したうえで、現場の手間で比べてもらえています。"
+    },
+    {
+     "id": "c2",
+     "text": "安いのは、暗い所が弱いんですよ。",
+     "score": 1,
+     "feedback": "理由は合っていますが、仕事にどう響くかが伝わりません。"
+    },
+    {
+     "id": "c3",
+     "text": "では、こちらの薄型なら 4 万円台です。",
+     "score": 0,
+     "feedback": "防水ではないので、また同じ壊し方をします。"
+    }
+   ]
+  },
+  "phone": {
+   "line": "社長が「スマホで撮れ」って言うんだよ。何て言えばいい？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "3 つでどうでしょう。手袋のまま押せること、水や泥に落としても使えること、仕事の写真が個人のスマホに残らないこと。金額と一緒に紙に書いてお渡しします。",
+     "score": 2,
+     "feedback": "社長に話せる理由を、短く持ち帰れる形にしています。"
+    },
+    {
+     "id": "c2",
+     "text": "カメラの方がきれいに撮れます、とお伝えください。",
+     "score": 1,
+     "feedback": "記録写真では、きれいさは決め手になりにくいです。"
+    },
+    {
+     "id": "c3",
+     "text": "スマホだと、すぐ壊れますよ。",
+     "score": 0,
+     "feedback": "最近は防水のスマホもあります。言いすぎは信用を落とします。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "使う現場（水・泥・暗さ）、使う人数、書類の決まり（日付）、いつ何台要るかを聞く。",
+ "closing": "在庫と台数を確かめ、日付を合わせ、カードを入れて使える状態で渡す。領収書と見積書の宛名を確かめる。",
+ "remember": [
+  {
+   "key": "防水と防滴",
+   "text": "防滴はしぶきまで。水に落とすなら「水深 ◯ m」と書かれた防水を選ぶ",
+   "knowledgeId": "c-tough"
+  },
+  {
+   "key": "ふた",
+   "text": "水が入る原因は、ふたの砂と閉め忘れ。使ったら真水で流して確かめる",
+   "knowledgeId": "c-tough"
+  },
+  {
+   "key": "日付",
+   "text": "渡す前に日付を合わせる。書類に使えるかは、出す先の決まりを見てもらう",
+   "knowledgeId": "c-first"
+  },
+  {
+   "key": "在庫",
+   "text": "急ぎの方には、機種の説明より先に在庫を確かめる",
+   "knowledgeId": "c-steps",
+   "when": {
+    "when": "today"
+   }
+  }
+ ],
+ "customerAsks": [
+  {
+   "id": "water",
+   "line": "「防水」と「防滴」って、何が違うの？",
+   "trigger": {
+    "afterIntent": "pain"
+   },
+   "points": [
+    {
+     "label": "防滴はしぶきまでと言う",
+     "keywords": [
+      "しぶき",
+      "雨",
+      "水滴",
+      "かかる",
+      "少し"
+     ]
+    },
+    {
+     "label": "防水は水に入れても平気と言う",
+     "keywords": [
+      "水の中",
+      "水深",
+      "沈め",
+      "落として",
+      "水中"
+     ]
+    },
+    {
+     "label": "ふたを閉める条件を言う",
+     "keywords": [
+      "ふた",
+      "フタ",
+      "蓋",
+      "閉め",
+      "砂"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "防滴は、雨やしぶきがかかる程度までです。防水は、水の中に落としても大丈夫です。どちらも、ふたをきちんと閉めているときの話です。",
+   "need": 2
+  },
+  {
+   "id": "date",
+   "line": "日付って、あとから入れられるの？",
+   "trigger": {
+    "afterIntent": "edit"
+   },
+   "points": [
+    {
+     "label": "撮るときに入れる設定を言う",
+     "keywords": [
+      "設定",
+      "写し込",
+      "撮るとき",
+      "入れておく",
+      "印字"
+     ]
+    },
+    {
+     "label": "撮った日時は記録されていると言う",
+     "keywords": [
+      "記録",
+      "データ",
+      "日時",
+      "残って"
+     ]
+    },
+    {
+     "label": "日付を合わせておくと言う",
+     "keywords": [
+      "合わせ",
+      "確かめ",
+      "今",
+      "一緒に"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "撮るときに日付を写し込む設定があります。撮った日時はデータにも記録されています。今、一緒に日付を合わせておきましょう。",
+   "need": 2
+  },
+  {
+   "id": "days",
+   "line": "3 台だと、いつそろう？",
+   "trigger": {
+    "afterIntent": "stock"
+   },
+   "points": [
+    {
+     "label": "在庫と取り寄せを分けて言う",
+     "keywords": [
+      "在庫",
+      "取り寄せ",
+      "1台",
+      "今日"
+     ]
+    },
+    {
+     "label": "日にちの目安を言う",
+     "keywords": [
+      "日",
+      "週間",
+      "来週",
+      "来月",
+      "までに"
+     ]
+    },
+    {
+     "label": "分けて渡す案を出す",
+     "keywords": [
+      "先に",
+      "残り",
+      "分けて",
+      "まず1台"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "1 台は今日の在庫でお渡しできます。残り 2 台は取り寄せで、1 週間くらいです。先に 1 台を使って、残りをまとめて受け取る形でいかがですか。",
+   "need": 2
+  }
+ ],
+ "asides": [
+  {
+   "text": "この前なんか、カメラごと軽トラの荷台に忘れてきたやつがいてね。",
+   "follow": "次の日、雨だったんだよ（笑）"
+  },
+  {
+   "text": "最近は書類ばっかり増えちゃって、現場より机の時間が長いよ。",
+   "follow": "写真も 1 件で 50 枚だからね。"
+  },
+  {
+   "text": "このへんも、工事が多いだろ。あれ、うちの会社なんだ。",
+   "follow": "ああ、あの角のね。うるさくてごめんね（笑）"
+  }
+ ],
+ "story": {
+  "label": "若い社員に、写真の撮り方も教えたい（雑談から）",
+  "line": "実はね、若いのが撮った写真、何を写したか分からないのが多いんだ。撮り方のコツを、紙 1 枚にまとめて渡したいと思ってるんだよ。"
+ },
+ "cues": {
+  "act": "（携帯が鳴って、画面だけ見てポケットに戻した）",
+  "wrap": "よし、だいたい分かった。で、うちの現場ならどれ？",
+  "over": "悪い、もう現場に行かないと。どれがいいかだけ言ってくれる？"
+ }
+}

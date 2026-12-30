@@ -9,12 +9,13 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CONTENT = {'pc': 'assets/content', 'camera': 'assets/content/camera'}
 
 
-def check():
+def check(dept='pc'):
     errors = []
-    k = json.loads((ROOT / 'assets/content/knowledge.json').read_text(encoding='utf-8'))
-    q = json.loads((ROOT / 'assets/content/quiz.json').read_text(encoding='utf-8'))
+    k = json.loads((ROOT / CONTENT[dept] / 'knowledge.json').read_text(encoding='utf-8'))
+    q = json.loads((ROOT / CONTENT[dept] / 'quiz.json').read_text(encoding='utf-8'))
     cats = {c['id'] for c in k['categories']}
     ids = [i['id'] for i in k['items']]
     if len(ids) != len(set(ids)):
@@ -55,7 +56,7 @@ def check():
         if x.get('knowledgeId') not in ids: errors.append(f'quiz/{x["id"]}: 知識カードがない')
         j = matcher.judge_ask(x, x['model'])
         if j['score'] != 2: errors.append(f'quiz/{x["id"]}: 手本の答えが正解にならない（当たり {j["covered"]}）')
-    wc = json.loads((ROOT / 'db/tests/written_cases.json').read_text(encoding='utf-8'))['cases']
+    wc = json.loads((matcher.ROOT / 'tests/written_cases.json').read_text(encoding='utf-8'))['cases']
     W = {x['id']: x for x in q.get('written', [])}
     res = [(t, i, e, matcher.judge_ask(W[i], t)['score'] == 2) for t, i, e in wc]
     good = sum(e == g for *_, e, g in res)

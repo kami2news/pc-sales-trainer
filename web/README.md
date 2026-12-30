@@ -5,6 +5,7 @@ Flutter 版を作る前に、画面の流れと会話 DB の動きを確かめ�
 *A web prototype to check the screen flow and the conversation DB before the Flutter app. The look follows the KM1 design canvas.*
 
 - 中身：ホーム、ロールプレイ（ヒアリング → 機種の提案 → 説明の順番 → 不安への対応 → 締め → 結果 → ふりかえり）、知識、クイズ、機種
+- 売り場は PC（`index.html`）とカメラ（`camera.html`、2026-12-30）。画面のしくみは共通で、売り場だけの中身（条件・比べる項目・言葉・クイズの作り方）は `src/dept/<売り場>.js`、データは `data.json`・`data-camera.json` に分ける。記録も別（PC は `pst1`、カメラは `psc1`）。売り場を足すときは、`db/<売り場>/`・`src/dept/<売り場>.js`・`tools/rules_<売り場>.py` を作り、`tools/build_web.py` と `tools/generate.py` の `DEPTS` に足す
 - KM2 で組んだ画面もある（`km2.html`、2026-12-30）。計算と中身は `src/app.js`・`src/models.js` を KM1 版と共有し、画面だけ `src/km2/app.js` で作る。記録も共通
 - くり返しと記録（段ごとのやり直し、今日の 3 分、記録と伸び、書き出し・読み込み、条件から 3 台、新しい機種の変わった点）は `src/plus.js`（KM1 版だけ、2026-12-30）。記録は端末の localStorage `pst1` にあり、会話は新しい 120 回ぶんを残す。オフライン対応は入れない方針
 - まとめて探す（左の列の「探す」、`/`、Ctrl+K）と、元に戻す（Ctrl+Z）は `src/tools.js`（KM1 版だけ、2026-12-30）。クイズと確認問題の答えは成績に残るので戻せない
@@ -42,4 +43,5 @@ cd web && python3 -m http.server 8000   # http://localhost:8000 で開く
 `main` に push すると GitHub Actions（`.github/workflows/pages.yml`）が作り直して GitHub Pages に出します。
 On every push to `main`, GitHub Actions rebuilds the prototype and deploys it to GitHub Pages.
 
-https://kami2news.github.io/pc-sales-trainer/
+https://kami2news.github.io/pc-sales-trainer/（PC）
+https://kami2news.github.io/pc-sales-trainer/camera.html（カメラ）

@@ -1,0 +1,227 @@
+{
+ "maker": "ricoh",
+ "makerName": "リコー・ペンタックス",
+ "checked": "2026-12-30",
+ "models": [
+  {
+   "id": "ricoh-gr-iv",
+   "name": "RICOH GR IV",
+   "partNumber": "GR IV",
+   "type": "compact",
+   "grade": 2,
+   "mount": null,
+   "sensor": "APS-C",
+   "mp": 2574,
+   "weightG": 262,
+   "sizeMm": [
+    109.4,
+    61.1,
+    32.7
+   ],
+   "lens": {
+    "wide": 28,
+    "tele": 28,
+    "f": 2.8,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": true,
+   "isSteps": 6.0,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": true,
+   "evf": false,
+   "shots": 250,
+   "shotsEvf": null,
+   "weather": false,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "ポケットに入る大きさで APS-C。動画はフル HD まで",
+    "内蔵メモリー 約 53 GB。カードは microSD"
+   ],
+   "sources": [
+    "https://www.ricoh-imaging.co.jp/japan/products/gr-4/"
+   ]
+  },
+  {
+   "id": "ricoh-gr-iv-monochrome",
+   "name": "RICOH GR IV Monochrome",
+   "partNumber": "GR IV Monochrome",
+   "type": "compact",
+   "grade": 2,
+   "mount": null,
+   "sensor": "APS-C",
+   "mp": 2574,
+   "weightG": 262,
+   "sizeMm": [
+    109.4,
+    61.1,
+    32.7
+   ],
+   "lens": {
+    "wide": 28,
+    "tele": 28,
+    "f": 2.8,
+    "fTele": null,
+    "zoom": 1
+   },
+   "ibis": true,
+   "isSteps": 6.0,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": true,
+   "evf": false,
+   "shots": 250,
+   "shotsEvf": null,
+   "weather": false,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2026,
+   "notes": [
+    "白黒専用。カラーでは撮れない"
+   ],
+   "sources": [
+    "https://www.ricoh-imaging.co.jp/japan/products/gr-4-mono/"
+   ]
+  },
+  {
+   "id": "ricoh-wg-8",
+   "name": "PENTAX WG-8",
+   "partNumber": "WG-8",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 2000,
+   "weightG": 242,
+   "sizeMm": [
+    118.2,
+    65.5,
+    33.1
+   ],
+   "lens": {
+    "wide": 28,
+    "tele": 140,
+    "f": 3.5,
+    "fTele": 5.5,
+    "zoom": 5
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": 340,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": 20,
+   "slots": 1,
+   "flash": true,
+   "year": 2024,
+   "notes": [],
+   "sources": [
+    "https://www.ricoh-imaging.co.jp/japan/products/wg-8/"
+   ]
+  },
+  {
+   "id": "ricoh-wg-90",
+   "name": "PENTAX WG-90",
+   "partNumber": "WG-90",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 1600,
+   "weightG": 194,
+   "sizeMm": [
+    122.5,
+    61.5,
+    29.5
+   ],
+   "lens": {
+    "wide": 28,
+    "tele": 140,
+    "f": 3.5,
+    "fTele": 5.5,
+    "zoom": 5
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": 300,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": 14,
+   "slots": 1,
+   "flash": true,
+   "year": 2023,
+   "notes": [],
+   "sources": [
+    "https://www.ricoh-imaging.co.jp/japan/products/wg-90/"
+   ]
+  },
+  {
+   "id": "ricoh-wg-1000",
+   "name": "PENTAX WG-1000",
+   "partNumber": "WG-1000",
+   "type": "compact",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 1635,
+   "weightG": 220,
+   "sizeMm": [
+    116,
+    68.5,
+    50.5
+   ],
+   "lens": {
+    "wide": 27,
+    "tele": 108,
+    "f": 3.0,
+    "fTele": 6.6,
+    "zoom": 4
+   },
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 2,
+   "video4kFps": null,
+   "screen": "固定",
+   "touch": false,
+   "evf": false,
+   "shots": 300,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": 15,
+   "slots": 1,
+   "flash": true,
+   "year": 2024,
+   "notes": [],
+   "sources": [
+    "https://www.ricoh-imaging.co.jp/japan/products/wg-1000/"
+   ]
+  }
+ ]
+}
