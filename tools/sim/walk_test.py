@@ -29,7 +29,8 @@ async def main():
                     try:
                         await p.evaluate("()=>{__s.R=null;location.hash='#home'}"); await p.wait_for_function("__s.S.view==='home'")
                         await tap('a[href="#play"],a[href="#scenes"]', "__s.S.view==='scenes'&&!!document.querySelector('[data-base]')")  # ふつうの入口：移動の「ロールプレイ」 / the ordinary way in
-                        if not await p.locator(f'[data-start="{sid}"]').count(): await tap(f'[data-base="{sid[:-2]}"]', f"!!document.querySelector('[data-start=\"{sid}\"]')"); await tap(f'[data-start="{sid}"]', "__s.R&&__s.R.stage==='approach'&&!!document.querySelector('#in')")
+                        if not await p.locator(f'[data-start="{sid}"]').count(): await tap(f'[data-base="{sid[:-2]}"]', f"!!document.querySelector('[data-start=\"{sid}\"]')")
+                        await tap(f'[data-start="{sid}"]', "__s.R&&__s.R.stage==='approach'&&!!document.querySelector('#in')")
                         await say(await p.evaluate('__s.R.sc.approach.model'), "__s.R.stage==='hear'")
                         for t in ('何に使う予定ですか', 'ご予算はどのくらいですか', '今のもので困っていることはありますか'):
                             if await p.evaluate('__s.R.st.over'): break
