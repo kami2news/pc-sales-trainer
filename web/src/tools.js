@@ -2,7 +2,7 @@
    いま見ている画面（会話・機種）の操作だけを戻す。画面の移動は戻さない（それは端末の「戻る」）。
    クイズと確認問題の答えは成績に残るので、戻せるようにしない / answers count toward the score, so they are not undoable */
 const HI={};
-const undoTop=()=>S.view==='play'&&/^(result|review|real)$/.test(R?.stage)?null:HI[S.view]?.at(-1)||null;
+const undoTop=()=>S.view==='play'&&/^(result|review|real|part)$/.test(R?.stage)?null:HI[S.view]?.at(-1)||null;
 const undoShown=()=>!!undoTop()||(S.view==='play'?!!R&&/^(approach|hear|compare|explain|concern|close)$/.test(R.stage)&&!R.appr?.end&&!R.close?.end:S.view==='models');
 const cpR=()=>{if(!R)return null;const o={};for(const k in R)o[k]=/^(sc|pending|back|real)$/.test(k)?R[k]:copyV(R[k]);if(R.appr)o.appr={...R.appr,said:[...R.appr.said]};if(R.close)o.close={...R.close,tries:[...R.close.tries]};return o};
 const cpS=()=>JSON.parse(JSON.stringify({mf:S.mf,msel:S.msel,mq:S.mq,msort2:S.msort2||null}));

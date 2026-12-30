@@ -36,7 +36,7 @@ def main():
     # まとめて探す・元に戻す（KM1 版だけ） / unified search and undo, KM1 version only
     mark = '/* 版の確認：'
     assert js.count(mark) == 1
-    js1 = js.replace(mark, (src / 'tools.js').read_text(encoding='utf-8') + '\n' + mark)
+    js1 = js.replace(mark, (src / 'plus.js').read_text(encoding='utf-8') + '\n' + (src / 'tools.js').read_text(encoding='utf-8') + '\n' + mark)
     html = (head.replace('</head>', extra + '</head>') + icons +
             '\n<div class="app" id="app"><p style="padding:32px">読み込んでいます…</p></div>\n<script>\n' + js1 + '\n</script>\n</body>\n</html>\n')
     # KM2 版：中身と計算は同じで、画面の組み立てだけを替える / the KM2 front end shares all logic

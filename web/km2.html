@@ -628,7 +628,14 @@ function judge(a,ans){const n=norm(ans,false),has=k=>{const x=norm(k,false);retu
 /* ===== 記録（この端末だけ） ===== */
 let ST={records:[],read:{},quiz:[],mastered:{}};
 try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('pst1')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('pst1',JSON.stringify(ST))}catch(e){}};
+// 会話は新しい 120 回ぶんだけ残す。入りきらないときは、古い会話から手放して点数を守る / keep scores even when storage is full
+const save=()=>{const put=()=>localStorage.setItem('pst1',JSON.stringify(ST));try{put()}catch(e){const L=ST.records.filter(r=>r.log);L.slice(0,Math.ceil(L.length*.7)).forEach(r=>delete r.log);try{put()}catch(e){}}};
+/* 6 つの段：見出し・満点・アイコン。合格は 100 点中 70 点 / the six graded steps and the pass mark */
+const PASS=70,PARTS={ap:['声かけ',10,'people'],h:['ヒアリング',30,'chat'],pr:['機種の提案',25,'product'],ex:['説明の順番',15,'list'],co:['不安への対応',10,'status-success'],cl:['締め',10,'chat']};
+// 会話を [だれ, 言葉] で残す（0 店員・1 お客様・2 様子） / compact transcript
+function talkLog(){const c=R.close,L=R.log.filter(m=>m.t!=='sys').map(m=>[m.t==='me'?0:m.kind==='act'?2:1,m.text]);
+ if(R.order.length)L.push([0,R.order.map(id=>R.sc.proposal.talkPoints.find(t=>t.id===id)?.text).join('。')]);if(R.concern)L.push([1,R.sc.concern.line],[0,R.concern.text]);
+ if(c){L.push([1,c.line]);c.tries.forEach((t,i)=>{L.push([0,t]);if(!i&&c.tries.length>1)L.push([1,c.again])})}return L}
 // 描き直しても、読んでいた位置を保つ / re-render without losing the scroll position
 const keepScroll=f=>{const els=[...document.querySelectorAll('.kdet,.scroll')],tops=els.map(e=>e.scrollTop),y=window.scrollY;f();[...document.querySelectorAll('.kdet,.scroll')].forEach((e,i)=>{if(tops[i]!=null)e.scrollTop=tops[i]});window.scrollTo(0,y)};
 
@@ -648,8 +655,10 @@ const best=b=>{const r=recs(b);return r.length?Math.max(...r.map(x=>x.score)):nu
 /* ===== 画面の切り替え ===== */
 const S={view:'home',base:null,kcat:null,kcard:null,kq:'',quiz:null,msel:[],mq:'',mv:'list',mf:{}};
 let R=null;
+// 記録・段ごとの練習・今日の 3 分・条件から 3 台（plus.js、KM1 版だけ） / extra views live in plus.js, KM1 build only
+const PLUS=typeof recordsPage==='function';
 const NAV=[['home','home','ホーム'],['learn','book','知識'],['play','chat','ロールプレイ'],['quiz','task-list','クイズ'],['models','product','機種']];
-function navHtml(){const cur=S.view==='scenes'?'play':S.view;
+function navHtml(){const cur={scenes:'play',records:'home',day:'home',choose:'models'}[S.view]||S.view;
  const L=NAV.map(([id,i,l])=>`<a href="#${id}"${cur===id?' aria-current="page"':''}>${ic(i,cur===id)}${l}</a>`).join('');
  return [`<aside class="side"><nav aria-label="画面">${L}</nav>${isPhone()?'':toolBtns(1,1,'rtl')}</aside>`,`<nav class="bnav" aria-label="画面">${L}</nav>`]}
 /* 探す・元に戻す（動きは tools.js）。iPad は左の列の下、スマホは題名の右 / search and undo buttons; behaviour lives in tools.js */
@@ -663,8 +672,8 @@ const score=v=>v==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><
 const PHONE='(max-width:699px)',isPhone=()=>matchMedia(PHONE).matches,TOUCH=matchMedia('(pointer:coarse)').matches;
 function go(){let h=location.hash.slice(1)||'home';S.mshow=false;S.mfopen=false;
  // #compare=機種,機種 で比べる画面を開く（戻る・共有ができる） / the compared models live in the URL
- if(h.startsWith('compare=')){const I=decodeURIComponent(h.slice(8)).split(',').filter(mById).slice(0,MCMAX);S.mv=I.length?'cmp':'list';if(I.length)S.msel=I;h='models'}else if(h.startsWith('model=')){const id=decodeURIComponent(h.slice(6));S.mv='list';S.mdet=mById(id)?id:null;h='models'}else if(h==='models'){S.mv='list';S.mdet=null}
- S.view=['home','scenes','play','learn','quiz','models'].includes(h)?h:'home';if(S.view==='play'&&!R)S.view='scenes';render()}
+ if(h.startsWith('compare=')){const I=decodeURIComponent(h.slice(8)).split(',').filter(mById).slice(0,MCMAX);S.mv=I.length?'cmp':'list';if(I.length)S.msel=I;h='models'}else if(h.startsWith('model=')){const id=decodeURIComponent(h.slice(6));S.mv='list';S.mdet=mById(id)?id:null;h='models'}else if(h==='models'){S.mv='list';S.mdet=null}else if(PLUS&&(h==='records'||h.startsWith('records='))){S.rec=+h.slice(8)||null;h='records'}
+ S.view=['home','scenes','play','learn','quiz','models',...(PLUS?['records','choose',...(S.day?['day']:[])]:[])].includes(h)?h:'home';if(S.view==='play'&&!R)S.view='scenes';render()}
 window.addEventListener('hashchange',go);
 
 /* ===== ホーム ===== */
@@ -674,10 +683,10 @@ function weekly(){const now=new Date(),d=(now.getDay()+6)%7,mon=new Date(now.get
  const c=[0,0,0,0,0,0,0];const wk=ST.records.filter(r=>r.t>=mon);wk.forEach(r=>c[(new Date(r.t).getDay()+6)%7]++);
  const avg=wk.length?Math.round(wk.reduce((a,r)=>a+r.score,0)/wk.length):null;return{c,d,n:wk.length,avg}}
 function missedOf(b){const m={};recs(b).forEach(r=>(r.missed||[]).forEach(x=>m[x]=(m[x]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>NEED[x[0]]||x[0])}
-const canResume=()=>R&&!R.appr?.drill&&!R.close?.drill&&['approach','hear','compare','explain','concern','close'].includes(R.stage)&&(R.log.length||R.stage!=='approach');
+const canResume=()=>R&&!R.only&&!R.appr?.drill&&!R.close?.drill&&['approach','hear','compare','explain','concern','close'].includes(R.stage)&&(R.log.length||R.stage!=='approach');
 function home(){const now=new Date(),wd='日月火水木金土'[now.getDay()],ns=nextScenario(),bs=best(ns.base),mi=missedOf(ns.base),w=weekly();
  const mx=Math.max(1,...w.c),stt=(t,v,p,c)=>`<div class="stt"><span>${t}</span><b class="num">${v}</b>${meter(p,c)}</div>`;
- const wcard=`<div class="lbl"><span>今週の練習</span></div><div class="wks"><div class="fig"><b class="num">${w.n}</b> 回<small>${w.avg==null?'まだ練習していません':`平均 ${w.avg} 点`}</small></div><div class="wk" role="img" aria-label="今週は ${w.n} 回練習">${w.c.map((v,i)=>`<div class="${i===w.d?'td':''}"><i class="${v?'':'z'}" style="height:${v?Math.max(10,40*v/mx):2}px"></i>${'月火水木金土日'[i]}</div>`).join('')}</div></div>`;
+ const wcard=`<div class="lbl"><span>今週の練習</span><a class="klink" href="#records">記録と伸び</a></div><div class="wks"><div class="fig"><b class="num">${w.n}</b> 回<small>${w.avg==null?'まだ練習していません':`平均 ${w.avg} 点`}</small></div><div class="wk" role="img" aria-label="今週は ${w.n} 回練習">${w.c.map((v,i)=>`<div class="${i===w.d?'td':''}"><i class="${v?'':'z'}" style="height:${v?Math.max(10,40*v/mx):2}px"></i>${'月火水木金土日'[i]}</div>`).join('')}</div></div>`;
  const qs=ST.quiz.slice(-20),qr=qs.length?Math.round(100*qs.filter(x=>x.ok).length/qs.length):null;
  const catR=D.knowledge.categories.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id);return{c,r:a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null}}).filter(x=>x.r!=null&&x.r<80).sort((a,b)=>a.r-b.r).slice(0,3);
  const due=dueIds().length;
@@ -692,7 +701,7 @@ function home(){const now=new Date(),wd='日月火水木金土'[now.getDay()],ns
  const list=`<div class="lbl"><span>場面を選んで練習</span><span>右は最高点</span></div><div class="rows">${bases().map(s=>{const b=best(s.base),n=recs(s.base).length,m=D.scenarios.filter(x=>x.base===s.base).length;
   return `<button class="rowi" data-base="${s.base}"><span class="tx"><span class="tt">${esc(s.title)}</span><span class="ss">${DIFF[s.difficulty]}・${m} 場面${n?`・${n} 回練習`:''}</span></span>${score(b)}${ic('chevron-right')}</button>`}).join('')}</div>`;
  const next=`<section class="band"><div class="tx"><small>次の練習</small><div class="ttl">${esc(ns.title)}</div><p>${bs!=null?`最高 ${bs} 点。${mi.length?`<b>${mi.map(esc).join('</b>と<b>')}</b>を聞き逃しがちです。`:''}`:esc(ns.summary)}（${esc(ns.persona.mood.label)}・約 5 分）</p></div><div class="go"><button class="km1-btn" data-start="${ns.id}">練習を始める</button>${canResume()?'<a class="km1-btn sec" href="#play">途中の練習に戻る</a>':''}</div></section>
-  <div class="quick" role="group" aria-label="短い練習"><button type="button" id="apDrill"><b>声かけだけ</b><span>1 分</span></button><button type="button" id="toDrill"><b>締めだけ</b><span>1 分</span></button>${due?`<button type="button" data-qs="__rev"><b>今日の復習</b><span>${due} 問</span></button>`:`<button type="button" data-qs=""><b>クイズ</b><span>${QN()} 問</span></button>`}</div>`;
+  <div class="quick" role="group" aria-label="短い練習"><button type="button" class="d3" id="dayGo"><b>今日の 3 分</b><span>${dayDone()?`${ic('status-success',1)}おわりました`:'復習・知識・声かけ'}</span></button><button type="button" id="apDrill"><b>声かけだけ</b><span>1 分</span></button><button type="button" id="toDrill"><b>締めだけ</b><span>1 分</span></button>${due?`<button type="button" data-qs="__rev"><b>今日の復習</b><span>${due} 問</span></button>`:`<button type="button" data-qs=""><b>クイズ</b><span>${QN()} 問</span></button>`}</div>`;
  return `<div class="page"><div class="scroll">${ttl('今日の練習',`${now.getMonth()+1}/${now.getDate()}（${wd}）`)}${next}
   <div class="two" style="margin-top:32px"><div>${list}</div><div>${wcard}${kcard}${qcard}${wordsCard()}<p class="note" style="margin:32px 0 0">PC 接客トレーナー　designed by KM1　<a class="klink" style="font-size:12px" href="km2.html#home">KM2 版</a></p></div></div></div></div>`}
 
@@ -712,9 +721,9 @@ const STEPS=['声かけ','ヒアリング','機種の提案','説明の順番','
 const STAGE_I={approach:0,hear:1,compare:2,explain:3,concern:4,close:5};
 /* 声かけ：お客様から話しかけることはない。見えるのは様子だけで、店員の最初のひと言から始まる */
 // The clerk always speaks first: only the customer's behaviour is visible until the first line lands
+const newRun=sc=>({sc,stage:'approach',turn:0,st:newState(),asked:new Set,rev:new Set,log:[],utt:[],asks:[],done:new Set,dodged:new Set,back:null,pending:null,pickId:null,order:[],concern:null,memo:false,diffOnly:false,staffMemo:false,cmpB:null,hints:0,appr:null});
 function start(id,opt={}){const sc=D.scenarios.find(s=>s.id===id),a=sc.approach,work=Math.random()<.5;
- R={sc,stage:'approach',turn:0,st:newState(),asked:new Set,rev:new Set,log:[],utt:[],asks:[],done:new Set,dodged:new Set,back:null,pending:null,pickId:null,order:[],concern:null,memo:false,diffOnly:false,staffMemo:false,cmpB:null,hints:0,
-  appr:{...newAppr(),work,scene:work?pick(D.approach.work)+a.come:a.seen,said:[],drill:!!opt.drill,end:null}};
+ R={...newRun(sc),appr:{...newAppr(),work,scene:work?pick(D.approach.work)+a.come:a.seen,said:[],drill:!!opt.drill,day:!!opt.day,end:null}};
  if(location.hash!=='#play')location.hash='play';else render()}
 const newAppr=()=>({tries:0,push:0,cold:0,left:false,talked:false,greeted:false,touched:false});
 const hasK=(n,ks)=>ks.some(k=>{const x=norm(k,false);return!!x&&n.includes(x)});
@@ -734,20 +743,20 @@ function apprSend(text,kind){const sc=R.sc,ap=sc.approach,K=D.approach.kinds;sna
  R.appr={...R.appr,...st,said};const me=watch?{t:'cu',who:'',text:'（少し離れて、様子を見た）',kind:'act'}:{t:'me',text,fbs:[fb],appr:true,got:[]};
  const act=t=>R.log.push({t:'cu',who:'',text:t,kind:'act'});
  if(out==='open'){const line=pick(sc.opening);
-  if(R.appr.drill){R.log.push(me,{t:'cu',who,text:line});R.appr.end='open';return render()}
+  if(R.appr.drill){R.log.push(me,{t:'cu',who,text:line});R.appr.end='open';partSaved('ap',apprPts());return render()}
   R.stage='hear';const q=match(text).filter(isAskI);
   if(q.length&&k!=='search')send(text,null,{fb,line});else{R.log.push(me,{t:'cu',who,text:line})}
   if(sc.persona.mood.id!=='normal')R.log.push({t:'sys',text:`お客様の様子（${sc.persona.mood.label}）：${sc.persona.mood.note}`});return render()}
  R.log.push(me);if(X.lines&&!watch)R.log.push({t:'cu',who,text:pick(X.lines)});
- if(out==='lost'){act(k==='push'?D.approach.lost.push:D.approach.lost.long);R.appr.end='lost';return render()}
+ if(out==='lost'){act(k==='push'?D.approach.lost.push:D.approach.lost.long);R.appr.end='lost';if(R.appr.drill)partSaved('ap',0);return render()}
  if(X.act)act(X.act.replace('{target}',ap.target));if(k==='leave')act('少しすると、'+ap.signal);render()}
 const APK=['touch','leave','chat','greet','search','ask','push'];
 function apprView(){const sc=R.sc,ap=sc.approach,a=R.appr,e=a.end,pts=apprPts();
  const scene=`<div class="scene"><div class="date">${a.work?'PC コーナーで作業中':'PC コーナーを見回っているところ'}</div><p>${esc(a.scene)}${ap.cue?esc(ap.cue):''}</p><div class="look">${ic('people')}<span>${esc(ap.look)}</span></div>${R.log.length?'':'<p class="lead">お客様は、まだこちらに話しかけていません。様子を見て、あなたから声をかけましょう。</p>'}</div>`;
  const end=e?`<div class="card pad rres ${e==='open'?(pts>=8?'ok':'wa'):'ng'}" id="cEnd" style="margin-top:16px">${ic(e==='open'?(pts>=8?'status-success':'status-warning'):'status-error',1)}<div><b>${e==='open'?`話してもらえました（${pts} / 10 点）`:'声をかける機会を逃しました'}</b><p>${esc(e==='open'?a.said[a.said.length-1].fb:D.approach.lost.tip)}</p><div class="tell"><b>言い方の例</b>「${esc(ap.model)}」</div></div></div>`:'';
- return `<div class="page full">${playBar(a.drill?'声かけの練習':'売り場','',a.drill)}${a.drill?'':segsHtml()}<div class="hear"><div class="hmain">${scene}
+ return `<div class="page full">${playBar(a.day?'今日の 3 分<span class="sub">3 / 3 声かけ</span>':a.drill?'声かけの練習':'売り場','',a.drill)}${a.drill?'':segsHtml()}<div class="hear"><div class="hmain">${scene}
   <div class="log" id="log" aria-live="polite">${logHtml()}${end}</div>
-  ${e?`<div class="foot">${e==='open'?`<button class="km1-btn" id="apGo">このまま接客を続ける</button><button class="km1-btn km1-btn--primary" id="apNext">もう 1 問</button>`:`<button class="km1-btn" id="${a.drill?'apNext':'anyone'}">別のお客様に声をかける</button><button class="km1-btn km1-btn--primary" id="apAgain">同じお客様で、もう一度</button>`}</div>`
+  ${e?`<div class="foot">${a.day?`<button class="km1-btn" id="apAgain">同じお客様で、もう一度</button><button class="km1-btn km1-btn--primary" id="dayEnd">今日の 3 分をおわる</button>`:e==='open'?`<button class="km1-btn" id="apGo">このまま接客を続ける</button><button class="km1-btn km1-btn--primary" id="apNext">もう 1 問</button>`:`<button class="km1-btn" id="${a.drill?'apNext':'anyone'}">別のお客様に声をかける</button><button class="km1-btn km1-btn--primary" id="apAgain">同じお客様で、もう一度</button>`}</div>`
   :`<form class="comp" id="f"><div class="acts"><button class="act" type="button" id="apHint">${ic('sparkle')}ヒント</button>${a.left?'':'<button class="act" type="button" id="apWatch">少し離れて様子を見る</button>'}</div>${inputBox(a.tries?'もうひと言、声をかける':'最初のひと言','声をかける')}</form>`}</div>
   <aside class="hside"><div class="memo"><h2>お客様メモ</h2><p class="date" style="margin:8px 0 0">話してもらえると、聞けたことがここにたまります。</p></div><h2 class="nxt">声をかける合図</h2><ul class="pts"><li>同じ商品をじっと見ている</li><li>商品に手がふれた</li><li>値札を調べ始めた</li><li>何かを探している、首をかしげている</li></ul><button class="rowi" data-kcard="flow-approach">${ic('book')}<span class="tx"><span class="tt">声かけ</span><span class="ss">様子を見て、店員から始める</span></span>${ic('chevron-right')}</button></aside></div></div>`}
 const inputBox=(l,go,rows=1)=>`<div class="box"><div class="field"><textarea id="in" rows="${rows}" aria-label="${l}" placeholder="${l}" enterkeyhint="send" autocomplete="off"></textarea></div><button class="say-btn" type="submit" aria-label="${go}">${ic('send',1)}<span>${go}</span></button></div>`;
@@ -755,8 +764,8 @@ function apprHint(){const a=R.appr,ap=R.sc.approach;R.hints++;R.log.push({t:'sys
 function anyone(drill){const last=R?.sc?.base;start(pick(D.scenarios.filter(s=>s.base!==last)).id,{drill})}
 function stepsHtml(){const k=STAGE_I[R.stage]??6;
  return `<div class="steps">${STEPS.map((l,i)=>`${i?'<hr>':''}<span class="s ${i===k?'on':i<k?'done':''}"><span class="n">${i+1}</span>${l}</span>`).join('')}</div>`}
-function segsHtml(){const k=STAGE_I[R.stage]??6;return `<div class="segs">${['声かけ','聞く','機種','説明','不安','締め'].map((l,i)=>`<span class="${i===k?'on':i<k?'dn':''}"><i></i>${l}</span>`).join('')}</div>`}
-function playBar(title,extra='',noSteps=false){const k=STAGE_I[R.stage];
+function segsHtml(){if(R.only)return'';const k=STAGE_I[R.stage]??6;return `<div class="segs">${['声かけ','聞く','機種','説明','不安','締め'].map((l,i)=>`<span class="${i===k?'on':i<k?'dn':''}"><i></i>${l}</span>`).join('')}</div>`}
+function playBar(title,extra='',noSteps=false){const k=STAGE_I[R.stage];if(R.only){title=PARTS[R.only][0]+'だけの練習';noSteps=true}
  return `<header class="bar"><a class="iconbtn" href="#home" aria-label="戻る">${ic('arrow-left')}</a><h1${title.includes('<')||title.length<14?' class="one"':''}>${title}</h1>${extra}${k!=null&&!noSteps?stepsHtml():''}</header>`}
 function memoHtml(){const sc=R.sc,got=sc.needs.filter(n=>R.rev.has(n.id)).length;
  return `<ul>${sc.needs.map(n=>R.rev.has(n.id)?`<li><span class="okc">${ic('status-success',1)}</span><span>${esc(n.label)}</span></li>`:`<li class="off"><span class="dash"></span><span>${esc(NEED[n.id]||'まだ聞けていないこと')}</span></li>`).join('')}</ul>`}
@@ -918,7 +927,7 @@ const cPushy=(p,t)=>{const n=norm(t,false);return[...(p.ng||[]),D.closing.pressu
 const closePts=()=>{const c=R.close;return!c||!c.end?0:c.j.score===2?(c.tries.length===1?10:8):c.j.score===1?5:0};
 function closeOpen(sc,drill){const c=sc.closing;R.close={id:c.id,line:c.line,again:c.again,who:sc.closing.speaker||sc.persona.defaultSpeaker,tries:[],j:null,end:false,drill:!!drill};R.stage='close'}
 function closeSend(text){const c=R.close,p=cPat(c.id);if(c.end)return;const bad=cPushy(p,text);c.tries.push(text);c.j=bad?cJudge(p,text):cJudge(p,c.tries.join('。'));
- c.end=bad||c.j.score===2||c.tries.length>=2;render();const f=$('#in');if(f)f.focus();const e=$('#cEnd');if(e)e.scrollIntoView({block:'nearest'})}
+ c.end=bad||c.j.score===2||c.tries.length>=2;if(c.end&&c.drill)partSaved('cl',closePts());render();const f=$('#in');if(f)f.focus();const e=$('#cEnd');if(e)e.scrollIntoView({block:'nearest'})}
 function close(){const c=R.close,p=cPat(c.id),sc=R.sc,q=c.j?.score,O=D.closing.outcome,o=c.end&&(O[c.id]||O.default)[q],K=['ng','wa','ok'][q];
  const cu=(t,ask)=>`<div class="lr cu${ask?' ask':''}"><span class="who">${esc(c.who)}</span><div class="say">${esc(t)}</div></div>`,me=(t,f)=>`<div class="lr me"><span class="who">あなた</span><div><div class="say">${esc(t)}</div>${f||''}</div></div>`;
  return `<div class="page full">${playBar(c.drill?'締めの練習':esc(sc.title),'',c.drill)}${c.drill?'':stickHtml()}<div class="hear"${c.drill?' style="grid-template-columns:minmax(0,1fr)"':''}><div class="hmain"><div class="persona"><div><b>${esc(sc.summary)}</b><div class="date">説明が終わりました。最後のひと言で、次につなげます。</div></div></div>
@@ -929,6 +938,8 @@ function close(){const c=R.close,p=cPat(c.id),sc=R.sc,q=c.j?.score,O=D.closing.o
   <div class="lbl" style="margin-top:20px"><span>押さえたいこと</span></div><div><ul class="cpt">${p.points.map(x=>{const h=x.keywords.some(k=>norm(c.tries.join('。'),false).includes(norm(k,false)));return `<li class="${h?'on':''}">${h?ic('status-success',1):'<span class="dash"></span>'}<span>${esc(x.label)}</span></li>`}).join('')}</ul><div class="tell"><b>言い方の例</b>「${esc(p.model)}」</div></div></div>`:''}</div>
  ${c.end?'':`<form class="comp" id="f">${inputBox(c.tries.length?'もうひと言、伝えましょう':'お客様にどう答えますか','話す')}</form>`}
  ${c.end?`<div class="foot">${c.drill?`<button class="km1-btn" data-start="${sc.id}">この場面を最初から</button><button class="km1-btn km1-btn--primary" id="cNext">もう 1 問</button>`:`<button class="km1-btn km1-btn--primary" id="toResult">結果を見る</button>`}</div>`:''}</div>${c.drill?'':sideHtml()}</div></div>`}
+// 段だけの練習の点を残す（plus.js） / single-step practice results
+const partSaved=(k,p)=>{if(PLUS)partSave(k,p)},dayDone=()=>PLUS&&(ST.days||[]).includes(dayOf(Date.now()));
 function drill(){const last=R?.close?.drill?R.close.id:null,A=D.scenarios.filter(s=>s.closing.id!==last);const sc=pick(A);
  R={sc,stage:'close',turn:0,st:newState(),asked:new Set,rev:new Set,log:[],utt:[],asks:[],done:new Set,pending:null,order:[],concern:null};closeOpen(sc,true)}
 /* 結果 */
@@ -942,8 +953,11 @@ function scoreOf(){const sc=R.sc,cov=coverage(sc,R.rev),q=R.utt.flatMap(u=>u.not
  const ex=(f?(f.bestFirst?9:f.relevant?4:0):0)+(s2&&s2.relevant?6:0),co=(R.concern?.score||0)*5,cl=closePts(),ap=apprPts();
  return{ap,h,pr,ex,co,cl,tot:ap+h+pr+ex+co+cl}}
 function finish(){const s=scoreOf();R.score=s;const prev=ST.records.filter(r=>r.sid===R.sc.id).slice(-1)[0];R.prev=prev?prev.score:null;
- ST.records.push({sid:R.sc.id,base:R.sc.base,score:s.tot,t:Date.now(),missed:R.sc.needs.filter(n=>!R.rev.has(n.id)&&n.weight>=2).map(n=>n.id)});save();R.stage='result';render()}
-const verdict=t=>t>=80?'良い接客です':t>=60?'あと一歩です':'基本から見直しましょう';
+ ST.records.push({sid:R.sc.id,base:R.sc.base,score:s.tot,t:Date.now(),missed:R.sc.needs.filter(n=>!R.rev.has(n.id)&&n.weight>=2).map(n=>n.id),parts:Object.fromEntries(Object.keys(PARTS).map(k=>[k,s[k]])),log:talkLog()});
+ ST.records.filter(r=>r.log).slice(0,-120).forEach(r=>delete r.log);save();R.stage='result';render()}
+const verdict=t=>t>=85?'良い接客です':t>=PASS?'合格です':t>=50?'あと一歩です':'基本から見直しましょう';
+// いちばん点を落とした段。8 割以上とれていれば選ばない / the step that lost the most points
+const weakest=s=>Object.keys(PARTS).filter(k=>s[k]/PARTS[k][1]<.8).sort((a,b)=>(PARTS[b][1]-s[b])-(PARTS[a][1]-s[a]))[0]||null;
 function nextPoints(){const sc=R.sc,out=[],s0=apprPts();
  sc.needs.filter(n=>!R.rev.has(n.id)).sort((a,b)=>b.weight-a.weight).slice(0,2).forEach(n=>{out.push({warn:1,t:`${NEED[n.id]||'要望'}を聞き逃しました`,s:n.label})});
  const T=sc.proposal.talkPoints,b=T.find(t=>t.bestFirst);if(b&&R.order[0]!==b.id&&out.length<2)out.push({warn:1,t:'最初の説明は、お客様の使い方に効くことから',s:b.text});
@@ -959,17 +973,18 @@ function nextPoints(){const sc=R.sc,out=[],s0=apprPts();
  if(g)out.push({warn:0,t:`${NEED[g.x]||'要望'}を聞けました`,s:g.n.feedback});
  return out}
 function result(){const sc=R.sc,s=R.score,d=R.prev==null?null:s.tot-R.prev;
- const met=(icn,l,v,m)=>`<li>${ic(icn)}<span>${l}</span>${meter(100*v/m,v===m?'g':v<m*.6?'o':'')}<span class="num"><b>${v}</b> / ${m}</span></li>`;
- const np=nextPoints();
+ const met=k=>{const [l,m,icn]=PARTS[k],v=s[k];return `<li><button type="button" class="mrow" data-part="${k}" aria-label="${l} ${m} 点中 ${v} 点。この段だけ練習する">${ic(icn)}<span>${l}</span>${meter(100*v/m,v===m?'g':v<m*.6?'o':'')}<span class="num"><b>${v}</b> / ${m}</span>${ic('chevron-right')}</button></li>`};
+ const np=nextPoints(),wk=weakest(s);
  return `<div class="page full"><header class="bar"><a class="iconbtn" href="#home" aria-label="戻る">${ic('arrow-left')}</a><h1>練習の結果</h1></header><div class="scroll"><div class="two eq">
- <div><div class="accent hero">${ring(s.tot,isPhone()?120:144,12,'var(--brand-stroke)').replace(/font-size:\d+px">(\d+)<\/b>/,`font-size:${isPhone()?28:40}px">$1<br><span class="note" style="font-weight:400">/ 100 点</span></b>`)}<div><div class="eyebrow">${esc(sc.title)}</div><div class="verd">${verdict(s.tot)}</div>${d!=null?`<span class="plus" style="${d<0?'background:var(--warning-tint);color:var(--warning-ink)':''}">前回から ${d>=0?'+':'−'}${Math.abs(d)} 点</span>`:''}</div></div>
-  <div class="lbl"><span>項目ごとの点</span></div><ul class="mets">${met('people','声かけ',s.ap,10)}${met('chat','ヒアリング',s.h,30)}${met('people','機種の提案',s.pr,25)}${met('list','説明の順番',s.ex,15)}${met('status-success','不安への対応',s.co,10)}${met('chat','締め',s.cl,10)}</ul>
+ <div><div class="accent hero">${ring(s.tot,isPhone()?120:144,12,'var(--brand-stroke)').replace(/font-size:\d+px">(\d+)<\/b>/,`font-size:${isPhone()?28:40}px">$1<br><span class="note" style="font-weight:400">/ 100 点</span></b>`)}<div><div class="eyebrow">${esc(sc.title)}</div><div class="verd">${verdict(s.tot)}</div><div class="date" style="margin:-4px 0 8px">${s.tot>=PASS?`合格ラインは ${PASS} 点です`:`合格まで あと ${PASS-s.tot} 点`}</div>${d!=null?`<span class="plus" style="${d<0?'background:var(--warning-tint);color:var(--warning-ink)':''}">前回から ${d>=0?'+':'−'}${Math.abs(d)} 点</span>`:''}</div></div>
+  <div class="lbl"><span>項目ごとの点</span><span>押すと、その段だけ練習</span></div><ul class="mets">${Object.keys(PARTS).map(met).join('')}</ul>
   <div class="lbl"><span>お手本の流れ</span></div><ul class="nx fl">${(sc.modelFlow||[]).map((x,i)=>`<li><span class="no">${i+1}</span><span>${esc(x)}</span></li>`).join('')}</ul></div>
  <div><div class="lbl"><span>次に意識すること</span></div><div><ul class="nx">${np.map((x,i)=>`<li><span>${x.warn?`<span class="no">${i+1}</span>`:`<span class="okc">${ic('status-success',1)}</span>`}</span><span><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span></li>`).join('')}</ul></div>
+  <button class="rowi" id="toReview"><span class="tx"><span class="tt">言葉ごとのふりかえり</span><span class="ss">話した言葉を、ひとつずつ見直す</span></span>${ic('chevron-right')}</button>
   ${knowCards().length?`<div class="lbl"><span>この場面で使う知識</span><span>確認問題で習得</span></div><div class="rows">${knowCards().map(k=>`<button class="rowi" data-kcard="${k.id}">${kState(k)}<span class="tx"><span class="tt">${esc(k.title)}</span><br><span class="ss">${mastered(k.id)?'習得済み':'まだ習得していません'}</span></span>${ic('chevron-right')}</button>`).join('')}</div>`:''}
   ${sc.proposal.rules&&realPool().some(x=>x.fit)?`<div class="lbl"><span>つぎは本物の機種で</span></div><div><b>このお客様に、売り場のどれを見せますか</b><p class="date" style="margin:4px 0 12px">機種 DB の実在の機種 6 台から選びます。点数には入りません。</p><button class="km1-btn" id="toReal">売り場の機種で選ぶ</button></div>`:''}${wordsCard()}
  </div></div></div>
- <div class="foot"><button class="km1-btn" id="toReview">言葉ごとのふりかえり</button><button class="km1-btn km1-btn--primary" data-start="${sc.id}">もう一度練習する</button></div></div>`}
+ <div class="foot"><button class="km1-btn${wk?'':' km1-btn--primary'}" data-start="${sc.id}">最初からもう一度</button>${wk?`<button class="km1-btn km1-btn--primary" data-part="${wk}">${PARTS[wk][0]}だけやり直す</button>`:''}</div></div>`}
 /* ふりかえり */
 const kByTitle=t=>D.knowledge.items.find(k=>k.title.includes(t));
 const KMAP={purpose:'聞く 7',purpose_more:'聞く 7',carry:'画面サイズ',office:'Office',spec_jargon:'専門用語',budget:'聞く 7',school_info:'聞く 7',ai_interest:'Copilot+',summarize:'聞く 7',explain:'専門用語',push_product:'説明の順番'};
@@ -990,7 +1005,7 @@ function review(){const sc=R.sc,s=R.score;
   ${missed.length?`<div class="lbl"><span>聞き逃したこと</span></div><div style="margin-top:0">${missed.join('')}</div>`:''}
   <div class="lbl"><span>この場面で覚えること</span></div><div class="mem">${(sc.remember||[]).map(r=>`<b>${esc(r.key)}</b><span>${esc(r.text)}</span>`).join('')}</div></div></div></div>
  <div class="foot"><button class="km1-btn" id="toCards">カードで復習</button><button class="km1-btn km1-btn--primary" data-start="${sc.id}">もう一度練習する</button></div></div>`}
-function play(){return R.stage==='approach'?apprView():R.stage==='hear'?hear():R.stage==='compare'?compare():R.stage==='explain'?explain():R.stage==='concern'?concern():R.stage==='close'?close():R.stage==='review'?review():R.stage==='real'?real():result()}
+function play(){return R.stage==='approach'?apprView():R.stage==='hear'?hear():R.stage==='compare'?compare():R.stage==='explain'?explain():R.stage==='concern'?concern():R.stage==='close'?close():R.stage==='review'?review():R.stage==='real'?real():R.stage==='part'?partView():result()}
 
 /* ===== 知識 ===== */
 const KIC={flow:'people',spec:'product',ai:'sparkle',now:'star',form:'keyboard',soft:'document',connect:'link',after:'shield'};
@@ -1085,15 +1100,16 @@ const tagHtml=(m,show)=>`<span class="date">${esc(m.mk)}${m.original?`・${esc(m
 /* 出題 */
 const WR=()=>(D.quiz.written||[]).map(q=>({...q,kind:'w'}));
 const qAll=()=>[...quizPool(),...WR()];
-const qExists=id=>DBQ.some(x=>x.id===id)||qAll().some(q=>q.id===id);
+const qExists=id=>(PLUS&&id.startsWith('new-')&&!!newMake(id))||DBQ.some(x=>x.id===id)||qAll().some(q=>q.id===id);
 const qPrep=q=>{if(!q||q.kind)return q;const o=shuf(q.choices.length);return{...q,kind:'mc',choices:o.map(i=>q.choices[i]),answer:o.indexOf(q.answer)}};
-const qById=id=>DBQ.some(x=>x.id===id)?dbMake(id):qPrep(qAll().find(q=>q.id===id));
+const qById=id=>PLUS&&id.startsWith('new-')?newMake(id):DBQ.some(x=>x.id===id)?dbMake(id):qPrep(qAll().find(q=>q.id===id));
 // 出す順：まだ解いていない問題と、復習の日が来た問題を先に / unseen and due questions first
 function qPick(pool,n){const st=qStat();return pool.map(q=>[(!st[q.id]?0:isDue(st[q.id])?.3:1.2)+Math.random()*.9,q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
 const QN=()=>[5,10,20].includes(ST.qn)?ST.qn:5;
 function quizStart(cat){const n=QN();let L;
  if(cat==='__rev'||cat==='__wrong')L=dueIds().slice(0,n).map(qById);
  else if(cat==='__db'){const T=some(DBQ,DBQ.length);L=Array.from({length:n},(_,i)=>dbMake(T[i%T.length].id))}
+ else if(cat==='__new')L=some(newPairs(),n).map(p=>newMake('new-'+p.x.id));
  else if(cat==='__w')L=qPick(WR(),n);
  else if(cat)L=qPick(qAll().filter(q=>q.category===cat),n).map(qPrep);
  else{const d=Math.round(n*.3),w=Math.round(n*.2);L=[...qPick(quizPool(),n-d-w).map(qPrep),...some(DBQ,d).map(x=>dbMake(x.id)),...qPick(WR(),w)];L=some(L,L.length)}
@@ -1111,7 +1127,7 @@ function quiz(){const cats=D.knowledge.categories,z=S.quiz;
   return `<div class="page"><div class="scroll">${ttl('クイズ')}<div class="two eq"><div>
   <div class="accent" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1 1 200px"><div class="eyebrow">今日の復習</div><b style="font-size:20px;line-height:28px">${due.length?`${due.length} 問`:'ありません'}</b><div class="date">${due.length?'忘れたころに、もう一度出します。正解が続くと、次に出る日が延びます。':Object.keys(st).length?'次の復習の日まで、新しい問題を解きましょう。':'問題を解くと、復習の日が決まります。'}</div></div><button class="km1-btn km1-btn--primary" data-qs="${due.length?'__rev':''}">${due.length?'復習する':`おまかせで ${QN()} 問解く`}</button></div>
   <div class="lbl"><span>出し方を選ぶ</span></div><div class="qtop" style="margin-top:8px"><span class="date">1 回の問題数</span>${seg()}</div>
-  <div class="rows">${row('','','おまかせ','4 択・売り場の機種・自分の言葉をまぜて出す')}${row('__db','','売り場の機種で答える',`お客様のひと言に合う 1 台を選ぶ。毎回ちがう機種（${DBQ.length} 種類）`)}${row('__w','','自分の言葉で答える',`「メモリって何？」に、書いて答える（${WR().length} 問）`)}</div></div>
+  <div class="rows">${row('','','おまかせ','4 択・売り場の機種・自分の言葉をまぜて出す')}${row('__db','','売り場の機種で答える',`お客様のひと言に合う 1 台を選ぶ。毎回ちがう機種（${DBQ.length} 種類）`)}${row('__w','','自分の言葉で答える',`「メモリって何？」に、書いて答える（${WR().length} 問）`)}${PLUS?row('__new','','新しい機種の変わった点',`同じ名前の前の機種と、何が変わったかを答える（${newPairs().length} 機種）`):''}</div></div>
   <div><div class="lbl"><span>分類から選ぶ</span><span>${all} 問中 ${fix} 問が定着</span></div>
   <div class="rows">${cats.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id).slice(-30),r=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null;return row(c.id,c.id,esc(c.name),`${qAll().filter(q=>q.category===c.id).length} 問`,r==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><b class="num">${r}</b> %</span>`)}).join('')}</div>
   <p class="date" style="margin-top:12px">右は最近の正答率です。「定着」は、日を空けて 3 回続けて正解した問題です。</p></div></div></div></div>`}
@@ -1123,11 +1139,11 @@ function quiz(){const cats=D.knowledge.categories,z=S.quiz;
   :q.kind==='w'?(done?`<div class="mine"><span class="date">あなたの答え</span>${esc(z.ans)}</div>`:`<form id="f" class="qw"><div class="field"><textarea id="in" rows="3" aria-label="お客様に話すように書いてください" placeholder="お客様に話すように書いてください" enterkeyhint="send" autocomplete="off"></textarea></div><button class="km1-btn km1-btn--primary">${ic('send',1)}答える</button></form>`)
   :`<div class="ops">${q.choices.map((o,j)=>`<button class="op${done?(j===q.answer?' right':j===z.ans?' wrong':''):''}" data-qa="${j}" ${done?'aria-disabled="true"':''}>${esc(o)}</button>`).join('')}</div>`;
  const w=q.kind==='w'&&done?`<p style="margin:4px 0 0;font-size:14px;line-height:24px">${esc(z.own?'自分で「言えていた」に直しました。':z.j.feedback)}</p><ul class="cpt">${q.points.map(x=>{const h=x.keywords.some(y=>norm(z.ans,false).includes(norm(y,false)));return `<li class="${h?'on':''}">${h?ic('status-success',1):'<span class="dash"></span>'}<span>${esc(x.label)}</span></li>`}).join('')}</ul><div class="tell"><b>言い方の例</b>「${esc(q.model)}」</div>${ok?'':`<button type="button" class="klink" id="qown" style="background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">意味は言えていた（正解にする）</button>`}`:'';
- return `<div class="page full"><header class="bar"><button class="iconbtn" id="qback" aria-label="クイズをやめて一覧に戻る">${ic('arrow-left')}</button><h1 class="one">${{__rev:'復習',__db:'売り場の機種で答える',__w:'自分の言葉で答える'}[z.cat]||'クイズ'}<span class="sub">${z.i+1} / ${z.list.length} 問</span></h1></header>${meter(100*(z.i+(done?1:0))/z.list.length)}<div class="scroll">
+ return `<div class="page full"><header class="bar"><button class="iconbtn" id="qback" aria-label="クイズをやめて一覧に戻る">${ic('arrow-left')}</button><h1 class="one">${{__rev:'復習',__db:'売り場の機種で答える',__w:'自分の言葉で答える',__new:'新しい機種の変わった点',__day:'今日の 3 分'}[z.cat]||'クイズ'}<span class="sub">${z.cat==='__day'?`1 / 3 クイズ ${z.i+1} 問目`:`${z.i+1} / ${z.list.length} 問`}</span></h1></header>${meter(100*(z.i+(done?1:0))/z.list.length)}<div class="scroll">
  <div class="prose q1"><div class="qh"><span class="pbadge">${esc((cats.find(c=>c.id===q.category)||{}).name||'')}</span><h2 class="qq">${esc(q.question)}</h2>${q.kind==='db'&&!done?'<p class="date" style="margin:-8px 0 12px">値札のつもりで、1 台選んでください。</p>':''}</div>
  <div class="qb0">${body}</div>
  ${done?`<div class="qr"><div class="fb ${ok?'ok':q.kind==='w'&&z.j.score===1?'wa':'ng'}" id="qres" style="font-size:16px;line-height:24px;margin-top:16px">${ic(ok?'status-success':q.kind==='w'&&z.j.score===1?'status-warning':'status-error',1)}<b>${ok?'正解です':q.kind==='w'&&z.j.score===1?'あとひと言です':'ちがいます'}</b></div>${w}${q.explanation?`<p style="margin:4px 0 0">${esc(q.explanation)}</p>`:''}${k&&(z.lost||[]).includes(k.id)&&!ok?`<p class="date" style="margin:8px 0 0;color:var(--warning-ink)">「${esc(k.title)}」の習得を外しました。読み直して、確認問題に解き直しましょう。</p>`:''}${k?`<a href="#learn" data-kcard="${k.id}" class="klink">${ic('book')}知識：${esc(k.title)}</a>`:''}</div>`:''}</div></div>
- ${done?`<div class="foot"><button class="km1-btn km1-btn--primary" id="qnext">${z.i+1<z.list.length?'次の問題':'結果を見る'}</button></div>`:''}</div>`}
+ ${done?`<div class="foot"><button class="km1-btn km1-btn--primary" id="qnext">${z.i+1<z.list.length?'次の問題':z.cat==='__day'?'次は知識 1 枚':'結果を見る'}</button></div>`:''}</div>`}
 
 /* ===== 機種：探す（一覧）→ 比べる（2〜6 台の表） =====
    主役:        一覧は条件に合う機種、比べる画面は各機種の「よい点」
@@ -1335,7 +1351,7 @@ function mlist(){const f=mfNow(),L=mSorted(mFilter()),narrow=isPhone(),cur=S.mde
  const box=`<div class="search">${ic('search')}<input id="mq" type="search" value="${esc(S.mq||'')}" aria-label="機種を探す" placeholder="機種名・型番・CPU・店名" enterkeyhint="search" autocomplete="off" autocapitalize="off"></div>`;
  if(pane)return `<div class="page mpg${S.msel.length?' hastr':''}"><div class="kgrid mgrid"><div class="klist">${ttl('機種')}${box}<div class="mmain">${head}${list}${more}</div></div><div class="kdet">${mdetail(cur)}</div></div>${tray()}${sheet}</div>`;
  return `<div class="page mpg${S.msel.length?' hastr':''}"><div class="scroll"><div class="mtop">${ttl('機種','',0)}${box}</div>
- <div class="muse" role="group" aria-label="使い方から選ぶ">${USES.map(u=>{const on=useOn(u);return `<button type="button" class="mu${on?' on':''}" data-muse="${u[0]}" aria-pressed="${on}"><b>${u[1]}</b><span>${u[2]}</span></button>`}).join('')}</div>
+ <div class="muse" role="group" aria-label="使い方から選ぶ">${PLUS?'<a class="mu ch" href="#choose"><b>条件から 3 台を選ぶ</b><span>使い道・持ち運び・必要なもの</span></a>':''}${USES.map(u=>{const on=useOn(u);return `<button type="button" class="mu${on?' on':''}" data-muse="${u[0]}" aria-pressed="${on}"><b>${u[1]}</b><span>${u[2]}</span></button>`}).join('')}</div>
  <div class="mwrap">${!wide?'':`<aside class="mside" aria-label="条件">${fpanel(L.length)}</aside>`}<div class="mmain">${head}${list}${more}</div></div></div>${tray()}${sheet}</div>`}
 function mEmpty(){const f=mfNow(),T=FG().filter(g=>f[g.k]?.length).map(g=>[g,mFilter(g.k).length]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).slice(0,3);
  return `<div class="mem0"><b>条件に合う機種はありません</b>${T.map(([g,c])=>`<button type="button" class="km1-btn" data-mfx="${g.k}">「${g.t}」を外すと ${c} 台</button>`).join('')}${S.mq?`<button type="button" class="km1-btn" id="mqclr">「${esc(S.mq)}」の検索を消す</button>`:''}</div>`}
@@ -1396,10 +1412,10 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||S.view!=='models')r
 // 画面ごとの読む位置。新しい画面は先頭から、機種・知識の一覧に戻ったときは見ていた所から / scroll memory per screen
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 const POS={};let lastKey=null;
-const viewKey=()=>S.view==='play'?'play:'+R.stage:S.view==='learn'?(isPhone()?`learn:${S.kcat&&!S.kcard?S.kcat:''}:${S.kcard||''}`:'learn'):S.view==='quiz'?'quiz:'+(S.quiz?S.quiz.i:'')+(S.quiz?'q':''):S.view==='models'?'models:'+S.mv+(S.mshow?'s':'')+(S.mv==='list'&&S.mdet?(isPhone()?':'+S.mdet:':pane'):''):S.view;
+const viewKey=()=>S.view==='play'?'play:'+R.stage:S.view==='learn'?(isPhone()?`learn:${S.kcat&&!S.kcard?S.kcat:''}:${S.kcard||''}`:'learn'):S.view==='quiz'?'quiz:'+(S.quiz?S.quiz.i:'')+(S.quiz?'q':''):S.view==='models'?'models:'+S.mv+(S.mshow?'s':'')+(S.mv==='list'&&S.mdet?(isPhone()?':'+S.mdet:':pane'):''):S.view==='records'?'records:'+(S.rec||''):S.view==='day'?'day'+S.day?.st:S.view;
 // 横に送る列と、別に動く列は、描き直しても位置を保つ / panes keep their own scroll across re-renders
 const PANES=['.klist','.mside','.msb','.hside','.muse','.acts','.chipscroll','.ctools.nr','.memobar .memo'];
-function bodyHtml(){return S.view==='home'?home():S.view==='scenes'?scenes():S.view==='play'?play():S.view==='learn'?learn():S.view==='quiz'?quiz():models()}
+function bodyHtml(){return S.view==='home'?home():S.view==='scenes'?scenes():S.view==='play'?play():S.view==='learn'?learn():S.view==='quiz'?quiz():S.view==='records'?recordsPage():S.view==='choose'?choosePage():S.view==='day'?dayPage():models()}
 function render(){const [side,bnav]=navHtml(),key0=lastKey,y0=window.scrollY,inp0=$('#in'),had=document.activeElement===inp0&&!!inp0,draft=inp0?inp0.value:'';
  const pane=PANES.map(q=>{const e=$(q);return e&&[q,e.scrollTop,e.scrollLeft]}).filter(Boolean);
  const body=bodyHtml(),key=viewKey(),same=key===key0,pres=S.view==='models'&&!!S.mshow;
@@ -1409,6 +1425,7 @@ function render(){const [side,bnav]=navHtml(),key0=lastKey,y0=window.scrollY,inp
  for(const [q,a,b] of pane){const e=$(q);if(e&&(same||(q!=='.hside'&&q!=='.klist'))){e.scrollTop=a;e.scrollLeft=b}}
  const br=isPhone()&&!pres&&$('main>.page>.bar');if(br)br.insertAdjacentHTML('beforeend',toolBtns(!/^(play|quiz)$/.test(S.view)&&!(S.view==='models'&&S.mv==='cmp'),1));
  const cur=$('.chipscroll .km1-chip--selected');if(cur&&!same){const p=cur.parentElement;p.scrollLeft=cur.offsetLeft-p.offsetLeft-16}
+ if(PLUS&&S.view==='records')drawTrend();
  const lg=$('#log'),inp=$('#in');if(inp&&same&&S.keepDraft){inp.value=draft;grow(inp)}S.keepDraft=false;
  if(lg)window.scrollTo(0,document.documentElement.scrollHeight);
  else if(!same)window.scrollTo(0,/^(models:list$|learn:|scenes)/.test(key)&&POS[key]?POS[key]:0);
@@ -1445,7 +1462,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
  if(t.id==='wclear'){ST.words=[];save();render();toast('一覧を空にしました。');return}
  if(t.id==='anyone'){anyone();window.scrollTo(0,0);return}
  if(t.id==='apDrill'||t.id==='apNext'){anyone(true);window.scrollTo(0,0);return}
- if(t.id==='apAgain'){start(R.sc.id,{drill:R.appr.drill});return}
+ if(t.id==='apAgain'){start(R.sc.id,{drill:R.appr.drill,day:R.appr.day});return}
  if(t.id==='apGo'){R.appr.drill=false;R.appr.end=null;R.back=null;R.stage='hear';render();return}
  if(t.id==='apWatch'){apprSend(null);return}
  if(t.id==='apHint'){apprHint();return}
@@ -1663,7 +1680,7 @@ document.addEventListener('keydown',e=>{const tx=/INPUT|TEXTAREA|SELECT/.test(e.
 {let w0=[k2low(),k2two()].join();addEventListener('resize',()=>{const w=[k2low(),k2two()].join();if(w!==w0){w0=w;S.keepDraft=true;render()}})}
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='ace391442d';
+const VER='021a6e0a73';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

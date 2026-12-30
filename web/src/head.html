@@ -79,7 +79,7 @@ svg.i{width:20px;height:20px;flex:none}
 .band .tx{flex:1 1 280px}.band small{display:block;font:600 14px/20px var(--font-sans)}.band .ttl{font:600 28px/36px var(--font-sans);margin:4px 0}.band p{margin:0;font-size:14px;line-height:20px}
 .band .go{display:flex;flex-wrap:wrap;gap:8px}.band .km1-btn{min-height:48px;padding:0 24px;font-size:16px;background:var(--gray-100);color:var(--brand-700);border-color:var(--gray-100)}
 .band .km1-btn.sec{background:transparent;color:var(--gray-100)}
-.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.quick{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-top:8px}.quick .d3{background:var(--brand-tint);border-color:var(--brand-stroke)}.quick .d3 b{color:var(--brand-ink)}.quick .d3 span{display:inline-flex;align-items:center;gap:4px}.quick .d3 svg{width:16px;height:16px;color:var(--ok,var(--success-ink))}
 .quick button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:0 16px;min-height:48px;border:1px solid var(--stroke-strong);border-radius:4px;background:var(--surface);cursor:pointer}
 .quick b{font-size:16px;line-height:24px}.quick span{font-size:14px;line-height:20px;color:var(--ink-secondary);white-space:nowrap}
 /* 数字の行・最高点 / plain figures */
@@ -206,6 +206,18 @@ svg.i{width:20px;height:20px;flex:none}
 /* 結果・ふりかえり / result */
 .hero{display:flex;gap:24px;align-items:center}.verd{font:600 20px/28px var(--font-sans);margin:4px 0 8px}
 .mets{list-style:none;margin:0;padding:0}.mets li{display:grid;grid-template-columns:24px 8em minmax(0,1fr) 64px;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid var(--stroke-subtle);font-size:16px}.mets li>span:last-child{text-align:right;color:var(--ink-secondary);font-size:14px}.mets b{font-size:20px;color:var(--ink)}
+.mets li:has(.mrow){display:block;min-height:0}.mrow{display:grid;grid-template-columns:24px 7.5em minmax(0,1fr) 72px 16px;gap:12px;align-items:center;width:100%;min-height:48px;padding:0;border:0;background:none;color:var(--ink);text-align:left;font-size:16px;cursor:pointer}.mrow .num{text-align:right;color:var(--ink-secondary);font-size:14px;line-height:20px;white-space:nowrap}.mrow .num small{display:inline-block;min-width:32px;font-size:12px;line-height:16px}.mets.dl .mrow{grid-template-columns:24px 7.5em minmax(0,1fr) 96px 16px}.mrow>svg:last-child{width:16px;height:16px;color:var(--ink-secondary)}
+.wac{color:var(--warning-ink);display:inline-flex}.wac .km1-icon--b{color:inherit}
+/* 記録と伸び / history */
+.trend{margin-top:12px}.trend svg{display:block;touch-action:pan-y;cursor:crosshair}.trend text{font:400 12px var(--font-sans);fill:var(--ink-secondary)}.trend .gl{stroke:var(--stroke-subtle)}.trend .pl{stroke:var(--ink-secondary)}.trend .pt{fill:var(--ink)}.trend .cu{stroke:var(--stroke-strong)}.trend polyline{fill:none;stroke:var(--brand-stroke);stroke-width:2;stroke-linejoin:round}.trend circle{fill:var(--brand-stroke);stroke:var(--surface);stroke-width:2}.trend circle.on{r:7px}
+#trendT{margin:4px 0 0}#trendT b{color:var(--ink);font-size:16px}
+/* 条件から 3 台 / picks */
+.chw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;max-width:1280px}.chl>.lbl:first-child,.chr>.lbl:first-child{margin-top:0}.chl .lbl{margin-top:24px}
+.chg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chg .act{min-height:48px;text-align:left}.chg b{display:block;font-weight:600}.chg small{display:block;font-size:12px;line-height:18px;color:var(--ink-secondary);font-weight:400}
+.pk{padding:16px 0;border-bottom:1px solid var(--stroke-subtle)}.pk h3{font:600 20px/28px var(--font-sans);margin:4px 0 0}.pk .date{margin:0}.pks{margin:8px 0;font-size:16px;line-height:24px}.pks span{white-space:nowrap}
+.pko{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:14px;line-height:20px}.pko li{display:flex;gap:6px}.pko svg{width:16px;height:16px;margin-top:2px;flex:none}.pko li>span{color:var(--ink)}.pko .km1-icon--b{color:inherit}.pko .st-warn{grid-column:1/-1}
+button.klink{background:none;border:0;padding:0;font:400 14px/20px var(--font-sans);text-decoration:underline;cursor:pointer}.lbl .klink{min-height:0;position:relative;font-size:14px;line-height:20px;margin:0}.lbl .klink::after{content:"";position:absolute;inset:-14px -8px -10px}a.km1-btn{text-decoration:none}.nx .wac svg,.nx .wac .km1-icon--b{color:var(--warning-ink)}.nw{white-space:nowrap}
+a.mu{text-decoration:none;color:inherit}.mu.ch{border-color:var(--brand-stroke);color:var(--brand-ink)}
 .nx{list-style:none;margin:0;padding:0}.nx li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--stroke-subtle)}
 .nx .no,.cqq .no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--warning-tint);color:var(--warning-ink);font-size:12px;font-weight:600;flex:none}.fl .no,.cqq .no{background:var(--brand-tint);color:var(--brand-ink)}
 .nx .okc{color:var(--success-ink)}.nx li>span:last-child>b{color:var(--ink)}.nx b{display:block;font-size:16px;line-height:24px}.nx span{font-size:14px;line-height:20px;color:var(--ink-secondary)}.fl li span+span{color:var(--ink);line-height:24px}
@@ -360,14 +372,15 @@ svg.i{width:20px;height:20px;flex:none}
 .srcl{display:inline-grid;place-items:center;min-width:44px;min-height:44px}
 @media(hover:none){.km1-btn:hover{background:var(--surface)}.km1-btn--primary:hover{background:var(--brand)}.km1-btn--subtle:hover{background:transparent}.band .km1-btn:hover{background:var(--gray-100)}.band .km1-btn.sec:hover{background:transparent}}
 /* 押している間の手ごたえ / pressed feedback */
-.rowi:active,.tp:active,.op:active,.rcard:active,.quick button:active,.rtb:active,.act:active,.mu:active,.mfo:active,.iconbtn:active,.cx:active{background:var(--surface-pressed)}
+.rowi:active,.tp:active,.op:active,.rcard:active,.quick button:active,.rtb:active,.act:active,.mrow:active,.mu:active,.mfo:active,.iconbtn:active,.cx:active{background:var(--surface-pressed)}
 .km1-btn:active{filter:brightness(.92)}
 /* マウスのときだけ。指では、押したあとに色が残ってしまう / hover only for real pointers */
 @media(hover:hover){
- .side nav a:hover,.iconbtn:hover,.rowi:hover:not(.cur),.act:hover,.op:hover:not(.right,.wrong),.tp:hover:not(.on),.rcard:hover:not(.on,.right,.wrong,:disabled),.quick button:hover,.rtb:hover,.mu:hover:not(.on),.mfo:hover:not(:disabled),.cx:hover{background:var(--surface-hover)}
+ .side nav a:hover,.iconbtn:hover,.rowi:hover:not(.cur),.act:hover,.op:hover:not(.right,.wrong),.tp:hover:not(.on),.rcard:hover:not(.on,.right,.wrong,:disabled),.quick button:hover,.rtb:hover,.mrow:hover,.mu:hover:not(.on),.mfo:hover:not(:disabled),.cx:hover{background:var(--surface-hover)}
  .say-btn:hover{background:var(--brand-hover)}.mlt th button:hover{color:var(--ink);text-decoration:underline}.mln:hover b{text-decoration:underline}
 }
 /* iPad 縦・分割表示 / iPad portrait */
+@media(min-width:700px) and (max-width:1023px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.quick .d3{grid-column:1/-1}.chw{gap:24px}.pko{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1023px){
  .two,.two.eq{gap:24px}.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
  .hear{grid-template-columns:minmax(0,1fr)}.hside,.steps,.hear .persona{display:none}
@@ -396,6 +409,7 @@ svg.i{width:20px;height:20px;flex:none}
  .kt{font:600 20px/32px var(--font-sans)}.kt span{font-size:16px}
  .cmp .c{padding:8px}.conds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}.conds>*{flex:none}
  .qdb,.rgrid{grid-template-columns:minmax(0,1fr)}.rcard{padding:12px}
+ .mrow{grid-template-columns:20px 6.5em minmax(0,1fr) 60px 12px;gap:8px;font-size:14px}.mets.dl .mrow{grid-template-columns:20px 6.5em minmax(0,1fr) 92px 12px}.chw{grid-template-columns:minmax(0,1fr);gap:32px}.pko{grid-template-columns:minmax(0,1fr)}.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.quick .d3{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;min-height:48px}
  .hero{gap:16px}.mets li{grid-template-columns:24px 7em minmax(0,1fr) 56px;gap:8px;font-size:14px}
  .chipscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:8px 16px}.chipscroll>*{flex:none}
  /* キーボードが出ている間は、会話と入力欄だけにする / keyboard open: conversation and input only */
