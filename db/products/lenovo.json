@@ -670,7 +670,9 @@
     "83XM001NJP",
     "83XM001KJP",
     "83XM001LJP",
-    "83XM001MJP"
+    "83XM001MJP",
+    "83XM001QJP",
+    "83XM001RJP"
    ],
    "colors": [
     "ローキーグレー",
@@ -714,7 +716,16 @@
     "https://www.yodobashi.com/product/100000001010358701/"
    ],
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "codes": [
+    "83XK0018JP",
+    "83XK001AJP",
+    "83XK001BJP",
+    "83XK001CJP",
+    "83XK001DJP",
+    "83XK001EJP",
+    "83XK001FJP"
+   ]
   },
   {
    "id": "leno-83xn001xjp",
@@ -748,7 +759,15 @@
     "how": "アイドル時（何もしない状態）"
    },
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "codes": [
+    "83XN001UJP",
+    "83XN001VJP",
+    "83XN001WJP",
+    "83XN001YJP",
+    "83XN0020JP",
+    "83XN0021JP"
+   ]
   },
   {
    "id": "leno-83xl0012jp",
@@ -782,7 +801,15 @@
     "how": "アイドル時（何もしない状態）"
    },
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "codes": [
+    "83XL0010JP",
+    "83XL0011JP",
+    "83XL0013JP",
+    "83XL0014JP",
+    "83XL0015JP",
+    "83XL0016JP"
+   ]
   },
   {
    "id": "leno-83qm007wjp",
@@ -946,7 +973,15 @@
     "baseId": "leno-83xk0019jp",
     "baseExact": true,
     "baseWhy": "型番の先頭（機種番号）が元モデルと同じ 83XK。CPU と保証を店向けに変えたもの"
-   }
+   },
+   "codes": [
+    "83XK0052JP",
+    "83XK0053JP",
+    "83XK0054JP",
+    "83XK0055JP",
+    "83XK0056JP",
+    "83XK0057JP"
+   ]
   },
   {
    "id": "leno-83xl004ejp-yamada",
@@ -989,7 +1024,15 @@
     "baseId": "leno-83xl0012jp",
     "baseExact": true,
     "baseWhy": "型番の先頭（機種番号）が元モデルと同じ 83XL。CPU と保証を店向けに変えたもの"
-   }
+   },
+   "codes": [
+    "83XL004DJP",
+    "83XL004FJP",
+    "83XL004GJP",
+    "83XL004HJP",
+    "83XL004JJP",
+    "83XL004KJP"
+   ]
   },
   {
    "id": "leno-83lj22gwyc-yodobashi",
@@ -1576,6 +1619,49 @@
     "https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/ideapad-s-series-netbooks/ideapad-slim-3-14amn8/82xn/82xn000gnj",
     "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_14AMN8"
    ]
+  },
+  {
+   "id": "leno-83uq003le6",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83UQ003LE6",
+   "partNumber": "83UQ003LE6",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.43,
+   "batteryVideoHours": 23.3,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00087014938"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": "83UQ003LJP",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "leno-83uq003ljp",
+    "baseExact": true,
+    "baseWhy": "型番の末尾 JP を店の記号 E6 にしたもの"
+   }
   }
  ]
 }

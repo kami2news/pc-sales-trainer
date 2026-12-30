@@ -52,7 +52,7 @@
    "salesPoint": "置き場所を決めて大画面で使う人に"
   }
  ],
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "models": [
   {
    "id": "asus-vivo16-ai7",
@@ -1819,6 +1819,551 @@
    "ports": {
     "hdmi": true,
     "card": null
+   }
+  },
+  {
+   "id": "asus-vivogo14-r5",
+   "series": "vivobook",
+   "name": "Vivobook Go 14 E1404FA",
+   "partNumber": "E1404FA-AR5165SIWS",
+   "season": "2026 春",
+   "released": "2026-02-06",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 40",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 17.9,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加",
+    "WPS Office 付きは E1404FA-AR5165SIWP"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001786326/spec/"
+   ],
+   "colors": [
+    "クールシルバー"
+   ]
+  },
+  {
+   "id": "asus-vivogo14-r3",
+   "series": "vivobook",
+   "name": "Vivobook Go 14 E1404FA（Ryzen 3）",
+   "partNumber": "E1404FA-AR38512SIWS",
+   "season": "2026 春",
+   "released": "2026-02-25",
+   "channel": "店頭",
+   "cpu": "Ryzen 3 30",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 17.9,
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001781469/spec/"
+   ],
+   "colors": [
+    "クールシルバー"
+   ]
+  },
+  {
+   "id": "asus-vivo14-x1404va",
+   "series": "vivobook",
+   "name": "Vivobook 14 X1404VA",
+   "partNumber": "X1404VA-C38D42BU",
+   "season": "2025 夏",
+   "released": null,
+   "channel": "通販",
+   "cpu": "Core 3 100U",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6",
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加",
+    "SSD 128 GB の X1404VA-C38D41BU もある"
+   ],
+   "sources": [
+    "https://search.kakaku.com/X1404VA-C38D42BU/"
+   ],
+   "colors": [
+    "クワイエットブルー"
+   ]
+  },
+  {
+   "id": "asus-vivogo14-yodobashi",
+   "series": "vivobook",
+   "name": "Vivobook Go 14 E1404FA-YR5165W",
+   "partNumber": "E1404FA-YR5165W",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 40",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 9.1,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 17.9,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009790238/"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "colors": [
+    "ミックスブラック"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "E1404FA-AR5165SIWS",
+    "diff": "Office なし",
+    "points": [],
+    "baseId": "asus-vivogo14-r5",
+    "baseExact": true,
+    "baseWhy": "型番の前半（E1404FA）が元モデルと同じ。CPU・メモリ・SSD も同じ"
+   }
+  },
+  {
+   "id": "asus-vivo14-yodobashi",
+   "series": "vivobook",
+   "name": "Vivobook 14 X1404VA-C38D42SLSY",
+   "partNumber": "X1404VA-C38D42SLSY",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 3 100U",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": 5.1,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6",
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001010352197/"
+   ],
+   "camera": "約 92 万画素（シャッター付き）",
+   "colors": [
+    "クールシルバー"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "X1404VA-C38D42BU",
+    "diff": "Office を選べる",
+    "points": [],
+    "baseId": "asus-vivo14-x1404va",
+    "baseExact": true,
+    "baseWhy": "型番の前半（X1404VA-C38D42）が元モデルと同じ。CPU・メモリ・SSD も同じ"
+   }
+  },
+  {
+   "id": "asus-vivogo14-bic",
+   "series": "vivobook",
+   "name": "Vivobook Go 14 E1404FA-A8512BWS",
+   "partNumber": "E1404FA-A8512BWS",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Athlon Silver 10",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 9.1,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.7,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001791405/spec/"
+   ],
+   "colors": [
+    "ミックスブラック"
+   ],
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "E1404FA-AR38512SIWS",
+    "diff": "CPU が Athlon Silver 10",
+    "points": [],
+    "baseId": "asus-vivogo14-r3",
+    "baseExact": true,
+    "baseWhy": "型番の前半（E1404FA）が元モデルと同じ。ビックカメラグループでだけ扱う型番"
+   }
+  },
+  {
+   "id": "asus-vivogo14-bic128",
+   "series": "vivobook",
+   "name": "Vivobook Go 14 E1404FA-BIC8128NWP",
+   "partNumber": "E1404FA-BIC8128NWP",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Athlon Silver 10",
+   "memoryGB": 8,
+   "storageGB": 128,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.38,
+   "batteryVideoHours": 9.1,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 18.7,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001791406/spec/"
+   ],
+   "colors": [
+    "ミックスブラック"
+   ],
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "E1404FA-AR38512SIWS",
+    "diff": "CPU が Athlon Silver 10・SSD 128 GB・Office なし",
+    "points": [],
+    "baseId": "asus-vivogo14-r3",
+    "baseExact": true,
+    "baseWhy": "型番の前半（E1404FA）が元モデルと同じ。型番に BIC が入り、ビックカメラグループでだけ扱う"
+   }
+  },
+  {
+   "id": "asus-vivogo15-bic-r5",
+   "series": "vivobook",
+   "name": "Vivobook Go 15 E1504FA-R5165BWS6",
+   "partNumber": "E1504FA-R5165BWS6",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 40",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.63,
+   "batteryVideoHours": 8.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 19.0,
+   "notes": [
+    "Office なしは E1504FA-R5165BW6",
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001791408/spec/"
+   ],
+   "codes": [
+    "E1504FA-R5165BW6"
+   ],
+   "colors": [
+    "ミックスブラック"
+   ],
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "E1504FA-R5165SIWS",
+    "diff": "CPU が Ryzen 5 40",
+    "points": [],
+    "baseId": "asus-vivogo15-r5",
+    "baseExact": true,
+    "baseWhy": "型番の前半（E1504FA-R5165）が元モデルと同じ。ビックカメラグループでだけ扱う型番"
+   }
+  },
+  {
+   "id": "asus-vivogo15-bic-r3",
+   "series": "vivobook",
+   "name": "Vivobook Go 15 E1504FA-R3165BWS6",
+   "partNumber": "E1504FA-R3165BWS6",
+   "season": "2026 夏",
+   "released": "2026-05-15",
+   "channel": "店頭",
+   "cpu": "Ryzen 3 30",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.63,
+   "batteryVideoHours": 8.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 19.0,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001815118/spec/"
+   ],
+   "colors": [
+    "ミックスブラック"
+   ],
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "E1504FA-R385SIWS",
+    "diff": "CPU が Ryzen 3 30・メモリ 16 GB",
+    "points": [
+     "mem"
+    ],
+    "baseId": "asus-vivogo15-r3",
+    "baseExact": true,
+    "baseWhy": "型番の前半（E1504FA）が元モデルと同じ。ビックカメラグループでだけ扱う型番"
+   }
+  },
+  {
+   "id": "asus-vivo16-m1607ka-bic",
+   "series": "vivobook",
+   "name": "Vivobook 16 M1607KA-AI5165SISB",
+   "partNumber": "M1607KA-AI5165SISB",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 330",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.88,
+   "batteryVideoHours": 9.3,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6",
+   "thicknessMm": 19.9,
+   "notes": [
+    "Office なしは M1607KA-AI5165SIB",
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001783160/spec/"
+   ],
+   "codes": [
+    "M1607KA-AI5165SIB"
+   ],
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "M1607KA-AI5165WS3",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "asus-vivo16-m1607ka",
+    "baseExact": true,
+    "baseWhy": "型番の前半（M1607KA-AI5165）が元モデルと同じ。ビックカメラグループでだけ扱う型番"
+   }
+  },
+  {
+   "id": "asus-vivo14-m1405-yamada-r5",
+   "series": "vivobook",
+   "name": "Vivobook 14 M1405NAQ-R5165YAWS",
+   "partNumber": "M1405NAQ-R5165YAWS",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 150",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6",
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001814281/spec/"
+   ],
+   "colors": [
+    "インディーブラック"
+   ],
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "M1502NAQ-R7165SIRAS",
+    "diff": "近い通常モデルとの違い：CPU が Ryzen 5 150",
+    "points": [],
+    "baseId": "asus-vivo15-m1502naq",
+    "baseExact": false,
+    "baseWhy": "14 型の M1405NAQ の通常モデルは見つからなかった。同じ世代で CPU の系列が同じ 15.6 型の M1502NAQ を並べている"
+   }
+  },
+  {
+   "id": "asus-vivo14-m1405-yamada-r7",
+   "series": "vivobook",
+   "name": "Vivobook 14 M1405NAQ-R7165YAWS",
+   "partNumber": "M1405NAQ-R7165YAWS",
+   "season": "2026 春",
+   "released": "2026-04-24",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 170",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6",
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001814282/spec/",
+    "https://www.yamada-denkiweb.com/9427254010/"
+   ],
+   "colors": [
+    "インディーブラック"
+   ],
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "M1502NAQ-R7165SIRAS",
+    "diff": "近い通常モデルとの違い：公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "asus-vivo15-m1502naq",
+    "baseExact": false,
+    "baseWhy": "14 型の M1405NAQ の通常モデルは見つからなかった。同じ世代で CPU の系列が同じ 15.6 型の M1502NAQ を並べている"
+   }
+  },
+  {
+   "id": "asus-vivogo15-yamada",
+   "series": "vivobook",
+   "name": "Vivobook Go 15 E1504FA-R385SIYAWS6",
+   "partNumber": "E1504FA-R385SIYAWS6",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 3 30",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.63,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 17.9,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001814283/spec/",
+    "https://www.yamada-denkiweb.com/9427815013/"
+   ],
+   "colors": [
+    "クールシルバー"
+   ],
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "E1504FA-R385SIWS",
+    "diff": "CPU が Ryzen 3 30",
+    "points": [],
+    "baseId": "asus-vivogo15-r3",
+    "baseExact": true,
+    "baseWhy": "型番の前半（E1504FA-R385）が元モデルと同じ"
    }
   }
  ]

@@ -44,6 +44,13 @@
    "kind": "desktop",
    "summary": "一体型。DVD ドライブ付き",
    "salesPoint": "家族で 1 台を使う人に"
+  },
+  {
+   "id": "note-e",
+   "name": "FMV Note E",
+   "kind": "home",
+   "summary": "15.6 型・光学ドライブなしの手ごろなノート",
+   "salesPoint": "家でネットや書類に使えればよく、価格をおさえたい人に"
   }
  ],
  "models": [
@@ -734,7 +741,7 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0AXJR03JF",
     "diff": "日本製（メイドインジャパン）とフルフラットの画面",
     "points": [
      "surface",
@@ -782,7 +789,7 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0AXJR01JF",
     "diff": "日本製（メイドインジャパン）とフルフラットの画面",
     "points": [
      "surface",
@@ -826,7 +833,7 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0N70000JP",
     "diff": "Windows 11 Pro、顔認証と指紋認証の両方",
     "points": [
      "bio",
@@ -873,15 +880,13 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": "K0N60000JP",
-    "diff": null,
+    "diff": "CPU が Core Ultra 7 355",
     "points": [],
     "baseId": "fmv-u77-l3",
     "baseExact": true,
     "baseWhy": "富士通の仕様表で品名は U77-L3BC。CPU をインテルにしたもの"
    },
-   "notes": [
-    "通常モデルとの違いは出典で未確認"
-   ],
+   "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001010266013/"
    ],
@@ -917,15 +922,14 @@
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
     "baseModel": "K0N60002JP",
-    "diff": null,
+    "diff": "CPU が Core Ultra 5 322",
     "points": [],
     "baseId": "fmv-u59-l3",
     "baseExact": true,
     "baseWhy": "富士通の仕様表で品名は U59-L3BC。重さ（約 932 g）も U59-L3 と同じで、CPU をインテルにしたもの"
    },
    "notes": [
-    "ホワイトは K0N7000CJP（約 0.947 kg）",
-    "通常モデルとの違いは出典で未確認"
+    "ホワイトは K0N7000CJP（約 0.947 kg）"
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010266015/",
@@ -963,7 +967,7 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0NA0000JP",
     "diff": "顔認証と指紋認証の両方",
     "points": [
      "bio"
@@ -1309,7 +1313,7 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0AXJR03JF",
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
@@ -1357,7 +1361,7 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0AXJR01JF",
     "diff": "メーカー保証 3 年",
     "points": [
      "warr"
@@ -1409,7 +1413,7 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0N90000JP",
     "diff": null,
     "points": [],
     "baseId": "fmv-c77-l3",
@@ -1459,7 +1463,7 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0N60000JP",
     "diff": null,
     "points": [],
     "baseId": "fmv-u77-l3",
@@ -1467,7 +1471,8 @@
     "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
    },
    "notes": [
-    "通常モデルとの違いは出典で未確認"
+    "通常モデルとの違いは出典で未確認",
+    "K0N60008JP（白）もある"
    ],
    "sources": [
     "https://www.edion.com/detail.html?p_cd=00087117158"
@@ -1480,7 +1485,10 @@
     "usbC": 2,
     "usbA": 2,
     "card": "microSD"
-   }
+   },
+   "codes": [
+    "K0N60008JP"
+   ]
   },
   {
    "id": "fmv-note-u-ai5-edion",
@@ -1555,7 +1563,7 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0NA0000JP",
     "diff": null,
     "points": [],
     "baseId": "fmv-m55-l3",
@@ -1740,7 +1748,7 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0AXJR01JF",
     "diff": null,
     "points": [],
     "baseId": "fmv-a77-l3",
@@ -1785,7 +1793,7 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0AXJR03JF",
     "diff": null,
     "points": [],
     "baseId": "fmv-a55-l3",
@@ -1828,8 +1836,8 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
-    "diff": null,
+    "baseModel": "K0NF0000JP",
+    "diff": "CPU が Ryzen AI 7 450",
     "points": [],
     "baseId": "fmv-a79-l3",
     "baseExact": true,
@@ -1870,7 +1878,7 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0N60000JP",
     "diff": null,
     "points": [],
     "baseId": "fmv-u77-l3",
@@ -1915,7 +1923,7 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0N60002JP",
     "diff": null,
     "points": [],
     "baseId": "fmv-u59-l3",
@@ -1960,7 +1968,7 @@
     "store": "ジョーシン",
     "label": "Joshin オリジナル",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0NA0000JP",
     "diff": null,
     "points": [],
     "baseId": "fmv-m55-l3",
@@ -4951,6 +4959,1720 @@
     "baseExact": true,
     "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。メモリ・SSD・電池・重さも同じ"
    }
+  },
+  {
+   "id": "fmv-fmva53k3sc",
+   "series": "note-a",
+   "name": "FMV Note A A53-K3（ヨドバシ）",
+   "partNumber": "FMVA53K3SC",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a53k3xc.html",
+    "https://www.yodobashi.com/product/100000001009462094/"
+   ],
+   "codes": [
+    "FMVA53K3LC"
+   ],
+   "colors": [
+    "ファインシルバー",
+    "メタリックブルー"
+   ],
+   "biometrics": "顔認証",
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "FMVA53K3BA",
+    "diff": "SSD 512 GB・顔認証カメラ",
+    "points": [
+     "ssd",
+     "bio"
+    ],
+    "baseId": "fmv-a53-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva53k3bb",
+   "series": "note-a",
+   "name": "FMV Note A A53-K3（ビック）",
+   "partNumber": "FMVA53K3BB",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a53k3xb.html"
+   ],
+   "codes": [
+    "FMVA53K3SB"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー"
+   ],
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA53K3BA",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-a53-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva53k3s5",
+   "series": "note-a",
+   "name": "FMV Note A A53-K3（エディオン）",
+   "partNumber": "FMVA53K3S5",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a53k3s5.html"
+   ],
+   "colors": [
+    "ファインシルバー"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA53K3BA",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "fmv-a53-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva53k3sz",
+   "series": "note-a",
+   "name": "FMV Note A A53-K3（ジョーシン）",
+   "partNumber": "FMVA53K3SZ",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a53k3sz.html"
+   ],
+   "colors": [
+    "ファインシルバー"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA53K3BA",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-a53-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva53k3bk",
+   "series": "note-a",
+   "name": "FMV Note A A53-K3（ケーズ）",
+   "partNumber": "FMVA53K3BK",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a53k3xk.html"
+   ],
+   "codes": [
+    "FMVA53K3SK"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー"
+   ],
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA53K3BA",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-a53-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva75k3bb",
+   "series": "note-a",
+   "name": "FMV Note A A75-K3（ビック）",
+   "partNumber": "FMVA75K3BB",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a75k3bb.html"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75K3BA",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-a75-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva75k3bc",
+   "series": "note-a",
+   "name": "FMV Note A A75-K3（ヨドバシ）",
+   "partNumber": "FMVA75K3BC",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a75k3bc.html",
+    "https://www.yodobashi.com/product/100000001009462093/"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "biometrics": "顔認証",
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "FMVA75K3BA",
+    "diff": "メモリ 32 GB・SSD 512 GB・ブルーレイドライブ・顔認証カメラ",
+    "points": [
+     "mem",
+     "ssd",
+     "bio"
+    ],
+    "baseId": "fmv-a75-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva75k3ly",
+   "series": "note-a",
+   "name": "FMV Note A A75-K3（ヤマダ）",
+   "partNumber": "FMVA75K3LY",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a75k3ly.html"
+   ],
+   "colors": [
+    "メタリックブルー"
+   ],
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75K3BA",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-a75-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva75k3b5",
+   "series": "note-a",
+   "name": "FMV Note A A75-K3（エディオン）",
+   "partNumber": "FMVA75K3B5",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a75k3x5.html"
+   ],
+   "codes": [
+    "FMVA75K3S5"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75K3BA",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-a75-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva75k3bz",
+   "series": "note-a",
+   "name": "FMV Note A A75-K3（ジョーシン）",
+   "partNumber": "FMVA75K3BZ",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a75k3xz.html"
+   ],
+   "codes": [
+    "FMVA75K3LZ"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "メタリックブルー"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75K3BA",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-a75-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva76k3bz",
+   "series": "note-a",
+   "name": "FMV Note A A76-K3（ジョーシン）",
+   "partNumber": "FMVA76K3BZ",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a76k3bz.html"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "biometrics": "顔認証",
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75K3BA",
+    "diff": "SSD 1 TB・ブルーレイドライブ・顔認証カメラ",
+    "points": [
+     "ssd",
+     "bio"
+    ],
+    "baseId": "fmv-a75-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A75-K3 の店向けの品名（A76-K3）として載っている。同じ Core i7-1355U・16 型"
+   }
+  },
+  {
+   "id": "fmv-fmva76k3bk",
+   "series": "note-a",
+   "name": "FMV Note A A76-K3（ケーズ）",
+   "partNumber": "FMVA76K3BK",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a76k3xk.html"
+   ],
+   "codes": [
+    "FMVA76K3SK",
+    "FMVA76K3GK"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー",
+    "ベージュゴールド"
+   ],
+   "biometrics": "顔認証",
+   "original": {
+    "store": "ケーズデンキ",
+    "label": "ケーズデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75K3BA",
+    "diff": "メモリ 32 GB・SSD 512 GB・顔認証カメラ",
+    "points": [
+     "mem",
+     "ssd",
+     "bio"
+    ],
+    "baseId": "fmv-a75-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A75-K3 の店向けの品名（A76-K3）として載っている。同じ Core i7-1355U・16 型"
+   }
+  },
+  {
+   "id": "fmv-fmva77k3b5",
+   "series": "note-a",
+   "name": "FMV Note A A77-K3（エディオン）",
+   "partNumber": "FMVA77K3B5",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 6.3,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "光学ドライブは DVD（元モデルはブルーレイ）",
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a77k3b5.html"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "biometrics": "顔認証",
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA77K3BA",
+    "diff": "メモリ 32 GB・顔認証カメラ",
+    "points": [
+     "mem",
+     "bio"
+    ],
+    "baseId": "fmv-a77-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva77k3by",
+   "series": "note-a",
+   "name": "FMV Note A A77-K3（ヤマダ）",
+   "partNumber": "FMVA77K3BY",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "notes": [
+    "ブルーレイ付き",
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a77k3by.html"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "biometrics": "顔認証",
+   "original": {
+    "store": "ヤマダデンキ",
+    "label": "ヤマダデンキ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA77K3BA",
+    "diff": "顔認証カメラ",
+    "points": [
+     "bio"
+    ],
+    "baseId": "fmv-a77-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvu77k3b5",
+   "series": "note-u",
+   "name": "FMV Note U U77-K3（エディオン）",
+   "partNumber": "FMVU77K3B5",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.869,
+   "batteryVideoHours": 13.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/u77k3x5.html"
+   ],
+   "codes": [
+    "FMVU77K3W5"
+   ],
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVU77K3BA",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "fmv-u77-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvu77k3bc",
+   "series": "note-u",
+   "name": "FMV Note U U77-K3（ヨドバシ）",
+   "partNumber": "FMVU77K3BC",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.889,
+   "batteryVideoHours": 12.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋・顔認証",
+   "camera": "約 500 万画素",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "notes": [],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/u77k3xc.html",
+    "https://www.yodobashi.com/product/100000001009462099/"
+   ],
+   "codes": [
+    "FMVU77K3WC"
+   ],
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "FMVU77K3BA",
+    "diff": "約 500 万画素の顔認証カメラ",
+    "points": [
+     "bio",
+     "cam"
+    ],
+    "baseId": "fmv-u77-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvu77k3bz",
+   "series": "note-u",
+   "name": "FMV Note U U77-K3（ジョーシン）",
+   "partNumber": "FMVU77K3BZ",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155H",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.869,
+   "batteryVideoHours": 13.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋・顔認証",
+   "camera": "約 500 万画素",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "notes": [],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/u77k3xz.html",
+    "https://search.kakaku.com/FMVU77K3BZ/"
+   ],
+   "codes": [
+    "FMVU77K3WZ"
+   ],
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": "FMVU77K3BA",
+    "diff": "SSD 1 TB・約 500 万画素の顔認証カメラ",
+    "points": [
+     "ssd",
+     "bio",
+     "cam"
+    ],
+    "baseId": "fmv-u77-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvu57k3wz",
+   "series": "note-u",
+   "name": "FMV Note U U57-K3（ジョーシン）",
+   "partNumber": "FMVU57K3WZ",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 125H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.899,
+   "batteryVideoHours": 12.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋・顔認証",
+   "camera": "約 500 万画素",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/u57k3wz.html"
+   ],
+   "colors": [
+    "シルバーホワイト"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVU77K3BA",
+    "diff": "CPU が Core Ultra 5 125H・約 500 万画素の顔認証カメラ",
+    "points": [
+     "bio",
+     "cam"
+    ],
+    "baseId": "fmv-u77-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページで、U77-K3 と同じ筐体・画面。CPU を Core Ultra 5 にしたもの"
+   }
+  },
+  {
+   "id": "fmv-fmvuxsk3bc",
+   "series": "note-u",
+   "name": "FMV Note U UX-K3（ヨドバシ）",
+   "partNumber": "FMVUXSK3BC",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 255U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.634,
+   "batteryVideoHours": 7.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/uxskbc.html",
+    "https://www.yodobashi.com/product/100000001009462097/"
+   ],
+   "colors": [
+    "ピクトブラック"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "FMVUXSK3BA",
+    "diff": "メモリ 32 GB・Windows 11 Pro",
+    "points": [
+     "mem",
+     "os"
+    ],
+    "baseId": "fmv-ux-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-m55-k3",
+   "series": "note-m",
+   "name": "FMV Note M M55-K3",
+   "partNumber": "FMVM55K3BA",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": 9.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "notes": [
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001714656/spec/",
+    "https://www.fmworld.net/fmv/note_m/2510/spec/"
+   ],
+   "biometrics": "顔認証",
+   "codes": [
+    "FMVM55K3SA"
+   ],
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー"
+   ]
+  },
+  {
+   "id": "fmv-fmvm55k3b5",
+   "series": "note-m",
+   "name": "FMV Note M M55-K3（エディオン）",
+   "partNumber": "FMVM55K3B5",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": 9.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "biometrics": "顔認証",
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/m55k3b5.html"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVM55K3BA",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "fmv-m55-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvm55k3bb",
+   "series": "note-m",
+   "name": "FMV Note M M55-K3（ビック）",
+   "partNumber": "FMVM55K3BB",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": 9.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "biometrics": "顔認証",
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/m55k3bb.html"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVM55K3BA",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "fmv-m55-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvm55k3sz",
+   "series": "note-m",
+   "name": "FMV Note M M55-K3（ジョーシン）",
+   "partNumber": "FMVM55K3SZ",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7535U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": 9.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "biometrics": "顔認証",
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/m55k3sz.html"
+   ],
+   "colors": [
+    "ファインシルバー"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVM55K3BA",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-m55-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvm75k3bc",
+   "series": "note-m",
+   "name": "FMV Note M M75-K3（ヨドバシ）",
+   "partNumber": "FMVM75K3BC",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": 9.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "biometrics": "顔認証",
+   "notes": [],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/m75k3bc.html",
+    "https://www.yodobashi.com/product/100000001009462100/"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "FMVM55K3BA",
+    "diff": "CPU が Ryzen 7 7735U・SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-m55-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページで、M55-K3 と同じ 14 型の筐体。CPU を Ryzen 7 にしたもの"
+   }
+  },
+  {
+   "id": "fmv-e550-k",
+   "series": "note-e",
+   "name": "FMV Note E E550-K",
+   "partNumber": "FMVE550KBA",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1235U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 4.3,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6",
+   "notes": [
+    "店向けの Note E（E51・E53・E55-K3）に近い通常モデルとして登録"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001764504/spec/",
+    "https://www.fmworld.net/fmv/etc/2601/e550kba.html"
+   ],
+   "colors": [
+    "ブラック"
+   ]
+  },
+  {
+   "id": "fmv-fmve53k3bc",
+   "series": "note-e",
+   "name": "FMV Note E E53-K3（ヨドバシ）",
+   "partNumber": "FMVE53K3BC",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 4.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "notes": [],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/e53k3bc.html",
+    "https://www.yodobashi.com/product/100000001009462101/"
+   ],
+   "colors": [
+    "ブライトブラック"
+   ],
+   "camera": "約 92 万画素",
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "FMVE550KBA",
+    "diff": "近い通常モデルとの違い：CPU が Core i5-1335U",
+    "points": [],
+    "baseId": "fmv-e550-k",
+    "baseExact": false,
+    "baseWhy": "E51・E53・E55-K3 の通常モデルは見つからなかった。同じ Note E で大きさ・画面・重さが同じ E550-K を並べている"
+   }
+  },
+  {
+   "id": "fmv-fmve55k3bb",
+   "series": "note-e",
+   "name": "FMV Note E E55-K3（ビック）",
+   "partNumber": "FMVE55K3BB",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 4.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/e55k3bb.html",
+    "https://kakaku.com/item/K0001720910/spec/"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "camera": "約 92 万画素",
+   "original": {
+    "store": "ビックカメラ",
+    "label": "ビックカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVE550KBA",
+    "diff": "近い通常モデルとの違い：CPU が Core i5-1335U・SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-e550-k",
+    "baseExact": false,
+    "baseWhy": "E51・E53・E55-K3 の通常モデルは見つからなかった。同じ Note E で大きさ・画面・重さが同じ E550-K を並べている"
+   }
+  },
+  {
+   "id": "fmv-fmve51k3bz",
+   "series": "note-e",
+   "name": "FMV Note E E51-K3（ジョーシン）",
+   "partNumber": "FMVE51K3BZ",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 4.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2511/e51k3bz.html"
+   ],
+   "colors": [
+    "ブラック"
+   ],
+   "camera": "約 92 万画素",
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVE550KBA",
+    "diff": "近い通常モデルとの違い：CPU が Core i5-1335U",
+    "points": [],
+    "baseId": "fmv-e550-k",
+    "baseExact": false,
+    "baseWhy": "E51・E53・E55-K3 の通常モデルは見つからなかった。同じ Note E で大きさ・画面・重さが同じ E550-K を並べている"
+   }
+  },
+  {
+   "id": "fmv-fmva79l1bc",
+   "series": "note-a",
+   "name": "FMV Note A A79-L1（ヨドバシ）",
+   "partNumber": "FMVA79L1BC",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.89,
+   "batteryVideoHours": 14.7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素（プライバシーシャッター付き）",
+   "thicknessMm": 19.9,
+   "tenkey": true,
+   "notes": [],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/a79l1bc.html",
+    "https://www.yodobashi.com/product/100000001009607583/"
+   ],
+   "colors": [
+    "コールブラック"
+   ],
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "FMVA79L1BA",
+    "diff": "メモリ 32 GB",
+    "points": [
+     "mem"
+    ],
+    "baseId": "fmv-a79-l1",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmva80l1bz",
+   "series": "note-a",
+   "name": "FMV Note A A80-L1（ジョーシン）",
+   "partNumber": "FMVA80L1BZ",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.89,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素（プライバシーシャッター付き）",
+   "thicknessMm": 19.9,
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/a80l1bz.html"
+   ],
+   "colors": [
+    "コールブラック"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA79L1BA",
+    "diff": "メモリ 32 GB・SSD 1 TB",
+    "points": [
+     "mem",
+     "ssd"
+    ],
+    "baseId": "fmv-a79-l1",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、A79-L1 の店向けの品名（A80-L1）として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvu59l1b6",
+   "series": "note-u",
+   "name": "FMV Note U U59-L1（エディオン）",
+   "partNumber": "FMVU59L1B6",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.908,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "thicknessMm": 17.3,
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/u59l1b6.html"
+   ],
+   "colors": [
+    "ピクトブラック"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVU59L1BA",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "fmv-u59-l1",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様ページに、元モデルと同じ品名の店向けの型番として載っている"
+   }
+  },
+  {
+   "id": "fmv-fmvuqsl1bc",
+   "series": "note-u",
+   "name": "FMV Note U UQ-L1（ヨドバシ）",
+   "partNumber": "FMVUQSL1BC",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Snapdragon X X1-26-100",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 0.876,
+   "batteryVideoHours": 26.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/product/100000001009607582/"
+   ],
+   "colors": [
+    "ピクトブラック"
+   ],
+   "camera": "約 500 万画素（顔認証）",
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ限定",
+    "confirmed": true,
+    "baseModel": "FMVUQSL1BA",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "fmv-uq-l1",
+    "baseExact": true,
+    "baseWhy": "型番の最後の文字は店の文字。通常モデルは A（例：FMVA75L2BC → FMVA75L2BA）"
+   }
+  },
+  {
+   "id": "fmv-a700-l1",
+   "series": "note-a",
+   "name": "FMV Note A A700-L1",
+   "partNumber": "FMVA700L1L",
+   "season": "2026 春",
+   "released": "2026-04-16",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 5825U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 5.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "tenkey": true,
+   "notes": [
+    "2026 年 4 月発売の通常モデル"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001781913/spec/"
+   ],
+   "codes": [
+    "FMVA700L1S"
+   ]
   }
  ]
 }

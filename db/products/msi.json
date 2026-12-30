@@ -1,7 +1,7 @@
 {
  "maker": "msi",
  "makerName": "MSI（エムエスアイ）",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "series": [
   {
    "id": "cyborg",
@@ -518,6 +518,91 @@
    "tenkey": true,
    "ports": {
     "card": "microSD"
+   }
+  },
+  {
+   "id": "msi-cyborg-15-c13weo-edion",
+   "series": "cyborg",
+   "name": "Cyborg 15 C13W（エディオン）",
+   "partNumber": "Cyborg-15-C13WEO-0355JPNN",
+   "season": "2026 夏",
+   "released": "2026-07-24",
+   "channel": "店頭",
+   "cpu": "Core i5-13420H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": 5,
+   "opticalDrive": null,
+   "office": "なし",
+   "copilotPlus": false,
+   "gpu": "GeForce RTX 5050",
+   "surface": "非光沢",
+   "notes": [],
+   "sources": [
+    "https://jp.msi.com/news/detail/Cyborg-15-C13WEO-0355JPNN-149562",
+    "https://kakaku.com/item/K0001794037/spec/"
+   ],
+   "warranty": "3 年",
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン オリジナル",
+    "confirmed": true,
+    "baseModel": "Cyborg-15-C13WFO-5899JP",
+    "diff": "CPU が Core i5-13420H・GPU が RTX 5050・3 年保証",
+    "points": [
+     "warr"
+    ],
+    "baseId": "msi-cyborg-15-c13wfo-5899jp",
+    "baseExact": true,
+    "baseWhy": "同じ Cyborg 15 C13W で、画面・重さ・メモリ・SSD が元モデルと同じ。GPU と CPU を替えたもの"
+   }
+  },
+  {
+   "id": "msi-cyborg-15-b2rwfkg-edion",
+   "series": "cyborg",
+   "name": "Cyborg 15 B2RW（エディオン）",
+   "partNumber": "Cyborg-15-B2RWFKG-0335JP",
+   "season": "2025 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 7 240H",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.95,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "gpu": "GeForce RTX 5060",
+   "surface": "非光沢",
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00082510862",
+    "https://kakaku.com/item/K0001698589/spec/"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "エディオン オリジナル",
+    "confirmed": true,
+    "baseModel": "Cyborg-15-B13WFKG-5066JP",
+    "diff": "近い通常モデルとの違い：CPU が Core 7 240H・メモリ 32 GB・SSD 512 GB",
+    "points": [
+     "mem"
+    ],
+    "baseId": "msi-cyborg-15-b13wfkg-5066jp",
+    "baseExact": false,
+    "baseWhy": "B2RW の通常モデルは見つからなかった。同じ Cyborg 15・RTX 5060 の B13W を並べている"
    }
   }
  ]

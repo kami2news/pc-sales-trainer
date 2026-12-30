@@ -649,7 +649,7 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-S1375NAS",
     "diff": null,
     "points": [],
     "baseId": "nec-s13",
@@ -702,7 +702,7 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-N1355NAS",
     "diff": null,
     "points": [],
     "baseId": "nec-n13",
@@ -953,7 +953,7 @@
     "store": "ヨドバシカメラ",
     "label": "ヨドバシカメラ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-A2355LAB",
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
@@ -1145,15 +1145,14 @@
     "label": "ケーズデンキオリジナルモデル",
     "confirmed": true,
     "baseModel": "PC-S1355NAS",
-    "diff": null,
+    "diff": "SSD 256 GB",
     "points": [],
     "baseId": "nec-s1355-na",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
-    "ケーズデンキでは「LAVIE SOL」の名前で売っている",
-    "通常モデルとの違いは出典で未確認"
+    "ケーズデンキでは「LAVIE SOL」の名前で売っている"
    ],
    "sources": [
     "https://www.ksdenki.com/item?sku=4573640741573&cate=computer"
@@ -1385,15 +1384,13 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": "PC-N1635LAW",
-    "diff": null,
+    "diff": "SSD 256 GB",
     "points": [],
     "baseId": "nec-n1635-la",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
-   "notes": [
-    "通常モデルとの違いは出典で未確認"
-   ],
+   "notes": [],
    "sources": [
     "https://www.edion.com/detail.html?p_cd=00085724167"
    ],
@@ -1426,7 +1423,7 @@
     "store": "エディオン",
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "PC-S1375NAS",
     "diff": null,
     "points": [],
     "baseId": "nec-s13",
@@ -1451,7 +1448,11 @@
    "ports": {
     "usbC": 3,
     "card": null
-   }
+   },
+   "codes": [
+    "PC-S1375NAB-E6",
+    "PC-S1375NAP-E6"
+   ]
   },
   {
    "id": "nec-s1355-edion",
@@ -1479,15 +1480,14 @@
     "label": "e angle select（エディオンオリジナル）",
     "confirmed": true,
     "baseModel": "PC-S1355NAS",
-    "diff": null,
+    "diff": "SSD 256 GB",
     "points": [],
     "baseId": "nec-s1355-na",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    },
    "notes": [
-    "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある",
-    "通常モデルとの違いは出典で未確認"
+    "ムーンブラック（-NAB-E6）・アイシーパープル（-NAP-E6）もある"
    ],
    "sources": [
     "https://www.edion.com/detail.html?p_cd=00087147612",
@@ -1503,7 +1503,11 @@
    "ports": {
     "usbC": 3,
     "card": null
-   }
+   },
+   "codes": [
+    "PC-S1355NAB-E6",
+    "PC-S1355NAP-E6"
+   ]
   },
   {
    "id": "nec-n1655lal-y",
@@ -1697,6 +1701,10 @@
     "プラチナシルバー",
     "ムーンブラック",
     "アイシーパープル"
+   ],
+   "codes": [
+    "PC-S1376NAB-J",
+    "PC-S1376NAP-J"
    ]
   },
   {
@@ -1746,6 +1754,10 @@
     "プラチナシルバー",
     "ムーンブラック",
     "アイシーパープル"
+   ],
+   "codes": [
+    "PC-S1355NAB-J",
+    "PC-S1355NAP-J"
    ]
   },
   {
@@ -1774,7 +1786,7 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": "PC-N1685LAL",
-    "diff": null,
+    "diff": "CPU が Core i7-1355U",
     "points": [],
     "baseId": "nec-n1685-l",
     "baseExact": true,
@@ -1816,7 +1828,7 @@
     "label": "Joshin オリジナル",
     "confirmed": true,
     "baseModel": "PC-N1675LAL",
-    "diff": null,
+    "diff": "CPU が Core i7-1355U",
     "points": [],
     "baseId": "nec-n1675-la",
     "baseExact": true,
@@ -1875,6 +1887,9 @@
    ],
    "colors": [
     "パールホワイト"
+   ],
+   "codes": [
+    "PC-N1655LAW-J"
    ]
   },
   {
@@ -1995,7 +2010,7 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": "N1675",
-    "diff": null,
+    "diff": "SSD 256 GB",
     "points": [],
     "baseId": "nec-n1675",
     "baseExact": true,
@@ -2003,8 +2018,7 @@
    },
    "notes": [
     "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
-    "クラリスゴールドは PC-N1675MXG-N",
-    "通常モデルとの違いは出典で未確認"
+    "クラリスゴールドは PC-N1675MXG-N"
    ],
    "sources": [
     "https://online.nojima.co.jp/commodity/1/4573640727089/",
@@ -2906,6 +2920,672 @@
     "baseId": "nec-n1685-l",
     "baseExact": true,
     "baseWhy": "型番の LA を LX に替え、末尾に店の文字 N が付く。CPU・メモリ・SSD は元モデルと同じ"
+   }
+  },
+  {
+   "id": "nec-n1675mal-j",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1675MAL-J",
+   "partNumber": "PC-N1675MAL-J",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 9.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001801549/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1675MAL",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "nec-n1675",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
+   }
+  },
+  {
+   "id": "nec-n1666mas-j",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1666MAS-J",
+   "partNumber": "PC-N1666MAS-J",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 9.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001801550/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1665MAL",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "nec-n1665",
+    "baseExact": true,
+    "baseWhy": "型番の番号 N1665 → N1666（店向け）。CPU・画面・筐体は同じで、SSD を増やしたもの"
+   }
+  },
+  {
+   "id": "nec-n1656mas-j",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1656MAS-J",
+   "partNumber": "PC-N1656MAS-J",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 230",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": 7.9,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001801080/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1655MAL",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "nec-n1655",
+    "baseExact": true,
+    "baseWhy": "型番の番号 N1655 → N1656（店向け）。CPU・画面・筐体は同じで、SSD を増やしたもの"
+   }
+  },
+  {
+   "id": "nec-n1655mas-jj",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1655MAS-JJ",
+   "partNumber": "PC-N1655MAS-JJ",
+   "season": "2026 秋冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 230",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001811510/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1655MAL",
+    "diff": "Office なし・光学ドライブなし",
+    "points": [],
+    "baseId": "nec-n1655",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
+   }
+  },
+  {
+   "id": "nec-n1673mas-jj",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1673MAS-JJ",
+   "partNumber": "PC-N1673MAS-JJ",
+   "season": "2026 秋冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 250",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "tenkey": true,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001811511/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1655MAL",
+    "diff": "CPU が Ryzen 7 250・Office なし・光学ドライブなし",
+    "points": [],
+    "baseId": "nec-n1655",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-JJ）。同じ LAVIE N16 の Ryzen モデルで、CPU を Ryzen 7 にしたもの"
+   }
+  },
+  {
+   "id": "nec-n1356nas-j",
+   "series": "n13",
+   "name": "LAVIE N13 PC-N1356NAS-J",
+   "partNumber": "PC-N1356NAS-J",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.177,
+   "batteryVideoHours": 15.9,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "surface": "非光沢",
+   "thicknessMm": 15.0,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001811268/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1355NAS",
+    "diff": "SSD 512 GB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "nec-n13",
+    "baseExact": true,
+    "baseWhy": "型番の番号 N1355 → N1356（店向け）。CPU・画面・筐体は同じで、SSD を増やしたもの"
+   }
+  },
+  {
+   "id": "nec-n1355nas-jw",
+   "series": "n13",
+   "name": "LAVIE N13 PC-N1355NAS-JW",
+   "partNumber": "PC-N1355NAS-JW",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.177,
+   "batteryVideoHours": 15.9,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "surface": "非光沢",
+   "thicknessMm": 15.0,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001810836/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1355NAS",
+    "diff": "Office なし",
+    "points": [],
+    "baseId": "nec-n13",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
+   }
+  },
+  {
+   "id": "nec-s1365lab2-j",
+   "series": "sol",
+   "name": "LAVIE SOL PC-S1365LAB2-J",
+   "partNumber": "PC-S1365LAB2-J",
+   "season": "2026 夏",
+   "released": "2026-06-04",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.197,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 14.3,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001788875/spec/"
+   ],
+   "codes": [
+    "PC-S1365LAP2-J"
+   ],
+   "colors": [
+    "ムーンブラック",
+    "フェアリーパープル"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-S1365LAS2",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "nec-sol-s1365-la2",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
+   }
+  },
+  {
+   "id": "nec-a2355lab2-j",
+   "series": "a-series",
+   "name": "LAVIE A23 PC-A2355LAB2-J",
+   "partNumber": "PC-A2355LAB2-J",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 9.6,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "ports": {
+    "card": "SD"
+   },
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001806992/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-A2355LAB2",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "nec-pc-a2355lab2",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
+   }
+  },
+  {
+   "id": "nec-a2356lab-j-b",
+   "series": "a-series",
+   "name": "LAVIE A23 PC-A2356LAB-J-B",
+   "partNumber": "PC-A2356LAB-J-B",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 9.6,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "notes": [],
+   "sources": [
+    "https://kakaku.com/item/K0001791536/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "Joshin オリジナル",
+    "confirmed": true,
+    "baseModel": "PC-A2355LAB",
+    "diff": "SSD 1 TB",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "nec-a23",
+    "baseExact": true,
+    "baseWhy": "型番の番号 A2355 → A2356（店向け）。CPU・画面・筐体は同じで、SSD を増やしたもの"
+   }
+  },
+  {
+   "id": "nec-a2795lab2-j",
+   "series": "a-series",
+   "name": "LAVIE A27 PC-A2795LAB2-J",
+   "partNumber": "PC-A2795LAB2-J",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 27.0,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 11.0,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001806991/spec/"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-A2795LAB",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "nec-a27",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
+   }
+  },
+  {
+   "id": "nec-n1635law-j-b",
+   "series": "n16",
+   "name": "LAVIE N16 PC-N1635LAW-J-B",
+   "partNumber": "PC-N1635LAW-J-B",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i3-1315U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 2.2,
+   "batteryVideoHours": 3.6,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 24.6,
+   "notes": [
+    "店のページでの「オリジナル」表記は未確認"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001786016/spec/"
+   ],
+   "colors": [
+    "パールホワイト"
+   ],
+   "original": {
+    "store": "ジョーシン",
+    "label": "ジョーシン 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-N1635LAW",
+    "diff": "公開されている仕様では、CPU・メモリ・SSD は元モデルと同じ",
+    "points": [],
+    "baseId": "nec-n1635-la",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
+   }
+  },
+  {
+   "id": "nec-a2355lab2-e6",
+   "series": "a-series",
+   "name": "LAVIE A23 PC-A2355LAB2-E6",
+   "partNumber": "PC-A2355LAB2-E6",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 9.6,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "wifi": "Wi-Fi 6E",
+   "surface": "光沢",
+   "ports": {
+    "card": "SD"
+   },
+   "notes": [],
+   "sources": [
+    "https://kakaku.com/item/K0001804275/spec/"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": "PC-A2355LAB2",
+    "diff": "SSD 256 GB",
+    "points": [],
+    "baseId": "nec-pc-a2355lab2",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
+   }
+  },
+  {
+   "id": "nec-a2355lab-e6b",
+   "series": "a-series",
+   "name": "LAVIE A23 PC-A2355LAB-E6B",
+   "partNumber": "PC-A2355LAB-E6B",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 9.6,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "notes": [],
+   "sources": [
+    "https://kakaku.com/item/K0001794703/spec/"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": "PC-A2355LAB",
+    "diff": "SSD 256 GB",
+    "points": [],
+    "baseId": "nec-a23",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
+   }
+  },
+  {
+   "id": "nec-a2795lab2-e6",
+   "series": "a-series",
+   "name": "LAVIE A27 PC-A2795LAB2-E6",
+   "partNumber": "PC-A2795LAB2-E6",
+   "season": "2026 夏",
+   "released": "2026-08-27",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 27.0,
+    "resolution": "フル HD",
+    "touch": null
+   },
+   "weightKg": 11.0,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "notes": [],
+   "sources": [
+    "https://kakaku.com/item/K0001804274/spec/"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": "PC-A2795LAB",
+    "diff": "SSD 256 GB",
+    "points": [],
+    "baseId": "nec-a27",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号（-YC・-E6・-J・-Y など）を付けたもの"
    }
   }
  ]

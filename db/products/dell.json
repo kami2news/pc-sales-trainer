@@ -3057,6 +3057,86 @@
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（MAS54-GW1M3LIC）と同じで、末尾に店の文字 N が付く"
    }
+  },
+  {
+   "id": "dell-xps13-edion-nooffice",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MAX53T-GWSE6",
+   "partNumber": "MAX53T-GWSE6",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086322195"
+   ],
+   "colors": [
+    "スカイ"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": "MAX53T-GWM3SC",
+    "diff": "Office なし",
+    "points": [],
+    "baseId": "dell-xps13-16",
+    "baseExact": true,
+    "baseWhy": "型番の末尾に店の記号を付けたもの。Office 付きの MAX53T-GWM3SE6 と同じ構成"
+   }
+  },
+  {
+   "id": "dell-xps13-8-edion-nooffice",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MAX43T-GWSE6",
+   "partNumber": "MAX43T-GWSE6",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.edion.com/detail.html?p_cd=00086322195"
+   ],
+   "colors": [
+    "スカイ"
+   ],
+   "original": {
+    "store": "エディオン",
+    "label": "e angle select（エディオンオリジナル）",
+    "confirmed": true,
+    "baseModel": "MAX43T-GWM3SC",
+    "diff": "Office なし",
+    "points": [],
+    "baseId": "dell-xps13-8",
+    "baseExact": true,
+    "baseWhy": "店は一般の市販モデルをベースにしたと説明。型番の末尾に店の記号を付けたもの"
+   }
   }
  ]
 }

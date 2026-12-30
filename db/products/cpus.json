@@ -974,6 +974,72 @@
    "npuTops": null,
    "copilotCapable": false,
    "note": "Chromebook 用。Windows のソフトは動かない"
+  },
+  {
+   "name": "Core Ultra 5 125H",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ1",
+   "codename": "Meteor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 11,
+   "copilotCapable": false,
+   "note": "NPU はあるが Copilot+ PC の要件に届かない"
+  },
+  {
+   "name": "Core i5-13420H",
+   "vendor": "Intel",
+   "family": "第 13 世代 Core",
+   "codename": "Raptor Lake",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "手ごろなゲーミングノート向け。NPU なし"
+  },
+  {
+   "name": "Ryzen 5 40",
+   "vendor": "AMD",
+   "family": "Ryzen 10 シリーズ",
+   "codename": "Mendocino",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "入門向け。NPU なし"
+  },
+  {
+   "name": "Ryzen 3 30",
+   "vendor": "AMD",
+   "family": "Ryzen 10 シリーズ",
+   "codename": "Mendocino",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "入門向け。NPU なし"
+  },
+  {
+   "name": "Athlon Silver 10",
+   "vendor": "AMD",
+   "family": "Athlon 10 シリーズ",
+   "codename": "Mendocino",
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "2 コアの入門向け。NPU なし"
+  },
+  {
+   "name": "Ryzen 5 150",
+   "vendor": "AMD",
+   "family": "Ryzen 100 シリーズ",
+   "codename": "Rembrandt-R",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "note": "前の世代の設計。NPU なし"
   }
  ]
 }
