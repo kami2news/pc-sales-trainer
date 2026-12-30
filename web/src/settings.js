@@ -25,6 +25,7 @@ function settingsPage(){const [a,q,m]=recN(),none=!a&&!q&&!m&&!(ST.drills||[]).l
  <div class="lbl"><span>練習</span></div>
  ${srow('ヒントのボタン','「出さない」にすると、本番に近い形で練習できます。',sseg('hint','ヒントのボタン',SET.hint||'on',[['on','出す'],['off','出さない']]))}
  ${srow('クイズの問題数','1 回に出る数です。',sseg('qn','クイズの問題数',String(QN()),[['5','5 問'],['10','10 問'],['20','20 問']]))}
+ ${vSettings()}
  <div class="lbl"><span>${DEPTS.find(x=>x[0]===DP.id)[1]} の記録</span><span>売り場ごと・この端末だけ</span></div>
  ${srow('残っている記録',`練習 ${a} 回・クイズ ${q} 問・習得した知識 ${m} 枚`,'<a class="km1-btn" href="#records">記録と伸び</a>')}
  ${srow('書き出し・読み込み',`${ST.bk?`最後に書き出した日：${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`:'まだ書き出していません'}。Safari では、しばらく開かないと記録が消えることがあります。読み込みは足し合わせで、今の記録は消えません。`,'<div class="btns"><button type="button" class="km1-btn" id="bkOut">書き出す</button><button type="button" class="km1-btn" id="bkIn">読み込む</button><input type="file" id="bkF" accept=".json,application/json" hidden></div>')}

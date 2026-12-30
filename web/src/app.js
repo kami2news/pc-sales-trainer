@@ -36,7 +36,12 @@ const idSet=f=>new Set(D.intents.filter(f).map(i=>i.id));
 const SOCIAL=new Set(['greet','acknowledge','thanks','wait']),isAskI=id=>kindOfI(id)==='ask'&&!SOCIAL.has(id);
 // 「あれ？」のような引用の中の？は、質問の印にしない（tools/matcher.py の split_parts と同じ）
 function splitParts(t){const bits=t.split(/([。！？!?\n]+)/),out=[];for(let i=0;i<bits.length;i+=2){let m=bits[i+1]||'';if(i+2<bits.length&&/^[」』]/.test(bits[i+2]))m='';if(norm(bits[i]))out.push([bits[i],m])}return out}
-const isAskS=(t,m='')=>{if(/[?？]/.test(m))return true;const s=norm(t,false);return /(か|かね|かな|でしょう|っけ|かしら)$/.test(s)||D.dict.askWords.some(w=>s.includes(norm(w,false)))};
+// 「？」を付けない話し方（音声入力など）も、聞く言葉と「〜ます」で終われば質問とみなす（tools/matcher.py の _open_ask と同じ）
+// Spoken input often has no question mark: a question word plus a plain ending still counts as asking
+const OPENA=/(どんな|どう(?!ぞ|も)|どの(?!よう|メーカー|機種)|どこ(?!でも)|どちら(?!でも|も)|どれ(?!でも|も)|誰|いつ(?!でも)|何(?!か|でも|度か)|なに(?!か)|いくら(?!でも)|いくつ(?!か)).*(ます|です|ました)$|(って|とか|ところ|こと|もの|くらい).*(あります|います|ありました|されます|使います|ですか)$|(って|とか|何か).*(てます|分かります)$|たりします$/,
+ CLOSEDA=/か(は|で|に|を|が|も|によ|どうか)|ください|ますので|ますから|変わ|決まり|で決ま|次第|できます|こともあります|場合|私|僕|うち|当店|こちら|お店|みなさん/;
+const openAsk=t=>{const s=flat(t).replace(PUNCT,'');return s.length<=32&&OPENA.test(s)&&!CLOSEDA.test(s)};
+const isAskS=(t,m='')=>{if(/[?？]/.test(m)||(!m&&openAsk(t)))return true;const s=norm(t,false);return /(か|かね|かな|でしょう|っけ|かしら)$/.test(s)||D.dict.askWords.some(w=>s.includes(norm(w,false)))};
 // 聞き取りが外れたとき、言いたかったことを選び直す。会話はそこからやり直し、言葉は「伝わらなかった言葉」に残す
 // When a line is misread, pick what was meant: the turn is replayed with that topic and the phrase is kept
 const chooseHtml=ap=>`<div class="fix" role="group" aria-label="言いたかったことを選ぶ"><b>${ap?'どんな声かけでしたか':'何を聞きましたか'}</b><div class="acts">${(ap?APK:CHOICES).map(c=>`<button type="button" class="act" data-fix="${c}">${esc(ap?D.approach.kinds[c].label:lab(c))}</button>`).join('')}</div></div>`;
@@ -51,7 +56,11 @@ const flat=t=>{let s=t.normalize('NFKC');for(const [a,b] of D.dict.polite||[])s=
 const TELLS=/(ます|です|ました|でした|ません|ですね|ますね|ましたね|ですよ|ますよ|ですよね|ますよね|ください|くださいね)$/;
 const isTelling=t=>{const P=splitParts(t);return P.length>0&&P.every(([p,m])=>!isAskS(p,m)&&TELLS.test(flat(p).replace(PUNCT,'')))};
 // 言い切りの文だけなら、聞き出す話題は外す（tools/matcher.py と同じ） / a plain statement never counts as asking
-function match(t){const h=matchAll(t);if(!h.length||!isTelling(t))return h;const k=h.filter(x=>!HEARING.has(x));return k.length?k:matchOne(t,i=>!HEARING.has(i)).slice(0,1)}
+// 質問の文に、あいさつ・相づち・説明の言葉がまざっていても、聞いたことのほうを受け取る（tools/matcher.py の _prefer_ask と同じ）
+// A question that happens to contain a greeting, a nod or an explaining phrase is still a question
+function preferAsk(t,h){const p=splitParts(t);if(!h.length||p.length!==1||!isAskS(...p[0]))return h;const ex=h[0]==='explain'&&!jargon(t).length&&!/ね$/.test(flat(t).replace(PUNCT,''));
+ if(!ex&&!['acknowledge','thanks'].includes(h[0]))return h;const q=askHits(p[0][0]);return q.length?q.slice(0,1):h}
+function match(t){const h=preferAsk(t,matchAll(t));if(!h.length||!isTelling(t))return h;const k=h.filter(x=>!HEARING.has(x));return k.length?k:matchOne(t,i=>!HEARING.has(i)).slice(0,1)}
 function matchAll(t){const parts=splitParts(t),whole=matchOne(t),WH=idSet(i=>i.priority===true),PR=idSet(i=>i.priority),AC=idSet(i=>i.action);
  const one=demote(noJ(whole),t,parts.length?parts[parts.length-1][1]:''),w0=whole.length&&WH.has(whole[0]);
  if(parts.length<=1){if(parts.length&&TAIL.test(t)&&isAskS(...parts[0])&&!w0){const h=noJ([...askHits(parts[0][0]).slice(0,1),...one.filter(x=>!isAskI(x))].slice(0,3));return h.length?h:one}return one}
@@ -74,21 +83,25 @@ function spend(sc,st,cost,lines,notes){const pe=sc.persona,P=D.dict.patience;if(
   if(key==='over')notes.push({intent:null,quality:'tip',feedback:P.notes[key]});st.stage=stage;if(stage===3){st.over=true;st.aside=-1}}}
 // 質問の形か。質問でない説明は、分からなくても聞き返さない（tools/matcher.py の is_question と同じ）
 const isQuestion=t=>{if(/[?？]/.test(t))return true;const s=t.normalize('NFKC').replace(PUNCT,'');return /(か|かね|かな|でしょう)$/.test(s)||s.length<=4};
+const isNoise=t=>!/[ぁ-んァ-ヶ一-龠]{2}/.test(t)||/(.)\1{7}/u.test(t);
 // お客様の返事（tools/matcher.py の reply と同じ手順。言い回しはランダムに選ぶ）
 function reply(sc,text,asked,rev,turn,state,force){const st={...(state||newState())},pe=sc.persona,C=D.dict.chat,who=pe.defaultSpeaker;
  const prio=new Set(D.intents.filter(i=>i.priority||i.topic).map(i=>i.id));let hits=force?[force]:match(text);
+ // 本題を聞かれたら、あいさつの返事（来店の用件）をもう一度言わない / the topic wins over the greeting
+ if(hits.some(h=>!SOCIAL.has(h)))hits=hits.filter(h=>h!=='greet');
  const biz=hits.filter(h=>!['talk','chat'].includes(kindOfI(h))||prio.has(h));const lines=[],reveals=[],notes=[];
  if(st.aside>=0){const n=norm(text,false),told=norm(splitParts(text).filter(([p,m])=>!isAskS(p,m)).map(([p])=>p+'。').join(''),false),cue=C.cues.some(c=>n.includes(norm(c,false)))&&(!biz.length||C.cues.some(c=>told.includes(norm(c,false))));
   const got=cue||!biz.length||hits.some(h=>kindOfI(h)==='chat'||h==='acknowledge');
-  if(got){st.rapport++;notes.push({intent:null,quality:'good',feedback:C.notes[biz.length?'asideBack':'asideOnly']});if(!biz.length)lines.push({speaker:who,text:pe.asides[st.aside].follow,kind:'follow'})}
-  else notes.push({intent:null,quality:'tip',feedback:C.notes.asideIgnored});st.aside=-1}
+  // 絵文字や 1 文字だけの入力は、受け止めたことにしない / noise is not a reaction
+  if(!hits.length&&!cue&&isNoise(text)){}else if(got){st.rapport++;notes.push({intent:null,quality:'good',feedback:C.notes[biz.length?'asideBack':'asideOnly']});if(!biz.length)lines.push({speaker:who,text:pe.asides[st.aside].follow,kind:'follow'})}
+  else notes.push({intent:null,quality:'tip',feedback:C.notes.asideIgnored});if(hits.length||cue||!isNoise(text))st.aside=-1}
  if(!hits.length&&!lines.length&&!isQuestion(text)){const L=[{speaker:who,text:pick(D.dict.heard)}],N=[...notes,{intent:null,quality:'info',feedback:D.dict.heardFeedback}];
   spend(sc,st,D.dict.patience.cost.chat,L,N);return{intents:[],lines:L,reveals:[],notes:N,state:st}}
  if(!hits.length&&!lines.length){const L=[{speaker:who,text:pick(D.dict.fallback)}],N=[...notes,{intent:null,quality:'miss',feedback:D.dict.missFeedback}];
   spend(sc,st,D.dict.patience.cost.miss,L,N);return{intents:[],lines:L,reveals:[],notes:N,state:st}}
  if(hits.length>1&&asked.has(hits[0])&&!asked.has(hits[1]))hits=[hits[1],hits[0],...hits.slice(2)];
  hits=[...hits.filter(h=>kindOfI(h)==='chat'),...hits.filter(h=>kindOfI(h)!=='chat')];
- const answered=[];let repeat=false;
+ const answered=[];let repeat=false,cool=false;
  for(let iid of hits){if(asked.has(iid)&&(answered.length||(biz.length&&kindOfI(iid)==='chat')))continue;if(lines.length&&!biz.length)continue;
   if(biz.length&&kindOfI(iid)==='talk'&&!prio.has(iid)){answered.push(iid);continue}
   const base=D.intents.find(i=>i.id===iid);let r=sc.responses[iid],q=null,fb=null;const af=base.afterHearing;
@@ -97,13 +110,13 @@ function reply(sc,text,asked,rev,turn,state,force){const st={...(state||newState
   const isChat=kindOfI(iid)==='chat';
   if(isChat&&asked.has(iid)){r={...r,reveals:[],feedback:C.notes.again,quality:'good'};t=D.dict.repeatPrefix+t}
   else if(asked.has(iid)&&(r.reveals||[]).length){t=D.dict.repeatPrefix+t;repeat=true}
-  if(isChat){st.chats++;const g=r.rapport??1;if(!asked.has(iid)&&g)st.rapport+=g}
+  if(isChat){st.chats++;const g=r.rapport??1;if(!asked.has(iid)&&g)st.rapport+=g;if(!g)cool=true}
   if(!(isChat&&r.rapport===0&&biz.length))lines.push({speaker:r.speaker||who,text:t});
   reveals.push(...(r.reveals||[]));notes.push({intent:iid,quality:q||r.quality||base.defaultQuality,feedback:fb||r.feedback||base.feedback||''});answered.push(iid)}
  if(answered.length)hits=answered;
  st.run=biz.length?0:st.run+1;let ex=null;
  if(st.run>=(pe.chatRunLimit||2)){ex={speaker:who,text:pe.nudge,kind:'nudge'};notes.push({intent:null,quality:'tip',feedback:C.notes.overChat});st.nudged++;st.run=0}
- else if(pe.confide&&!st.confided&&turn>=2&&st.rapport>=(pe.confideAt||2)){ex={speaker:who,text:pe.confide,kind:'confide'};reveals.push('story');notes.push({intent:null,quality:'key',feedback:C.notes.confide});st.confided=true}
+ else if(pe.confide&&!st.confided&&!cool&&turn>=2&&st.rapport>=(pe.confideAt||2)){ex={speaker:who,text:pe.confide,kind:'confide'};reveals.push('story');notes.push({intent:null,quality:'key',feedback:C.notes.confide});st.confided=true}
  else if(st.shown<(pe.asides||[]).length&&(pe.asideTurns||[]).includes(turn)){ex={speaker:who,text:pe.asides[st.shown].text,kind:'aside'};st.aside=st.shown;st.shown++}
  if(ex)lines.push(ex);
  if(casual(text)&&!st.casual&&(st.casual=true))notes.push({intent:null,quality:'tip',feedback:D.dict.casualTip});
@@ -112,11 +125,17 @@ function reply(sc,text,asked,rev,turn,state,force){const st={...(state||newState
  const c=D.dict.patience.cost;let cost=biz.length?c.ask:(pe.mood.id==='hurried'?c.chatHurried:c.chat);
  if(notes.some(x=>x.quality==='weak'||x.quality==='tip'))cost+=c.weak;if(repeat)cost+=c.repeat;if(ex&&ex.kind==='nudge')cost+=c.nudge;if(st.rapport>=2)cost-=c.rapportBonus;
  spend(sc,st,cost,lines,notes);
+ // 大事なことを聞けていれば、時間切れを失敗と言わない / running out after hearing what matters is not a failure
+ if(st.over&&heardEnough(sc,[...rev,...reveals])){const x=notes.find(x=>x.feedback===D.dict.patience.notes.over);if(x){x.quality='good';x.feedback=D.dict.patience.notes.overOk}}
  return{intents:hits,lines,reveals:[...new Set(reveals)].sort(),notes,state:st}}
+const heardEnough=(sc,ids)=>coverage(sc,new Set(ids))>=D.dict.patience.enough;
 function nextAsk(sc,turn,last,done){const A=sc.customerAsks||[];
  return A.find(a=>!done.has(a.id)&&last.includes(a.trigger.afterIntent))||A.find(a=>!done.has(a.id)&&a.trigger.afterTurn!=null&&turn>=a.trigger.afterTurn)||null}
+const NEGA=/^.{0,10}?(とは(言|い)|とは限|とはかぎ|とまでは|わけでは|わけじゃ|保証は|約束は)/;
 function judge(a,ans){const n=norm(ans,false),has=k=>{const x=norm(k,false);return!!x&&n.includes(x)};
- for(const g of a.ng||[])if(g.keywords.some(has))return{score:0,ng:true,feedback:g.feedback};
+ // 「必ずできるとは言えません」のような打ち消しは、言い切りと数えない / a negated promise is not a promise
+ const bad=k=>{const x=norm(k,false);if(!x)return false;for(let i=n.indexOf(x);i>=0;i=n.indexOf(x,i+1))if(!NEGA.test(n.slice(i+x.length,i+x.length+16)))return true;return false};
+ for(const g of a.ng||[])if(g.keywords.some(bad))return{score:0,ng:true,feedback:g.feedback};
  const cov=a.points.filter(p=>p.keywords.some(has)).map(p=>p.label),mis=a.points.map(p=>p.label).filter(l=>!cov.includes(l));
  const need=Math.min(a.need||2,a.points.length),score=cov.length>=need?2:cov.length?1:0;
  return{score,feedback:score===2?'大事なところを押さえて答えられています。'+(mis.length?`「${mis[0]}」も添えるとさらに安心です。`:''):score===1?`「${cov[0]}」はできています。「${mis[0]}」も添えましょう。`:`お客様の聞きたいことに届いていません。「${mis[0]}」から答えましょう。`}}
@@ -223,15 +242,22 @@ function start(id,opt={}){const sc=D.scenarios.find(s=>s.id===id),a=sc.approach,
  if(location.hash!=='#play')location.hash='play';else render()}
 const newAppr=()=>({tries:0,push:0,cold:0,left:false,talked:false,greeted:false,touched:false});
 const hasK=(n,ks)=>ks.some(k=>{const x=norm(k,false);return!!x&&n.includes(x)});
+// 目の前のものを指しているか / does the line point at what the customer is looking at?
+const pointsAt=(ap,t)=>{const s=t.replace(/^(いらっしゃいませ|こんにちは|こんばんは|おはようございます|あ、じゃあ|あ|えっと|えーっと|あのー?|その(?=、)|ちなみに|では|ってことは|すみません)[、。!！…]*/,'').replace(/^すみません、/,'');if(/^(それ|これ|その|この|そちら|こちら|あちら)(?![、,]?(あと|後|へん|辺|近|たび|度|節))(?!、)/.test(s)||/^(それ|これ|そちら|こちら)、/.test(s))return true;
+ return isTelling(t)&&['ノート','パソコン','ゲーミング','展示機','ポップ','カメラ','レンズ','箱','棚','ズーム'].some(w=>ap.target.includes(w)&&t.includes(w))};
 // ひと言が、どの種類の声かけか（tools/matcher.py の approach_kind と同じ）
-function apprKind(ap,t){const n=norm(t.replace(/(決め|買わ|買い|契約し)なく/g,''),false),K=D.approach.kinds,open=/どんな|どういう|どういった|どのような|何に使|なにに使|何用|どうされ|どうかされ/.test(t);
- if(hasK(n,K.push.keywords))return'push';if(hasK(n,[...K.touch.keywords,...ap.words]))return'touch';if(hasK(n,K.leave.keywords))return'leave';const h=match(t);
+function apprKind(ap,t){const n=norm(t.replace(/(決め|買わ|買い|契約し)なく/g,''),false),K=D.approach.kinds,vague=/(何か|なにか|なんか)(お手伝い|お困り|手伝)|(お伺い|伺い|お聞き)(し)?ましょう/.test(t),open=/用ですか|どんな|どういう|どういった|どのような|何に使|なにに使|何用|どうされ|どうかされ/.test(t);
+ if(hasK(n,K.push.keywords))return'push';
+ // 「何かお手伝いしましょうか」は、見ているものにふれていない。「それ、〜」「この棚の〜」は、ふれている（tools/matcher.py と同じ）
+ if(hasK(n,[...K.touch.keywords.filter(k=>!vague||!/手伝|お困り/.test(k)),...ap.words]))return'touch';if(!vague&&pointsAt(ap,t))return'touch';if(vague)return'search';if(hasK(n,K.leave.keywords))return'leave';const h=match(t);
  if(hasK(n,K.search.keywords)&&!open)return'search';if(h.some(isAskI)||open)return'ask';if(h.some(x=>kindOfI(x)==='chat'))return'chat';return hasK(n,K.greet.keywords)?'greet':'other'}
 function apprStep(ap,st0,t,kind){const k=kind||apprKind(ap,t),st={...st0};st.tries++;let out='stay';
  if(k==='push'){if(++st.push>=2)out='lost'}else if(k==='touch'){st.touched=true;out='open'}else if(k==='leave'){if(st.left)out='lost';st.left=true}
  else if(k==='ask'||k==='search'){const quiet=ap.cue===D.approach.cues.quiet;if(ap.ready||st.left||st.talked||(k==='ask'&&!quiet&&!st.push&&!st.cold))out='open';else st.cold++}
  else if(k==='chat')st.talked=true;else if(k==='greet')st.greeted=true;
  if(out==='stay'&&st.tries>=D.approach.maxTries)out='lost';return[k,out,st]}
+// 見ているものにふれた声かけは、「機種をすすめた」とは数えない / touching on the shelf is not pushing a product
+const SELL=new Set(['push_product','spec_jargon','closing','stock','warranty']);
 const apprPts=()=>{const a=R.appr,P=D.approach.points;return a?Math.max(P.min,P.max-P.push*a.push-(a.touched?0:P.noTouch)-P.cold*a.cold-(a.tries>3?P.slow:0)):0};
 function apprSend(text,kind){const sc=R.sc,ap=sc.approach,K=D.approach.kinds;snap();const watch=text===null,[k,out,st]=apprStep(ap,R.appr,text||'',watch?'leave':kind),X=K[k],who=sc.persona.defaultSpeaker,
   fb={k:out==='open'?'ok':k==='push'||k==='other'?'ng':k==='leave'&&out==='stay'?'ok':k==='greet'||k==='chat'?'in':'wa',text:out==='open'&&k==='search'?(st.left||st.talked?X.warm:'急いでいる方や話しやすい方は、これでも答えてくれます。見ているものにふれると、もっと自然です。'):out==='open'||k!=='ask'?(k==='leave'&&out==='lost'?X.again:X.feedback):X.cold},
@@ -240,7 +266,7 @@ function apprSend(text,kind){const sc=R.sc,ap=sc.approach,K=D.approach.kinds;sna
  const act=t=>R.log.push({t:'cu',who:'',text:t,kind:'act'});
  if(out==='open'){const line=pick(sc.opening);
   if(R.appr.drill){R.log.push(me,{t:'cu',who,text:line});R.appr.end='open';partSaved('ap',apprPts());return render()}
-  R.stage='hear';const q=match(text).filter(isAskI);
+  R.stage='hear';const q=match(text).filter(x=>isAskI(x)&&(k!=='touch'||!SELL.has(x)));
   if(q.length&&k!=='search')send(text,null,{fb,line});else{R.log.push(me,{t:'cu',who,text:line})}
   if(sc.persona.mood.id!=='normal')R.log.push({t:'sys',text:`お客様の様子（${sc.persona.mood.label}）：${sc.persona.mood.note}`});return render()}
  R.log.push(me);if(X.lines&&!watch)R.log.push({t:'cu',who,text:pick(X.lines)});
@@ -253,9 +279,11 @@ function apprView(){const sc=R.sc,ap=sc.approach,a=R.appr,e=a.end,pts=apprPts();
  return `<div class="page full">${playBar(a.day?'今日の 3 分<span class="sub">3 / 3 声かけ</span>':a.drill?'声かけの練習':'売り場','',a.drill)}${a.drill?'':segsHtml()}<div class="hear"><div class="hmain">${scene}
   <div class="log" id="log" aria-live="polite">${logHtml()}${end}</div>
   ${e?`<div class="foot">${a.day?`<button class="km1-btn" id="apAgain">同じお客様で、もう一度</button><button class="km1-btn km1-btn--primary" id="dayEnd">今日の 3 分をおわる</button>`:e==='open'?`<button class="km1-btn" id="apGo">このまま接客を続ける</button><button class="km1-btn km1-btn--primary" id="apNext">もう 1 問</button>`:`<button class="km1-btn" id="${a.drill?'apNext':'anyone'}">別のお客様に声をかける</button><button class="km1-btn km1-btn--primary" id="apAgain">同じお客様で、もう一度</button>`}</div>`
-  :`<form class="comp" id="f"><div class="acts">${noHint()?'':`<button class="act" type="button" id="apHint">${ic('sparkle')}ヒント</button>`}${a.left?'':'<button class="act" type="button" id="apWatch">少し離れて様子を見る</button>'}</div>${inputBox(a.tries?'もうひと言、声をかける':'最初のひと言','声をかける')}</form>`}</div>
+  :`<form class="comp" id="f"><div class="acts">${noHint()?'':`<button class="act" type="button" id="apHint">${ic('sparkle')}ヒント</button>`}${VX('chip')}${a.left?'':'<button class="act" type="button" id="apWatch">少し離れて様子を見る</button>'}</div>${inputBox(a.tries?'もうひと言、声をかける':'最初のひと言','声をかける')}</form>`}</div>
   <aside class="hside"><div class="memo"><h2>お客様メモ</h2><p class="date" style="margin:8px 0 0">話してもらえると、聞けたことがここにたまります。</p></div><h2 class="nxt">声をかける合図</h2><ul class="pts"><li>同じ商品をじっと見ている</li><li>商品に手がふれた</li><li>値札を調べ始めた</li><li>何かを探している、首をかしげている</li></ul><button class="rowi" data-kcard="flow-approach">${ic('book')}<span class="tx"><span class="tt">声かけ</span><span class="ss">様子を見て、店員から始める</span></span>${ic('chevron-right')}</button></aside></div></div>`}
-const inputBox=(l,go,rows=1)=>`<div class="box"><div class="field"><textarea id="in" rows="${rows}" aria-label="${l}" placeholder="${l}" enterkeyhint="send" autocomplete="off"></textarea></div><button class="say-btn" type="submit" aria-label="${go}">${ic('send',1)}<span>${go}</span></button></div>`;
+// 声で練習（voice.js）は KM1 版だけ / voice controls exist only in the KM1 build
+const VX=(k,...a)=>PLUS?{mic:vMic,stat:vStat,chip:vChip,after:vAfter}[k](...a):'';
+const inputBox=(l,go,rows=1)=>`${VX('stat')}<div class="box">${VX('mic')}<div class="field"><textarea id="in" rows="${rows}" aria-label="${l}" placeholder="${l}" enterkeyhint="send" autocomplete="off"></textarea></div><button class="say-btn" type="submit" aria-label="${go}">${ic('send',1)}<span>${go}</span></button></div>`;
 function apprHint(){const a=R.appr,ap=R.sc.approach;R.hints++;R.log.push({t:'sys',text:a.cold&&!a.left?'ヒント：「見てるだけ」と言われたら、「ごゆっくりご覧ください」と一度引いて、様子を見ましょう。':`ヒント：お客様が見ているのは「${ap.target}」です。それにひと言ふれてみましょう。たとえば「${ap.model}」`});render()}
 function anyone(drill){const last=R?.sc?.base;start(pick(D.scenarios.filter(s=>s.base!==last)).id,{drill})}
 function stepsHtml(){const k=STAGE_I[R.stage]??6;
@@ -337,7 +365,7 @@ function wordsCard(){const W=ST.words||[];if(!W.length)return '';return `<div cl
 /* 見せる・触ってもらう */
 // 設定で「出さない」にすると、ヒントなしの本番に近い練習になる / hints can be switched off in settings
 const noHint=()=>PLUS&&SET.hint==='off';
-const actsHtml=()=>`<div class="acts" role="group" aria-label="ヒントと、見せる・触ってもらう">${noHint()?'':`<button type="button" class="act" id="hint">${ic('sparkle')}ヒント</button>`}${ACTS.map(a=>`<button type="button" class="act${R.asked.has(a)?' did':''}" data-act="${a}">${ACTL[a]}</button>`).join('')}</div>`;
+const actsHtml=()=>`<div class="acts" role="group" aria-label="ヒントと、見せる・触ってもらう">${noHint()?'':`<button type="button" class="act" id="hint">${ic('sparkle')}ヒント</button>`}${VX('chip')}${ACTS.map(a=>`<button type="button" class="act${R.asked.has(a)?' did':''}" data-act="${a}">${ACTL[a]}</button>`).join('')}</div>`;
 
 /* 売り場の機種で選ぶ：機種 DB の本物の機種を、お客様の条件に当てる（価格は DB にないので値札で確かめる） */
 function realPool(){const st=ST.shop||'all';return allModels().filter(DP.pool).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
@@ -424,16 +452,18 @@ function concern(){const sc=R.sc;
 const cPat=id=>D.closing.patterns.find(p=>p.id===id);
 const cJudge=(p,t)=>judge({...p,ng:[...(p.ng||[]),D.closing.pressure]},t);
 const cPushy=(p,t)=>{const n=norm(t,false);return[...(p.ng||[]),D.closing.pressure].some(g=>g.keywords.some(k=>n.includes(norm(k,false))))};
+// 急かしてはいないが、ひと言足りないとき（0 点でも、怒って帰る反応にはしない） / too little said, but no pressure
+const cPlain=c=>c.j?.score===0&&!c.j.ng;
 const closePts=()=>{const c=R.close;return!c||!c.end?0:c.j.score===2?(c.tries.length===1?10:8):c.j.score===1?5:0};
 function closeOpen(sc,drill){const c=sc.closing;R.close={id:c.id,line:c.line,again:c.again,who:sc.closing.speaker||sc.persona.defaultSpeaker,tries:[],j:null,end:false,drill:!!drill};R.stage='close'}
 function closeSend(text){const c=R.close,p=cPat(c.id);if(c.end)return;const bad=cPushy(p,text);c.tries.push(text);c.j=bad?cJudge(p,text):cJudge(p,c.tries.join('。'));
  c.end=bad||c.j.score===2||c.tries.length>=2;if(c.end&&c.drill)partSaved('cl',closePts());render();const f=$('#in');if(f)f.focus();const e=$('#cEnd');if(e)e.scrollIntoView({block:'nearest'})}
-function close(){const c=R.close,p=cPat(c.id),sc=R.sc,q=c.j?.score,O=D.closing.outcome,o=c.end&&(O[c.id]||O.default)[q],K=['ng','wa','ok'][q];
+function close(){const c=R.close,p=cPat(c.id),sc=R.sc,q=c.j?.score,O=D.closing.outcome,o=c.end&&(cPlain(c)?O.plain:(O[c.id]||O.default)[q]),K=['ng','wa','ok'][q];
  const cu=(t,ask)=>`<div class="lr cu${ask?' ask':''}"><span class="who">${esc(c.who)}</span><div class="say">${esc(t)}</div></div>`,me=(t,f)=>`<div class="lr me"><span class="who">あなた</span><div><div class="say">${esc(t)}</div>${f||''}</div></div>`;
  return `<div class="page full">${playBar(c.drill?'締めの練習':esc(sc.title),'',c.drill)}${c.drill?'':stickHtml()}<div class="hear"${c.drill?' style="grid-template-columns:minmax(0,1fr)"':''}><div class="hmain"><div class="persona"><div><b>${esc(sc.summary)}</b><div class="date">説明が終わりました。最後のひと言で、次につなげます。</div></div></div>
  <div class="log" ${c.end?'':'id="log"'} aria-live="polite">${cu(c.line,!c.tries.length)}
  ${c.tries.map((t,i)=>me(t,i===c.tries.length-1?fbHtml([{k:K,text:c.j.feedback}]):'')+(i===0&&(c.tries.length>1||!c.end)?cu(c.again,!c.end):'')).join('')}
- ${c.end?cu(p.react[q]):''}
+ ${c.end?cu(cPlain(c)?p.plain:p.react[q]):''}
  ${c.end?`<div class="prose"><div class="card pad rres ${['ng','wa','ok'][q]}" id="cEnd" style="margin-top:12px">${ic(['status-error','status-warning','status-success'][q],1)}<div><b>${esc(o[0])}</b><p>${esc(o[1])}</p></div></div>
   <div class="lbl" style="margin-top:20px"><span>押さえたいこと</span></div><div><ul class="cpt">${p.points.map(x=>{const h=x.keywords.some(k=>norm(c.tries.join('。'),false).includes(norm(k,false)));return `<li class="${h?'on':''}">${h?ic('status-success',1):'<span class="dash"></span>'}<span>${esc(x.label)}</span></li>`}).join('')}</ul><div class="tell"><b>言い方の例</b>「${esc(p.model)}」</div></div></div>`:''}</div>
  ${c.end?'':`<form class="comp" id="f">${inputBox(c.tries.length?'もうひと言、伝えましょう':'お客様にどう答えますか','話す')}</form>`}
@@ -441,7 +471,7 @@ function close(){const c=R.close,p=cPat(c.id),sc=R.sc,q=c.j?.score,O=D.closing.o
 // 段だけの練習の点を残す（plus.js） / single-step practice results
 const partSaved=(k,p)=>{if(PLUS)partSave(k,p)},dayDone=()=>PLUS&&(ST.days||[]).includes(dayOf(Date.now()));
 function drill(){const last=R?.close?.drill?R.close.id:null,A=D.scenarios.filter(s=>s.closing.id!==last);const sc=pick(A);
- R={sc,stage:'close',turn:0,st:newState(),asked:new Set,rev:new Set,log:[],utt:[],asks:[],done:new Set,pending:null,order:[],concern:null};closeOpen(sc,true)}
+ R={...newRun(sc),stage:'close'};closeOpen(sc,true)}
 /* 結果 */
 // 雑談の点（0〜1）：時間がないお客様には雑談しないほど良い。ほかは打ち解けるほど良く、雑談しすぎると下がる
 function rapScore(){const sc=R.sc,st=R.st;if(sc.persona.mood.id==='hurried')return st.chats===0?1:st.chats===1?.5:0;
@@ -452,7 +482,7 @@ const shortPts=()=>{const L=(R.short0||[]).map(cand);return L.length?(L.some(c=>
 function propPts(){const f=cand(R.pickId)?.fit;return R.short0?.length?shortPts()+(f===2?15:f===1?7:0):f===2?25:f===1?12:0}
 function scoreOf(){const sc=R.sc,cov=coverage(sc,R.rev),q=R.utt.flatMap(u=>u.notes.filter(n=>(n.intent&&kindOfI(n.intent)!=='chat')||n.quality==='miss').map(n=>n.quality)),qr=q.length?q.filter(x=>x==='key'||x==='good').length/q.length:0;
  const ak=R.asks.length?R.asks.reduce((a,x)=>a+x.j.score,0)/(2*R.asks.length):qr,rp=rapScore();
- const h=Math.max(0,Math.round(cov*21+qr*3+ak*3+rp*3)-(R.st.over?3:0)),pr=propPts();
+ const h=Math.max(0,Math.round(cov*21+qr*3+ak*3+rp*3)-(R.st.over&&!heardEnough(sc,R.rev)?3:0)),pr=propPts();
  const T=sc.proposal.talkPoints,f=T.find(t=>t.id===R.order[0]),s2=T.find(t=>t.id===R.order[1]);
  const ex=(f?(f.bestFirst?9:f.relevant?4:0):0)+(s2&&s2.relevant?6:0),co=(R.concern?.score||0)*5,cl=closePts(),ap=apprPts();
  return{ap,h,pr,ex,co,cl,tot:ap+h+pr+ex+co+cl}}
@@ -627,7 +657,7 @@ function quiz(){const cats=D.knowledge.categories,z=S.quiz;
   <div class="btns" style="margin-top:24px"><button class="km1-btn" id="qback">クイズの一覧に戻る</button>${z.cat==='__rev'&&!dueIds().length?'':`<button class="km1-btn km1-btn--primary" data-qs="${z.cat||''}">${z.cat==='__rev'?'残りを復習する':'つづけて解く'}</button>`}</div></div></div></div>`;
  const q=z.list[z.i],k=q.knowledgeId&&D.knowledge.items.find(x=>x.id===q.knowledgeId),done=z.ans!=null,ok=done&&z.log[z.log.length-1].ok;
  const body=q.kind==='db'?`<div class="rgrid qdb">${q.models.map((m,j)=>`<button class="card rcard${done?(j===q.answer?' right':j===z.ans?' wrong':''):''}" data-qa="${j}" ${done?'aria-disabled="true"':''}>${tagHtml(m,q.T.show)}${done?`<span class="rj"><span class="st-${j===q.answer?'ok':'ng'}">${ic(j===q.answer?'status-success':'status-error',1)}<span>${esc(q.T.why(m))}</span></span></span>`:''}</button>`).join('')}</div>`
-  :q.kind==='w'?(done?`<div class="mine"><span class="date">あなたの答え</span>${esc(z.ans)}</div>`:`<form id="f" class="qw"><div class="field"><textarea id="in" rows="3" aria-label="お客様に話すように書いてください" placeholder="お客様に話すように書いてください" enterkeyhint="send" autocomplete="off"></textarea></div><button class="km1-btn km1-btn--primary">${ic('send',1)}答える</button></form>`)
+  :q.kind==='w'?(done?`<div class="mine"><span class="date">あなたの答え</span>${esc(z.ans)}</div>`:`<form id="f" class="qw">${VX('stat')}<div class="field"><textarea id="in" rows="3" aria-label="お客様に話すように書いてください" placeholder="お客様に話すように書いてください" enterkeyhint="send" autocomplete="off"></textarea></div>${VX('mic')}<button class="km1-btn km1-btn--primary">${ic('send',1)}答える</button></form>`)
   :`<div class="ops">${q.choices.map((o,j)=>`<button class="op${done?(j===q.answer?' right':j===z.ans?' wrong':''):''}" data-qa="${j}" ${done?'aria-disabled="true"':''}>${esc(o)}</button>`).join('')}</div>`;
  const w=q.kind==='w'&&done?`<p style="margin:4px 0 0;font-size:14px;line-height:24px">${esc(z.own?'自分で「言えていた」に直しました。':z.j.feedback)}</p><ul class="cpt">${q.points.map(x=>{const h=x.keywords.some(y=>norm(z.ans,false).includes(norm(y,false)));return `<li class="${h?'on':''}">${h?ic('status-success',1):'<span class="dash"></span>'}<span>${esc(x.label)}</span></li>`}).join('')}</ul><div class="tell"><b>言い方の例</b>「${esc(q.model)}」</div>${ok?'':`<button type="button" class="klink" id="qown" style="background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">意味は言えていた（正解にする）</button>`}`:'';
  return `<div class="page full"><header class="bar"><button class="iconbtn" id="qback" aria-label="クイズをやめて一覧に戻る">${ic('arrow-left')}</button><h1 class="one">${{__rev:'復習',__db:'売り場の機種で答える',__w:'自分の言葉で答える',__new:'新しい機種の変わった点',__day:'今日の 3 分'}[z.cat]||'クイズ'}<span class="sub">${z.cat==='__day'?`1 / 3 クイズ ${z.i+1} 問目`:`${z.i+1} / ${z.list.length} 問`}</span></h1></header>${meter(100*(z.i+(done?1:0))/z.list.length)}<div class="scroll">
@@ -658,7 +688,7 @@ function render(){const [side,bnav]=navHtml(),key0=lastKey,y0=window.scrollY,inp
  if(lg)window.scrollTo(0,document.documentElement.scrollHeight);
  else if(!same)window.scrollTo(0,/^(models:list$|learn:|scenes)/.test(key)&&POS[key]?POS[key]:0);
  // 指で使うときは、話している途中だけ入力欄に戻す。開いただけではキーボードを出さない / no surprise keyboard on touch
- if(inp&&(had||S.refocus||!TOUCH))inp.focus({preventScroll:true});S.refocus=false}
+ if(inp&&(had||S.refocus||!TOUCH))inp.focus({preventScroll:true});S.refocus=false;VX('after')}
 /* 検索は、入力欄をそのまま残して結果だけを描き直す（iPad の日本語入力が途中で切れない） / keep the input node so IME is not interrupted */
 function renderPart(...qs){const t=document.createElement('template');t.innerHTML=bodyHtml();for(const q of qs){const a=$('main '+q),b=t.content.querySelector(q);if(a&&b)a.replaceWith(b);else if(a)a.remove()}}
 /* 入力欄は文の長さに合わせて伸ばす / auto-grow */
@@ -731,7 +761,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
 document.addEventListener('input',e=>{const id=e.target.id;if(id==='kq'||id==='mq'){if(id==='kq'){S.kq=e.target.value;renderPart('.kres')}else{S.mq=e.target.value;S.mshowN=0;renderPart(S.mdet?'.mmain':'.mwrap')}}else if(id==='in')grow(e.target)});
 document.addEventListener('change',e=>{const g=e.target.dataset?.sf;if(g){if(e.target.value)R.sf={...R.sf,[g]:e.target.value};else{const o={...R.sf};delete o[g];R.sf=o}keepScroll(render);$(`[data-sf="${g}"]`)?.focus({preventScroll:true});return}if(e.target.id==='shopSel'){ST.shop=e.target.value;save();realNew();render();return}if(e.target.id==='msort2'){const k=e.target.value;S.msort2=[k,MS[k][2]];render();$('#msort2')?.focus()}});
 function toast(m,un){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.toggle('act',!!un);if(un)t.insertAdjacentHTML('beforeend','<button type="button" class="km1-btn" id="undoT">元に戻す</button>');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),un?6000:2600)}
-document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value.trim();if(!v)return;S.refocus=true;if(S.view==='quiz')quizWrite(v);else if(R.stage==='close')closeSend(v);else if(R.stage==='approach')apprSend(v);else send(v)});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value.trim();if(!v)return;S.refocus=!(PLUS&&TOUCH&&vOn()&&!vKb());if(S.view==='quiz')quizWrite(v);else if(R.stage==='close')closeSend(v);else if(R.stage==='approach')apprSend(v);else send(v)});
 document.addEventListener('keydown',e=>{if(e.target.id==='in'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
 /* 向きを変えたら組み直す。書きかけの言葉は残す / re-layout on rotation, keep the draft */
 const wkey=()=>[700,1024,1100].filter(x=>innerWidth>=x).length;let lastW=wkey();addEventListener('resize',()=>{if(wkey()!==lastW){lastW=wkey();S.keepDraft=true;render()}});

@@ -67,7 +67,7 @@ def main():
         open_, rest = core.split('\n', 1)
         js = open_ + '\n' + read(f"dept/{d['id']}.js") + '\n' + rest
         # まとめて探す・元に戻す・記録など（KM1 版だけ） / unified search, undo and history, KM1 version only
-        js1 = js.replace(mark, read('plus.js') + '\n' + read('tools.js') + '\n' + read('settings.js') + '\n' + mark)
+        js1 = js.replace(mark, read('plus.js') + '\n' + read('tools.js') + '\n' + read('settings.js') + '\n' + read('voice.js') + '\n' + mark)
         head = head0
         if d['id'] != 'pc':
             head = head.replace('PC 接客トレーナー</title>', d['title'] + '</title>').replace('content="PC接客"', f'content="{d["short"]}"').replace('manifest.webmanifest', d['manifest']).replace('icon-180.png', d['icon'] + '-180.png').replace('</head>', '<style>\n' + read(f"dept/{d['id']}.css") + '</style></head>')
