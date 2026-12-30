@@ -4,7 +4,7 @@
  "difficulty": 2,
  "maxTurns": 7,
  "summary": "高校 2 年生と、その{payer}",
- "situation": "週末の売り場。子どもはゲーミング PC の展示に夢中で、親は値札を見て少し驚いている。",
+ "situation": "週末の買い場。子どもはゲーミング PC の展示に夢中で、親は値札を見て少し驚いている。",
  "defaultSpeaker": "お客様",
  "knownTerms": [
   "GPU",

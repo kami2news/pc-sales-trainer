@@ -44,7 +44,7 @@ def cost_text(c):
 
 
 def card(c):
-    """売り場の棚の札：いつも出す 4 行と、付いているときだけ出す札。 / the shelf card: four lines plus tags"""
+    """買い場の棚の札：いつも出す 4 行と、付いているときだけ出す札。 / the shelf card: four lines plus tags"""
     tags = [x for x in ('A3 対応' if c['a3'] else '', f"原稿を続けて {c['adf']} 枚" if c['adf'] else '', '自動の両面' if c['dup'] == 1 else 'はがきも自動の両面' if c['dup'] == 2 else '',
                         'ファクス' if c['fax'] else '', '電話の子機' if c['phone'] else '', 'CD・DVD に印刷' if c['disc'] else '', '' if c['wifi'] else 'Wi-Fi なし',
                         '' if c['stock'] else f"取り寄せ {c['arrive']}") if x]
@@ -53,7 +53,7 @@ def card(c):
 
 
 def filters(L):
-    """売り場の棚を仕様で絞るボタン。棚を分けられるものだけ残す。 / Neutral spec filters, keeping only those that split the shelf."""
+    """買い場の棚を仕様で絞るボタン。棚を分けられるものだけ残す。 / Neutral spec filters, keeping only those that split the shelf."""
     F = [('インク', 'カートリッジ', lambda c: c['supply'] == 'cart'), ('インク', '大容量・タンク', lambda c: c['supply'] in ('big', 'tank')), ('インク', 'レーザー（トナー）', lambda c: c['supply'] == 'toner'),
          ('色', 'カラー', lambda c: c['colors'] > 1), ('色', '5 色以上', lambda c: c['colors'] >= 5), ('色', 'モノクロだけ', lambda c: c['colors'] == 1),
          ('紙', 'A3 まで', lambda c: c['a3']), ('紙', '前から 150 枚以上', lambda c: c['front'] >= 150), ('紙', 'はがき 40 枚以上', lambda c: (c['hag'] or 0) >= 40),
@@ -70,7 +70,7 @@ def filters(L):
 
 
 def on_shelf(c, base, k):
-    """小型機とモバイルは、使う見込みのあるお客様の売り場にだけ出す。"""
+    """小型機とモバイルは、使う見込みのあるお客様の買い場にだけ出す。"""
     if c['form'] == 'photo':
         return base in ('nenga', 'photo')
     if c['form'] == 'mobile':

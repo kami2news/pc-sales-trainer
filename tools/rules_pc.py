@@ -12,7 +12,7 @@ def gb(n):
 
 
 def card(c):
-    """売り場の棚の札：いつも出す 4 行と、付いているときだけ出す札。 / the shelf card: four lines plus tags"""
+    """買い場の棚の札：いつも出す 4 行と、付いているときだけ出す札。 / the shelf card: four lines plus tags"""
     form = {'note': f"{c['size']:g} 型・約 {c['weight']} kg", 'aio': f"{c['size']:g} 型の一体型"}.get(c['kind'], '本体のみ（モニター別）')
     tags = [x for x, on in ((f"電池 約 {c['battery']:g} 時間" if c.get('battery') else '', True), ('タッチ対応', c['touch']), ('CD・DVD', c['disc']),
                             ('Copilot+ PC', c['copilot']), ('Windows 11 Pro', c['pro']), ('' if c['stock'] else f"取り寄せ {c['arrive']}", True)) if x and on]
@@ -21,7 +21,7 @@ def card(c):
 
 
 def filters(L):
-    """売り場の棚を仕様で絞るボタン。棚を分けられるものだけ残す。どのお客様でも同じ決め方なので、答えのヒントにはならない。
+    """買い場の棚を仕様で絞るボタン。棚を分けられるものだけ残す。どのお客様でも同じ決め方なので、答えのヒントにはならない。
     Neutral spec filters: the same rules for every customer, keeping only those that split the shelf."""
     note = lambda c: c['kind'] == 'note'
     F = [('画面', '14 型まで', lambda c: note(c) and c['size'] < 15), ('画面', '15 型以上', lambda c: c['size'] >= 15), ('画面', '一体型・タワー型', lambda c: not note(c)),
@@ -41,13 +41,13 @@ def filters(L):
     return out
 
 
-SHELF_CAP = 3  # 売り場の 12 台に、同じメーカーは 3 台まで / at most three machines per maker
+SHELF_CAP = 3  # 買い場の 12 台に、同じメーカーは 3 台まで / at most three machines per maker
 SHELF_MAKERS = 5
 MK_ORDER = ['FMV', 'NEC', 'dynabook', 'VAIO', 'Lenovo', 'Dell', 'HP', 'ASUS', 'Acer', 'MSI', 'GIGABYTE', 'Microsoft']
 
 
 def on_shelf(c, base, k):
-    """このお客様の売り場に出してよい機種か。 / whether a machine may appear for this persona"""
+    """このお客様の買い場に出してよい機種か。 / whether a machine may appear for this persona"""
     return ((c['kind'] != 'desktop' or base in ('gaming', 'video')) and (c['kind'] != 'aio' or base in ('senior', 'photo', 'family'))
             and (not c.get('gpu') or base in ('gaming', 'video')) and ('minBattery' not in k or bool(c.get('battery'))))
 

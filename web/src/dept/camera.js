@@ -1,4 +1,4 @@
-/* ===== 売り場の設定：カメラ =====
+/* ===== 買い場の設定：カメラ =====
    画面のしくみは PC と同じ。ここには、カメラの条件・比べる項目・クイズだけを置く。 / Department config for cameras */
 const DP={id:'camera',title:'カメラ接客トレーナー',item:'カメラ',corner:'カメラコーナー',store:'psc1',pre:'psc2.',data:'data-camera.json',app:'camera-sales-trainer',file:'camera-trainer',
  wq:'「F 値って何？」',ph:'機種名・型番・マウント',eg:'例：R50、ZV-E10、Osmo、GoPro、運動会',
@@ -115,7 +115,7 @@ const mNarrow=x=>`<div class="mcs"><span>${typeT(x)}・${esc(sensT(x))}・${esc(
 const mKeyCell=x=>`<b>${typeT(x)}・${esc(sensT(x))}</b><span>${[x.mp?x.mp.toLocaleString()+' 万画素':'—',x.weightG?x.weightG+' g':'重さ —'].map(t=>`<i>${esc(t)}</i>`).join('・')}</span><span>${[viewT(x)||'写せる範囲 —',act(x)?(x.waterM?`防水 ${x.waterM} m`:'防水なし'):fpsT(x)||'連写 —'].map(t=>`<i>${esc(t)}</i>`).join('・')}</span>`;
 const MCOLS=[['sensor','',(x,na)=>`<td class="cp">${x.sensor?esc(x.sensor):na}</td>`],['mp','r',(x,na)=>`<td class="r">${x.mp?x.mp.toLocaleString()+' 万':na}</td>`],['tele','r',(x,na)=>`<td class="r">${ilc(x)?esc(x.mount==='マイクロフォーサーズ'?'M4/3':x.mount):esc(x.form==='360'?'360 度':x.lens?lensT(x):viewT(x)||'')||na}</td>`],['fps','r',(x,na)=>`<td class="r">${act(x)?'<span class="na">—</span>':x.fps||x.fpsMech?`${x.fps??x.fpsMech} コマ`:na}</td>`],['wt','r',(x,na)=>`<td class="r">${x.weightG?x.weightG.toLocaleString()+' g':na}</td>`],['shots','r',(x,na)=>`<td class="r">${x.runMin?x.runMin+' 分':x.shots?x.shots.toLocaleString()+' 枚':na}</td>`]];
 
-/* ---------- 売り場の機種で選ぶ：条件に当てる / judge real products against the customer's rules ----------
+/* ---------- 買い場の機種で選ぶ：条件に当てる / judge real products against the customer's rules ----------
    練習の候補はレンズこみの架空の機種。ミラーレスは、レンズのセットの長さで判断し、届かないときは「要確認」にする */
 const HARD=new Set(['minTele','minLow','needWater','needVari','needRuled','needEasy','form','needClip','need360','needCold','photo']);
 function judgeReal(m,k){const o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(key,l,v,ok,t)=>add(key,l,v==null?'unk':ok?'ok':'ng',v==null?'未確認（店頭で確かめる）':t),I=ilc(m),fps=m.fps??m.fpsMech;
@@ -150,7 +150,7 @@ function judgeReal(m,k){const o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(k
  const ng=o.filter(x=>x.st==='ng');return{m,o,fit:!ng.length?2:ng.length===1&&!HARD.has(ng[0].key)?1:0,unk:o.filter(x=>x.st==='unk').length}}
 const realRs=m=>`<span class="rs">${typeT(m)}・${esc(sensT(m))}<br>${ilc(m)?esc(m.mount)+' マウント'+(m.kits?.length?`・セットで ${esc(kRange(m,m.kits.find(k=>kFar(m,k)===reach(m))))}`:'（レンズ別）'):esc(viewT(m)||'写せる範囲 未確認')}<br>${m.weightG?m.weightG+' g':'重さ 未確認'}・画面 ${esc(m.screen||'未確認')}<br>${m.waterM?`水深 ${m.waterM} m の防水`:act(m)?'防水ではない':`ファインダー ${evfT(m)||'未確認'}`}</span>`;
 
-/* ---------- クイズ：売り場の機種で答える / quizzes built from the product DB ---------- */
+/* ---------- クイズ：買い場の機種で答える / quizzes built from the product DB ---------- */
 const DBQ=[
  {id:'cd-water',cat:'type',kid:'c-tough',q:'「水たまりに落としても平気なのがいい」',g:m=>!!m.waterM,b:m=>!m.waterM&&!ilc(m)&&(cmp(m)||m.form==='gimbal'),show:[],why:m=>m.waterM?`水深 ${m.waterM} m の防水`:'水には入れられない',ex:'「防塵防滴」は小雨まで。水に落とすなら「水深◯ m」と書かれた機種を選びます。'},
  {id:'cd-event',cat:'lens',kid:'c-tele',q:'「コンパクトで、運動会の反対側まで撮りたい。暗い室内でも使います」',g:m=>cmp(m)&&tele(m)>=300&&srk(m)>=3&&m.weightG<500,b:m=>cmp(m)&&(tele(m)<=100||srk(m)<=2)&&!m.waterM,show:['lens'],why:m=>`${lensT(m)} 相当・${m.sensor}`,ex:'300 mm 相当以上の長さと、1 型以上のセンサーの両方を満たすものを選びます。倍率ではなく mm で比べましょう。'},

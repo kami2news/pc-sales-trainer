@@ -1,13 +1,13 @@
-/* ===== 売り場の切り替えと設定（KM1 版） / department menu and settings =====
-   売り場は、どの画面でも同じ場所に置く：iPad は左の列のいちばん上、スマホは題名の右。
-   設定は全部の売り場で共通（記録だけは売り場ごと）。見た目の設定は、描く前に head で当てている */
+/* ===== 買い場の切り替えと設定（KM1 版） / department menu and settings =====
+   買い場は、どの画面でも同じ場所に置く：iPad は左の列のいちばん上、スマホは題名の右。
+   設定は全部の買い場で共通（記録だけは買い場ごと）。見た目の設定は、描く前に head で当てている */
 let SET={};try{SET=JSON.parse(localStorage.getItem('pstset')||'{}')||{}}catch(e){}
 const setSave=(k,v)=>{SET[k]=v;try{localStorage.setItem('pstset',JSON.stringify(SET))}catch(e){}window.look?.(SET)};
 const zoomOf=()=>SET.size==='big'?1.125:1;
-// 移った先でも同じ画面を開く。練習や問題の途中は、売り場ごとに中身がちがうので入口へ / same screen in the other department
+// 移った先でも同じ画面を開く。練習や問題の途中は、買い場ごとに中身がちがうので入口へ / same screen in the other department
 const deptHash=()=>({scenes:'scenes',play:'scenes',learn:'learn',quiz:'quiz',models:'models',choose:'models',records:'records',settings:'settings'}[S.view]||'home');
 function openDept(){if($('#dept'))return;const b=$('#deptBtn');if(!b)return;const h=deptHash(),live=canResume(),e=document.createElement('div');e.id='dept';
- e.innerHTML=`<button type="button" class="scrim clear" id="deptX" tabindex="-1" aria-label="売り場の一覧を閉じる"></button><nav class="dmenu" aria-label="売り場"><h2>売り場</h2>${DEPTS.map(([id,l,u,i,s])=>`<a href="${id===DP.id?'':u}#${h}"${id===DP.id?' aria-current="page"':''}>${ic(i,id===DP.id)}<span><b>${l}</b><small>${s}</small></span>${id===DP.id?ic('check'):''}</a>`).join('')}<p>${live?'<b>途中の練習は、売り場を移ると残りません。</b>':'練習の記録は、売り場ごとに分けて残ります。'}</p></nav>`;
+ e.innerHTML=`<button type="button" class="scrim clear" id="deptX" tabindex="-1" aria-label="買い場の一覧を閉じる"></button><nav class="dmenu" aria-label="買い場"><h2>買い場</h2>${DEPTS.map(([id,l,u,i,s])=>`<a href="${id===DP.id?'':u}#${h}"${id===DP.id?' aria-current="page"':''}>${ic(i,id===DP.id)}<span><b>${l}</b><small>${s}</small></span>${id===DP.id?ic('check'):''}</a>`).join('')}<p>${live?'<b>途中の練習は、買い場を移ると残りません。</b>':'練習の記録は、買い場ごとに分けて残ります。'}</p></nav>`;
  document.body.append(e);$('#app').inert=true;b.setAttribute('aria-expanded','true');const m=e.querySelector('.dmenu');
  if(isPhone()){const r=b.getBoundingClientRect(),z=zoomOf();m.style.top=(r.bottom+4)/z+'px'}
  m.querySelector('a').focus({preventScroll:true})}
@@ -26,10 +26,10 @@ function settingsPage(){const [a,q,m]=recN(),none=!a&&!q&&!m&&!(ST.drills||[]).l
  ${srow('ヒントのボタン','「出さない」にすると、本番に近い形で練習できます。',sseg('hint','ヒントのボタン',SET.hint||'on',[['on','出す'],['off','出さない']]))}
  ${srow('クイズの問題数','1 回に出る数です。',sseg('qn','クイズの問題数',String(QN()),[['5','5 問'],['10','10 問'],['20','20 問']]))}
  ${vSettings()}
- <div class="lbl"><span>${DEPTS.find(x=>x[0]===DP.id)[1]} の記録</span><span>売り場ごと・この端末だけ</span></div>
+ <div class="lbl"><span>${DEPTS.find(x=>x[0]===DP.id)[1]} の記録</span><span>買い場ごと・この端末だけ</span></div>
  ${srow('残っている記録',`練習 ${a} 回・クイズ ${q} 問・習得した知識 ${m} 枚`,'<a class="km1-btn" href="#records">記録と伸び</a>')}
  ${srow('書き出し・読み込み',`${ST.bk?`最後に書き出した日：${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`:'まだ書き出していません'}。Safari では、しばらく開かないと記録が消えることがあります。読み込みは足し合わせで、今の記録は消えません。`,'<div class="btns"><button type="button" class="km1-btn" id="bkOut">書き出す</button><button type="button" class="km1-btn" id="bkIn">読み込む</button><input type="file" id="bkF" accept=".json,application/json" hidden></div>')}
- ${S.wipe?`<div class="srow wipe" role="group" aria-label="記録を消す確認"><div><b>${DEPTS.find(x=>x[0]===DP.id)[1]} の記録をすべて消しますか</b><span>練習 ${a} 回・クイズ ${q} 問・習得した知識 ${m} 枚と、伝わらなかった言葉が消えます。元には戻せません。ほかの売り場の記録と、設定は残ります。</span></div><div class="btns"><button type="button" class="km1-btn" id="wipeNo">消さずに戻る</button><button type="button" class="km1-btn danger" id="wipeYes">すべて消す</button></div></div>`:srow('記録を消す',none?'消す記録はありません。':'端末をほかの人に渡すときなどに使います。',none?'':'<button type="button" class="km1-btn" id="wipe">記録を消す</button>')}
+ ${S.wipe?`<div class="srow wipe" role="group" aria-label="記録を消す確認"><div><b>${DEPTS.find(x=>x[0]===DP.id)[1]} の記録をすべて消しますか</b><span>練習 ${a} 回・クイズ ${q} 問・習得した知識 ${m} 枚と、伝わらなかった言葉が消えます。元には戻せません。ほかの買い場の記録と、設定は残ります。</span></div><div class="btns"><button type="button" class="km1-btn" id="wipeNo">消さずに戻る</button><button type="button" class="km1-btn danger" id="wipeYes">すべて消す</button></div></div>`:srow('記録を消す',none?'消す記録はありません。':'端末をほかの人に渡すときなどに使います。',none?'':'<button type="button" class="km1-btn" id="wipe">記録を消す</button>')}
  <div class="lbl"><span>このアプリ</span></div>
  ${srow('機種データ',`${allModels().length} 台${upd?`・${upd.replaceAll('-','/')} 時点`:''}。価格は入っていません。`,'')}
  ${srow('版',`<span class="num">${VER}</span>`,'<button type="button" class="km1-btn" id="verNow">新しい版を確かめる</button>')}

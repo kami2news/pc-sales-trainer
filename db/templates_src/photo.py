@@ -1,4 +1,4 @@
-"""写真と年賀状のために買い替える 50 代のお客様。売り場での実際の接客をまねたロールプレイから作った型。
+"""写真と年賀状のために買い替える 50 代のお客様。買い場での実際の接客をまねたロールプレイから作った型。
 A 50s customer replacing a slow PC used for photos and New Year cards; built from a role-play of a real clerk's approach."""
 from common import *
 import chat, extra

@@ -1,6 +1,6 @@
 {
  "version": "2026-12-30",
- "note": "カメラ売り場の聞きたいこと。db/camera/src/intents.py から作る。",
+ "note": "カメラ買い場の聞きたいこと。db/camera/src/intents.py から作る。",
  "intents": [
   {
    "id": "greet",

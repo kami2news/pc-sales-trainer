@@ -1,4 +1,4 @@
-"""カメラ売り場の「聞きたいこと」。あいさつ・予算・雑談など売り場で変わらないものは PC の DB から引き継ぎ、
+"""カメラ買い場の「聞きたいこと」。あいさつ・予算・雑談など買い場で変わらないものは PC の DB から引き継ぎ、
 撮るもの・レンズ・動画などはここで書く。 / Camera intents: shared ones come from the PC DB, camera-only ones are written here."""
 import copy
 import json
@@ -162,4 +162,4 @@ def build():
         x['examples'] = [e for e in dict.fromkeys(x['examples']) if not any(b in e for b in bad)]
     order = list(PC)
     out.sort(key=lambda x: order.index(x['id']) if x['id'] in order else 30)
-    return dict(version='2026-12-30', note='カメラ売り場の聞きたいこと。db/camera/src/intents.py から作る。', intents=out)
+    return dict(version='2026-12-30', note='カメラ買い場の聞きたいこと。db/camera/src/intents.py から作る。', intents=out)

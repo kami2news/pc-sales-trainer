@@ -9,7 +9,7 @@ Generate concrete scenarios from templates × variants.
 import hashlib, importlib, json, re, sys
 from pathlib import Path
 
-# 売り場ごとに、DB の場所と条件（rules_*.py）が違う / each department has its own DB folder and rules
+# 買い場ごとに、DB の場所と条件（rules_*.py）が違う / each department has its own DB folder and rules
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 DEPTS = {'pc': ('db', 'rules_pc'), 'camera': ('db/camera', 'rules_camera'), 'printer': ('db/printer', 'rules_printer')}
@@ -23,7 +23,7 @@ def use(dept):
     j = lambda n: json.loads((DB / 'common' / n).read_text(encoding='utf-8'))
     COMMON, APPROACH, CLOSING, INTENTS = j('dictionary.json'), j('approach.json'), j('closing.json'), j('intents.json')['intents']
     RULES = importlib.import_module(rules)
-    # 売り場の棚。あれば、提案は「棚から絞る → 比べる」になる / the shared shelf, if this department has one
+    # 買い場の棚。あれば、提案は「棚から絞る → 比べる」になる / the shared shelf, if this department has one
     SHELF = j('shelf.json')['machines'] if (DB / 'common/shelf.json').exists() else None
 
 
@@ -107,13 +107,13 @@ SHELF_N = 12
 
 
 def shelf_of(base, sid, k, ctx, prefer=None):
-    """棚から、このお客様に見せる売り場の 12 台を決める。合う 1〜4 台・惜しい 3〜4 台・合わない残り。
+    """棚から、このお客様に見せる買い場の 12 台を決める。合う 1〜4 台・惜しい 3〜4 台・合わない残り。
     いつ作っても同じ並びになるよう、くじの代わりに場面の id で順番を決める。
     Pick the 12 machines on show for this customer: some that fit, some near misses, the rest not suitable."""
     pool = [c for c in SHELF if RULES.on_shelf(c, base, k)]
     rows = evaluate(pool, k, ctx)
     lot = lambda r: hashlib.sha1((sid + r['c']['id']).encode()).hexdigest()
-    # 本命のお手本：条件をすべて満たす中で、手ごろなもの（売り場ごとの事情は rules_*.py の shelf_cost）
+    # 本命のお手本：条件をすべて満たす中で、手ごろなもの（買い場ごとの事情は rules_*.py の shelf_cost）
     cost = lambda r: RULES.shelf_cost(r['c'], k)
     good = sorted([r for r in rows if r['fit'] == 2], key=lambda r: (-(r['c'].get(prefer) or 0) if prefer else 0, cost(r)))
     if not good:
@@ -296,7 +296,7 @@ def build(t, var):
     concern = render(t['concerns'][var['concern']], ctx)
     ordered = [p for p in talk if p['bestFirst']] + [p for p in talk if p['relevant'] and not p['bestFirst']]
     flow = [f"店員から声をかける。「{APPROACH['bases'][t['id']]['model']}」", render(t['flowAsk'], ctx),
-            *([f"売り場の {len(shelf)} 台から、{'・'.join(r['c']['name'] for r in model)} の {len(model)} 台に絞る。", f"{b['c']['name']} を本命にして、違いを見比べてもらう。"] if shelf else
+            *([f"買い場の {len(shelf)} 台から、{'・'.join(r['c']['name'] for r in model)} の {len(model)} 台に絞る。", f"{b['c']['name']} を本命にして、違いを見比べてもらう。"] if shelf else
               [f"{b['c']['name']} を本命に、{near['c']['name']} を比べる 1 台にする。"]),
             '「' + '」→「'.join(RULES.KEY_LABEL[p['key']] for p in ordered) + '」の順に話す。',
             render(t['closing'], ctx)]

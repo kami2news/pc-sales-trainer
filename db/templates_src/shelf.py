@@ -1,4 +1,4 @@
-"""売り場の棚：機種の提案で使う、メーカー名つきの練習用の機種。db/common/shelf.json を作る。
+"""買い場の棚：機種の提案で使う、メーカー名つきの練習用の機種。db/common/shelf.json を作る。
 The practice shelf: maker-level machines used in the proposal step. Writes db/common/shelf.json.
 
 - 名前はメーカー・画面の大きさ・形まで（型番は出さない）

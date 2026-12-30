@@ -179,9 +179,9 @@ const toolBtns=(find,un,c='hdt')=>{if(typeof openFind!=='function')return '';con
 // 画面の題名。スマホでは右に、探す・元に戻す / page title row
 const ttl=(t,sub='',find=1)=>`<div class="hd1"><h1 class="h1">${t}${sub?`<span>${sub}</span>`:''}</h1>${isPhone()?deptBtn()+toolBtns(find,1).replace(/<\/div>$/,PLUS&&S.view==='home'?`<a class="iconbtn" href="#settings" aria-label="設定">${ic('settings')}</a></div>`:'</div>'):''}</div>`;
 // 最高点。輪のグラフをやめ、数字だけを右にそろえる / best score as a plain right-aligned number
-/* 売り場：[id, 名前, ページ, アイコン, 中身]。切り替えの動きは settings.js / departments; the menu lives in settings.js */
+/* 買い場：[id, 名前, ページ, アイコン, 中身]。切り替えの動きは settings.js / departments; the menu lives in settings.js */
 const DEPTS=[['pc','PC','./','devices','ノート・一体型'],['camera','カメラ','camera.html','camera','ミラーレス・コンパクト・アクションカム'],['printer','プリンター','printer.html','print','家庭用インクジェット・レーザー']];
-const deptBtn=()=>{if(!PLUS)return '';const x=DEPTS.find(d=>d[0]===DP.id);return `<button type="button" class="dbtn" id="deptBtn" aria-haspopup="true" aria-expanded="false" aria-label="売り場：${x[1]}。切り替える">${ic(x[3],1)}<span>${x[1]}${ic('chevron-down')}</span></button>`};
+const deptBtn=()=>{if(!PLUS)return '';const x=DEPTS.find(d=>d[0]===DP.id);return `<button type="button" class="dbtn" id="deptBtn" aria-haspopup="true" aria-expanded="false" aria-label="買い場：${x[1]}。切り替える">${ic(x[3],1)}<span>${x[1]}${ic('chevron-down')}</span></button>`};
 const score=v=>v==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><b class="num">${Math.round(v)}</b> 点</span>`;
 /* 画面の幅：スマホ／iPad 縦／iPad 横 / breakpoints shared with the CSS */
 const PHONE='(max-width:699px)',isPhone=()=>matchMedia(PHONE).matches,TOUCH=matchMedia('(pointer:coarse)').matches;
@@ -276,7 +276,7 @@ const APK=['touch','leave','chat','greet','search','ask','push'];
 function apprView(){const sc=R.sc,ap=sc.approach,a=R.appr,e=a.end,pts=apprPts();
  const scene=`<div class="scene"><div class="date">${DP.corner}${a.work?'で作業中':'を見回っているところ'}</div><p>${esc(a.scene)}${ap.cue?esc(ap.cue):''}</p><div class="look">${ic('people')}<span>${esc(ap.look)}</span></div>${R.log.length?'':'<p class="lead">お客様は、まだこちらに話しかけていません。様子を見て、あなたから声をかけましょう。</p>'}</div>`;
  const end=e?`<div class="card pad rres ${e==='open'?(pts>=8?'ok':'wa'):'ng'}" id="cEnd" style="margin-top:16px">${ic(e==='open'?(pts>=8?'status-success':'status-warning'):'status-error',1)}<div><b>${e==='open'?`話してもらえました（${pts} / 10 点）`:'声をかける機会を逃しました'}</b><p>${esc(e==='open'?a.said[a.said.length-1].fb:D.approach.lost.tip)}</p><div class="tell"><b>言い方の例</b>「${esc(ap.model)}」</div></div></div>`:'';
- return `<div class="page full">${playBar(a.day?'今日の 3 分<span class="sub">3 / 3 声かけ</span>':a.drill?'声かけの練習':'売り場','',a.drill)}${a.drill?'':segsHtml()}<div class="hear"><div class="hmain">${scene}
+ return `<div class="page full">${playBar(a.day?'今日の 3 分<span class="sub">3 / 3 声かけ</span>':a.drill?'声かけの練習':'買い場','',a.drill)}${a.drill?'':segsHtml()}<div class="hear"><div class="hmain">${scene}
   <div class="log" id="log" aria-live="polite">${logHtml()}${end}</div>
   ${e?`<div class="foot">${a.day?`<button class="km1-btn" id="apAgain">同じお客様で、もう一度</button><button class="km1-btn km1-btn--primary" id="dayEnd">今日の 3 分をおわる</button>`:e==='open'?`<button class="km1-btn" id="apGo">このまま接客を続ける</button><button class="km1-btn km1-btn--primary" id="apNext">もう 1 問</button>`:`<button class="km1-btn" id="${a.drill?'apNext':'anyone'}">別のお客様に声をかける</button><button class="km1-btn km1-btn--primary" id="apAgain">同じお客様で、もう一度</button>`}</div>`
   :`<form class="comp" id="f"><div class="acts">${noHint()?'':`<button class="act" type="button" id="apHint">${ic('sparkle')}ヒント</button>`}${VX('chip')}${a.left?'':'<button class="act" type="button" id="apWatch">少し離れて様子を見る</button>'}</div>${inputBox(a.tries?'もうひと言、声をかける':'最初のひと言','声をかける')}</form>`}</div>
@@ -367,14 +367,14 @@ function wordsCard(){const W=ST.words||[];if(!W.length)return '';return `<div cl
 const noHint=()=>PLUS&&SET.hint==='off';
 const actsHtml=()=>`<div class="acts" role="group" aria-label="ヒントと、見せる・触ってもらう">${noHint()?'':`<button type="button" class="act" id="hint">${ic('sparkle')}ヒント</button>`}${VX('chip')}${ACTS.map(a=>`<button type="button" class="act${R.asked.has(a)?' did':''}" data-act="${a}">${ACTL[a]}</button>`).join('')}</div>`;
 
-/* 売り場の機種で選ぶ：機種 DB の本物の機種を、お客様の条件に当てる（価格は DB にないので値札で確かめる） */
+/* 買い場の機種で選ぶ：機種 DB の本物の機種を、お客様の条件に当てる（価格は DB にないので値札で確かめる） */
 function realPool(){const st=ST.shop||'all';return allModels().filter(DP.pool).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
 const some=(a,n)=>shuf(a.length).slice(0,n).map(i=>a[i]);
 function realNew(){const P=realPool(),g=some(P.filter(x=>x.fit===2),2),near=some(P.filter(x=>x.fit===1),2),bad=some(P.filter(x=>x.fit===0),6-g.length-near.length),L=[...g,...near,...bad];R.real={L:shuf(L.length).map(i=>L[i]),pick:null}}
 const STL={ok:['status-success','合う'],ng:['status-error','合わない'],unk:['status-warning','要確認']};
 function real(){const sc=R.sc,z=R.real,P=realPool(),good=P.filter(x=>x.fit===2),done=z.pick!=null,x=done?z.L[z.pick]:null,V={2:['status-success','条件に合います','ok'],1:['status-warning','ひとつ惜しいところがあります','wa'],0:['status-error','このお客様には合いません','ng']};
  const stores=[...new Set(allModels().map(m=>m.original?.store).filter(Boolean))];
- return `<div class="page full"><header class="bar"><button class="iconbtn" id="realBack" aria-label="結果に戻る">${ic('arrow-left')}</button><h1>売り場の機種で選ぶ</h1></header><div class="scroll"><div class="conds">${(sc.proposal.conditions||[]).filter(c=>c.key!=='budget'&&c.key!=='stock').map(condChip).join('')}</div>
+ return `<div class="page full"><header class="bar"><button class="iconbtn" id="realBack" aria-label="結果に戻る">${ic('arrow-left')}</button><h1>買い場の機種で選ぶ</h1></header><div class="scroll"><div class="conds">${(sc.proposal.conditions||[]).filter(c=>c.key!=='budget'&&c.key!=='stock').map(condChip).join('')}</div>
   ${stores.length?`<label class="rsel">扱う機種 <select id="shopSel"><option value="all">通常モデルだけ</option>${stores.map(s=>`<option${ST.shop===s?' selected':''} value="${esc(s)}">通常モデルと ${esc(s)} のオリジナル</option>`).join('')}</select></label>`:''}
   ${x?`<div class="card pad rres ${V[x.fit][2]}" aria-live="polite">${ic(V[x.fit][0],1)}<div><b>${esc(x.m.name)}：${V[x.fit][1]}</b><p>${x.fit===2?'価格と在庫は DB にないので、値札と在庫を確かめてからすすめます。':(x.fit===1?'気になるところは「':'合わない理由は「')+x.o.filter(y=>y.st==='ng'||(x.fit===1&&y.key===DP.soft&&y.st==='unk')).map(y=>`${y.l}：${y.t}`).join('」「')+'」です。'}${x.unk?' 「要確認」の項目は、実機か仕様表で確かめましょう。':''}</p></div></div>`:'<h2 class="h2" style="margin-bottom:12px">最初にお見せする 1 台を選んでください</h2>'}
   <div class="rgrid">${z.L.map((y,i)=>{const m=y.m;return `<button class="card rcard${z.pick===i?' on':''}" data-real="${i}"${done?' disabled':''}><span class="date">${esc(m.mk)}</span><b>${esc(m.name)}</b><span class="rpn">${esc(m.partNumber||'')}${m.original?` ・ ${esc(m.original.store)}${m.original.confirmed===false?'の専用型番':'オリジナル'}`:''}</span>
@@ -389,7 +389,7 @@ const heard=c=>{const L=(FROM[c.key]||[]).filter(x=>R.sc.needs.some(n=>n.id===x)
 const condText=c=>heard(c)?c.text:'まだ聞けていません';
 const condChip=c=>heard(c)?`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`:`<span class="cond off">${ic('status-warning',1)}${esc(c.label)}：まだ聞けていません</span>`;
 const sIc={ok:['status-success','合う'],warn:['status-warning','注意'],ng:['status-error','合わない']};
-// 売り場の棚（PC・プリンター）：場面には合い方だけがあり、名前・仕様・値段は D.shelf にある。読み込んだときに 1 つにまとめる
+// 買い場の棚（PC・プリンター）：場面には合い方だけがあり、名前・仕様・値段は D.shelf にある。読み込んだときに 1 つにまとめる
 // Scenarios store only the fit; names, specs and prices live in D.shelf and are merged once at load
 function shelfJoin(){const by=new Map((D.shelf||[]).map(m=>[m.id,m]));D.scenarios.forEach(({proposal:P})=>{if(!P.shelf)return;
  const say=(i,v)=>P.notes[i].replaceAll('{v}',v);
@@ -406,10 +406,10 @@ const cmpSet=()=>hasShelf()?R.short.map(cand):R.sc.proposal.candidates;
 const ptext=t=>cand(R.pickId)?.points?.[t.key]||t.text;
 const SHMAX=3;
 function shelfHit(){const {shelf,filters}=R.sc.proposal;return shelf.filter((c,i)=>Object.entries(R.sf).every(([g,v])=>filters.find(f=>f.g===g&&f.t===v)?.at.includes(i)))}
-/* 売り場の棚から、比べる 2〜3 台に絞る。合う・合わないはここでは見せない / narrow the shelf; no verdicts shown here */
+/* 買い場の棚から、比べる 2〜3 台に絞る。合う・合わないはここでは見せない / narrow the shelf; no verdicts shown here */
 function shelf(){const P=R.sc.proposal,H=shelfHit(),n=R.short.length,on=Object.keys(R.sf).length,G=[...new Set(P.filters.map(f=>f.g))];
  const card=c=>{const k=R.short.indexOf(c.id);return `<button class="card rcard shc${k>=0?' on':''}" data-short="${c.id}" aria-pressed="${k>=0}"><span class="shm"><span>${esc(c.mk)}</span>${k>=0?`<span class="honmei">候補 ${k+1}</span>`:''}</span><b>${esc(c.name.slice(c.mk.length+1))}</b><span class="shp num">${esc(c.price)}</span><span class="rs">${c.specs.map(esc).join('<br>')}</span>${c.tags.length?`<span class="sht">${c.tags.map(t=>`<span class="tag0">${esc(t)}</span>`).join('')}</span>`:''}</button>`};
- return `<div class="page full">${playBar(`売り場から絞る<span class="sub">${P.shelf.length} 台</span>`)}${segsHtml()}
+ return `<div class="page full">${playBar(`買い場から絞る<span class="sub">${P.shelf.length} 台</span>`)}${segsHtml()}
  <div class="scroll"><div class="conds">${P.conditions.map(condChip).join('')}</div>
  <div class="sfs" role="group" aria-label="仕様で絞る">${G.map(g=>`<label><span>${g}</span><select data-sf="${g}"${R.sf[g]?' class="on"':''}><option value="">すべて</option>${P.filters.filter(f=>f.g===g).map(f=>`<option${R.sf[g]===f.t?' selected':''}>${esc(f.t)}</option>`).join('')}</select></label>`).join('')}</div>
  <div class="shn"><span aria-live="polite"><b class="num">${H.length}</b> 台${on?` / ${P.shelf.length} 台`:''}</span>${on?'<button type="button" class="km1-btn km1-btn--subtle" id="sfClr">絞り込みを外す</button>':'<span class="date">値段と在庫は練習用です</span>'}</div>
@@ -478,7 +478,7 @@ function drill(){const last=R?.close?.drill?R.close.id:null,A=D.scenarios.filter
 // 雑談の点（0〜1）：時間がないお客様には雑談しないほど良い。ほかは打ち解けるほど良く、雑談しすぎると下がる
 function rapScore(){const sc=R.sc,st=R.st;if(sc.persona.mood.id==='hurried')return st.chats===0?1:st.chats===1?.5:0;
  return Math.max(0,(st.rapport>=2?1:st.rapport===1?.5:0)-(st.nudged?.5:0))}
-// 機種の提案 25 点：棚から絞る 10 点（合う機種が入っている 4・合わない機種を混ぜない 6）と本命 15 点。棚がない売り場は本命だけで 25 点
+// 機種の提案 25 点：棚から絞る 10 点（合う機種が入っている 4・合わない機種を混ぜない 6）と本命 15 点。棚がない買い場は本命だけで 25 点
 // 選び直しても、絞る点は最初に比べた組み合わせで付ける / the first shortlist is the one that counts
 const shortPts=()=>{const L=(R.short0||[]).map(cand);return L.length?(L.some(c=>c.fit===2)?4:0)+Math.round(6*L.filter(c=>c.fit>0).length/L.length):0};
 function propPts(){const f=cand(R.pickId)?.fit;return R.short0?.length?shortPts()+(f===2?15:f===1?7:0):f===2?25:f===1?12:0}
@@ -515,12 +515,12 @@ function result(){const sc=R.sc,s=R.score,d=R.prev==null?null:s.tot-R.prev;
  return `<div class="page full"><header class="bar"><a class="iconbtn" href="#home" aria-label="戻る">${ic('arrow-left')}</a><h1>練習の結果</h1></header><div class="scroll"><div class="two eq">
  <div><div class="accent hero">${ring(s.tot,isPhone()?120:144,12,'var(--brand-stroke)').replace(/font-size:\d+px">(\d+)<\/b>/,`font-size:${isPhone()?28:40}px">$1<br><span class="note" style="font-weight:400">/ 100 点</span></b>`)}<div><div class="eyebrow">${esc(sc.title)}</div><div class="verd">${verdict(s.tot)}</div><div class="date" style="margin:-4px 0 8px">${s.tot>=PASS?`合格ラインは ${PASS} 点です`:`合格まで あと ${PASS-s.tot} 点`}</div>${d!=null?`<span class="plus" style="${d<0?'background:var(--warning-tint);color:var(--warning-ink)':''}">前回から ${d>=0?'+':'−'}${Math.abs(d)} 点</span>`:''}</div></div>
   <div class="lbl"><span>項目ごとの点</span><span>押すと、その段だけ練習</span></div><ul class="mets">${Object.keys(PARTS).map(met).join('')}</ul>
-  ${R.short0?.length?`<div class="lbl"><span>売り場で絞った機種</span><span>${sc.proposal.shelf.length} 台から ${R.short0.length} 台</span></div><ul class="nx">${R.short0.map(cand).map(c=>okRow(c.fit===2,c.name,c.feedback)).join('')}</ul>`:''}
+  ${R.short0?.length?`<div class="lbl"><span>買い場で絞った機種</span><span>${sc.proposal.shelf.length} 台から ${R.short0.length} 台</span></div><ul class="nx">${R.short0.map(cand).map(c=>okRow(c.fit===2,c.name,c.feedback)).join('')}</ul>`:''}
   <div class="lbl"><span>お手本の流れ</span></div><ul class="nx fl">${(sc.modelFlow||[]).map((x,i)=>`<li><span class="no">${i+1}</span><span>${esc(x)}</span></li>`).join('')}</ul></div>
  <div><div class="lbl"><span>次に意識すること</span></div><div><ul class="nx">${np.map((x,i)=>`<li><span>${x.warn?`<span class="no">${i+1}</span>`:`<span class="okc">${ic('status-success',1)}</span>`}</span><span><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span></li>`).join('')}</ul></div>
   <button class="rowi" id="toReview"><span class="tx"><span class="tt">言葉ごとのふりかえり</span><span class="ss">話した言葉を、ひとつずつ見直す</span></span>${ic('chevron-right')}</button>
   ${knowCards().length?`<div class="lbl"><span>この場面で使う知識</span><span>確認問題で習得</span></div><div class="rows">${knowCards().map(k=>`<button class="rowi" data-kcard="${k.id}">${kState(k)}<span class="tx"><span class="tt">${esc(k.title)}</span><br><span class="ss">${mastered(k.id)?'習得済み':'まだ習得していません'}</span></span>${ic('chevron-right')}</button>`).join('')}</div>`:''}
-  ${sc.proposal.rules&&realPool().some(x=>x.fit)?`<div class="lbl"><span>つぎは本物の機種で</span></div><div><b>このお客様に、売り場のどれを見せますか</b><p class="date" style="margin:4px 0 12px">機種 DB の実在の機種 6 台から選びます。点数には入りません。</p><button class="km1-btn" id="toReal">売り場の機種で選ぶ</button></div>`:''}${wordsCard()}
+  ${sc.proposal.rules&&realPool().some(x=>x.fit)?`<div class="lbl"><span>つぎは本物の機種で</span></div><div><b>このお客様に、買い場のどれを見せますか</b><p class="date" style="margin:4px 0 12px">機種 DB の実在の機種 6 台から選びます。点数には入りません。</p><button class="km1-btn" id="toReal">買い場の機種で選ぶ</button></div>`:''}${wordsCard()}
  </div></div></div>
  <div class="foot"><button class="km1-btn${wk?'':' km1-btn--primary'}" data-start="${sc.id}">最初からもう一度</button>${wk?`<button class="km1-btn km1-btn--primary" data-part="${wk}">${PARTS[wk][0]}だけやり直す</button>`:''}</div></div>`}
 /* ふりかえり */
@@ -615,7 +615,7 @@ const dayOf=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth()
 const isDue=s=>s.run===0||dayOf(s.t)+GAP[Math.min(s.run,5)]*DAY<=Date.now();
 const wrongIds=()=>new Set(Object.entries(qStat()).filter(([,s])=>!s.run).map(([k])=>k));
 const dueIds=()=>Object.entries(qStat()).filter(([k,s])=>isDue(s)&&qExists(k)).sort((a,b)=>a[1].run-b[1].run||a[1].t-b[1].t).map(([k])=>k);
-/* 売り場の機種で答える：機種 DB の値から、毎回ちがう 4 台を出す。値が分からない機種は使わない */
+/* 買い場の機種で答える：機種 DB の値から、毎回ちがう 4 台を出す。値が分からない機種は使わない */
 function dbMake(id){const T=DBQ.find(x=>x.id===id),A=allModels().filter(DP.quizOk),g=pick(A.filter(T.g));if(!g)return null;const L=[g],used=new Set([DP.ser(g)]);
  for(const m of some(A.filter(T.b),400)){if(L.length===4)break;const k=DP.ser(m);if(used.has(k))continue;used.add(k);L.push(m)}
  if(L.length<4)return null;const o=shuf(4);return{kind:'db',id:T.id,category:T.cat,question:T.q,models:o.map(i=>L[i]),answer:o.indexOf(0),explanation:T.ex,knowledgeId:T.kid,T}}
@@ -627,7 +627,7 @@ const qPrep=q=>{if(!q||q.kind)return q;const o=shuf(q.choices.length);return{...
 const qById=id=>PLUS&&id.startsWith('new-')?newMake(id):DBQ.some(x=>x.id===id)?dbMake(id):qPrep(qAll().find(q=>q.id===id));
 // 出す順：まだ解いていない問題と、復習の日が来た問題を先に / unseen and due questions first
 function qPick(pool,n){const st=qStat();return pool.map(q=>[(!st[q.id]?0:isDue(st[q.id])?.3:1.2)+Math.random()*.9,q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
-// 問題数は全部の売り場で共通（設定の画面にもある） / shared across departments
+// 問題数は全部の買い場で共通（設定の画面にもある） / shared across departments
 const QN=()=>{const n=PLUS&&SET.qn||ST.qn;return[5,10,20].includes(n)?n:5};
 function quizStart(cat){const n=QN();let L;
  if(cat==='__rev'||cat==='__wrong')L=dueIds().slice(0,n).map(qById);
@@ -650,7 +650,7 @@ function quiz(){const cats=D.knowledge.categories,z=S.quiz;
   return `<div class="page"><div class="scroll">${ttl('クイズ')}<div class="two eq"><div>
   <div class="accent" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1 1 200px"><div class="eyebrow">今日の復習</div><b style="font-size:20px;line-height:28px">${due.length?`${due.length} 問`:'ありません'}</b><div class="date">${due.length?'忘れたころに、もう一度出します。正解が続くと、次に出る日が延びます。':Object.keys(st).length?'次の復習の日まで、新しい問題を解きましょう。':'問題を解くと、復習の日が決まります。'}</div></div><button class="km1-btn km1-btn--primary" data-qs="${due.length?'__rev':''}">${due.length?'復習する':`おまかせで ${QN()} 問解く`}</button></div>
   <div class="lbl"><span>出し方を選ぶ</span></div><div class="qtop" style="margin-top:8px"><span class="date">1 回の問題数</span>${seg()}</div>
-  <div class="rows">${row('','','おまかせ','4 択・売り場の機種・自分の言葉をまぜて出す')}${row('__db','','売り場の機種で答える',`お客様のひと言に合う 1 台を選ぶ。毎回ちがう機種（${DBQ.length} 種類）`)}${row('__w','','自分の言葉で答える',`${DP.wq}に、書いて答える（${WR().length} 問）`)}${PLUS&&newPairs().length?row('__new','','新しい機種の変わった点',`同じ名前の前の機種と、何が変わったかを答える（${newPairs().length} 機種）`):''}</div></div>
+  <div class="rows">${row('','','おまかせ','4 択・買い場の機種・自分の言葉をまぜて出す')}${row('__db','','買い場の機種で答える',`お客様のひと言に合う 1 台を選ぶ。毎回ちがう機種（${DBQ.length} 種類）`)}${row('__w','','自分の言葉で答える',`${DP.wq}に、書いて答える（${WR().length} 問）`)}${PLUS&&newPairs().length?row('__new','','新しい機種の変わった点',`同じ名前の前の機種と、何が変わったかを答える（${newPairs().length} 機種）`):''}</div></div>
   <div><div class="lbl"><span>分類から選ぶ</span><span>${all} 問中 ${fix} 問が定着</span></div>
   <div class="rows">${cats.map(c=>{const a=ST.quiz.filter(x=>x.cat===c.id).slice(-30),r=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):null;return row(c.id,c.id,esc(c.name),`${qAll().filter(q=>q.category===c.id).length} 問`,r==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><b class="num">${r}</b> %</span>`)}).join('')}</div>
   <p class="date" style="margin-top:12px">右は最近の正答率です。「定着」は、日を空けて 3 回続けて正解した問題です。</p></div></div></div></div>`}
@@ -662,7 +662,7 @@ function quiz(){const cats=D.knowledge.categories,z=S.quiz;
   :q.kind==='w'?(done?`<div class="mine"><span class="date">あなたの答え</span>${esc(z.ans)}</div>`:`<form id="f" class="qw">${VX('stat')}<div class="field"><textarea id="in" rows="3" aria-label="お客様に話すように書いてください" placeholder="お客様に話すように書いてください" enterkeyhint="send" autocomplete="off"></textarea></div>${VX('mic')}<button class="km1-btn km1-btn--primary">${ic('send',1)}答える</button></form>`)
   :`<div class="ops">${q.choices.map((o,j)=>`<button class="op${done?(j===q.answer?' right':j===z.ans?' wrong':''):''}" data-qa="${j}" ${done?'aria-disabled="true"':''}>${esc(o)}</button>`).join('')}</div>`;
  const w=q.kind==='w'&&done?`<p style="margin:4px 0 0;font-size:14px;line-height:24px">${esc(z.own?'自分で「言えていた」に直しました。':z.j.feedback)}</p><ul class="cpt">${q.points.map(x=>{const h=x.keywords.some(y=>norm(z.ans,false).includes(norm(y,false)));return `<li class="${h?'on':''}">${h?ic('status-success',1):'<span class="dash"></span>'}<span>${esc(x.label)}</span></li>`}).join('')}</ul><div class="tell"><b>言い方の例</b>「${esc(q.model)}」</div>${ok?'':`<button type="button" class="klink" id="qown" style="background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">意味は言えていた（正解にする）</button>`}`:'';
- return `<div class="page full"><header class="bar"><button class="iconbtn" id="qback" aria-label="クイズをやめて一覧に戻る">${ic('arrow-left')}</button><h1 class="one">${{__rev:'復習',__db:'売り場の機種で答える',__w:'自分の言葉で答える',__new:'新しい機種の変わった点',__day:'今日の 3 分'}[z.cat]||'クイズ'}<span class="sub">${z.cat==='__day'?`1 / 3 クイズ ${z.i+1} 問目`:`${z.i+1} / ${z.list.length} 問`}</span></h1></header>${meter(100*(z.i+(done?1:0))/z.list.length)}<div class="scroll">
+ return `<div class="page full"><header class="bar"><button class="iconbtn" id="qback" aria-label="クイズをやめて一覧に戻る">${ic('arrow-left')}</button><h1 class="one">${{__rev:'復習',__db:'買い場の機種で答える',__w:'自分の言葉で答える',__new:'新しい機種の変わった点',__day:'今日の 3 分'}[z.cat]||'クイズ'}<span class="sub">${z.cat==='__day'?`1 / 3 クイズ ${z.i+1} 問目`:`${z.i+1} / ${z.list.length} 問`}</span></h1></header>${meter(100*(z.i+(done?1:0))/z.list.length)}<div class="scroll">
  <div class="prose q1"><div class="qh"><span class="pbadge">${esc((cats.find(c=>c.id===q.category)||{}).name||'')}</span><h2 class="qq">${esc(q.question)}</h2>${q.kind==='db'&&!done?'<p class="date" style="margin:-8px 0 12px">値札のつもりで、1 台選んでください。</p>':''}</div>
  <div class="qb0">${body}</div>
  ${done?`<div class="qr"><div class="fb ${ok?'ok':q.kind==='w'&&z.j.score===1?'wa':'ng'}" id="qres" style="font-size:16px;line-height:24px;margin-top:16px">${ic(ok?'status-success':q.kind==='w'&&z.j.score===1?'status-warning':'status-error',1)}<b>${ok?'正解です':q.kind==='w'&&z.j.score===1?'あとひと言です':'ちがいます'}</b></div>${w}${q.explanation?`<p style="margin:4px 0 0">${esc(q.explanation)}</p>`:''}${k&&(z.lost||[]).includes(k.id)&&!ok?`<p class="date" style="margin:8px 0 0;color:var(--warning-ink)">「${esc(k.title)}」の習得を外しました。読み直して、確認問題に解き直しましょう。</p>`:''}${k?`<a href="#learn" data-kcard="${k.id}" class="klink">${ic('book')}知識：${esc(k.title)}</a>`:''}</div>`:''}</div></div>

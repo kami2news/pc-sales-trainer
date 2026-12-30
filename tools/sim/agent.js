@@ -63,7 +63,7 @@ window.simRun=async(p,PH)=>{
   out.over=R().st.over;out.cov=R().sc.needs.filter(n=>R().rev.has(n.id)).length/R().sc.needs.length;
   out.flow.push('hear');const hid=R().st.over&&!q('#toCmp');if(hid)uis('提案に進めない','');
   await click('#toCmp','比べる');
-  if(q('[data-short]')){ // 売り場の 12 台から絞る / narrow the shelf
+  if(q('[data-short]')){ // 買い場の 12 台から絞る / narrow the shelf
    const H=sc.proposal.shelf,g=f=>H.filter(c=>c.fit===f),mix=a=>a.slice().sort(()=>rnd()-.5),good=ch(p.know);
    if(ch(.3)){const e=qa('[data-sf]')[Math.floor(rnd()*qa('[data-sf]').length)],o=[...e.options].slice(1);if(o.length){e.value=one(o).value;e.dispatchEvent(new Event('change',{bubbles:true}));await tick();audit('絞る');await click('#sfClr','絞る')}}
    const L=good?[...mix(g(2)).slice(0,2),...mix(g(1))].slice(0,ch(.5)?3:2):mix(H).slice(0,3);if(L.length<2)L.push(mix(g(0))[0]);

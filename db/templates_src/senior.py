@@ -8,7 +8,7 @@ t = dict(
  opening=['ああ、Windows 10 がもう終わったって聞いてね、買い替えたほうがいいのかと思って。', 'ああ、うちのパソコンが古くなってね、新しいのを見に来たんだよ。'],
  params=dict(
   who=dict(label='来店者', options=dict(
-   man=dict(label='70 代の男性（1 人）', values=dict(who_summary='70 代の男性。10 年使ったノートの買い替え', who_scene='新聞の切り抜きを持って、売り場の入口で立ち止まっている。', partnerLine='わたしと家内だね。家内はほとんど写真を見るだけ。')),
+   man=dict(label='70 代の男性（1 人）', values=dict(who_summary='70 代の男性。10 年使ったノートの買い替え', who_scene='新聞の切り抜きを持って、買い場の入口で立ち止まっている。', partnerLine='わたしと家内だね。家内はほとんど写真を見るだけ。')),
    couple=dict(label='70 代の夫婦', values=dict(who_summary='70 代の夫婦。10 年使ったノートの買い替え', who_scene='夫婦で、大きな画面の機種の前で話している。', partnerLine='2 人で使うよ。家内は料理のレシピを見るのに使ってる。')),
    woman=dict(label='60 代の女性（1 人）', values=dict(who_summary='60 代の女性。10 年使ったノートの買い替え', who_scene='娘に勧められて、メモを持って来店した。', partnerLine='わたし 1 人で使います。')),
   )),
