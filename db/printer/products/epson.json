@@ -44,13 +44,27 @@
    "weightKg": 6.6,
    "released": "2026-10",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "6 色の染料。写真とはがき向け",
-    "インクは「カニ」。はがきと写真用紙を上下のトレイに分けて入れられる"
+    "インクは「カニ」。はがきと写真用紙を上下のトレイに分けて入れられる",
+    "CD・DVD への印刷は、別売りのトレイが要る"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/ep889a/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ep-819a",
@@ -93,13 +107,27 @@
    "weightKg": 6.8,
    "released": "2026-10",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "EP-889A より画面が小さく、印刷の費用は高め",
-    "SD カードに対応"
+    "SD カードに対応",
+    "CD・DVD への印刷は、別売りのトレイが要る"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/ep819a/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ep-719a",
@@ -142,12 +170,26 @@
    "weightKg": 6.0,
    "released": "2026-10",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
-    "6 色で手ごろな写真向け。両面は自分で裏返す"
+    "6 色で手ごろな写真向け。両面は自分で裏返す",
+    "CD・DVD への印刷は、別売りのトレイが要る"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/ep719a/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ep-988a3",
@@ -190,13 +232,27 @@
    "weightKg": 8.5,
    "released": "2025-11",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "A3 は後ろから 1 枚ずつ。原稿を読む台は A4 まで",
     "6 色の染料"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/ep988a3/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ep-315",
@@ -239,12 +295,25 @@
    "weightKg": 5.0,
    "released": "2023-02",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "印刷だけの 6 色機。コピーとスキャンはできない"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/ep315/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ep-50v",
@@ -287,12 +356,25 @@
    "weightKg": 8.5,
    "released": "2017-11",
    "year": 2017,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "A3 ノビの写真まで刷れる印刷専用機"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/ep50v/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-559a",
@@ -335,13 +417,26 @@
    "weightKg": 5.4,
    "released": "2026-10",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "黒が顔料で、普通紙の文字がくっきり",
     "前から給紙する"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/ew559a/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-456a",
@@ -384,12 +479,24 @@
    "weightKg": 4.3,
    "released": "2024-02",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "後ろから給紙する小さめの 4 色機"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/ew456a/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-056a",
@@ -432,12 +539,26 @@
    "weightKg": 4.0,
    "released": "2024-02",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "必要な機能だけの入門機。画面はない"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/ew056a/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-pf-81",
@@ -480,13 +601,23 @@
    "weightKg": 2.6,
    "released": "2024-10",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "9 型の画面で、はがきの宛名とデザインが本体だけで作れる",
     "A4 は刷れない"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/pf81/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-pf-71",
@@ -529,12 +660,19 @@
    "weightKg": 1.8,
    "released": "2016-01",
    "year": 2016,
+   "next": null,
+   "shops": [
+    "ノジマ",
+    "ケーズ"
+   ],
    "notes": [
     "持ち手のある小型機。A4 は刷れない"
    ],
    "sources": [
     "https://www.epson.jp/products/colorio/pf71/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ep-m476t",
@@ -577,13 +715,27 @@
    "weightKg": 4.1,
    "released": "2023-11",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "ボトルのインクで、印刷の費用がとても低い",
     "黒も染料なので、普通紙の細かい字は顔料より柔らかい"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/epm476t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ep-m553t",
@@ -626,12 +778,20 @@
    "weightKg": 5.6,
    "released": "2021-02",
    "year": 2021,
+   "next": null,
+   "shops": [
+    "ヤマダ",
+    "ケーズ",
+    "直販"
+   ],
    "notes": [
     "使い切りサイズのボトルが選べる"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/epm553t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-m638t",
@@ -674,12 +834,26 @@
    "weightKg": 5.7,
    "released": "2025-07",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "前に 250 枚入り、書類をたくさん刷る家庭向け"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm638t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-m678ft",
@@ -722,12 +896,26 @@
    "weightKg": 7.3,
    "released": "2025-07",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "EW-M638T に、原稿を続けて読む装置（30 枚・両面も）とファクスを付けた形"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm678ft/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-m757t",
@@ -770,12 +958,25 @@
    "weightKg": 6.3,
    "released": "2024-11",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "黒が 2 種類の 5 色。文字も写真も刷る家庭向け"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm757t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-m873t",
@@ -818,12 +1019,26 @@
    "weightKg": 8.4,
    "released": "2020-12",
    "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "写真向けの 6 色エコタンク。厚紙（1.3 mm）もまっすぐ通る"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm873t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-m973a3t",
@@ -866,13 +1081,27 @@
    "weightKg": 11.1,
    "released": "2021-02",
    "year": 2021,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "A3 ノビまで刷れる 6 色エコタンク。A3 は後ろから 50 枚まで",
     "原稿を読む台は A4 まで"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm973a3t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-m5610ft",
@@ -915,12 +1144,25 @@
    "weightKg": 9.7,
    "released": "2020-07",
    "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "A3 を低い費用で刷れる。原稿を続けて読む装置とファクス付き"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/ewm5610ft/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-px-m161t",
@@ -958,18 +1200,30 @@
    "sizeMm": [
     375,
     347,
-    231
+    237
    ],
    "weightKg": 5.0,
    "released": "2023-11",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "黒だけの複合機。カラーは刷れない",
     "原稿を 30 枚まで続けて読める"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm161t_pxs161t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-px-s161t",
@@ -1012,12 +1266,24 @@
    "weightKg": 3.4,
    "released": "2023-11",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "黒だけの印刷専用機"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm161t_pxs161t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-px-m270t",
@@ -1060,12 +1326,20 @@
    "weightKg": 6.2,
    "released": "2019-05",
    "year": 2019,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ヤマダ",
+    "ノジマ"
+   ],
    "notes": [
     "黒だけの複合機。前に 250 枚入り、両面も自動"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm270ft_m270t_s270t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-px-m270ft",
@@ -1094,7 +1368,7 @@
    "disc": false,
    "sd": false,
    "lcd": 2.4,
-   "touch": false,
+   "touch": true,
    "wifi": true,
    "wifi5": false,
    "lan": true,
@@ -1108,12 +1382,24 @@
    "weightKg": 7.3,
    "released": "2019-05",
    "year": 2019,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "PX-M270T に、原稿を続けて読む装置とファクスを付けた形"
    ],
    "sources": [
     "https://www.epson.jp/products/ecotank/pxm270ft_m270t_s270t/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-ew-m531f",
@@ -1156,61 +1442,25 @@
    "weightKg": 6.4,
    "released": "2026-10",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "小さめの本体に、原稿を続けて読む装置（30 枚）とファクス"
    ],
    "sources": [
     "https://www.epson.jp/products/bizprinter/ewm531f/spec.htm"
-   ]
-  },
-  {
-   "id": "epson-px-m730f",
-   "name": "ビジネス PX-M730F",
-   "partNumber": "PX-M730F",
-   "type": "inkjet",
-   "form": "mfp",
-   "supply": "cart",
-   "inkKind": "pig",
-   "colors": 4,
-   "mono": false,
-   "maxPaper": "A4",
-   "speedMono": 21,
-   "speedColor": 11,
-   "costMono": 3.9,
-   "costColor": 11.6,
-   "costPhoto": null,
-   "trayFront": 250,
-   "trayBack": 0,
-   "hagaki": 65,
-   "duplex": true,
-   "duplexHagaki": false,
-   "adf": 35,
-   "adfDuplex": false,
-   "fax": true,
-   "disc": false,
-   "sd": false,
-   "lcd": 2.7,
-   "touch": true,
-   "wifi": true,
-   "wifi5": true,
-   "lan": true,
-   "battery": false,
-   "phone": false,
-   "sizeMm": [
-    425,
-    379,
-    249
    ],
-   "weightKg": 8.9,
-   "released": "2020-10",
-   "year": 2020,
-   "notes": [
-    "全色が顔料。前に 250 枚入る",
-    "原稿を続けて読む装置（35 枚）とファクス付き"
-   ],
-   "sources": [
-    "https://www.epson.jp/products/bizprinter/pxm730f/spec.htm"
-   ]
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-px-s505",
@@ -1253,12 +1503,25 @@
    "weightKg": 3.2,
    "released": "2023-02",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "印刷だけ。全色が顔料"
    ],
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxs505/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "epson-px-s06",
@@ -1301,13 +1564,1594 @@
    "weightKg": 1.7,
    "released": "2019-05",
    "year": 2019,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "電池を内蔵した持ち運び用。給紙は 20 枚まで",
     "全色が顔料"
    ],
    "sources": [
     "https://www.epson.jp/products/bizprinter/pxs06/spec.htm"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-ep-887a",
+   "name": "カラリオ EP-887A",
+   "partNumber": "EP-887A",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "dye",
+   "colors": 6,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": null,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": 14.8,
+   "costPhoto": 26.2,
+   "trayFront": 100,
+   "trayBack": 1,
+   "hagaki": 60,
+   "duplex": true,
+   "duplexHagaki": true,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": true,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    349,
+    340,
+    142
+   ],
+   "weightKg": 6.7,
+   "released": "2024-10",
+   "year": 2024,
+   "next": "EP-889A",
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "EP-889A の前の世代。5 GHz の Wi-Fi には対応しない",
+    "SD カードが使えて、CD・DVD 用のトレイも付く"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/colorio/ep887a/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-ep-817a",
+   "name": "カラリオ EP-817A",
+   "partNumber": "EP-817A",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "dye",
+   "colors": 6,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": null,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": 21.2,
+   "costPhoto": 37.3,
+   "trayFront": 100,
+   "trayBack": 1,
+   "hagaki": 60,
+   "duplex": true,
+   "duplexHagaki": true,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": true,
+   "lcd": 2.7,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    390,
+    339,
+    141
+   ],
+   "weightKg": 6.8,
+   "released": "2024-10",
+   "year": 2024,
+   "next": "EP-819A",
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "EP-819A の前の世代。カラー 1 枚の費用は同じ。CD・DVD 用のトレイも付く"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/colorio/ep817a/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-ep-717a",
+   "name": "カラリオ EP-717A",
+   "partNumber": "EP-717A",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "dye",
+   "colors": 6,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": null,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": 21.2,
+   "costPhoto": 37.3,
+   "trayFront": 100,
+   "trayBack": 0,
+   "hagaki": 40,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": true,
+   "lcd": 1.4,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    390,
+    338,
+    163
+   ],
+   "weightKg": 6.0,
+   "released": "2024-10",
+   "year": 2024,
+   "next": "EP-719A",
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "EP-719A の前の世代。両面は自分で裏返す。CD・DVD 用のトレイも付く"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/colorio/ep717a/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-sc-px1v",
+   "name": "プロセレクション SC-PX1V",
+   "partNumber": "SC-PX1V",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 10,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": null,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": 24.1,
+   "trayFront": 0,
+   "trayBack": 120,
+   "hagaki": 50,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    515,
+    368,
+    185
+   ],
+   "weightKg": 12.6,
+   "released": "2020-07",
+   "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "作品を刷る方向けの、顔料 10 色の印刷専用機"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/pro/scpx1v/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-sc-px1vl",
+   "name": "プロセレクション SC-PX1VL",
+   "partNumber": "SC-PX1VL",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 10,
+   "mono": false,
+   "maxPaper": "A2 ノビ",
+   "speedMono": null,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": 21.6,
+   "trayFront": 0,
+   "trayBack": 120,
+   "hagaki": 50,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    615,
+    368,
+    199
+   ],
+   "weightKg": 14.8,
+   "released": "2020-09",
+   "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "SC-PX1V の A2 ノビ版。作品を刷る方向け"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/pro/scpx1vl/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-m731f",
+   "name": "ビジネス PX-M731F",
+   "partNumber": "PX-M731F",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 25,
+   "speedColor": 12,
+   "costMono": 4.4,
+   "costColor": 11.7,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 0,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 35,
+   "adfDuplex": false,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    388,
+    277
+   ],
+   "weightKg": 10.5,
+   "released": "2026-10",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "全色が顔料。前に 250 枚入り、1 分に 25 枚",
+    "原稿を 35 枚まで続けて読める（片面ずつ）。ファクス付き"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm731f/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-m6010f",
+   "name": "ビジネス PX-M6010F",
+   "partNumber": "PX-M6010F",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 25,
+   "speedColor": 12,
+   "costMono": 3.2,
+   "costColor": 10.4,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": true,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    515,
+    450,
+    285
+   ],
+   "weightKg": 17.6,
+   "released": "2020-10",
+   "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 ノビまで刷れて、A3 の原稿も読める顔料の複合機",
+    "原稿の両面を一度に読める（50 枚）。ファクス付き"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm6011f_m6010f/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": true
+  },
+  {
+   "id": "epson-px-m6011f",
+   "name": "ビジネス PX-M6011F",
+   "partNumber": "PX-M6011F",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 25,
+   "speedColor": 12,
+   "costMono": 3.2,
+   "costColor": 10.4,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 50,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": true,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    515,
+    450,
+    350
+   ],
+   "weightKg": 20.0,
+   "released": "2020-10",
+   "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "PX-M6010F に、給紙の段をもう 1 つ足した形",
+    "原稿の両面を一度に読める（50 枚）。ファクス付き"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm6011f_m6010f/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": true
+  },
+  {
+   "id": "epson-px-s6010",
+   "name": "ビジネス PX-S6010",
+   "partNumber": "PX-S6010",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 25,
+   "speedColor": 12,
+   "costMono": 3.2,
+   "costColor": 10.4,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 1,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": true,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    515,
+    400,
+    298
+   ],
+   "weightKg": 13.7,
+   "released": "2021-06",
+   "year": 2021,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 ノビまで刷れる、書類向けの印刷専用機"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxs6010/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s5010",
+   "name": "ビジネス PX-S5010",
+   "partNumber": "PX-S5010",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 15,
+   "speedColor": 11,
+   "costMono": 3.3,
+   "costColor": 10.5,
+   "costPhoto": null,
+   "trayFront": 200,
+   "trayBack": 50,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    476,
+    369,
+    159
+   ],
+   "weightKg": 8.5,
+   "released": "2018-10",
+   "year": 2018,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "A3 ノビまで刷れる、低くて軽めの印刷専用機"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxs5010/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s730",
+   "name": "ビジネス PX-S730",
+   "partNumber": "PX-S730",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 21,
+   "speedColor": 11,
+   "costMono": 3.9,
+   "costColor": 11.6,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 0,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    378,
+    164
+   ],
+   "weightKg": 5.9,
+   "released": "2022-10",
+   "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "印刷だけ。前に 250 枚入る、低い形"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxs730/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s155",
+   "name": "ビジネス PX-S155",
+   "partNumber": "PX-S155",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 15,
+   "speedColor": null,
+   "costMono": 3.1,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 0,
+   "trayBack": 100,
+   "hagaki": 30,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    392,
+    264,
+    148
+   ],
+   "weightKg": 3.2,
+   "released": "2023-02",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "黒だけの、軽い印刷専用機"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxs155/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-m887f",
+   "name": "ビジネス PX-M887F",
+   "partNumber": "PX-M887F",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 25,
+   "speedColor": 25,
+   "costMono": 2.9,
+   "costColor": 9.6,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 80,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    535,
+    357
+   ],
+   "weightKg": 19.1,
+   "released": "2022-11",
+   "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "カラーも 1 分に 25 枚の事務所向け。ファクス付き"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm887f_pxs887/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s887",
+   "name": "ビジネス PX-S887",
+   "partNumber": "PX-S887",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 25,
+   "speedColor": 25,
+   "costMono": 2.9,
+   "costColor": 9.6,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 80,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    535,
+    357
+   ],
+   "weightKg": 15.7,
+   "released": "2022-11",
+   "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "PX-M887F の、印刷だけの形"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm887f_pxs887/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-m382f",
+   "name": "ビジネス PX-M382F",
+   "partNumber": "PX-M382F",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 25,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 80,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    535,
+    357
+   ],
+   "weightKg": 18.6,
+   "released": "2023-09",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン"
+   ],
+   "notes": [
+    "黒だけの事務所向け複合機。ファクス付き"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm382f_pxs382_pxs383l/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s382",
+   "name": "ビジネス PX-S382",
+   "partNumber": "PX-S382",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 25,
+   "speedColor": null,
+   "costMono": 2.2,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 80,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    535,
+    357
+   ],
+   "weightKg": 14.7,
+   "released": "2023-09",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "黒だけの、印刷専用の事務所向け"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm382f_pxs382_pxs383l/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s383l",
+   "name": "ビジネス PX-S383L",
+   "partNumber": "PX-S383L",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "big",
+   "inkKind": "pig",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 25,
+   "speedColor": null,
+   "costMono": 0.7,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 80,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    535,
+    357
+   ],
+   "weightKg": 15.1,
+   "released": "2023-09",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン"
+   ],
+   "notes": [
+    "PX-S382 と同じ形で、大容量のインク。モノクロ 1 枚 約 0.7 円"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/pxm382f_pxs382_pxs383l/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-m6712ft",
+   "name": "エコタンク PX-M6712FT",
+   "partNumber": "PX-M6712FT",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 25,
+   "speedColor": 25,
+   "costMono": 1.0,
+   "costColor": 2.2,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 50,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": true,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    515,
+    500,
+    350
+   ],
+   "weightKg": 21.0,
+   "released": "2020-07",
+   "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "A3 の原稿も読めるタンク式。カラーも 1 分に 25 枚",
+    "原稿の両面を一度に読める（50 枚）。ファクス付き"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/ecotank/pxm6712ft_m6711ft/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": true
+  },
+  {
+   "id": "epson-px-m6711ft",
+   "name": "エコタンク PX-M6711FT",
+   "partNumber": "PX-M6711FT",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 25,
+   "speedColor": 12,
+   "costMono": 1.0,
+   "costColor": 2.2,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 50,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": true,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    515,
+    500,
+    350
+   ],
+   "weightKg": 20.7,
+   "released": "2020-07",
+   "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "A3 の原稿も読めるタンク式。カラーは 1 分に 12 枚",
+    "原稿の両面を一度に読める（50 枚）。ファクス付き"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/ecotank/pxm6712ft_m6711ft/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": true
+  },
+  {
+   "id": "epson-px-m791ft",
+   "name": "エコタンク PX-M791FT",
+   "partNumber": "PX-M791FT",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 25,
+   "speedColor": 25,
+   "costMono": 1.0,
+   "costColor": 2.2,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 50,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    500,
+    350
+   ],
+   "weightKg": 17.8,
+   "released": "2020-07",
+   "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "A4 の事務所向けタンク式。給紙が 3 か所で 550 枚",
+    "原稿の両面を一度に読める（50 枚）。ファクス付き"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/ecotank/pxm791ft/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s6710t",
+   "name": "エコタンク PX-S6710T",
+   "partNumber": "PX-S6710T",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 25,
+   "speedColor": 25,
+   "costMono": 1.0,
+   "costColor": 2.2,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 50,
+   "hagaki": 65,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.4,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    515,
+    500,
+    350
+   ],
+   "weightKg": 17.0,
+   "released": "2020-10",
+   "year": 2020,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "A3 ノビまで刷れる、印刷だけのタンク式"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/ecotank/pxs6710t/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s170t",
+   "name": "エコタンク PX-S170T",
+   "partNumber": "PX-S170T",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 15,
+   "speedColor": null,
+   "costMono": 0.5,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 150,
+   "trayBack": 0,
+   "hagaki": 30,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    375,
+    267,
+    161
+   ],
+   "weightKg": 3.5,
+   "released": "2018-10",
+   "year": 2018,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "黒だけの、小さい印刷専用機。前に 150 枚入る"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/ecotank/pxs170t/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-px-s270t",
+   "name": "エコタンク PX-S270T",
+   "partNumber": "PX-S270T",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 20,
+   "speedColor": null,
+   "costMono": 0.5,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 1,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    375,
+    347,
+    151
+   ],
+   "weightKg": 4.5,
+   "released": "2019-05",
+   "year": 2019,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "黒だけの印刷専用機。前に 250 枚入り、両面も自動"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/ecotank/pxm270ft_m270t_s270t/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-lp-s180d",
+   "name": "LP-S180D",
+   "partNumber": "LP-S180D",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 30,
+   "speedColor": null,
+   "costMono": 4.6,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 300,
+   "trayBack": 120,
+   "hagaki": 20,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    375,
+    393,
+    265
+   ],
+   "weightKg": 14.0,
+   "released": "2017-09",
+   "year": 2017,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "USB だけでつなぐモノクロレーザー"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/lps180/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-lp-s180dn",
+   "name": "LP-S180DN",
+   "partNumber": "LP-S180DN",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 30,
+   "speedColor": null,
+   "costMono": 4.6,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 300,
+   "trayBack": 120,
+   "hagaki": 20,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    375,
+    393,
+    265
+   ],
+   "weightKg": 14.0,
+   "released": "2017-09",
+   "year": 2017,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "LP-S180D に、有線 LAN を足した形。Wi-Fi はない"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/lps180/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "epson-lp-s380dn",
+   "name": "LP-S380DN",
+   "partNumber": "LP-S380DN",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 40,
+   "speedColor": null,
+   "costMono": 4.0,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 300,
+   "trayBack": 120,
+   "hagaki": 20,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    375,
+    393,
+    285
+   ],
+   "weightKg": 14.0,
+   "released": "2017-09",
+   "year": 2017,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "1 分に 40 枚のモノクロレーザー。Wi-Fi はない"
+   ],
+   "sources": [
+    "https://www.epson.jp/products/bizprinter/lps380dn/spec.htm"
+   ],
+   "preorder": false,
+   "scanA3": false
   }
  ]
 }

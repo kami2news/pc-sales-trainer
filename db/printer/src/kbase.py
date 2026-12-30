@@ -28,9 +28,9 @@ def rows(maker, pick=None):
     for x in MODELS:
         if x['mk'] != maker or (pick and not pick(x)):
             continue
-        n = x['name'].replace('カラリオ ', '').replace('エコタンク ', '').replace('PIXUS ', '').replace('Satera ', '').replace('プリビオ ', '').replace('ビジネス ', '').replace('モバイル ', '')
+        n = x['name'].replace('カラリオ ', '').replace('エコタンク ', '').replace('PIXUS ', '').replace('Satera ', '').replace('プリビオ ', '').replace('ビジネス ', '').replace('モバイル ', '').replace('プロセレクション ', '').replace('imagePROGRAF ', '')
         c = '—' if x['costMono'] is None and x['costColor'] is None else f"{x['costMono'] if x['costMono'] is not None else '—'}・{x['costColor'] if x['costColor'] is not None else 'なし' if x['mono'] else '—'}"
-        extra = '・'.join(t for t, on in (('A3', x['maxPaper'].startswith('A3')), ('続けて読む', x['adf']), ('ファクス', x['fax']), ('子機', x['phone']), ('印刷だけ', x['form'] == 'single'), ('持ち運び', x['form'] == 'mobile'), ('小型', x['form'] == 'photo')) if on)
+        extra = '・'.join(t for t, on in (('旧型', x['next']), ('予約だけ', x['preorder']), (x['maxPaper'][:2], not x['maxPaper'].startswith(('A4', 'A5'))), ('続けて読む', x['adf']), ('ファクス', x['fax']), ('子機', x['phone']), ('印刷だけ', x['form'] == 'single'), ('持ち運び', x['form'] == 'mobile'), ('小型', x['form'] == 'photo')) if on)
         out.append([n, SUP[x['supply']], f"{x['colors']} 色（{INK[x['inkKind']]}）", c, extra or '—'])
     return out
 

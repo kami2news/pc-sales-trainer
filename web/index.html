@@ -10,8 +10,8 @@
 <title>PC 接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap">
-<link rel="stylesheet" href="km1/tokens.css?v=f6a0a1b3ba">
-<link rel="stylesheet" href="km1/bundle.css?v=f6a0a1b3ba">
+<link rel="stylesheet" href="km1/tokens.css?v=474d34dafa">
+<link rel="stylesheet" href="km1/bundle.css?v=474d34dafa">
 <script>
 /* 見た目の設定は、描く前に当てる（あとから当てると、開いた瞬間に白く光る） / apply theme and size before first paint */
 window.look=s=>{const e=document.documentElement,t=s.theme;if(t==='light'||t==='dark')e.dataset.theme=t;else delete e.dataset.theme;e.classList.toggle('big',s.size==='big');
@@ -1964,7 +1964,7 @@ const vSettings=()=>`<div class="lbl"><span>声で練習</span></div>
  <p class="note" style="margin:8px 0 0">話した声は、文字にするためにブラウザーの会社（Apple・Google など）へ送られることがあります。このアプリに録音は残りません。練習だけに使い、本物のお客様との会話には使わないでください。</p>`;
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='f6a0a1b3ba';
+const VER='474d34dafa';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

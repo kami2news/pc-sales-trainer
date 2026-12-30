@@ -1838,7 +1838,7 @@ document.addEventListener('keydown',e=>{const tx=/INPUT|TEXTAREA|SELECT/.test(e.
 {let w0=[k2low(),k2two()].join();addEventListener('resize',()=>{const w=[k2low(),k2two()].join();if(w!==w0){w0=w;S.keepDraft=true;render()}})}
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='f6a0a1b3ba';
+const VER='474d34dafa';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

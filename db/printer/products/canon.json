@@ -44,13 +44,27 @@
    "weightKg": 6.6,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "6 色で写真がきれいなまま、印刷の費用が低い",
     "黒は、文字用の顔料と写真用の染料の 2 種類"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/xk510/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-xk140",
@@ -93,13 +107,27 @@
    "weightKg": 6.6,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "TS シリーズと同じ形で、印刷の費用が低い",
     "黒は、文字用の顔料と写真用の染料の 2 種類"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/xk140/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts8930",
@@ -142,13 +170,27 @@
    "weightKg": 6.6,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "グレーを入れた 6 色。写真も文字も刷る方向け",
     "SD カード、CD・DVD の表面への印刷に対応"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts8930/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts8830",
@@ -191,12 +233,23 @@
    "weightKg": 6.6,
    "released": "2024-09",
    "year": 2024,
+   "next": "TS8930",
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "TS8930 のひとつ前の世代。速さと印刷の費用は同じ"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts8830/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts7630",
@@ -239,13 +292,27 @@
    "weightKg": 6.5,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "はがきの両面は、自分で裏返して刷る",
     "SD カードの差し込み口はない"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts7630/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts6730",
@@ -288,12 +355,26 @@
    "weightKg": 7.3,
    "released": "2023-10",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "TS6630 に、原稿を続けて読む装置（35 枚）を付けた形"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts6730/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts6630",
@@ -336,12 +417,26 @@
    "weightKg": 6.3,
    "released": "2023-10",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "前と後ろの両方から給紙できる 4 色機"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts6630/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts5630",
@@ -384,13 +479,19 @@
    "weightKg": 6.3,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "直販"
+   ],
    "notes": [
     "TS5530 に、原稿を続けて読む装置（35 枚）を付けた形",
     "カラーのインクは 3 色が一体"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts5630/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts5530",
@@ -433,13 +534,27 @@
    "weightKg": 5.3,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "前から給紙して、使わないときに紙が出っぱらない",
     "カラーのインクは 3 色が一体"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts5530/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts5430",
@@ -482,12 +597,18 @@
    "weightKg": 6.3,
    "released": "2021-12",
    "year": 2021,
+   "next": null,
+   "shops": [
+    "ケーズ"
+   ],
    "notes": [
     "前と後ろから給紙できる手ごろな 4 色機"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts5430/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts3730",
@@ -530,13 +651,27 @@
    "weightKg": 4.0,
    "released": "2024-09",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "必要な機能だけの入門機。両面は自分で裏返す",
     "画面は文字と記号だけ"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts3730/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ts203",
@@ -579,12 +714,25 @@
    "weightKg": 2.5,
    "released": "2018-02",
    "year": 2018,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "印刷だけの機種。Wi-Fi がなく、USB でパソコンにつなぐ"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ts203/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-tr8630a",
@@ -627,13 +775,27 @@
    "weightKg": 7.9,
    "released": "2022-03",
    "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "原稿を 20 枚まで続けて読める",
     "ファクス付き。有線 LAN もある"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/tr8630a/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-tr9530a",
@@ -676,13 +838,27 @@
    "weightKg": 9.7,
    "released": "2024-09",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "A3 は後ろの差し込み口から。原稿を読む台は A4 まで",
     "原稿を 20 枚まで続けて読める"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/tr9530a/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-tr703a",
@@ -725,12 +901,26 @@
    "weightKg": 5.4,
    "released": "2022-02",
    "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "印刷だけの機種。前に 250 枚入る"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/tr703a/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-tr163",
@@ -773,13 +963,25 @@
    "weightKg": 2.1,
    "released": "2025-03",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "持ち運び用。電池（LB-70）は別売り",
     "USB Type-C で給電できる"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/tr163/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-ix6830",
@@ -822,12 +1024,26 @@
    "weightKg": 8.1,
    "released": "2014-02",
    "year": 2014,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "A3 ノビまで刷れる印刷専用機"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/ix6830/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-gx2030",
@@ -870,13 +1086,27 @@
    "weightKg": 8.1,
    "released": "2023-11",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "全色が顔料。普通紙の書類がにじみにくい",
     "原稿を続けて読める。ファクス付き"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/gx2030/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-gx1030",
@@ -919,12 +1149,26 @@
    "weightKg": 7.0,
    "released": "2023-10",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "全色が顔料。GX2030 から、原稿を続けて読む装置を省いた形"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/gx1030/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-g5030",
@@ -967,12 +1211,26 @@
    "weightKg": 6.5,
    "released": "2019-06",
    "year": 2019,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "印刷だけの機種。前に 250 枚、後ろに 100 枚入る"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/g5030/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-g3390",
@@ -1015,13 +1273,27 @@
    "weightKg": 6.5,
    "released": "2024-09",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "ボトルのインクで、印刷の費用がとても低い",
     "両面も自動"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/g3390/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-g1330",
@@ -1064,12 +1336,26 @@
    "weightKg": 4.6,
    "released": "2022-12",
    "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "印刷だけ・USB だけの機種。インクはボトル"
    ],
    "sources": [
     "https://personal.canon.jp/product/printer/pixus/lineup/g1330/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-lbp121ii",
@@ -1112,13 +1398,25 @@
    "weightKg": 5.8,
    "released": "2026-12",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン"
+   ],
    "notes": [
     "印刷だけ。重さはトナーを除く",
     "USB と有線 LAN。Wi-Fi はない"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/121-2/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-lbp122ii",
@@ -1161,13 +1459,26 @@
    "weightKg": 5.8,
    "released": "2026-12",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "印刷だけ。重さはトナーを除く",
     "小さめのモノクロレーザー。Wi-Fi あり"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/122-2/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-lbp171",
@@ -1210,13 +1521,25 @@
    "weightKg": 6.9,
    "released": "2024-10",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン"
+   ],
    "notes": [
     "印刷だけのモノクロレーザー。重さはトナーを除く",
     "USB と有線 LAN。Wi-Fi はない"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/171/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-lbp172",
@@ -1259,13 +1582,26 @@
    "weightKg": 6.9,
    "released": "2024-10",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "印刷だけのモノクロレーザー。重さはトナーを除く",
     "Wi-Fi あり"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/172/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-lbp646c",
@@ -1308,12 +1644,26 @@
    "weightKg": 12.5,
    "released": "2025-11",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "印刷だけのカラーレーザー。重さはトナーを除く"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/lbp/lineup/646c/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-mf272dwaii",
@@ -1356,12 +1706,24 @@
    "weightKg": 9.4,
    "released": "2026-12",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "コピーとスキャンも付いた、小さめのモノクロレーザー"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf272dwa-2/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-mf273dwaii",
@@ -1404,12 +1766,24 @@
    "weightKg": 11.1,
    "released": "2026-12",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
    "notes": [
     "MF272dwa II に、原稿を続けて読む装置（35 枚）を付けた形"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf273dwa-2/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-mf286dn",
@@ -1438,7 +1812,7 @@
    "disc": false,
    "sd": false,
    "lcd": null,
-   "touch": false,
+   "touch": true,
    "wifi": false,
    "wifi5": false,
    "lan": true,
@@ -1452,12 +1826,24 @@
    "weightKg": 12.5,
    "released": "2024-10",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "ファクス付き。Wi-Fi はなく、有線 LAN か USB でつなぐ"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf286dn/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-mf288dw",
@@ -1486,7 +1872,7 @@
    "disc": false,
    "sd": false,
    "lcd": null,
-   "touch": false,
+   "touch": true,
    "wifi": true,
    "wifi5": false,
    "lan": true,
@@ -1500,12 +1886,25 @@
    "weightKg": null,
    "released": "2024-10",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "MF286dn に Wi-Fi を足した形。ファクス付き"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf288dw/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-mf289dw",
@@ -1534,7 +1933,7 @@
    "disc": false,
    "sd": false,
    "lcd": null,
-   "touch": false,
+   "touch": true,
    "wifi": true,
    "wifi5": false,
    "lan": true,
@@ -1548,12 +1947,24 @@
    "weightKg": 13.4,
    "released": "2024-10",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "ファクス付きのモノクロレーザー複合機"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf289dw/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-mf663cdw",
@@ -1582,7 +1993,7 @@
    "disc": false,
    "sd": false,
    "lcd": null,
-   "touch": false,
+   "touch": true,
    "wifi": true,
    "wifi5": false,
    "lan": true,
@@ -1596,12 +2007,25 @@
    "weightKg": 18.8,
    "released": "2025-11",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "カラーレーザーの複合機。置く台の強さも確かめる"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf663cdw/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "canon-mf665cdw",
@@ -1630,7 +2054,7 @@
    "disc": false,
    "sd": false,
    "lcd": null,
-   "touch": false,
+   "touch": true,
    "wifi": true,
    "wifi5": false,
    "lan": true,
@@ -1644,12 +2068,2575 @@
    "weightKg": 18.8,
    "released": "2025-11",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "ファクス付きのカラーレーザー複合機"
    ],
    "sources": [
     "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf665cdw/spec"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-xk130",
+   "name": "PIXUS XK130",
+   "partNumber": "XK130",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "big",
+   "inkKind": "hyb",
+   "colors": 5,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 15,
+   "speedColor": 10,
+   "costMono": 1.7,
+   "costColor": 4.2,
+   "costPhoto": 10.7,
+   "trayFront": 100,
+   "trayBack": 100,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": true,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": true,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    372,
+    345,
+    142
+   ],
+   "weightKg": 6.6,
+   "released": "2024-09",
+   "year": 2024,
+   "next": "XK140",
+   "shops": [
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "XK140 のひとつ前の世代。大きさと印刷の費用は同じ"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/104780/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-ts8730",
+   "name": "PIXUS TS8730",
+   "partNumber": "TS8730",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "hyb",
+   "colors": 6,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 15,
+   "speedColor": 10,
+   "costMono": 4.6,
+   "costColor": 13.1,
+   "costPhoto": 23.9,
+   "trayFront": 100,
+   "trayBack": 100,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": true,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": true,
+   "lcd": 4.3,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    372,
+    345,
+    142
+   ],
+   "weightKg": 6.6,
+   "released": "2023-10",
+   "year": 2023,
+   "next": "TS8930",
+   "shops": [
+    "ジョーシン"
+   ],
+   "notes": [
+    "TS8930 のふたつ前の世代。速さと印刷の費用は同じ"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/104382/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-ts7530",
+   "name": "PIXUS TS7530",
+   "partNumber": "TS7530",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "hyb",
+   "colors": 5,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 15,
+   "speedColor": 10,
+   "costMono": 6.0,
+   "costColor": 20.6,
+   "costPhoto": 34.8,
+   "trayFront": 100,
+   "trayBack": 100,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    376,
+    350,
+    142
+   ],
+   "weightKg": 6.3,
+   "released": "2021-10",
+   "year": 2021,
+   "next": "TS7630",
+   "shops": [
+    "ヤマダ",
+    "ノジマ"
+   ],
+   "notes": [
+    "TS7630 の前の世代。印刷の費用は TS7630 より高い",
+    "標準のインクだけで、大容量がない"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/102798/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-ts3530",
+   "name": "PIXUS TS3530",
+   "partNumber": "TS3530",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "hyb",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 7.7,
+   "speedColor": 4,
+   "costMono": null,
+   "costColor": 19.5,
+   "costPhoto": 29.7,
+   "trayFront": 0,
+   "trayBack": 60,
+   "hagaki": 20,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 1.5,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    435,
+    327,
+    145
+   ],
+   "weightKg": 4.0,
+   "released": "2022-03",
+   "year": 2022,
+   "next": "TS3730",
+   "shops": [
+    "ケーズ"
+   ],
+   "notes": [
+    "TS3730 の前の世代。5 GHz の Wi-Fi には対応しない"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/103294/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-ip8730",
+   "name": "PIXUS iP8730",
+   "partNumber": "iP8730",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "hyb",
+   "colors": 6,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": 14.5,
+   "speedColor": 10.4,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": 26.8,
+   "trayFront": 0,
+   "trayBack": 150,
+   "hagaki": 40,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    590,
+    331,
+    159
+   ],
+   "weightKg": 8.5,
+   "released": "2014-02",
+   "year": 2014,
+   "next": null,
+   "shops": [
+    "ノジマ"
+   ],
+   "notes": [
+    "A3 ノビの写真まで刷れる印刷専用機。2014 年からの機種"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/77261/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-pro-g2",
+   "name": "imagePROGRAF PRO-G2",
+   "partNumber": "PRO-G2",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 10,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": null,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": 45.4,
+   "trayFront": 0,
+   "trayBack": 100,
+   "hagaki": 20,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    639,
+    379,
+    200
+   ],
+   "weightKg": 14.4,
+   "released": "2025-03",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "作品を刷る方向けの、顔料 10 色の印刷専用機",
+    "普段の書類や年賀状だけの方には大きすぎる"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/pixus/lineup/prog2/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-pro-s1mk2",
+   "name": "PIXUS PRO-S1 Mark II",
+   "partNumber": "PRO-S1MK2",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "dye",
+   "colors": 8,
+   "mono": false,
+   "maxPaper": "A3 ノビ",
+   "speedMono": null,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": 38.4,
+   "trayFront": 0,
+   "trayBack": 100,
+   "hagaki": 20,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": true,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    639,
+    379,
+    200
+   ],
+   "weightKg": 14.1,
+   "released": "2025-03",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "作品を刷る方向けの、染料 8 色の印刷専用機。光沢紙の発色が得意"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/pixus/lineup/pros1mk2/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-pro-1100",
+   "name": "imagePROGRAF PRO-1100",
+   "partNumber": "PRO-1100",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 12,
+   "mono": false,
+   "maxPaper": "A2 ノビ",
+   "speedMono": null,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 0,
+   "trayBack": 150,
+   "hagaki": 40,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    723,
+    435,
+    285
+   ],
+   "weightKg": 32.4,
+   "released": "2024-10",
+   "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "エディオン",
+    "ケーズ"
+   ],
+   "notes": [
+    "A2 ノビまで刷れる、顔料 12 色の作品向け。約 32 kg"
+   ],
+   "sources": [
+    "https://kakaku.com/item/K0001656436/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-gx7130",
+   "name": "GX7130",
+   "partNumber": "GX7130",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 24,
+   "speedColor": 15.5,
+   "costMono": 0.9,
+   "costColor": 2.3,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 100,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.7,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    399,
+    410,
+    314
+   ],
+   "weightKg": 13.1,
+   "released": "2025-03",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "給紙が 3 か所で 600 枚。原稿の両面を一度に読める（50 枚）",
+    "全色が顔料のタンク式。ファクス付き"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/gx7130/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-gx6530",
+   "name": "GX6530",
+   "partNumber": "GX6530",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 24,
+   "speedColor": 15.5,
+   "costMono": 0.9,
+   "costColor": 2.3,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 35,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.7,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    399,
+    410,
+    254
+   ],
+   "weightKg": 11.5,
+   "released": "2023-09",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "全色が顔料のタンク式。原稿を 35 枚まで続けて読める",
+    "ファクスは付かない"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/gx6530/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-gx5530",
+   "name": "GX5530",
+   "partNumber": "GX5530",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 24,
+   "speedColor": 15.5,
+   "costMono": 0.9,
+   "costColor": 2.3,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 100,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.7,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    399,
+    410,
+    298
+   ],
+   "weightKg": 10.4,
+   "released": "2023-09",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "印刷だけのタンク式。給紙が 3 か所で 600 枚"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/gx5530/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-gx5130",
+   "name": "GX5130",
+   "partNumber": "GX5130",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 24,
+   "speedColor": 15.5,
+   "costMono": 0.9,
+   "costColor": 2.3,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    399,
+    416,
+    238
+   ],
+   "weightKg": 9.0,
+   "released": "2025-03",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "印刷だけのタンク式。前に 250 枚、後ろに 100 枚入る"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/gx5130/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-gx4030",
+   "name": "GX4030",
+   "partNumber": "GX4030",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 18,
+   "speedColor": 13,
+   "costMono": 0.9,
+   "costColor": 2.3,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 35,
+   "adfDuplex": false,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.7,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    399,
+    417,
+    251
+   ],
+   "weightKg": 9.5,
+   "released": "2022-11",
+   "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "全色が顔料のタンク式。原稿を 35 枚まで続けて読める",
+    "ファクス付きで、GX2030 より速い"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/gx4030/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-gm2030",
+   "name": "GM2030",
+   "partNumber": "GM2030",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "tank",
+   "inkKind": "pig",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 13,
+   "speedColor": null,
+   "costMono": 0.5,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    403,
+    369,
+    166
+   ],
+   "weightKg": 6.0,
+   "released": "2019-06",
+   "year": 2019,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "黒だけの印刷専用機。別売りのカラーカートリッジを足すと、カラーも刷れる"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/pixus/lineup/gm2030/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mb5430",
+   "name": "MB5430",
+   "partNumber": "MB5430",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 24,
+   "speedColor": 15.5,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 0,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.5,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    463,
+    394,
+    351
+   ],
+   "weightKg": 12.9,
+   "released": "2016-10",
+   "year": 2016,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "全色が顔料のカートリッジ式。前の 2 段で 500 枚",
+    "原稿の両面を一度に読める。ファクス付き"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/mb5430/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mb5130",
+   "name": "MB5130",
+   "partNumber": "MB5130",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 24,
+   "speedColor": 15.5,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 0,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.5,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    463,
+    394,
+    291
+   ],
+   "weightKg": 11.4,
+   "released": "2016-10",
+   "year": 2016,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "MB5430 の給紙を 1 段にした形"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/mb5130/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mb2730",
+   "name": "MB2730",
+   "partNumber": "MB2730",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 24,
+   "speedColor": 15.5,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 0,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": false,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.0,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    463,
+    389,
+    320
+   ],
+   "weightKg": 12.1,
+   "released": "2016-10",
+   "year": 2016,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "前の 2 段で 500 枚。原稿は片面ずつ読む。ファクス付き"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/mb2730/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mb2130",
+   "name": "MB2130",
+   "partNumber": "MB2130",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 19,
+   "speedColor": 13,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 0,
+   "hagaki": 40,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": false,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.5,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    463,
+    389,
+    260
+   ],
+   "weightKg": 10.6,
+   "released": "2016-10",
+   "year": 2016,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "全色が顔料のカートリッジ式。ファクス付きで手ごろ"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/mb2130/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mj773cdw",
+   "name": "MJ773Cdw",
+   "partNumber": "MJ773Cdw",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 30,
+   "speedColor": 28,
+   "costMono": 3.1,
+   "costColor": 9.6,
+   "costPhoto": null,
+   "trayFront": 290,
+   "trayBack": 80,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    424,
+    449,
+    448
+   ],
+   "weightKg": 25.5,
+   "released": "2027-02",
+   "year": 2027,
+   "next": null,
+   "shops": [
+    "ノジマ",
+    "エディオン",
+    "直販"
+   ],
+   "notes": [
+    "2027 年 2 月中旬に発売予定。いまは予約だけ",
+    "インクパック式の仕事向け。約 26 kg"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/mj773cdw/spec"
+   ],
+   "preorder": true,
+   "scanA3": false
+  },
+  {
+   "id": "canon-sj713cdw",
+   "name": "SJ713Cdw",
+   "partNumber": "SJ713Cdw",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "cart",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 26,
+   "speedColor": 25,
+   "costMono": 3.1,
+   "costColor": 9.6,
+   "costPhoto": null,
+   "trayFront": 290,
+   "trayBack": 80,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    424,
+    449,
+    377
+   ],
+   "weightKg": 20.7,
+   "released": "2027-01",
+   "year": 2027,
+   "next": null,
+   "shops": [
+    "ノジマ",
+    "エディオン",
+    "直販"
+   ],
+   "notes": [
+    "2027 年 1 月下旬に発売予定。いまは予約だけ",
+    "インクパック式の、印刷だけの仕事向け"
+   ],
+   "sources": [
+    "https://personal.canon.jp/product/printer/maxify/lineup/sj713cdw/spec"
+   ],
+   "preorder": true,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp741ci",
+   "name": "Satera LBP741Ci",
+   "partNumber": "LBP741Ci",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 43,
+   "speedColor": 43,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    500,
+    540,
+    420
+   ],
+   "weightKg": 28.8,
+   "released": "2026-12",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ビック",
+    "ノジマ",
+    "エディオン"
+   ],
+   "notes": [
+    "速いカラーレーザー。約 29 kg の事務所向け"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/741ci/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp722ci",
+   "name": "Satera LBP722Ci",
+   "partNumber": "LBP722Ci",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 38,
+   "speedColor": 38,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    458,
+    464,
+    388
+   ],
+   "weightKg": 25.0,
+   "released": "2021-12",
+   "year": 2021,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ノジマ",
+    "エディオン"
+   ],
+   "notes": [
+    "事務所向けのカラーレーザー。公式では在庫わずか",
+    "前に 640 枚入る。約 25 kg"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/102998/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp672cii",
+   "name": "Satera LBP672C II",
+   "partNumber": "LBP672CII",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 33,
+   "speedColor": 33,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    427,
+    300
+   ],
+   "weightKg": 15.5,
+   "released": "2025-11",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "印刷だけのカラーレーザー。LBP646C より速い"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/672c2/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp671cii",
+   "name": "Satera LBP671C II",
+   "partNumber": "LBP671CII",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 33,
+   "speedColor": 33,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    427,
+    300
+   ],
+   "weightKg": 15.5,
+   "released": "2025-11",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "印刷だけのカラーレーザー"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/671c2/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp621c",
+   "name": "Satera LBP621C",
+   "partNumber": "LBP621C",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 18,
+   "speedColor": 18,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 1,
+   "hagaki": null,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    430,
+    418,
+    287
+   ],
+   "weightKg": 12.8,
+   "released": "2019-05",
+   "year": 2019,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "印刷だけの手ごろなカラーレーザー。両面は自分で裏返す"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/622c-621c/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp362i",
+   "name": "Satera LBP362i",
+   "partNumber": "LBP362i",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 71,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    430,
+    465,
+    370
+   ],
+   "weightKg": 20.0,
+   "released": "2022-12",
+   "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ"
+   ],
+   "notes": [
+    "1 分に 71 枚の、事務所向けモノクロレーザー"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/362i-361i/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp361i",
+   "name": "Satera LBP361i",
+   "partNumber": "LBP361i",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 61,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    430,
+    465,
+    370
+   ],
+   "weightKg": 20.0,
+   "released": "2022-12",
+   "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ"
+   ],
+   "notes": [
+    "1 分に 61 枚の、事務所向けモノクロレーザー"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/362i-361i/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp332i",
+   "name": "Satera LBP332i",
+   "partNumber": "LBP332i",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 43,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    409,
+    376,
+    275
+   ],
+   "weightKg": 11.5,
+   "released": "2026-12",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン"
+   ],
+   "notes": [
+    "前に 640 枚入る。1 分に 43 枚"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/332i/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp331",
+   "name": "Satera LBP331",
+   "partNumber": "LBP331",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 43,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    409,
+    376,
+    275
+   ],
+   "weightKg": 11.5,
+   "released": "2026-11",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン"
+   ],
+   "notes": [
+    "前に 640 枚入る。1 分に 43 枚"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/331/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp322i",
+   "name": "Satera LBP322i",
+   "partNumber": "LBP322i",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 43,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    409,
+    376,
+    275
+   ],
+   "weightKg": 11.5,
+   "released": "2019-10",
+   "year": 2019,
+   "next": "LBP332i",
+   "shops": [
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "LBP332i の前の世代。Wi-Fi はなく、有線 LAN か USB"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/100890/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp321",
+   "name": "Satera LBP321",
+   "partNumber": "LBP321",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 43,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    409,
+    376,
+    275
+   ],
+   "weightKg": 11.5,
+   "released": "2019-10",
+   "year": 2019,
+   "next": "LBP331",
+   "shops": [
+    "ビック",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "LBP331 の前の世代。Wi-Fi はなく、有線 LAN か USB"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/100891/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp244",
+   "name": "Satera LBP244",
+   "partNumber": "LBP244",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 40,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    399,
+    373,
+    249
+   ],
+   "weightKg": 8.7,
+   "released": "2023-07",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "1 分に 40 枚のモノクロレーザー"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/244/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp241",
+   "name": "Satera LBP241",
+   "partNumber": "LBP241",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 36,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    399,
+    373,
+    249
+   ],
+   "weightKg": 8.7,
+   "released": "2023-07",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "1 分に 36 枚のモノクロレーザー"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/lbp/lineup/241/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp122",
+   "name": "Satera LBP122",
+   "partNumber": "LBP122",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 29,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 150,
+   "trayBack": 1,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    356,
+    283,
+    213
+   ],
+   "weightKg": 6.0,
+   "released": "2023-05",
+   "year": 2023,
+   "next": "LBP122 II",
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "LBP122 II の前の世代。Wi-Fi あり"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/103980/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp121",
+   "name": "Satera LBP121",
+   "partNumber": "LBP121",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 29,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 150,
+   "trayBack": 1,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    356,
+    283,
+    213
+   ],
+   "weightKg": 5.6,
+   "released": "2023-05",
+   "year": 2023,
+   "next": "LBP121 II",
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ノジマ"
+   ],
+   "notes": [
+    "LBP121 II の前の世代。Wi-Fi はなく、有線 LAN か USB"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/103980/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-lbp6040",
+   "name": "Satera LBP6040",
+   "partNumber": "LBP6040",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 18,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 150,
+   "trayBack": 1,
+   "hagaki": null,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    364,
+    249,
+    199
+   ],
+   "weightKg": 5.0,
+   "released": "2014-05",
+   "year": 2014,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "いちばん手ごろな Wi-Fi 付きモノクロレーザー。両面は自分で裏返す",
+    "有線 LAN はない"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/78576/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mf755cdwii",
+   "name": "Satera MF755Cdw II",
+   "partNumber": "MF755CdwII",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 33,
+   "speedColor": 33,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    461,
+    430
+   ],
+   "weightKg": 22.0,
+   "released": "2025-11",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "カラーレーザーの複合機。原稿の両面を一度に読める。ファクス付き"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf755cdw2/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mf753cdwii",
+   "name": "Satera MF753Cdw II",
+   "partNumber": "MF753CdwII",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 33,
+   "speedColor": 33,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    461,
+    430
+   ],
+   "weightKg": 22.0,
+   "released": "2025-11",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "カラーレーザーの複合機。原稿の両面を一度に読める。ファクス付き"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf753cdw2/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mf751cdwii",
+   "name": "Satera MF751Cdw II",
+   "partNumber": "MF751CdwII",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 33,
+   "speedColor": 33,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    425,
+    461,
+    430
+   ],
+   "weightKg": 21.8,
+   "released": "2025-11",
+   "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "MF753Cdw II から、ファクスを省いた形"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf751cdw2/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mf551dw",
+   "name": "Satera MF551dw",
+   "partNumber": "MF551dw",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 43,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 640,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    480,
+    464,
+    452
+   ],
+   "weightKg": 19.0,
+   "released": "2021-12",
+   "year": 2021,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン"
+   ],
+   "notes": [
+    "前に 640 枚入る事務所向け。ファクス付き"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf551dw/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mf467dw",
+   "name": "Satera MF467dw",
+   "partNumber": "MF467dw",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 40,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    420,
+    460,
+    375
+   ],
+   "weightKg": 15.6,
+   "released": "2023-07",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "原稿の両面を一度に読めるモノクロレーザー複合機。ファクス付き"
+   ],
+   "sources": [
+    "https://canon.jp/biz/product/printer/satera/mfp/lineup/mf467dw/spec"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mf273dw",
+   "name": "Satera MF273dw",
+   "partNumber": "MF273dw",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 29,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 150,
+   "trayBack": 1,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 35,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    390,
+    374,
+    368
+   ],
+   "weightKg": 11.0,
+   "released": "2023-06",
+   "year": 2023,
+   "next": "MF273dwa II",
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ノジマ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "MF273dwa II の前の世代。原稿を 35 枚まで続けて読める"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/103982/"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "canon-mf272dw",
+   "name": "Satera MF272dw",
+   "partNumber": "MF272dw",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 29,
+   "speedColor": null,
+   "costMono": null,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 150,
+   "trayBack": 1,
+   "hagaki": null,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": true,
+   "wifi": true,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    372,
+    320,
+    271
+   ],
+   "weightKg": 8.6,
+   "released": "2023-05",
+   "year": 2023,
+   "next": "MF272dwa II",
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "MF272dwa II の前の世代。小さめのレーザー複合機"
+   ],
+   "sources": [
+    "https://faq.canon.jp/app/answers/detail/a_id/103982/"
+   ],
+   "preorder": false,
+   "scanA3": false
   }
  ]
 }

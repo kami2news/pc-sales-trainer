@@ -429,7 +429,7 @@
    "choices": [
     "PIXUS XK シリーズ",
     "カラリオ PF シリーズ",
-    "OfficeJet Mobile シリーズ",
+    "imagePROGRAF シリーズ",
     "Satera シリーズ"
    ],
    "answer": 0,
@@ -467,16 +467,16 @@
   {
    "id": "pq-34",
    "category": "now",
-   "question": "Envy 6120 と 6520 の違いは？",
+   "question": "「前の型の EP-887A が安いね」。新型の EP-889A との違いで、先に伝えるのは？",
    "choices": [
-    "6520 は、原稿を続けて読める",
-    "6520 は、A3 の紙が入る",
-    "6520 は、モノクロだけの機種",
-    "6520 は、電池で動く"
+    "5 GHz の Wi-Fi に対応しないこと",
+    "カラーで刷れないこと",
+    "はがきが入らないこと",
+    "コピーができないこと"
    ],
    "answer": 0,
-   "explanation": "35 枚まで、続けて読めます。",
-   "knowledgeId": "n-hp"
+   "explanation": "カラー 1 枚の費用は同じです。ルーターを確かめてもらいます。",
+   "knowledgeId": "n-old"
   },
   {
    "id": "pq-35",
