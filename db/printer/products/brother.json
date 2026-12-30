@@ -44,12 +44,25 @@
    "weightKg": 6.3,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "前に 150 枚入る。低い棚にも置ける高さ"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj529n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-dcp-j929n",
@@ -92,12 +105,26 @@
    "weightKg": 7.6,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "原稿を 20 枚まで続けて読める"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj929n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-dcp-j1270n",
@@ -140,12 +167,26 @@
    "weightKg": 6.3,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "DCP-J529N と同じ大きさで、印刷の費用が低い"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj1270n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-dcp-j1800n",
@@ -165,7 +206,7 @@
    "costPhoto": 26.2,
    "trayFront": 100,
    "trayBack": 1,
-   "hagaki": null,
+   "hagaki": 40,
    "duplex": true,
    "duplexHagaki": false,
    "adf": 20,
@@ -188,12 +229,26 @@
    "weightKg": 8.3,
    "released": "2022-11",
    "year": 2022,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "紙を自動で切る機能があり、A4 から A5 を作れる"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj1800n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-dcp-j4250n",
@@ -236,13 +291,27 @@
    "weightKg": 8.9,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "全色が顔料で、書類がにじみにくい",
     "大容量インクで、交換の回数が少ない"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj4250n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-j4450n",
@@ -285,12 +354,26 @@
    "weightKg": 8.9,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "DCP-J4250N に、ファクスを付けた形"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj4450n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-j4950dn",
@@ -333,13 +416,23 @@
    "weightKg": 8.9,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ヤマダ",
+    "ノジマ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "電話の子機とファクスが付く",
     "全色が顔料の大容量インク"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj4950dn/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-j742dn",
@@ -382,13 +475,22 @@
    "weightKg": 6.3,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ヤマダ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "電話の子機とファクスが付く",
     "両面は自分で裏返す。原稿を続けて読む装置はない"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj742dn/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-j908n",
@@ -431,12 +533,26 @@
    "weightKg": 7.6,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "ファクス付き。子機はない"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj908n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-j943dn",
@@ -479,12 +595,21 @@
    "weightKg": 7.6,
    "released": "2025-10",
    "year": 2025,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ヤマダ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "電話の子機とファクスが付く"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj943dn/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-j5010n",
@@ -527,13 +652,26 @@
    "weightKg": 14.0,
    "released": "2026-08",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "原稿の両面を一度に読める（50 枚）",
     "速さと印刷の費用で、小さな事務所向け"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj5010n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-j5115n",
@@ -576,12 +714,25 @@
    "weightKg": 17.1,
    "released": "2026-08",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "MFC-J5010N に、給紙の段をもう 1 つ足した形"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj5115n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-hl-j5113n",
@@ -624,12 +775,25 @@
    "weightKg": 14.1,
    "released": "2026-08",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "印刷だけの速い機種。給紙は 2 段"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/hlj5113n/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-j7110cdw",
@@ -649,7 +813,7 @@
    "costPhoto": null,
    "trayFront": 250,
    "trayBack": 100,
-   "hagaki": null,
+   "hagaki": 50,
    "duplex": true,
    "duplexHagaki": false,
    "adf": 50,
@@ -672,13 +836,27 @@
    "weightKg": 20.0,
    "released": "2026-02",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "A3 の印刷・コピー・スキャンができる",
     "原稿は片面ずつ続けて読む"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj7110cdw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": true
   },
   {
    "id": "brother-mfc-j7310cdw",
@@ -698,7 +876,7 @@
    "costPhoto": null,
    "trayFront": 500,
    "trayBack": 100,
-   "hagaki": null,
+   "hagaki": 50,
    "duplex": true,
    "duplexHagaki": false,
    "adf": 50,
@@ -721,13 +899,27 @@
    "weightKg": 23.3,
    "released": "2026-02",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "A3 の印刷・コピー・スキャンができる",
     "原稿の両面を一度に読める"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/mfcj7310cdw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": true
   },
   {
    "id": "brother-dcp-j7205cdw",
@@ -747,7 +939,7 @@
    "costPhoto": null,
    "trayFront": 500,
    "trayBack": 100,
-   "hagaki": null,
+   "hagaki": 50,
    "duplex": true,
    "duplexHagaki": false,
    "adf": 50,
@@ -770,12 +962,26 @@
    "weightKg": 23.3,
    "released": "2026-02",
    "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "A3 の複合機。ファクスは付かない"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/inkjet/dcpj7205cdw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": true
   },
   {
    "id": "brother-hl-l2400d",
@@ -818,12 +1024,26 @@
    "weightKg": 7.1,
    "released": "2024-02",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "USB だけでつなぐ印刷専用機。Wi-Fi はない"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll2400d/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-hl-l2460dw",
@@ -866,12 +1086,26 @@
    "weightKg": 7.1,
    "released": "2024-02",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "印刷だけのモノクロレーザー。Wi-Fi あり"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll2460dw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-dcp-l2600dw",
@@ -914,12 +1148,25 @@
    "weightKg": 10.1,
    "released": "2024-02",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "コピーとスキャンも付いたモノクロレーザー"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/dcpl2600dw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-dcp-l2660dw",
@@ -962,12 +1209,25 @@
    "weightKg": 11.4,
    "released": "2024-02",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "原稿を 50 枚まで続けて読める"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/dcpl2660dw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-l2860dw",
@@ -1010,12 +1270,25 @@
    "weightKg": 11.6,
    "released": "2024-02",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "DCP-L2660DW に、ファクスを付けた形"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl2860dw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-l2880dw",
@@ -1058,12 +1331,25 @@
    "weightKg": 11.8,
    "released": "2024-02",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "原稿の両面を一度に読める。ファクス付き"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl2880dw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-fax-l2800dw",
@@ -1106,12 +1392,24 @@
    "weightKg": 12.0,
    "released": "2024-02",
    "year": 2024,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "受話器の付いたファクス複合機"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/faxl2800dw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-hl-l3240cdw",
@@ -1154,12 +1452,25 @@
    "weightKg": 15.2,
    "released": "2023-10",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "印刷だけのカラー機（LED 方式）"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/hll3240cdw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
   },
   {
    "id": "brother-mfc-l3780cdw",
@@ -1202,12 +1513,995 @@
    "weightKg": 21.6,
    "released": "2023-10",
    "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
    "notes": [
     "カラーの複合機（LED 方式）。原稿の両面を一度に読める"
    ],
    "sources": [
     "https://www.brother.co.jp/product/printer/laserprinter/mfcl3780cdw/spec/index.aspx"
-   ]
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-mfc-j4543n",
+   "name": "プリビオ MFC-J4543N",
+   "partNumber": "MFC-J4543N",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "big",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 20,
+   "speedColor": 19,
+   "costMono": 0.8,
+   "costColor": 4.5,
+   "costPhoto": 13.3,
+   "trayFront": 400,
+   "trayBack": 1,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 20,
+   "adfDuplex": false,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.7,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    435,
+    355,
+    250
+   ],
+   "weightKg": 10.4,
+   "released": "2023-10",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "ジョーシン"
+   ],
+   "notes": [
+    "給紙が 2 段で 400 枚。全色が顔料の大容量インク",
+    "ファクス付き。子機はない"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/inkjet/mfcj4543n/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-mfc-j7510cdw",
+   "name": "MFC-J7510CDW",
+   "partNumber": "MFC-J7510CDW",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "big",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 31,
+   "speedColor": 30,
+   "costMono": 0.8,
+   "costColor": 3.9,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 100,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.5,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    576,
+    477,
+    375
+   ],
+   "weightKg": 23.4,
+   "released": "2026-02",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "A3 の印刷・コピー・スキャンができる",
+    "MFC-J7310CDW より 1 枚の費用が低い。原稿の両面も一度に読める"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/inkjet/mfcj7510cdw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": true
+  },
+  {
+   "id": "brother-mfc-j7610cdw",
+   "name": "MFC-J7610CDW",
+   "partNumber": "MFC-J7610CDW",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "big",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 31,
+   "speedColor": 30,
+   "costMono": 0.8,
+   "costColor": 3.9,
+   "costPhoto": null,
+   "trayFront": 750,
+   "trayBack": 100,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.5,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    576,
+    477,
+    445
+   ],
+   "weightKg": 27.5,
+   "released": "2026-02",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "MFC-J7510CDW に、給紙の段をもう 1 つ足した形",
+    "MFC-J7310CDW より 1 枚の費用が低い。原稿の両面も一度に読める"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/inkjet/mfcj7610cdw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": true
+  },
+  {
+   "id": "brother-mfc-j7700cdw",
+   "name": "MFC-J7700CDW",
+   "partNumber": "MFC-J7700CDW",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "big",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 30,
+   "speedColor": 30,
+   "costMono": 0.9,
+   "costColor": 4.7,
+   "costPhoto": null,
+   "trayFront": 750,
+   "trayBack": 100,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.5,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    576,
+    477,
+    445
+   ],
+   "weightKg": 28.6,
+   "released": "2023-08",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "A3 の複合機。ロール紙で長い掲示物も刷れる"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/inkjet/mfcj7700cdw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": true
+  },
+  {
+   "id": "brother-mfc-j5800cdw",
+   "name": "MFC-J5800CDW",
+   "partNumber": "MFC-J5800CDW",
+   "type": "inkjet",
+   "form": "mfp",
+   "supply": "big",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 30,
+   "speedColor": 30,
+   "costMono": 0.8,
+   "costColor": 4.3,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": false,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.5,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    545,
+    436,
+    305
+   ],
+   "weightKg": 17.7,
+   "released": "2022-11",
+   "year": 2022,
+   "next": null,
+   "shops": [
+    "ケーズ",
+    "直販"
+   ],
+   "notes": [
+    "A3 は刷るだけ。原稿を読むのは A4 まで",
+    "扱う店が少ない"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/inkjet/mfcj5800cdw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-hl-j7010cdw",
+   "name": "HL-J7010CDW",
+   "partNumber": "HL-J7010CDW",
+   "type": "inkjet",
+   "form": "single",
+   "supply": "big",
+   "inkKind": "pig",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A3",
+   "speedMono": 30,
+   "speedColor": 30,
+   "costMono": 0.8,
+   "costColor": 4.3,
+   "costPhoto": null,
+   "trayFront": 500,
+   "trayBack": 100,
+   "hagaki": 50,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.7,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    576,
+    477,
+    315
+   ],
+   "weightKg": 19.6,
+   "released": "2022-11",
+   "year": 2022,
+   "next": null,
+   "shops": [
+    "直販"
+   ],
+   "notes": [
+    "A3 の印刷専用機。直販で扱っている"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/inkjet/hlj7010cdw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-hl-l5210dn",
+   "name": "HL-L5210DN",
+   "partNumber": "HL-L5210DN",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 48,
+   "speedColor": null,
+   "costMono": 2.1,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    373,
+    388,
+    257
+   ],
+   "weightKg": 11.0,
+   "released": "2023-10",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "1 分に 48 枚。Wi-Fi はなく、有線 LAN か USB"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/hll5210dn/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-hl-l5210dw",
+   "name": "HL-L5210DW",
+   "partNumber": "HL-L5210DW",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 48,
+   "speedColor": null,
+   "costMono": 2.1,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    373,
+    388,
+    257
+   ],
+   "weightKg": 11.0,
+   "released": "2023-10",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "HL-L5210DN に、Wi-Fi を足した形"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/hll5210dw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-hl-l6310dw",
+   "name": "HL-L6310DW",
+   "partNumber": "HL-L6310DW",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 50,
+   "speedColor": null,
+   "costMono": 1.9,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 520,
+   "trayBack": 100,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.5,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    402,
+    396,
+    319
+   ],
+   "weightKg": 13.1,
+   "released": "2023-10",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "前に 520 枚入る、速いモノクロレーザー"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/hll6310dw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-hl-l8430cdw",
+   "name": "HL-L8430CDW",
+   "partNumber": "HL-L8430CDW",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 31,
+   "speedColor": 31,
+   "costMono": 2.3,
+   "costColor": 17.8,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.7,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    404,
+    473,
+    338
+   ],
+   "weightKg": 20.8,
+   "released": "2026-02",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "印刷だけのカラーレーザー"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/hll8430cdw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-hl-l8570cdw",
+   "name": "HL-L8570CDW",
+   "partNumber": "HL-L8570CDW",
+   "type": "laser",
+   "form": "single",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 31,
+   "speedColor": 31,
+   "costMono": 1.9,
+   "costColor": 12.4,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 0,
+   "adfDuplex": false,
+   "fax": false,
+   "disc": false,
+   "sd": false,
+   "lcd": 2.7,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    404,
+    473,
+    338
+   ],
+   "weightKg": 21.0,
+   "released": "2026-02",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "HL-L8430CDW と同じ形で、1 枚の費用が低い"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/hll8570cdw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-mfc-l5710dw",
+   "name": "MFC-L5710DW",
+   "partNumber": "MFC-L5710DW",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 48,
+   "speedColor": null,
+   "costMono": 2.1,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 100,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 50,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.5,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    417,
+    461,
+    448
+   ],
+   "weightKg": 16.4,
+   "released": "2023-10",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "1 分に 48 枚のモノクロレーザー複合機。原稿の両面を一度に読める"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/mfcl5710dw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-mfc-l6820dw",
+   "name": "MFC-L6820DW",
+   "partNumber": "MFC-L6820DW",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 50,
+   "speedColor": null,
+   "costMono": 1.9,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 520,
+   "trayBack": 100,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 80,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 7.0,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    495,
+    495,
+    518
+   ],
+   "weightKg": 19.6,
+   "released": "2023-10",
+   "year": 2023,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "前に 520 枚、原稿は 80 枚まで続けて読める事務所向け"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/mfcl6820dw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-mfc-l8730cdw",
+   "name": "MFC-L8730CDW",
+   "partNumber": "MFC-L8730CDW",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 31,
+   "speedColor": 31,
+   "costMono": 2.3,
+   "costColor": 17.8,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 80,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 3.5,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    404,
+    473,
+    460
+   ],
+   "weightKg": 25.6,
+   "released": "2026-02",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "カラーレーザーの複合機。原稿は両面を 80 枚まで"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/mfcl8730cdw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-mfc-l8970cdw",
+   "name": "MFC-L8970CDW",
+   "partNumber": "MFC-L8970CDW",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 4,
+   "mono": false,
+   "maxPaper": "A4",
+   "speedMono": 31,
+   "speedColor": 31,
+   "costMono": 1.9,
+   "costColor": 12.4,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 50,
+   "hagaki": 30,
+   "duplex": true,
+   "duplexHagaki": false,
+   "adf": 80,
+   "adfDuplex": true,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": 7.0,
+   "touch": true,
+   "wifi": true,
+   "wifi5": true,
+   "lan": true,
+   "battery": false,
+   "phone": false,
+   "sizeMm": [
+    454,
+    505,
+    460
+   ],
+   "weightKg": 26.7,
+   "released": "2026-02",
+   "year": 2026,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ヤマダ",
+    "ノジマ",
+    "エディオン",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "7 型の画面が付くカラーレーザーの複合機。1 枚の費用が低い"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/mfcl8970cdw/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
+  },
+  {
+   "id": "brother-fax-2840",
+   "name": "FAX-2840",
+   "partNumber": "FAX-2840",
+   "type": "laser",
+   "form": "mfp",
+   "supply": "toner",
+   "inkKind": "toner",
+   "colors": 1,
+   "mono": true,
+   "maxPaper": "A4",
+   "speedMono": 20,
+   "speedColor": null,
+   "costMono": 4.3,
+   "costColor": null,
+   "costPhoto": null,
+   "trayFront": 250,
+   "trayBack": 1,
+   "hagaki": null,
+   "duplex": false,
+   "duplexHagaki": false,
+   "adf": 20,
+   "adfDuplex": false,
+   "fax": true,
+   "disc": false,
+   "sd": false,
+   "lcd": null,
+   "touch": false,
+   "wifi": false,
+   "wifi5": false,
+   "lan": false,
+   "battery": false,
+   "phone": true,
+   "sizeMm": [
+    368,
+    360,
+    311
+   ],
+   "weightKg": 9.0,
+   "released": "2013-10",
+   "year": 2013,
+   "next": null,
+   "shops": [
+    "ヨドバシ",
+    "コジマ",
+    "ビック",
+    "ヤマダ",
+    "ノジマ",
+    "ケーズ",
+    "ジョーシン",
+    "直販"
+   ],
+   "notes": [
+    "受話器の付いたファクス。Wi-Fi も LAN もない",
+    "両面は自分で裏返す"
+   ],
+   "sources": [
+    "https://www.brother.co.jp/product/printer/laserprinter/fax2840/spec/index.aspx"
+   ],
+   "preorder": false,
+   "scanA3": false
   }
  ]
 }
