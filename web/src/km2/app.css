@@ -92,3 +92,4 @@ a.a{text-decoration:none}
 @media(pointer:coarse){.op{min-height:56px}}
 /* 長い選択肢が主役の幅を押し広げないようにする */
 #slot .ka{min-width:0;max-width:100%}.rsel,.rsel select{min-width:0;max-width:100%}.rsel select{width:100%}
+.og,.ckey i{font-style:normal;white-space:nowrap}.og{display:block;margin-top:4px;font-size:.86em;font-weight:600;color:var(--acc)}

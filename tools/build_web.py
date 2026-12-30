@@ -33,13 +33,15 @@ def main():
     # 機種（探す・比べる）は models.js に分けてある。描画より前に置く
     js = js.replace('/* ===== 描画とイベント ===== */', (src / 'models.js').read_text() + '\n/* ===== 描画とイベント ===== */', 1)
     extra = '<style>.phone-only{display:none}@media(max-width:899px){.phone-only{display:inline}.pc-only{display:none!important}.mets .met{padding:14px}}</style>'
+    # まとめて探す・元に戻す（KM1 版だけ） / unified search and undo, KM1 version only
+    mark = '/* 版の確認：'
+    assert js.count(mark) == 1
+    js1 = js.replace(mark, (src / 'tools.js').read_text(encoding='utf-8') + '\n' + mark)
     html = (head.replace('</head>', extra + '</head>') + icons +
-            '\n<div class="app" id="app"><p style="padding:32px">読み込んでいます…</p></div>\n<script>\n' + js + '\n</script>\n</body>\n</html>\n')
+            '\n<div class="app" id="app"><p style="padding:32px">読み込んでいます…</p></div>\n<script>\n' + js1 + '\n</script>\n</body>\n</html>\n')
     # KM2 版：中身と計算は同じで、画面の組み立てだけを替える / the KM2 front end shares all logic
     k2 = src / 'km2'
     css2 = '\n'.join((k2 / f).read_text(encoding='utf-8') for f in ('km2.css', 'kata.css', 'parts.css', 'app.css'))
-    mark = '/* 版の確認：'
-    assert js.count(mark) == 1
     js2 = js.replace(mark, (k2 / 'app.js').read_text(encoding='utf-8') + '\n' + mark)
     meta = head[:head.index('<link rel="stylesheet" href="km1/tokens.css')].replace('PC 接客トレーナー</title>', 'PC 接客トレーナー（KM2）</title>').replace('<link rel="manifest" href="manifest.webmanifest">', '')
     html2 = (meta + '<style>\n' + css2 + '\n</style>\n</head>\n<body>\n' + icons + '\n<div id="app"><p style="padding:32px">読み込んでいます…</p></div>\n<script>\n' + js2 + '\n</script>\n</body>\n</html>\n')
