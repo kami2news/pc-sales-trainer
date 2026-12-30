@@ -97,9 +97,9 @@ for e in index['scenarios']:
         sh, by = pr['shelf'], {x['id']: x for x in _SHELF}
         n = [sum(x['fit'] == i for x in sh) for i in (0, 1, 2)]
         if any(x['id'] not in by for x in sh): errors.append(f'{e["id"]}: 棚（shelf.json）にない機種がある')
-        elif len({by[x['id']]['short'] for x in sh}) != len(sh): errors.append(f'{e["id"]}: 売り場に同じ呼び名の機種がある')
-        elif len({by[x['id']]['mk'] for x in sh}) < generate.RULES.SHELF_MAKERS: errors.append(f'{e["id"]}: 売り場のメーカーが {generate.RULES.SHELF_MAKERS} 社未満')
-        if len(sh) != 12 or not 1 <= n[2] <= 4 or n[0] < 4: errors.append(f'{e["id"]}: 売り場の 12 台の内訳が不正（合う {n[2]}・惜しい {n[1]}・合わない {n[0]}）')
+        elif len({by[x['id']]['short'] for x in sh}) != len(sh): errors.append(f'{e["id"]}: 買い場に同じ呼び名の機種がある')
+        elif len({by[x['id']]['mk'] for x in sh}) < generate.RULES.SHELF_MAKERS: errors.append(f'{e["id"]}: 買い場のメーカーが {generate.RULES.SHELF_MAKERS} 社未満')
+        if len(sh) != 12 or not 1 <= n[2] <= 4 or n[0] < 4: errors.append(f'{e["id"]}: 買い場の 12 台の内訳が不正（合う {n[2]}・惜しい {n[1]}・合わない {n[0]}）')
         fit = {x['id']: x['fit'] for x in sh}
         if len(pr['model']) != 3 or fit.get(pr['model'][0]) != 2 or any(not fit.get(i) for i in pr['model']): errors.append(f'{e["id"]}: お手本の 3 台が不正')
         if any(len(x['checks']) != len(pr['conditions']) for x in sh): errors.append(f'{e["id"]}: 条件と合い方の数が違う')
@@ -207,7 +207,7 @@ if errors:
     print('\n'.join(['', '問題:'] + ['  ' + x for x in errors]))
     sys.exit(1)
 print('検査に合格しました。')
-# PC のあとに、ほかの売り場も同じ検査にかける / run the same checks for the other departments
+# PC のあとに、ほかの買い場も同じ検査にかける / run the same checks for the other departments
 if 'DEPT' not in os.environ:
     for d in [x for x in generate.DEPTS if x != 'pc']:
         print(f'\n--- {d} ---', flush=True)

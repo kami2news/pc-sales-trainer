@@ -130,7 +130,7 @@ def check():
                         errors.append(f'{where}: original.baseWhy（元モデルと判断した根拠）がない')
                 else:
                     errors.append(f'{where}: 店オリジナルに元モデル（original.baseId）がない')
-            # 売り場の表記（FMV + 品名など）。1 つの表記が 2 機種を指さないこと / shelf codes must point to one model
+            # 買い場の表記（FMV + 品名など）。1 つの表記が 2 機種を指さないこと / shelf codes must point to one model
             for code in m.get('codes', []):
                 if not re.match(r'^[A-Z0-9-]{5,20}$', code):
                     errors.append(f'{where}: codes の書き方が違う（{code}）')

@@ -1,7 +1,7 @@
 from common import *
 t = dict(
  id='student', title='大学に入る前の新入生', difficulty=1, maxTurns=6,
- summary='{who_summary}', situation='3 月の売り場。{who_scene}',
+ summary='{who_summary}', situation='3 月の買い場。{who_scene}',
  defaultSpeaker='お客様', knownTerms=[],
  knows='大学の案内の紙（{schoolKnow}）', doesNotKnow='CPU・SSD・Copilot+ PC などの言葉',
  honestWorry='{worry}',

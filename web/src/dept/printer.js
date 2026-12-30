@@ -1,4 +1,4 @@
-/* ===== 売り場の設定：プリンター =====
+/* ===== 買い場の設定：プリンター =====
    画面のしくみは PC・カメラと同じ。ここには、プリンターの条件・比べる項目・クイズだけを置く。 / Department config for printers */
 const DP={id:'printer',title:'プリンター接客トレーナー',item:'プリンター',corner:'プリンターコーナー',store:'psr1',pre:'psr2.',data:'data-printer.json',app:'printer-sales-trainer',file:'printer-trainer',
  wq:'「染料って何？」',ph:'機種名・型番・インク',eg:'例：EP-889A、TS8930、タンク、レーザー、年賀状',
@@ -103,7 +103,7 @@ const mNarrow=x=>`<div class="mcs"><span>${FORM[x.form]}・${SUPS[x.supply]}・$
 const mKeyCell=x=>`<b>${FORM[x.form]}・${SUPS[x.supply]}・${colT(x)}</b><span>${[x.costMono!=null?`黒 ${x.costMono} 円`:'黒 —',x.mono?'カラーなし':x.costColor!=null?`カラー ${x.costColor} 円`:'カラー —'].map(t=>`<i>${esc(t)}</i>`).join('・')}</span><span>${[trayM(x)?`給紙 ${trayM(x)} 枚`:'給紙 —',wid(x)?`幅 ${wid(x)} mm`:'幅 —'].map(t=>`<i>${esc(t)}</i>`).join('・')}</span>`;
 const MCOLS=[['sup','',(x,na)=>`<td class="cp">${SUPS[x.supply]}<br><small>${colT(x)}</small></td>`],['cm','r',(x,na)=>`<td class="r">${x.costMono!=null?x.costMono+' 円':na}</td>`],['cc','r',(x,na)=>`<td class="r">${x.mono?'<span class="na">—</span>':x.costColor!=null?x.costColor+' 円':na}</td>`],['sp','r',(x,na)=>`<td class="r">${x.speedMono!=null?x.speedMono+' 枚':na}</td>`],['tray','r',(x,na)=>`<td class="r">${trayM(x)?trayM(x)+' 枚':na}</td>`],['w','r',(x,na)=>`<td class="r">${wid(x)?wid(x)+' mm':na}</td>`]];
 
-/* ---------- 売り場の機種で選ぶ：条件に当てる / judge real products against the customer's rules ---------- */
+/* ---------- 買い場の機種で選ぶ：条件に当てる / judge real products against the customer's rules ---------- */
 const HARD=new Set(['needColor','needScan','needA3','needFax','needWifi','form','laser','bat','needPhone']);
 function judgeReal(m,k){const o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(key,l,v,ok,t)=>add(key,l,v==null?'unk':ok?'ok':'ng',v==null?'未確認（値札で確かめる）':t),yes=(key,l,v,y,n)=>add(key,l,v?'ok':'ng',v?y:n);
  for(const [key,v] of Object.entries(k)){
@@ -138,7 +138,7 @@ function judgeReal(m,k){const o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(k
  const ng=o.filter(x=>x.st==='ng');return{m,o,fit:!ng.length?2:ng.length===1&&!HARD.has(ng[0].key)?1:0,unk:o.filter(x=>x.st==='unk').length}}
 const realRs=m=>`<span class="rs">${FORM[m.form]}・${SUP[m.supply]}<br>${colF(m)}・${m.maxPaper} まで<br>モノクロ 1 枚 ${yen(m.costMono)||'未確認'}${m.mono?'':`・カラー ${yen(m.costColor)||'未確認'}`}<br>給紙 ${trayT(m)||'未確認'}・幅 ${wid(m)?wid(m)+' mm':'未確認'}</span>`;
 
-/* ---------- クイズ：売り場の機種で答える / quizzes built from the product DB ---------- */
+/* ---------- クイズ：買い場の機種で答える / quizzes built from the product DB ---------- */
 const homeMfp=m=>m.form==='mfp'&&!laser(m)&&!(m.weightKg>12);
 const DBQ=[
  {id:'pd-hag',cat:'scene',kid:'p-dup',q:'「年賀状の裏と宛名を、裏返さずに続けて刷りたい」',g:m=>homeMfp(m)&&m.duplexHagaki,b:m=>homeMfp(m)&&!m.duplexHagaki,show:['dup'],why:m=>dupT(m),ex:'「自動両面」と書いてあっても、普通紙だけの機種があります。はがきも自動かを確かめます。'},

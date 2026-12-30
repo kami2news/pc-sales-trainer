@@ -1,6 +1,6 @@
-/* ===== 売り場の設定：PC =====
-   画面のしくみ（app.js・models.js・plus.js・tools.js）は、どの売り場でも同じ。ここには PC だけの中身を置く。
-   別の売り場（camera.js）も、同じ名前の部品をそろえる。 / Department config: everything PC-specific lives here */
+/* ===== 買い場の設定：PC =====
+   画面のしくみ（app.js・models.js・plus.js・tools.js）は、どの買い場でも同じ。ここには PC だけの中身を置く。
+   別の買い場（camera.js）も、同じ名前の部品をそろえる。 / Department config: everything PC-specific lives here */
 const DP={id:'pc',title:'PC 接客トレーナー',item:'パソコン',corner:'PC コーナー',store:'pst1',pre:'pst2.',data:'data.json',app:'pc-sales-trainer',file:'pc-trainer',
  km2:'km2.html',wq:'「メモリって何？」',ph:'機種名・型番・CPU・店名',eg:'例：C77-L3、Ryzen AI 7、メモリ、写真',
  cft:'電池は動画再生時の目安です。',chs:'使い道・持ち運び・必要なもの',chn:'Windows の機種から選んでいます。価格と在庫は、値札で確かめてください。',
@@ -154,7 +154,7 @@ const MCOLS=[['cpu','',(x,na,sk)=>`<td class="cp">${esc(x.cpu)}${cpuPts(x,sk)}${
  ['inch','r',(x,na,sk)=>`<td class="r">${x.display.inch} 型</td>`],
  ['wt','r',(x,na,sk)=>`<td class="r">${x.weightKg?x.weightKg+' kg':na}</td>`],
  ['bt','r',(x,na,sk)=>`<td class="r">${x.batteryVideoHours?x.batteryVideoHours+' 時間':na}</td>`]];
-/* ---------- 売り場の機種で選ぶ：条件に当てる / judge real products against the customer's rules ---------- */
+/* ---------- 買い場の機種で選ぶ：条件に当てる / judge real products against the customer's rules ---------- */
 const HARD=new Set(['minMem','minTier','needGpu','office','needIntel','needCopilot','needPro']);
 function judgeReal(m,k){const c=mcpu(m.cpu),o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(key,l,v,ok,t)=>add(key,l,v==null?'unk':ok?'ok':'ng',v==null?'未確認（店頭で確かめる）':t);
  for(const [key,v] of Object.entries(k)){
@@ -179,7 +179,7 @@ function judgeReal(m,k){const c=mcpu(m.cpu),o=[],add=(key,l,st,t)=>o.push({key,l
  const ng=o.filter(x=>x.st==='ng'),soft=k.needGpu&&ng.every(x=>x.key==='minSsd'||(x.key==='minMem'&&m.memoryGB>=16));return{m,o,fit:!ng.length?(o.some(x=>x.key==='needDisc'&&x.st==='unk')?1:2):soft||(ng.length===1&&!HARD.has(ng[0].key))?1:0,unk:o.filter(x=>x.st==='unk').length}}
 const realRs=m=>`<span class="rs">${esc(m.cpu)}<br>メモリ ${gb(m.memoryGB)}・${stx(m)}<br>${m.display.inch} 型・${kg(m.weightKg)}<br>CD・DVD ${m.opticalDrive==null?'未確認':m.opticalDrive?'あり':'なし'}${m.gpu?'<br>'+esc(m.gpu):''}</span>`;
 
-/* ---------- クイズ：売り場の機種で答える / quizzes built from the product DB ---------- */
+/* ---------- クイズ：買い場の機種で答える / quizzes built from the product DB ---------- */
 const isArm=m=>mcpu(m.cpu).arch==='Arm',win=m=>!m.os,stx=m=>`${m.storageType||'SSD'} ${gb(m.storageGB)}`,lap=m=>m.display.inch<20,yn2=(v,a,b)=>v?a:b;
 const DBQ=[
  {id:'db-disc',cat:'form',kid:'form-types',q:'「年賀状のソフトが CD なんです。そのまま使えるのがいいな」',g:m=>win(m)&&m.opticalDrive===true,b:m=>m.opticalDrive===false&&lap(m),show:['odd'],why:m=>`CD・DVD ${yn2(m.opticalDrive,'あり','なし')}`,ex:'CD を使う方には、まずドライブの有無で絞ります。ない機種でも、外付けのドライブを足す方法があります。'},

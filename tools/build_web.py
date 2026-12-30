@@ -1,4 +1,4 @@
-"""Web 版（web/）を作る：DB と知識から data*.json を、web/src/ から売り場ごとのページを組み立てる。
+"""Web 版（web/）を作る：DB と知識から data*.json を、web/src/ から買い場ごとのページを組み立てる。
 Build the web app: one data file and one page per department (PC, camera, printer), sharing the same screens.
 
 使い方 / Usage: python3 tools/build_web.py
@@ -24,9 +24,9 @@ def load(p):
 PC_MAKERS = ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio', 'dell', 'asus', 'hp', 'apple', 'microsoft', 'msi', 'acer', 'gigabyte']
 CAMERA_MAKERS = ['canon', 'nikon', 'sony', 'fujifilm', 'panasonic', 'omsystem', 'sigma', 'ricoh', 'kodak', 'dji', 'insta360', 'gopro']
 PRINTER_MAKERS = ['epson', 'canon', 'brother']
-# 棚のある売り場は、棚の札を作る決まりも要る / departments with a practice shelf
+# 棚のある買い場は、棚の札を作る決まりも要る / departments with a practice shelf
 SHELF_RULES = {'pc': rules_pc, 'printer': rules_printer}
-# 売り場：DB の場所・知識の場所・出すファイル / departments and their files
+# 買い場：DB の場所・知識の場所・出すファイル / departments and their files
 DEPTS = [
     dict(id='pc', db='db', content='assets/content', makers=PC_MAKERS, page='index.html', data='data.json'),
     dict(id='camera', db='db/camera', content='assets/content/camera', makers=CAMERA_MAKERS, page='camera.html', data='data-camera.json',
@@ -63,7 +63,7 @@ def main():
     pages, datas = {}, {}
     for d in DEPTS:
         datas[d['data']] = json.dumps(data_of(d), ensure_ascii=False, separators=(',', ':'))
-        # 売り場ごとの中身（dept/*.js）を先に、画面のしくみをあとに置く / department config first, shared screens after
+        # 買い場ごとの中身（dept/*.js）を先に、画面のしくみをあとに置く / department config first, shared screens after
         open_, rest = core.split('\n', 1)
         js = open_ + '\n' + read(f"dept/{d['id']}.js") + '\n' + rest
         # まとめて探す・元に戻す・記録など（KM1 版だけ） / unified search, undo and history, KM1 version only

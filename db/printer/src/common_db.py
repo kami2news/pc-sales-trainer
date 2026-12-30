@@ -1,4 +1,4 @@
-"""プリンター売り場の共通 DB（言葉の整え方・声かけ・締め）。仕組みは PC の DB と同じで、売り場の言葉だけを替える。
+"""プリンター買い場の共通 DB（言葉の整え方・声かけ・締め）。仕組みは PC の DB と同じで、買い場の言葉だけを替える。
 Shared printer DB: same mechanics as the PC one, with printer wording."""
 import functools
 import json

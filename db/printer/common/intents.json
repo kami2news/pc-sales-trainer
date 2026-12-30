@@ -1,6 +1,6 @@
 {
  "version": "2026-12-31",
- "note": "プリンター売り場の聞きたいこと。db/printer/src/intents.py から作る。",
+ "note": "プリンター買い場の聞きたいこと。db/printer/src/intents.py から作る。",
  "intents": [
   {
    "id": "greet",

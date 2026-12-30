@@ -1,6 +1,6 @@
 # 機種 DB / Product DB
 
-量販店で売られている 2026 年以降のノート PC を、メーカーごとに 1 ファイルで持つ。FMV・Dell・dynabook・NEC は、売り場にまだ並ぶ 2025 年以前のモデルも入れている。接客練習の候補、比較ページ、知識カードの例に使う。少しずつ足していく。
+量販店で売られている 2026 年以降のノート PC を、メーカーごとに 1 ファイルで持つ。FMV・Dell・dynabook・NEC は、買い場にまだ並ぶ 2025 年以前のモデルも入れている。接客練習の候補、比較ページ、知識カードの例に使う。少しずつ足していく。
 
 *Retail laptops sold in Japanese electronics stores from 2026 on, one file per maker. Used for role-play candidates, the comparison page and knowledge cards. Grown in small batches.*
 
@@ -17,8 +17,8 @@
 |---|---|
 | `id` | 全メーカーで重ならない名前（例：`fmv-ux-l3`） |
 | `series` | 同じファイルの `series[].id` |
-| `name` `partNumber` | 売り場での名前と型番。型番が分からなければ `null` |
-| `codes` | 売り場で使う型番の表記（FMV ＋品名。例：FMVU77L3W）。色違いも並べる。機種の検索で使い、1 つの表記が 2 機種を指すと検査が止める |
+| `name` `partNumber` | 買い場での名前と型番。型番が分からなければ `null` |
+| `codes` | 買い場で使う型番の表記（FMV ＋品名。例：FMVU77L3W）。色違いも並べる。機種の検索で使い、1 つの表記が 2 機種を指すと検査が止める |
 | `season` `released` | 「2026 秋冬」などの時期と、発売日（YYYY-MM-DD） |
 | `cpu` | `cpus.json` の `name` |
 | `memoryGB` `storageGB` | メモリと SSD（GB） |
@@ -38,7 +38,7 @@
 | `refOnly` | 量販店で売っていないが、店オリジナルの元モデルなので残している機種だけ `true`。画面の一覧・検索・練習には出さず、店オリジナルとの比較にだけ使う |
 | `gpu` | 専用 GPU があるときだけ、その名前（例：GeForce RTX 5060）。ないときは置かない（CPU に内蔵） |
 | `batteryOther` | 動画再生以外の測り方の電池：`hours` と `how`（例：アイドル時、メーカー測定の最大値）。`batteryVideoHours` には混ぜない |
-| `os` | Mac は `macOS`、Chromebook は `ChromeOS`。ないときは Windows。「売り場の機種で選ぶ」では Mac と Chromebook を出さない |
+| `os` | Mac は `macOS`、Chromebook は `ChromeOS`。ないときは Windows。「買い場の機種で選ぶ」では Mac と Chromebook を出さない |
 | `storageType` | 保存する部品が SSD でないときだけ `UFS` か `eMMC`。ないときは SSD |
 | `notes` `sources` | 接客で使える特徴と、出典（https） |
 
@@ -53,7 +53,7 @@
 - **量販店オリジナルは `original` で必ず明記する。** 調べる店は量販 7 社（ヨドバシカメラ・ビックカメラ〈コジマ〉・ヤマダデンキ・エディオン・ケーズデンキ・ジョーシン・ノジマ）。比較表では機種名の下に「オリジナル（店名）」と出し、「店オリジナル」で絞り込める
 - 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ、富士通の仕様ページの店向け型番）：ヨドバシカメラ 40 件、エディオン 37 件、ヤマダデンキ 15 件、ジョーシン 15 件、ノジマ 13 件、ビックカメラ 11 件、ケーズデンキ 7 件。価格は入れていない
 - 2026-12-29 の調べ（ヨドバシカメラの通販サイトの仕様欄）：専用 GPU 付き・一体型・Lenovo・Surface・Mac・MSI・Acer・GIGABYTE を 118 件足した。色違いは 1 件にまとめ、注文時に仕様を選ぶ機種と 8 型の携帯ゲーム機は入れていない。店オリジナルを調べた範囲は下にまとめた
-- 2026-12-30 の調べ（富士通の仕様ページ）：FMV を 33 件足した（通常モデル 23 件・ノジマの専用型番 10 件）。2026 年 10 月以降の FMV は型名が K0 で始まるので、売り場の表記を `codes` に持たせた
+- 2026-12-30 の調べ（富士通の仕様ページ）：FMV を 33 件足した（通常モデル 23 件・ノジマの専用型番 10 件）。2026 年 10 月以降の FMV は型名が K0 で始まるので、買い場の表記を `codes` に持たせた
 - 2026-12-30 の調べ（2 回目）：Dell 33 件・dynabook 22 件・NEC 11 件を足した。dynabook の店モデルは、メーカーの店頭カタログ（`https://dynabook.com/c/catalog/dbi-番号.pdf`）に「当社とノジマとの独自仕様のモデル」とあるので `confirmed: true` にした
 - 2026-12-30 の調べ（3 回目）：Lenovo を 13 件足した（うち Chromebook 3 件）。色違いの Yoga Slim 7i と IdeaPad Vibe は `codes` に入れた。83RS16C705・83RS16C505・82XN000GNJ は、レノボのサポートサイトに型番はあるが構成が載っていないので、CPU はシリーズ名まで、メモリと SSD は `null`
 - 2026-12-30 の調べ（4 回目）：DB 全体と各メーカー・各店を 10 回に分けて捜索し、店オリジナル 105 件・通常モデル 18 件・CPU 6 種を足した。dynabook の店頭カタログで、ヤマダの 6 件も「独自仕様のモデル」と確かめたので `confirmed: true` に変えた

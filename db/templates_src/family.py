@@ -1,7 +1,7 @@
 from common import *
 t = dict(
  id='family', title='家族みんなで使う 1 台', difficulty=1, maxTurns=6,
- summary='40 代の母親。{kidSummary}', situation='週末の売り場。{kidScene}',
+ summary='40 代の母親。{kidSummary}', situation='週末の買い場。{kidScene}',
  defaultSpeaker='お客様', knownTerms=['Excel'],
  knows='学校で{kidSchool}があること', doesNotKnow='メモリやストレージの違い、保護者機能',
  honestWorry='{worryShort}',

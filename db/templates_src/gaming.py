@@ -1,7 +1,7 @@
 from common import *
 t = dict(
  id='gaming', title='ゲーミング PC を探す高校生と親', difficulty=2, maxTurns=7,
- summary='高校 2 年生と、その{payer}', situation='週末の売り場。子どもはゲーミング PC の展示に夢中で、親は値札を見て少し驚いている。',
+ summary='高校 2 年生と、その{payer}', situation='週末の買い場。子どもはゲーミング PC の展示に夢中で、親は値札を見て少し驚いている。',
  defaultSpeaker='お客様', knownTerms=['GPU', 'グラボ', 'fps', 'Hz', 'メモリ', 'RTX'],
  knows='遊びたいゲームの名前、「グラボ」が大事らしいこと', doesNotKnow='ノートとデスクトップで同じ名前の GPU でも性能が違うこと',
  honestWorry='{worryShort}',

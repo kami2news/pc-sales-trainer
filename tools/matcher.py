@@ -9,7 +9,7 @@ Reference matcher for the conversation DB. The Dart app follows the same steps.
 import json, os, re, sys, unicodedata
 from pathlib import Path
 
-# 売り場は環境変数 DEPT で選ぶ（pc・camera・printer） / choose the department with the DEPT variable
+# 買い場は環境変数 DEPT で選ぶ（pc・camera・printer） / choose the department with the DEPT variable
 DEPT = os.environ.get('DEPT', 'pc')
 ROOT = Path(__file__).resolve().parent.parent / ('db' if DEPT == 'pc' else 'db/' + DEPT)
 

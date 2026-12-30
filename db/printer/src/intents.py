@@ -1,4 +1,4 @@
-"""プリンター売り場の「聞きたいこと」。あいさつ・予算・雑談など売り場で変わらないものは PC の DB から引き継ぎ、
+"""プリンター買い場の「聞きたいこと」。あいさつ・予算・雑談など買い場で変わらないものは PC の DB から引き継ぎ、
 刷るもの・枚数・紙・インクなどはここで書く。 / Printer intents: shared ones come from the PC DB, printer-only ones are written here."""
 import copy
 import functools
@@ -159,4 +159,4 @@ def build():
         x['examples'] = [e for e in dict.fromkeys(x['examples']) if not any(b in e for b in bad)]
     order = list(PC)
     out.sort(key=lambda x: order.index(x['id']) if x['id'] in order else 30)
-    return dict(version='2026-12-31', note='プリンター売り場の聞きたいこと。db/printer/src/intents.py から作る。', intents=out)
+    return dict(version='2026-12-31', note='プリンター買い場の聞きたいこと。db/printer/src/intents.py から作る。', intents=out)
