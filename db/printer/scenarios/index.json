@@ -1,0 +1,231 @@
+{
+ "version": "2026-12-01",
+ "note": "機種はメーカーと形までを示した練習用のものです。主な仕様は機種 DB の実在の構成に合わせています。価格と在庫は練習用で、実際の値札ではありません。",
+ "count": 28,
+ "scenarios": [
+  {
+   "id": "broken-a",
+   "base": "broken",
+   "title": "急に壊れて困っているお母さん",
+   "variant": "標準：PTA のお便り・インク代に不満・3 万 5 千円まで",
+   "difficulty": 1,
+   "summary": "50 代の女性。プリンターが急に動かなくなり、今日持って帰りたい"
+  },
+  {
+   "id": "broken-b",
+   "base": "broken",
+   "title": "急に壊れて困っているお母さん",
+   "variant": "家族の書類・エラーで停止・2 万円まで",
+   "difficulty": 2,
+   "summary": "50 代の女性。プリンターが急に動かなくなり、今日持って帰りたい"
+  },
+  {
+   "id": "broken-c",
+   "base": "broken",
+   "title": "急に壊れて困っているお母さん",
+   "variant": "PTA のお便り・エラーで停止・時間がない",
+   "difficulty": 3,
+   "summary": "50 代の女性。プリンターが急に動かなくなり、今日持って帰りたい"
+  },
+  {
+   "id": "broken-d",
+   "base": "broken",
+   "title": "急に壊れて困っているお母さん",
+   "variant": "家族の書類・インク代に不満・下調べ済み",
+   "difficulty": 3,
+   "summary": "50 代の女性。プリンターが急に動かなくなり、今日持って帰りたい"
+  },
+  {
+   "id": "nenga-a",
+   "base": "nenga",
+   "title": "年賀状のために買い替えるお父さん",
+   "variant": "標準：孫の写真・ほとんど年賀状だけ・4 万円まで",
+   "difficulty": 1,
+   "summary": "60 代の男性。年賀状を刷ろうとしたら、色が出なくなった"
+  },
+  {
+   "id": "nenga-b",
+   "base": "nenga",
+   "title": "年賀状のために買い替えるお父さん",
+   "variant": "干支と宛名・町内会の案内も・4 万円まで",
+   "difficulty": 2,
+   "summary": "60 代の男性。年賀状を刷ろうとしたら、色が出なくなった"
+  },
+  {
+   "id": "nenga-c",
+   "base": "nenga",
+   "title": "年賀状のために買い替えるお父さん",
+   "variant": "孫の写真・町内会の案内も・話好き",
+   "difficulty": 2,
+   "summary": "60 代の男性。年賀状を刷ろうとしたら、色が出なくなった"
+  },
+  {
+   "id": "nenga-d",
+   "base": "nenga",
+   "title": "年賀状のために買い替えるお父さん",
+   "variant": "孫の写真・2 万 5 千円まで・急いでいる",
+   "difficulty": 3,
+   "summary": "60 代の男性。年賀状を刷ろうとしたら、色が出なくなった"
+  },
+  {
+   "id": "photo-a",
+   "base": "photo",
+   "title": "写真とグッズを作りたい女性",
+   "variant": "標準：グッズ・A4・3 万 5 千円まで",
+   "difficulty": 1,
+   "summary": "20 代の女性。推しの写真とグッズを、家できれいに刷りたい"
+  },
+  {
+   "id": "photo-b",
+   "base": "photo",
+   "title": "写真とグッズを作りたい女性",
+   "variant": "アルバム・A4・5 万円まで",
+   "difficulty": 2,
+   "summary": "20 代の女性。推しの写真とグッズを、家できれいに刷りたい"
+  },
+  {
+   "id": "photo-c",
+   "base": "photo",
+   "title": "写真とグッズを作りたい女性",
+   "variant": "グッズ・A3 も・7 万円まで・話好き",
+   "difficulty": 2,
+   "summary": "20 代の女性。推しの写真とグッズを、家できれいに刷りたい"
+  },
+  {
+   "id": "photo-d",
+   "base": "photo",
+   "title": "写真とグッズを作りたい女性",
+   "variant": "アルバム・下調べ済み",
+   "difficulty": 3,
+   "summary": "20 代の女性。推しの写真とグッズを、家できれいに刷りたい"
+  },
+  {
+   "id": "remote-a",
+   "base": "remote",
+   "title": "家で仕事をするフリーランスの男性",
+   "variant": "標準：契約書・棚の中・3 万円まで",
+   "difficulty": 2,
+   "summary": "30 代の男性。独立して、書類を家で刷ることになった"
+  },
+  {
+   "id": "remote-b",
+   "base": "remote",
+   "title": "家で仕事をするフリーランスの男性",
+   "variant": "提案書のカラー・場所に余裕・6 万円まで",
+   "difficulty": 2,
+   "summary": "30 代の男性。独立して、書類を家で刷ることになった"
+  },
+  {
+   "id": "remote-c",
+   "base": "remote",
+   "title": "家で仕事をするフリーランスの男性",
+   "variant": "提案書のカラー・棚の中・下調べ済み",
+   "difficulty": 3,
+   "summary": "30 代の男性。独立して、書類を家で刷ることになった"
+  },
+  {
+   "id": "remote-d",
+   "base": "remote",
+   "title": "家で仕事をするフリーランスの男性",
+   "variant": "契約書・場所に余裕・口数少なめ",
+   "difficulty": 3,
+   "summary": "30 代の男性。独立して、書類を家で刷ることになった"
+  },
+  {
+   "id": "shop-a",
+   "base": "shop",
+   "title": "小さな会社を営むご主人",
+   "variant": "標準：伝票・ファクスあり・4 万 5 千円まで",
+   "difficulty": 2,
+   "summary": "50 代の男性。事務所の機械が古くなり、伝票が追いつかない"
+  },
+  {
+   "id": "shop-b",
+   "base": "shop",
+   "title": "小さな会社を営むご主人",
+   "variant": "カラーのお知らせ・ファクスなし・6 万円まで",
+   "difficulty": 2,
+   "summary": "50 代の男性。事務所の機械が古くなり、伝票が追いつかない"
+  },
+  {
+   "id": "shop-c",
+   "base": "shop",
+   "title": "小さな会社を営むご主人",
+   "variant": "カラーのお知らせ・ファクスあり・急いでいる",
+   "difficulty": 3,
+   "summary": "50 代の男性。事務所の機械が古くなり、伝票が追いつかない"
+  },
+  {
+   "id": "shop-d",
+   "base": "shop",
+   "title": "小さな会社を営むご主人",
+   "variant": "伝票・ファクスなし・話好き",
+   "difficulty": 2,
+   "summary": "50 代の男性。事務所の機械が古くなり、伝票が追いつかない"
+  },
+  {
+   "id": "single-a",
+   "base": "single",
+   "title": "一人暮らしの大学生",
+   "variant": "標準：毎週のレポート・2 万 5 千円まで",
+   "difficulty": 1,
+   "summary": "20 歳くらいの男性。大学の課題と手続きの書類を、家で刷りたい"
+  },
+  {
+   "id": "single-b",
+   "base": "single",
+   "title": "一人暮らしの大学生",
+   "variant": "月に数枚・1 万 5 千円まで",
+   "difficulty": 2,
+   "summary": "20 歳くらいの男性。大学の課題と手続きの書類を、家で刷りたい"
+  },
+  {
+   "id": "single-c",
+   "base": "single",
+   "title": "一人暮らしの大学生",
+   "variant": "毎週のレポート・1 万 5 千円まで・話好き",
+   "difficulty": 2,
+   "summary": "20 歳くらいの男性。大学の課題と手続きの書類を、家で刷りたい"
+  },
+  {
+   "id": "single-d",
+   "base": "single",
+   "title": "一人暮らしの大学生",
+   "variant": "月に数枚・2 万 5 千円まで・口数少なめ",
+   "difficulty": 3,
+   "summary": "20 歳くらいの男性。大学の課題と手続きの書類を、家で刷りたい"
+  },
+  {
+   "id": "study-a",
+   "base": "study",
+   "title": "中学受験を支えるお母さん",
+   "variant": "標準：過去問・リビングの棚・6 万円まで",
+   "difficulty": 2,
+   "summary": "40 代の女性。塾のプリントと過去問のコピーで、コンビニに通うのに疲れた"
+  },
+  {
+   "id": "study-b",
+   "base": "study",
+   "title": "中学受験を支えるお母さん",
+   "variant": "毎日の復習・リビングの棚・4 万 5 千円まで",
+   "difficulty": 1,
+   "summary": "40 代の女性。塾のプリントと過去問のコピーで、コンビニに通うのに疲れた"
+  },
+  {
+   "id": "study-c",
+   "base": "study",
+   "title": "中学受験を支えるお母さん",
+   "variant": "過去問・置く場所は広い・8 万円まで",
+   "difficulty": 3,
+   "summary": "40 代の女性。塾のプリントと過去問のコピーで、コンビニに通うのに疲れた"
+  },
+  {
+   "id": "study-d",
+   "base": "study",
+   "title": "中学受験を支えるお母さん",
+   "variant": "毎日の復習・8 万円まで・時間がない",
+   "difficulty": 3,
+   "summary": "40 代の女性。塾のプリントと過去問のコピーで、コンビニに通うのに疲れた"
+  }
+ ]
+}

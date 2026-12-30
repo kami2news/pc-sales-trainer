@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SHOT = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 SITE = Path(tempfile.mkdtemp()) / 'site'
 shutil.copytree(ROOT / 'web', SITE, ignore=shutil.ignore_patterns('src'))
-for f in ('index.html', 'camera.html'):
+for f in ('index.html', 'camera.html', 'printer.html'):
     t = (SITE / f).read_text(encoding='utf-8'); m = '/* 版の確認：'; assert t.count(m) == 1
     (SITE / f).write_text(t.replace(m, 'window.__s={get R(){return R},get S(){return S},get V(){return V},get SET(){return SET},vWho,vPick,vRead,get D(){return D}};\n' + m), encoding='utf-8')
 FAKE = r'''
@@ -60,7 +60,7 @@ async def main():
         check('オフ：マイクも状態の行も出ない', await p.locator('#vxMic').count() == 0 and await p.locator('#vxS').count() == 0)
         check('オフ：切り替えのボタンはある', await p.locator('#vxTog').count() == 1)
         # 2. 声だけで、声かけから締めまで
-        for f, sid, first in (('index.html', 'senior-a', 'そちら、画面が大きくて見やすいですよね'), ('camera.html', 'kids-a', 'そちら、レンズが2本付いてるので運動会でも使えますよ')):
+        for f, sid, first in (('index.html', 'senior-a', 'そちら、画面が大きくて見やすいですよね'), ('camera.html', 'kids-a', 'そちら、レンズが2本付いてるので運動会でも使えますよ'), ('printer.html', 'study-b', 'そちら、紙を入れるとこのくらい前に出るんですよ')):
             p = await page(f=f); await begin(p, sid)
             Q = [first, '何に使われますか', '予算はどのくらいですか', '今お使いのもので困っていることはありますか', '持ち運びはされますか', 'いつまでに必要ですか', '何か心配なことはありますか', 'はい 大丈夫ですよ 一緒に確認しましょう', '設定はご自分でされますか', '何年くらい使いたいですか', 'どなたが使われますか', 'はい そうですね', '画面の大きさのご希望はありますか', '重さは気になりますか']
             await p.evaluate('q=>{T.queue=q}', Q); await p.click('#vxTog')

@@ -790,7 +790,7 @@ const askPart=t=>splitParts(t).filter(([p,m])=>isAskS(p,m)).map(([p,m])=>p+(m||'
 const TAIL=/^.*(?:けど|けれど|ので|んで|が|から)、/;
 function askHits(p){const tail=p.replace(TAIL,'');for(const t of [...(tail!==p&&[...norm(tail)].length>=4?[tail]:[]),p]){const h=matchOne(t,isAskI);if(h.length)return h}return[]}
 // 質問の文があれば、そこだけで聞きたいことを決める（tools/matcher.py の match と同じ）
-const HEARING=new Set(['subject_far','current_cam','lens','edit','video','selfie','purpose','purpose_more','carry','place','current_pc','pain','user','budget','deadline','years','data','peripherals','software','screen','experience','preference','worry','internet','game']);
+const HEARING=new Set(['volume','paper','quality','scan','current_printer','ink_cost','connect','subject_far','current_cam','lens','edit','video','selfie','purpose','purpose_more','carry','place','current_pc','pain','user','budget','deadline','years','data','peripherals','software','screen','experience','preference','worry','internet','game']);
 const flat=t=>{let s=t.normalize('NFKC');for(const [a,b] of D.dict.polite||[])s=s.replaceAll(a,b);return s};
 const TELLS=/(ます|です|ました|でした|ません|ですね|ますね|ましたね|ですよ|ますよ|ですよね|ますよね|ください|くださいね)$/;
 const isTelling=t=>{const P=splitParts(t);return P.length>0&&P.every(([p,m])=>!isAskS(p,m)&&TELLS.test(flat(p).replace(PUNCT,'')))};
@@ -919,7 +919,7 @@ const toolBtns=(find,un,c='hdt')=>{if(typeof openFind!=='function')return '';con
 const ttl=(t,sub='',find=1)=>`<div class="hd1"><h1 class="h1">${t}${sub?`<span>${sub}</span>`:''}</h1>${isPhone()?deptBtn()+toolBtns(find,1).replace(/<\/div>$/,PLUS&&S.view==='home'?`<a class="iconbtn" href="#settings" aria-label="設定">${ic('settings')}</a></div>`:'</div>'):''}</div>`;
 // 最高点。輪のグラフをやめ、数字だけを右にそろえる / best score as a plain right-aligned number
 /* 売り場：[id, 名前, ページ, アイコン, 中身]。切り替えの動きは settings.js / departments; the menu lives in settings.js */
-const DEPTS=[['pc','PC','./','devices','ノート・一体型'],['camera','カメラ','camera.html','camera','ミラーレス・コンパクト・アクションカム']];
+const DEPTS=[['pc','PC','./','devices','ノート・一体型'],['camera','カメラ','camera.html','camera','ミラーレス・コンパクト・アクションカム'],['printer','プリンター','printer.html','print','家庭用インクジェット・レーザー']];
 const deptBtn=()=>{if(!PLUS)return '';const x=DEPTS.find(d=>d[0]===DP.id);return `<button type="button" class="dbtn" id="deptBtn" aria-haspopup="true" aria-expanded="false" aria-label="売り場：${x[1]}。切り替える">${ic(x[3],1)}<span>${x[1]}${ic('chevron-down')}</span></button>`};
 const score=v=>v==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><b class="num">${Math.round(v)}</b> 点</span>`;
 /* 画面の幅：スマホ／iPad 縦／iPad 横 / breakpoints shared with the CSS */
@@ -1128,7 +1128,7 @@ const heard=c=>{const L=(FROM[c.key]||[]).filter(x=>R.sc.needs.some(n=>n.id===x)
 const condText=c=>heard(c)?c.text:'まだ聞けていません';
 const condChip=c=>heard(c)?`<span class="cond">${ic('status-success',1)}${esc(c.text)}</span>`:`<span class="cond off">${ic('status-warning',1)}${esc(c.label)}：まだ聞けていません</span>`;
 const sIc={ok:['status-success','合う'],warn:['status-warning','注意'],ng:['status-error','合わない']};
-// 売り場の棚（PC）：場面には合い方だけがあり、名前・仕様・値段は D.shelf にある。読み込んだときに 1 つにまとめる
+// 売り場の棚（PC・プリンター）：場面には合い方だけがあり、名前・仕様・値段は D.shelf にある。読み込んだときに 1 つにまとめる
 // Scenarios store only the fit; names, specs and prices live in D.shelf and are merged once at load
 function shelfJoin(){const by=new Map((D.shelf||[]).map(m=>[m.id,m]));D.scenarios.forEach(({proposal:P})=>{if(!P.shelf)return;
  const say=(i,v)=>P.notes[i].replaceAll('{v}',v);
@@ -1832,7 +1832,7 @@ document.addEventListener('keydown',e=>{const tx=/INPUT|TEXTAREA|SELECT/.test(e.
 {let w0=[k2low(),k2two()].join();addEventListener('resize',()=>{const w=[k2low(),k2two()].join();if(w!==w0){w0=w;S.keepDraft=true;render()}})}
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='9c9f7bf196';
+const VER='1d82d5acf1';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

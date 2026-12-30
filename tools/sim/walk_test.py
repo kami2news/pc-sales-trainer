@@ -15,7 +15,7 @@ async def main():
         for eng, W, Hh in (('webkit', 393, 852), ('webkit', 820, 1180), ('chromium', 393, 852)):
             if f'{eng}-{W}' not in PICK: continue
             b = await getattr(pw, eng).launch()
-            for f in ('index.html', 'camera.html'):
+            for f in ('index.html', 'camera.html', 'printer.html'):
                 cx = await b.new_context(viewport=dict(width=W, height=Hh), has_touch=True, is_mobile=True, locale='ja-JP'); p = await cx.new_page()
                 await p.add_init_script(KB); await p.goto(f'http://127.0.0.1:{srv.server_port}/{f}'); await p.wait_for_function('window.__s&&__s.D&&document.querySelector("main")')
                 await p.evaluate(f'window.KBH={int(Hh * .42)}')

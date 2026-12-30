@@ -1,0 +1,934 @@
+{
+ "id": "photo",
+ "title": "写真とグッズを作りたい女性",
+ "difficulty": 2,
+ "maxTurns": 9,
+ "summary": "20 代の女性。推しの写真とグッズを、家できれいに刷りたい",
+ "situation": "日曜の午後。写真の見本を手に取って、光に当てて見ている。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "L判",
+  "シール",
+  "光沢"
+ ],
+ "knows": "友だちの家のプリンターで刷らせてもらったら、とてもきれいだった",
+ "doesNotKnow": "色の数と染料・顔料の違い、写真 1 枚の費用",
+ "honestWorry": "色が思ったのと違って、紙もインクもむだになること",
+ "opening": [
+  "推しの写真を、家で刷りたくて。",
+  "見本、きれいですね。これって全部こういうふうに出るわけじゃないですよね。"
+ ],
+ "params": {
+  "make": {
+   "label": "作るもの",
+   "options": {
+    "goods": {
+     "label": "グッズ（うちわ・カード・シール）",
+     "values": {
+      "useLine": "うちわとか、カードとか、シールです。透明のシールに刷って、コップに貼ったりもします。",
+      "useNeed": "うちわ・カード・シールのグッズ作り",
+      "volLine": "イベントの前に、A4 で 30 枚くらい。毎月ではないです。",
+      "volNeed": "イベントの前に A4 で 30 枚くらい",
+      "paperLine": "厚めの紙と、シールの紙です。つるつるのが多いです。",
+      "paperNeed": "厚い紙とシール用紙",
+      "photoShort": "推しの写真のグッズ",
+      "scanShort": "型紙や手描きの絵の取り込み",
+      "colorShort": "グッズ"
+     },
+     "constraints": {
+      "needColor": true,
+      "minPhoto": 3,
+      "needScan": true
+     }
+    },
+    "album": {
+     "label": "アルバム（L 判をたくさん）",
+     "values": {
+      "useLine": "アルバムを作るんです。ライブとかカフェの写真を、L 判で貼っていくやつ。",
+      "useNeed": "L 判の写真でアルバム作り",
+      "volLine": "月に 50 枚くらいです。旅行に行くと、100 枚とか。",
+      "volNeed": "L 判を月に 50〜100 枚",
+      "paperLine": "L 判の、つやのある写真の紙です。",
+      "paperNeed": "L 判の写真用紙",
+      "photoShort": "アルバムの写真",
+      "costcShort": "写真を毎月 50 枚以上刷る使い方",
+      "colorShort": "写真"
+     },
+     "constraints": {
+      "needColor": true,
+      "minPhoto": 3,
+      "maxCostC": 5,
+      "volc": 75
+     }
+    }
+   }
+  },
+  "size": {
+   "label": "大きさ",
+   "options": {
+    "a4": {
+     "label": "A4 まででよい",
+     "values": {
+      "sizeLine": "A4 まであれば大丈夫です。",
+      "sizeNeed": "A4 までで足りる"
+     }
+    },
+    "a3": {
+     "label": "A3 も刷りたい",
+     "values": {
+      "sizeLine": "うちわの文字とか、壁に貼るポスターも作りたくて。A3 が出たら最高です。",
+      "sizeNeed": "A3 のポスターも作りたい",
+      "a3Short": "A3 のポスター"
+     },
+     "constraints": {
+      "needA3": true
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b35": {
+     "label": "3 万 5 千円まで",
+     "values": {
+      "budgetLine": "3 万 5 千円くらいまでで考えてます。遠征費もあるので（笑）",
+      "budgetNeed": "予算：3 万 5 千円まで"
+     },
+     "constraints": {
+      "budget": 3.5
+     }
+    },
+    "b7": {
+     "label": "7 万円まで",
+     "values": {
+      "budgetLine": "ずっとほしかったので貯めてました。7 万円までいけます！",
+      "budgetNeed": "予算：7 万円まで"
+     },
+     "constraints": {
+      "budget": 7
+     }
+    },
+    "b5": {
+     "label": "5 万円まで",
+     "values": {
+      "budgetLine": "ボーナスが出たので、5 万円までいけます。",
+      "budgetNeed": "予算：5 万円まで"
+     },
+     "constraints": {
+      "budget": 5
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "customer",
+   "name": "お客様",
+   "profile": "20 代の女性。楽しそうに話す。好きなことには詳しい。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "作るもの：{useNeed}",
+   "weight": 2
+  },
+  {
+   "id": "volume",
+   "label": "{volNeed}",
+   "weight": 2
+  },
+  {
+   "id": "paper",
+   "label": "{paperNeed}",
+   "weight": 2
+  },
+  {
+   "id": "size",
+   "label": "{sizeNeed}",
+   "weight": 2
+  },
+  {
+   "id": "quality",
+   "label": "肌の色がきれいに出てほしい",
+   "weight": 1
+  },
+  {
+   "id": "connect",
+   "label": "スマホの写真を、そのまま刷りたい",
+   "weight": 1
+  },
+  {
+   "id": "pain",
+   "label": "コンビニの写真は、色が暗く出た",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "{budgetNeed}",
+   "weight": 2
+  }
+ ],
+ "responses": {
+  "payment": [
+   {
+    "text": "カードで払います。ポイントも使えますか。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "古いのがあるんですけど、引き取ってもらえるんですか？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "処分の話が出ると、買い替えのハードルが下がります。回収のしかたと費用まで伝えましょう。"
+   }
+  ],
+  "stock": [
+   {
+    "text": "持って帰れたら助かりますけど、急ぎではないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "ネットのランキングは見たんですけど、結局どれも同じに見えちゃって。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "type_vs": [
+   {
+    "text": "レーザーとか、タンクとか、違いがよく分からなくて。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "種類の説明より先に、何をどのくらい刷るかを聞きましょう。答えは、そこから決まります。"
+   }
+  ],
+  "propose": [
+   {
+    "text": "あ、思ったより平たいんですね。紙はどこから入れるんですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "closing": [
+   {
+    "text": "うん、これがよさそうです。インクも一緒に買っておいたほうがいいですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "え…その数字は、大きいほうがいいんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "刷るものと枚数を聞けば、必要な性能は店員が判断できます。"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "えっと…これは、何がいいんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "刷るものを聞く前だと、インク代や紙の大きさの条件を見落とします。"
+   }
+  ],
+  "show_print": [
+   {
+    "text": "うわ、全然違う。こっちの方が、肌がなめらかですね。",
+    "reveals": [
+     "quality"
+    ],
+    "quality": "good",
+    "feedback": "同じ写真を並べると、色の数の違いがひと目で伝わりました。"
+   }
+  ],
+  "show_tray": [
+   {
+    "text": "厚い紙は、後ろからまっすぐ入れるんですね。曲がらないなら安心です。",
+    "reveals": [
+     "paper"
+    ],
+    "quality": "good"
+   }
+  ],
+  "show_ink": [
+   {
+    "text": "へえ、これで 1 年も持つんですか。ボトルから入れるだけなら、できそう。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "インクの替え方を見せると、「手が汚れそう」という不安が消えます。"
+   }
+  ],
+  "show_size": [
+   {
+    "text": "開けると、けっこう前に出てくるんですね。家の棚、大丈夫かな。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "閉じた大きさだけでなく、使うときの大きさまで確かめてもらえました。"
+   }
+  ],
+  "show_tag": [
+   {
+    "text": "あ、1 枚いくらって書いてあるんですね。気にしてなかった。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "本体の値段だけでなく、1 枚の費用にも目が向きました。"
+   }
+  ],
+  "explain": [
+   {
+    "text": [
+     "へえ、そういう意味だったんですね。",
+     "なるほど、それなら分かります。"
+    ],
+    "reveals": [],
+    "quality": "good",
+    "feedback": "身近な言葉で伝わりました。次に「お客様の刷り方だと、ここが効きます」まで話しましょう。"
+   }
+  ],
+  "tell_enough": [
+   {
+    "text": "よかった。高いのじゃないとだめなのかと思ってました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「いらない」と言えると信頼されます。代わりに何が大事かを続けて話しましょう。"
+   }
+  ],
+  "tell_norm": [
+   {
+    "text": "そうなんですね。前に買ったときとは、だいぶ違うんだ。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "tell_cost": [
+   {
+    "text": "1 枚 12 円くらいで済むのもあるんだ。コンビニの半分以下ですね。",
+    "reveals": [
+     "volume"
+    ],
+    "quality": "good"
+   }
+  ],
+  "tell_clog": [
+   {
+    "text": "月に 1 回でいいんですか。それなら覚えていられそう。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「どうすれば詰まらないか」まで言えると、買ったあとの不満を防げます。"
+   }
+  ],
+  "tell_store": [
+   {
+    "text": "なるほど、たまにならコンビニでもいいのか。正直に言ってもらえると助かります。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "買わない選び方も並べて話すと、すすめた理由が信用されます。"
+   }
+  ],
+  "next_step": [
+   {
+    "text": "はい、お願いします。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "offer_service": [
+   {
+    "text": "家に来てつないでもらえるなら、安心です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_weather": [
+   {
+    "text": [
+     "ほんと、寒いですね。",
+     "外、風が強かったです。"
+    ],
+    "reveals": []
+   }
+  ],
+  "chat_congrats": [
+   {
+    "text": "ありがとうございます。",
+    "reveals": []
+   }
+  ],
+  "chat_self": [
+   {
+    "text": "へえ、そうなんですね。詰まったりしません？",
+    "reveals": []
+   }
+  ],
+  "quality": [
+   {
+    "text": "肌の色がきれいなのがいいです。あと、髪の毛の細かいところとか。",
+    "reveals": [
+     "quality"
+    ],
+    "quality": "key",
+    "feedback": "肌のなめらかさは、薄い色のインクやグレーを持つ 5〜6 色の機種で差が出ます。"
+   }
+  ],
+  "paper": [
+   {
+    "text": "{paperLine} {sizeLine}",
+    "reveals": [
+     "paper",
+     "size"
+    ],
+    "quality": "key",
+    "feedback": "紙の種類は、写真の仕上がりを本体と同じくらい左右します。厚い紙は、入れられる厚さも確かめます。"
+   }
+  ],
+  "connect": [
+   {
+    "text": "スマホだけで刷りたいです。パソコンは、最近開いてないです。",
+    "reveals": [
+     "connect"
+    ],
+    "quality": "key",
+    "feedback": "スマホだけで済ませたい方です。アプリの画面を見せながら、1 枚刷るまでを体験してもらいましょう。"
+   }
+  ],
+  "warranty": [
+   {
+    "text": "前のが急に壊れたので、保証はちょっと気になります。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "years": [
+   {
+    "text": "5 年くらいは使いたいですね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "user": [
+   {
+    "text": "私だけです。あ、友だちが来たら、一緒に作ると思います。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "preference": [
+   {
+    "text": "部屋に置くので、白がいいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "ink_cost": [
+   {
+    "text": "写真って、インクすごく減りますよね。それがこわいです。",
+    "reveals": [
+     "volume"
+    ],
+    "quality": "good",
+    "feedback": "写真は紙一面にインクを使います。L 判 1 枚の費用（紙こみ）で比べるのが分かりやすいです。"
+   }
+  ],
+  "setup": [
+   {
+    "text": "Wi-Fi をつなぐのって、難しいですか？",
+    "reveals": [
+     "connect"
+    ],
+    "quality": "good"
+   }
+  ],
+  "experience": [
+   {
+    "text": "アプリで加工するのは得意です。印刷の設定は、全然分からないです。",
+    "reveals": [
+     "connect"
+    ],
+    "quality": "good"
+   }
+  ],
+  "greet": [
+   {
+    "text": [
+     "写真がきれいなやつ、探してて。",
+     "推し活用のを、ちょっと見に来ました。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "{useLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "作るものが分かると、使う紙と、色の数が要るかが決まります。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "普段は、カフェの写真とか、友だちとの写真とかです。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "volume": [
+   {
+    "text": "{volLine}",
+    "reveals": [
+     "volume"
+    ],
+    "quality": "key",
+    "feedback": "写真は 1 枚の費用が高めです。枚数が分かると、方式の違いを金額で見せられます。"
+   }
+  ],
+  "current_printer": [
+   {
+    "text": "持ってなくて。友だちの家で刷らせてもらってます。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "pain": [
+   {
+    "text": [
+     "コンビニで刷ると、なんか暗いんですよ。推しの顔が、ちょっと疲れてるみたいに見えて（笑）",
+     "1 枚 30 円くらいするし、失敗してもやり直せないし。"
+    ],
+    "reveals": [
+     "pain"
+    ],
+    "quality": "key",
+    "feedback": "不満は、色と、やり直せないことでした。家で試せる良さにつながります。"
+   }
+  ],
+  "place": [
+   {
+    "text": "部屋の棚の上です。普段は布をかけておくと思います。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "scan": [
+   {
+    "text": "友だちが描いた絵を取り込んで、シールにしたいです。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key",
+    "feedback": "紙とインクも要ることを、ここで伝えておくと、あとで驚かれません。"
+   }
+  ],
+  "deadline": [
+   {
+    "text": "来月、イベントがあるので、その前に作りたいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "worry": [
+   {
+    "text": "スマホで見てる色と、違う色で出てきたら悲しいです。",
+    "reveals": [
+     "quality"
+    ],
+    "quality": "key",
+    "feedback": "本音が出ました。画面と紙で色が違う理由と、近づけるコツを話しましょう。"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "はい！あと、{sizeLine}",
+    "reveals": [
+     "size"
+    ],
+    "quality": "key",
+    "feedback": "まとめると、言い忘れていた条件を足してくれます。"
+   }
+  ],
+  "chat_day": [
+   {
+    "text": "このあと、友だちとカフェに行くんです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_life": [
+   {
+    "text": "先週、遠征で大阪まで行ってきました！",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "chat_family": [
+   {
+    "text": "母も同じグループが好きで、一緒に行くんです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：グッズ・A4・3 万 5 千円まで",
+   "difficulty": 1,
+   "params": {
+    "make": "goods",
+    "size": "a4",
+    "budget": "b35"
+   },
+   "concern": "color",
+   "firstKeys": [
+    "photo"
+   ]
+  },
+  {
+   "id": "b",
+   "title": "アルバム・A4・5 万円まで",
+   "difficulty": 2,
+   "params": {
+    "make": "album",
+    "size": "a4",
+    "budget": "b5"
+   },
+   "concern": "shop",
+   "firstKeys": [
+    "photo",
+    "costc"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "グッズ・A3 も・7 万円まで・話好き",
+   "difficulty": 2,
+   "params": {
+    "make": "goods",
+    "size": "a3",
+    "budget": "b7"
+   },
+   "concern": "color",
+   "firstKeys": [
+    "a3",
+    "photo"
+   ],
+   "mood": "chatty"
+  },
+  {
+   "id": "d",
+   "title": "アルバム・下調べ済み",
+   "difficulty": 3,
+   "params": {
+    "make": "album",
+    "size": "a4",
+    "budget": "b5"
+   },
+   "concern": "fade",
+   "firstKeys": [
+    "photo",
+    "costc"
+   ],
+   "mood": "researched"
+  }
+ ],
+ "concerns": {
+  "color": {
+   "line": "でも、スマホで見てる色と、全然違う色で出てきたりしません？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "画面は光っていて、紙は光を返すだけなので、少し落ち着いた色になります。写真用の紙を使って、アプリで紙の種類を合わせると、かなり近づきます。今のお写真で 1 枚、見本を刷ってみましょうか。",
+     "score": 2,
+     "feedback": "違う理由と、近づける方法を伝えて、その場で確かめてもらえています。"
+    },
+    {
+     "id": "c2",
+     "text": "6 色なので、きれいに出ますよ。",
+     "score": 1,
+     "feedback": "性能は合っていますが、「違う色で出る」という不安に答えていません。"
+    },
+    {
+     "id": "c3",
+     "text": "それは、どのプリンターでも同じです。",
+     "score": 0,
+     "feedback": "間違いではありませんが、突き放して聞こえます。"
+    }
+   ]
+  },
+  "shop": {
+   "line": "写真だけなら、お店やアプリで注文した方が安いですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "同じ写真をまとめて刷るなら、注文の方が安いことも多いです。家のほうが向くのは、その日に刷りたいときや、大きさや余白を自分で変えたいときです。アルバムに合わせて少しずつ刷るなら、家に向いていると思います。",
+     "score": 2,
+     "feedback": "注文の良さを正直に伝え、お客様の作り方で比べられています。"
+    },
+    {
+     "id": "c2",
+     "text": "家なら、好きなときに刷れますよ。",
+     "score": 1,
+     "feedback": "良さは伝わりますが、費用の質問に答えていません。"
+    },
+    {
+     "id": "c3",
+     "text": "お店の写真は、すぐ色があせますよ。",
+     "score": 0,
+     "feedback": "確かでないことで、ほかを悪く言っています。"
+    }
+   ]
+  },
+  "fade": {
+   "line": "染料の写真は色があせるって、ネットで見たんですけど。",
+   "options": [
+    {
+     "id": "c1",
+     "text": "よくご存じですね。光や空気に当たると、少しずつ変わります。純正のインクと写真用紙で、アルバムに入れて日光を避ければ、長く残ります。壁に飾るなら、ガラスの入った額に入れるのがおすすめです。",
+     "score": 2,
+     "feedback": "認めたうえで、残し方を場面ごとに伝えられています。"
+    },
+    {
+     "id": "c2",
+     "text": "最近のインクは、長く持つようになっています。",
+     "score": 1,
+     "feedback": "安心はしますが、飾り方しだいで変わることが抜けています。"
+    },
+    {
+     "id": "c3",
+     "text": "気にするほどではないですよ。",
+     "score": 0,
+     "feedback": "大事な写真を残したい方には、軽く扱われたように聞こえます。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "作るもの、紙の種類と大きさ、月の枚数、色のこだわりを聞く。スマホだけで刷りたいかを確かめる。",
+ "closing": "本体・写真用紙・インクの総額を出し、スマホから 1 枚刷るところまでを一緒に確かめる。",
+ "remember": [
+  {
+   "key": "色の数",
+   "text": "薄い色やグレーを足した 5〜6 色は、肌や空のなめらかさで差が出る",
+   "knowledgeId": "p-color"
+  },
+  {
+   "key": "紙で変わる",
+   "text": "同じ本体でも、紙で色が大きく変わる。アプリの紙の種類を、実物と合わせる",
+   "knowledgeId": "p-photo"
+  },
+  {
+   "key": "厚い紙",
+   "text": "うちわや名刺の厚い紙は、入れられる厚さと、まっすぐ通る口を確かめる",
+   "knowledgeId": "p-goods",
+   "when": {
+    "make": "goods"
+   }
+  },
+  {
+   "key": "L 判の費用",
+   "text": "写真は紙こみの 1 枚で比べる。方式で 8 円から 37 円まで開く",
+   "knowledgeId": "p-cost",
+   "when": {
+    "make": "album"
+   }
+  }
+ ],
+ "customerAsks": [
+  {
+   "id": "six",
+   "line": "4 色と 6 色って、そんなに違うんですか？",
+   "trigger": {
+    "afterIntent": "quality"
+   },
+   "points": [
+    {
+     "label": "薄い色やグレーが足される",
+     "keywords": [
+      "薄い",
+      "グレー",
+      "足",
+      "増え",
+      "淡"
+     ]
+    },
+    {
+     "label": "肌や空がなめらか",
+     "keywords": [
+      "肌",
+      "空",
+      "なめらか",
+      "つぶ",
+      "粒",
+      "ざらざら",
+      "グラデ"
+     ]
+    },
+    {
+     "label": "文字なら差は小さい",
+     "keywords": [
+      "文字",
+      "書類",
+      "普通紙",
+      "変わらない",
+      "差は"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "薄い色やグレーのインクが足されるので、肌や空のように少しずつ色が変わる所が、なめらかになります。文字や表なら、4 色でも変わりません。",
+   "need": 2
+  },
+  {
+   "id": "sticker",
+   "line": "シールの紙って、どれでも使えますか？",
+   "trigger": {
+    "afterIntent": "paper"
+   },
+   "points": [
+    {
+     "label": "インクジェット用を選ぶ",
+     "keywords": [
+      "インクジェット",
+      "専用",
+      "対応",
+      "書いて"
+     ]
+    },
+    {
+     "label": "レーザー用は使えない",
+     "keywords": [
+      "レーザー",
+      "使えな",
+      "だめ",
+      "にじ",
+      "乾かな"
+     ]
+    },
+    {
+     "label": "厚さや入れ方",
+     "keywords": [
+      "厚さ",
+      "後ろ",
+      "1枚",
+      "1 枚",
+      "手差し",
+      "まっすぐ"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "「インクジェット用」と書いてあるものを選んでください。レーザー用だとインクが乾きません。シールは 1 枚ずつ入れると、中ではがれる心配も減ります。",
+   "need": 2,
+   "when": {
+    "make": "goods"
+   }
+  },
+  {
+   "id": "phoneapp",
+   "line": "スマホから刷るのって、アプリが要るんですか？",
+   "trigger": {
+    "afterIntent": "connect"
+   },
+   "points": [
+    {
+     "label": "メーカーのアプリがある",
+     "keywords": [
+      "アプリ",
+      "入れて",
+      "無料",
+      "ダウンロード"
+     ]
+    },
+    {
+     "label": "標準の機能でも刷れる",
+     "keywords": [
+      "そのまま",
+      "共有",
+      "エアプリント",
+      "airprint",
+      "標準"
+     ]
+    },
+    {
+     "label": "紙の種類や余白を選べる",
+     "keywords": [
+      "紙",
+      "ふち",
+      "フチ",
+      "余白",
+      "大きさ",
+      "設定"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "iPhone は、写真の共有からそのままでも刷れます。メーカーの無料アプリを入れると、ふちなしや紙の種類まで選べるので、写真にはこちらがおすすめです。",
+   "need": 2
+  }
+ ],
+ "asides": [
+  {
+   "text": "うちわって、文字が目立たないと、ステージから見えないんですよ。",
+   "follow": "蛍光のシールを切って貼る人もいます。根気が要ります（笑）"
+  },
+  {
+   "text": "部屋の壁が、もう写真でいっぱいで。",
+   "follow": "引っ越すとき、どうしようって思ってます。"
+  },
+  {
+   "text": "見本の写真、いつも知らない外国の家族ですよね（笑）",
+   "follow": "推しで刷ってくれたら、即決なんですけど。"
+  }
+ ],
+ "story": {
+  "label": "離れて住む友人に、手作りのアルバムを贈りたい（雑談から）",
+  "line": "実は、仲よくなった友だちが海外に引っ越すんです。一緒に行ったライブの写真を、本みたいにして渡したくて。"
+ },
+ "cues": {
+  "act": "（スマホの通知を見て、「あ、着いたって」とつぶやいた）",
+  "wrap": "なんとなく分かってきました！私だと、どれですか？",
+  "over": "ごめんなさい、友だちが着いちゃったので！いちばんのおすすめだけ教えてください。"
+ },
+ "values": {
+  "colorShort": "カラーの印刷",
+  "photoShort": "写真の印刷",
+  "textShort": "普通紙の文字",
+  "costShort": "たくさん刷る使い方",
+  "costcShort": "カラーを多く刷る使い方",
+  "scanShort": "コピーやスキャン",
+  "adfShort": "何枚もの原稿のコピー",
+  "adf2Short": "両面の書類のスキャン",
+  "dupShort": "両面の印刷",
+  "a3Short": "A3 の用紙",
+  "hagShort": "年賀状",
+  "trayShort": "続けて刷る日",
+  "frontShort": "棚の中",
+  "sizeShort": "置く場所",
+  "speedShort": "何十枚も刷る日",
+  "wifiShort": "スマホからの印刷",
+  "faxShort": "ファクスのやり取り",
+  "deadlineShort": "使う日"
+ },
+ "constraints": {}
+}

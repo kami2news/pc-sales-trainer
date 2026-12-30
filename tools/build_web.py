@@ -1,5 +1,5 @@
 """Web 版（web/）を作る：DB と知識から data*.json を、web/src/ から売り場ごとのページを組み立てる。
-Build the web app: one data file and one page per department (PC, camera), sharing the same screens.
+Build the web app: one data file and one page per department (PC, camera, printer), sharing the same screens.
 
 使い方 / Usage: python3 tools/build_web.py
 機種 DB には価格を入れない。念のため data.json からも外す。 / The product DB has no prices; they are also dropped here just in case.
@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import rules_pc  # noqa: E402
+import rules_printer  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'web'
@@ -22,11 +23,16 @@ def load(p):
 
 PC_MAKERS = ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio', 'dell', 'asus', 'hp', 'apple', 'microsoft', 'msi', 'acer', 'gigabyte']
 CAMERA_MAKERS = ['canon', 'nikon', 'sony', 'fujifilm', 'panasonic', 'omsystem', 'sigma', 'ricoh', 'kodak', 'dji', 'insta360', 'gopro']
+PRINTER_MAKERS = ['epson', 'canon', 'brother', 'hp']
+# 棚のある売り場は、棚の札を作る決まりも要る / departments with a practice shelf
+SHELF_RULES = {'pc': rules_pc, 'printer': rules_printer}
 # 売り場：DB の場所・知識の場所・出すファイル / departments and their files
 DEPTS = [
     dict(id='pc', db='db', content='assets/content', makers=PC_MAKERS, page='index.html', data='data.json'),
     dict(id='camera', db='db/camera', content='assets/content/camera', makers=CAMERA_MAKERS, page='camera.html', data='data-camera.json',
          title='カメラ接客トレーナー', short='カメラ接客', manifest='manifest-camera.webmanifest', icon='icon-camera'),
+    dict(id='printer', db='db/printer', content='assets/content/printer', makers=PRINTER_MAKERS, page='printer.html', data='data-printer.json',
+         title='プリンター接客トレーナー', short='プリンタ接客', manifest='manifest-printer.webmanifest', icon='icon-printer'),
 ]
 
 
@@ -39,7 +45,7 @@ def data_of(d):
     index = load(d['db'] + '/scenarios/index.json')['scenarios']
     return dict(
         dict=load(c + 'dictionary.json'), intents=load(c + 'intents.json')['intents'], closing=load(c + 'closing.json'), approach=load(c + 'approach.json'),
-        **({'shelf': [rules_pc.card(x) for x in load('db/common/shelf.json')['machines']]} if d['id'] == 'pc' else {}),
+        **({'shelf': [SHELF_RULES[d['id']].card(x) for x in load(c + 'shelf.json')['machines']]} if d['id'] in SHELF_RULES else {}),
         scenarios=[load(f"{d['db']}/scenarios/{e['id']}.json") for e in index],
         cpus=load('db/products/cpus.json')['cpus'] if d['id'] == 'pc' else [], makers=makers,
         knowledge=load(d['content'] + '/knowledge.json'), quiz=load(d['content'] + '/quiz.json'))

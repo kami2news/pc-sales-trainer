@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parents[2]
 SITE = Path(tempfile.mkdtemp()) / 'site'
 shutil.copytree(ROOT / 'web', SITE, ignore=shutil.ignore_patterns('src'))
-for f in ('index.html', 'camera.html'):
+for f in ('index.html', 'camera.html', 'printer.html'):
     t = (SITE / f).read_text(encoding='utf-8'); m = '/* 版の確認：'; assert t.count(m) == 1
     (SITE / f).write_text(t.replace(m, 'window.__s={get R(){return R},set R(v){R=v},get S(){return S},get D(){return D},cpR,render,go};\n' + m), encoding='utf-8')
 # iPhone・iPad のキーボードを模す：欄に入ると画面が縮み、欄を離れると戻る / a fake on-screen keyboard
@@ -21,7 +21,8 @@ SCREENS = [('iPhone SE', 375, 667), ('iPhone 16', 393, 852), ('小さいスマ�
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=str(SITE), **k)
     def log_message(s, *a): pass
-SAY = {'index.html': ('senior-a', 'そちら、画面が大きくて見やすいですよね'), 'camera.html': ('kids-a', 'そちら、レンズが2本付いてるので運動会でも使えますよ')}
+SAY = {'index.html': ('senior-a', 'そちら、画面が大きくて見やすいですよね'), 'camera.html': ('kids-a', 'そちら、レンズが2本付いてるので運動会でも使えますよ'),
+       'printer.html': ('broken-a', 'こんにちは。在庫の札をご覧ですね。今日お持ち帰りできるのは、この列の 5 台です。')}
 # それぞれの段の状態を作る / set up each step
 SETUP = {
  '声かけ': '', '聞く': 'await say(L)',
@@ -52,7 +53,7 @@ async def main():
                 p = await cx.new_page(); errs = []; p.on('pageerror', lambda e: errs.append(str(e)))
                 await p.add_init_script(KB); await p.goto(f'http://127.0.0.1:{srv.server_port}/{f}'); await p.wait_for_function('window.__s&&__s.D&&document.querySelector("main")')
                 for step, code in SETUP.items():
-                    if '絞る' in step and f != 'index.html': continue
+                    if '絞る' in step and f == 'camera.html': continue
                     async def setup():
                         await p.evaluate("window.KBH=0;document.activeElement?.blur();location.hash='#scenes'"); await p.wait_for_function("__s.S.view==='scenes'&&document.querySelector('[data-base]')")
                         await p.evaluate("([L,sid])=>new Promise(async(ok,ng)=>{try{document.querySelector('[data-base=\"'+sid.slice(0,-2)+'\"]').click();document.querySelector('[data-start=\"'+sid+'\"]').click();setTimeout(async()=>{try{" + HELP + code + ";document.querySelector('#toast')?.classList.remove('on');ok()}catch(e){ng(e)}},60)}catch(e){ng(e)}})", [line, sid])
