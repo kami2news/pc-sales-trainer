@@ -1,0 +1,6 @@
+/* プリンターの一覧の列の幅 / printer list column widths */
+.mlt th:nth-child(3){width:124px}.mlt th:nth-child(4){width:76px}.mlt th:nth-child(5){width:76px}.mlt th:nth-child(6){width:84px}.mlt th:nth-child(7){width:84px}.mlt th:nth-child(8){width:80px}
+.cv,.mdg dd{white-space:pre-line}
+/* 「プリンター」は名前が長いので、スマホでは印を省いて題名を 1 行に収める / the long label drops its icon on phones */
+@media(max-width:699px){.hd1 .dbtn{padding:0 8px;gap:2px}.hd1 .dbtn>svg{display:none}.hd1{gap:4px}.hd1 .h1{white-space:nowrap}}
+@media(max-width:380px){.hd1 .h1{font-size:24px}}

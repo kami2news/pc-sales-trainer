@@ -41,6 +41,44 @@ def filters(L):
     return out
 
 
+SHELF_CAP = 3  # 売り場の 12 台に、同じメーカーは 3 台まで / at most three machines per maker
+SHELF_MAKERS = 5
+MK_ORDER = ['FMV', 'NEC', 'dynabook', 'VAIO', 'Lenovo', 'Dell', 'HP', 'ASUS', 'Acer', 'MSI', 'GIGABYTE', 'Microsoft']
+
+
+def on_shelf(c, base, k):
+    """このお客様の売り場に出してよい機種か。 / whether a machine may appear for this persona"""
+    return ((c['kind'] != 'desktop' or base in ('gaming', 'video')) and (c['kind'] != 'aio' or base in ('senior', 'photo', 'family'))
+            and (not c.get('gpu') or base in ('gaming', 'video')) and ('minBattery' not in k or bool(c.get('battery'))))
+
+
+def shelf_cost(c, k):
+    """手ごろさ。Arm と 256 GB は、ほかに候補があれば後にする。"""
+    return c['price'] + (5 if c.get('arch') == 'arm' else 0) + (3 if c['ssd'] < 500 else 0)
+
+
+def shelf_order(c):
+    return c['size'] or 99
+
+
+def compare_note(c, b, prefer):
+    """条件をすべて満たすが、お手本の本命ではない機種に添えるひと言。 / how a second full match differs from the model pick"""
+    if prefer == 'size' and b['size'] > c['size']:
+        return f"画面は {b['short']} の方が大きいので、見やすさの違いも一緒に見てもらいましょう。"
+    if prefer == 'gpuRank' and b.get('gpuRank', 0) > c.get('gpuRank', 0):
+        return f"GPU の性能は {b['short']} の方が上なので、違いも伝えましょう。"
+    if prefer == 'ssd' and b['ssd'] > c['ssd']:
+        return f"保存容量は {b['short']} の方が多いので、違いも伝えましょう。"
+    d = round(c['price'] - b['price'])
+    if d >= 1:
+        return f"同じ条件なら {b['short']} の方が {d} 万円ほど安いので、値段の差に見合う良さを添えて伝えましょう。"
+    if c.get('arch') == 'arm':
+        return 'Snapdragon（Arm）なので、使うソフトや周辺機器が動くかを先に確かめましょう。'
+    if c['ssd'] < 500 <= b['ssd']:
+        return f"保存容量は {c['ssd']} GB なので、写真や動画をどれくらい入れるかを確かめましょう。"
+    return ''
+
+
 def specs(c):
     s = []
     s.append(c['cpu'])

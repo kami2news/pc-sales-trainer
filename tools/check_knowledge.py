@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONTENT = {'pc': 'assets/content', 'camera': 'assets/content/camera'}
+CONTENT = {'pc': 'assets/content', 'camera': 'assets/content/camera', 'printer': 'assets/content/printer'}
 
 
 def check(dept='pc'):

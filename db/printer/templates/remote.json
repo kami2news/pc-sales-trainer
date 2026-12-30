@@ -1,0 +1,923 @@
+{
+ "id": "remote",
+ "title": "家で仕事をするフリーランスの男性",
+ "difficulty": 2,
+ "maxTurns": 9,
+ "summary": "30 代の男性。独立して、書類を家で刷ることになった",
+ "situation": "平日の昼。仕事向けの棚で、本体の幅を手で測っている。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "PDF",
+  "Wi-Fi",
+  "スキャン",
+  "両面"
+ ],
+ "knows": "会社にいたころは、複合機を何も考えずに使っていた",
+ "doesNotKnow": "家庭用と仕事用の違い、1 枚の費用の見方",
+ "honestWorry": "月に何度も使わないのに、場所を取ること",
+ "opening": [
+  "家で仕事をするようになって、プリンターが要るなと。",
+  "会社にあったやつ、あれ便利だったんだなって、今さら思ってます。"
+ ],
+ "params": {
+  "job": {
+   "label": "刷るもの",
+   "options": {
+    "contract": {
+     "label": "契約書と経費の書類",
+     "values": {
+      "useLine": "契約書と請求書ですね。はんこを押して、スキャンして送り返すのもけっこうあります。",
+      "useNeed": "契約書・請求書を刷り、押印してスキャンで返す",
+      "volLine": "月に 50 枚くらい。でも、確定申告の前は一気に来ます。",
+      "volNeed": "月に 50 枚・確定申告の前に増える",
+      "scanLine": "契約書が 10 ページとかあるので、1 枚ずつ置くのはつらいです。",
+      "scanNeed": "10 ページほどの契約書を、まとめてスキャンしたい",
+      "textShort": "契約書",
+      "adfShort": "10 ページの契約書のスキャン",
+      "dupShort": "契約書の両面印刷",
+      "scanShort": "押印した書類のスキャン"
+     },
+     "constraints": {
+      "needText": true,
+      "needScan": true,
+      "needAdf": true,
+      "needDup": 1,
+      "vol": 50
+     }
+    },
+    "proposal": {
+     "label": "カラーの提案書",
+     "values": {
+      "useLine": "提案書です。打ち合わせで紙を配ると、話が早いので。グラフが多いんで、ほぼカラーですね。",
+      "useNeed": "カラーの提案書を、打ち合わせで配る",
+      "volLine": "20 ページを 5 部とか。月に 300 枚くらい行きます。",
+      "volNeed": "カラーを月に 300 枚くらい",
+      "scanLine": "スキャンは、たまに領収書を。スマホで撮るのでも、まあ足ります。",
+      "scanNeed": "スキャンはたまに",
+      "textShort": "提案書の細かい文字",
+      "colorShort": "グラフの入った提案書",
+      "costcShort": "月に 300 枚のカラー",
+      "dupShort": "提案書の両面印刷"
+     },
+     "constraints": {
+      "needText": true,
+      "needColor": true,
+      "maxCostC": 5,
+      "needDup": 1,
+      "volc": 300
+     }
+    }
+   }
+  },
+  "place": {
+   "label": "置く場所",
+   "options": {
+    "shelf": {
+     "label": "机の横の棚（幅 40 cm）",
+     "values": {
+      "placeLine": "机の横の棚に入れたいんです。幅が 40 cm しかなくて、上にも棚板があります。",
+      "placeNeed": "幅 40 cm の棚の中。上に棚板がある",
+      "sizeShort": "幅 40 cm の棚",
+      "frontShort": "棚板のある棚の中"
+     },
+     "constraints": {
+      "maxW": 400,
+      "needFront": true
+     }
+    },
+    "free": {
+     "label": "場所には余裕がある",
+     "values": {
+      "placeLine": "一部屋を仕事用にしたので、置き場所は大丈夫です。",
+      "placeNeed": "置く場所に余裕がある"
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b3": {
+     "label": "3 万円まで",
+     "values": {
+      "budgetLine": "始めたばかりなので、3 万円くらいまでで。",
+      "budgetNeed": "予算：3 万円まで"
+     },
+     "constraints": {
+      "budget": 3
+     }
+    },
+    "b6": {
+     "label": "6 万円まで",
+     "values": {
+      "budgetLine": "経費で落とすので、6 万円までなら。",
+      "budgetNeed": "予算：6 万円まで"
+     },
+     "constraints": {
+      "budget": 6
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "customer",
+   "name": "お客様",
+   "profile": "30 代の男性。落ち着いて話す。理由が分かると納得する。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "刷るもの：{useNeed}",
+   "weight": 2
+  },
+  {
+   "id": "volume",
+   "label": "{volNeed}",
+   "weight": 2
+  },
+  {
+   "id": "scan",
+   "label": "{scanNeed}",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "{placeNeed}",
+   "weight": 2
+  },
+  {
+   "id": "pain",
+   "label": "今はコンビニで刷り、控えを撮り忘れる",
+   "weight": 1
+  },
+  {
+   "id": "connect",
+   "label": "仕事のノートと、スマホの両方から刷る",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "{budgetNeed}",
+   "weight": 2
+  },
+  {
+   "id": "user",
+   "label": "妻も、子どもの書類で使う",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "payment": [
+   {
+    "text": "カードで払います。ポイントも使えますか。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "古いのがあるんですけど、引き取ってもらえるんですか？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "処分の話が出ると、買い替えのハードルが下がります。回収のしかたと費用まで伝えましょう。"
+   }
+  ],
+  "stock": [
+   {
+    "text": "持って帰れたら助かりますけど、急ぎではないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "ネットのランキングは見たんですけど、結局どれも同じに見えちゃって。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "type_vs": [
+   {
+    "text": "仕事だし、レーザーのほうがいいんですかね？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「仕事＝レーザー」と思っている方です。枚数と置き場所を聞いてから答えましょう。"
+   }
+  ],
+  "propose": [
+   {
+    "text": "あ、思ったより平たいんですね。紙はどこから入れるんですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "closing": [
+   {
+    "text": "うん、これがよさそうです。インクも一緒に買っておいたほうがいいですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "え…その数字は、大きいほうがいいんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "刷るものと枚数を聞けば、必要な性能は店員が判断できます。"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "えっと…これは、何がいいんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "刷るものを聞く前だと、インク代や紙の大きさの条件を見落とします。"
+   }
+  ],
+  "show_print": [
+   {
+    "text": "おお、小さい字が全然違いますね。お客さんに出すなら、こっちだな。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "show_tray": [
+   {
+    "text": "あ、ここに入れるだけなんですね。前のは、後ろに立ててました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "紙の入れ方は、毎回さわる所です。見てもらうと安心につながります。"
+   }
+  ],
+  "show_ink": [
+   {
+    "text": "へえ、これで 1 年も持つんですか。ボトルから入れるだけなら、できそう。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "インクの替え方を見せると、「手が汚れそう」という不安が消えます。"
+   }
+  ],
+  "show_size": [
+   {
+    "text": "あ、紙を出すと、ここまで来るんですね。棚の手前、20 cm くらい空けとかないと。",
+    "reveals": [
+     "place"
+    ],
+    "quality": "good",
+    "feedback": "使うときの大きさを、棚の寸法と結びつけてもらえました。"
+   }
+  ],
+  "show_tag": [
+   {
+    "text": "あ、1 枚いくらって書いてあるんですね。気にしてなかった。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "本体の値段だけでなく、1 枚の費用にも目が向きました。"
+   }
+  ],
+  "explain": [
+   {
+    "text": [
+     "へえ、そういう意味だったんですね。",
+     "なるほど、それなら分かります。"
+    ],
+    "reveals": [],
+    "quality": "good",
+    "feedback": "身近な言葉で伝わりました。次に「お客様の刷り方だと、ここが効きます」まで話しましょう。"
+   }
+  ],
+  "tell_enough": [
+   {
+    "text": "よかった。高いのじゃないとだめなのかと思ってました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「いらない」と言えると信頼されます。代わりに何が大事かを続けて話しましょう。"
+   }
+  ],
+  "tell_norm": [
+   {
+    "text": "そうなんですね。前に買ったときとは、だいぶ違うんだ。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "tell_cost": [
+   {
+    "text": "なるほど、月にすると分かりやすいです。",
+    "reveals": [
+     "volume"
+    ],
+    "quality": "good"
+   }
+  ],
+  "tell_clog": [
+   {
+    "text": "月に 1 回でいいんですか。それなら覚えていられそう。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「どうすれば詰まらないか」まで言えると、買ったあとの不満を防げます。"
+   }
+  ],
+  "tell_store": [
+   {
+    "text": "なるほど、たまにならコンビニでもいいのか。正直に言ってもらえると助かります。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "買わない選び方も並べて話すと、すすめた理由が信用されます。"
+   }
+  ],
+  "next_step": [
+   {
+    "text": "はい、お願いします。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "offer_service": [
+   {
+    "text": "家に来てつないでもらえるなら、安心です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_weather": [
+   {
+    "text": [
+     "ほんと、寒いですね。",
+     "外、風が強かったです。"
+    ],
+    "reveals": []
+   }
+  ],
+  "chat_congrats": [
+   {
+    "text": "ありがとうございます。",
+    "reveals": []
+   }
+  ],
+  "chat_self": [
+   {
+    "text": "へえ、そうなんですね。詰まったりしません？",
+    "reveals": []
+   }
+  ],
+  "quality": [
+   {
+    "text": "写真はどうでもよくて、文字がきれいなのがいいです。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good",
+    "feedback": "お客様に出す書類なので、黒が顔料かどうかが効きます。"
+   }
+  ],
+  "paper": [
+   {
+    "text": "A4 だけですね。たまに、長い封筒の宛名が刷れるとうれしいです。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "封筒に対応しているかと、長形 3 号まで入るかを、仕様で確かめます。"
+   }
+  ],
+  "connect": [
+   {
+    "text": "仕事のノートがメインで、たまにスマホからも。Wi-Fi はあります。",
+    "reveals": [
+     "connect"
+    ],
+    "quality": "good"
+   }
+  ],
+  "warranty": [
+   {
+    "text": "仕事が止まると困るので、直してもらえる早さは知りたいです。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "修理の間に代わりがあるか、出張で直すかの違いを案内しましょう。"
+   }
+  ],
+  "years": [
+   {
+    "text": "5 年くらいは使いたいですね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "user": [
+   {
+    "text": "ほとんど自分です。あ、妻も、たまに使うと思います。",
+    "reveals": [
+     "user"
+    ],
+    "quality": "good"
+   }
+  ],
+  "preference": [
+   {
+    "text": "メーカーは特に。前のと同じだと楽かなとは思いますけど。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "ink_cost": [
+   {
+    "text": "1 枚いくら、とか考えたことなかったです。経費なので、分かると助かります。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "1 枚の費用を月の金額に直すと、経費としてそのまま使えます。"
+   }
+  ],
+  "setup": [
+   {
+    "text": "自分でやれると思います。だめだったら、また聞きに来てもいいですか。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "experience": [
+   {
+    "text": "パソコンは普通に。プリンターは、総務の人がやってくれてたので（笑）",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "greet": [
+   {
+    "text": [
+     "仕事用のプリンターを、ちょっと。",
+     "家に置けるやつを探してて。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "{useLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "書類の中身が分かると、文字のくっきりさと、カラーの費用のどちらが大事かが見えます。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "妻が、保育園に出す書類で使うかもしれないです。",
+    "reveals": [
+     "user"
+    ],
+    "quality": "good"
+   }
+  ],
+  "volume": [
+   {
+    "text": "{volLine}",
+    "reveals": [
+     "volume"
+    ],
+    "quality": "key",
+    "feedback": "「月に何枚」と「一度に何枚」の両方が分かると、費用と速さの話ができます。"
+   }
+  ],
+  "scan": [
+   {
+    "text": "{scanLine}",
+    "reveals": [
+     "scan"
+    ],
+    "quality": "key",
+    "feedback": "読み取る枚数が分かると、続けて読む装置が要るかを決められます。"
+   }
+  ],
+  "current_printer": [
+   {
+    "text": "持ってないんです。今は、駅前のコンビニで刷ってます。",
+    "reveals": [
+     "pain"
+    ],
+    "quality": "good"
+   }
+  ],
+  "pain": [
+   {
+    "text": [
+     "契約書を刷りに行くのに、毎回 20 分かかるんですよ。しかも、控えのスキャンを忘れて、もう一回行ったりして。",
+     "人の情報が入ってる書類なので、コンビニに置き忘れたらと思うと怖くて。"
+    ],
+    "reveals": [
+     "pain"
+    ],
+    "quality": "key",
+    "feedback": "困っているのは、費用より手間と置き忘れでした。家に置く理由がはっきりします。"
+   }
+  ],
+  "place": [
+   {
+    "text": "{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "棚の中に置くなら、紙を前から入れる形かどうかが決め手になります。"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key",
+    "feedback": "始めたばかりの方には、消耗品まで入れた 1 年の金額を見せると喜ばれます。"
+   }
+  ],
+  "deadline": [
+   {
+    "text": "来週、契約が 1 件あるので、それまでにあると助かります。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "worry": [
+   {
+    "text": "正直、毎日使うわけじゃないので、部屋にどーんと置くのもなあって。",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "本音は、大きさでした。閉じた大きさと、使うときの大きさの両方で話しましょう。"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "はい、合ってます。あと、{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "まとめると、言い忘れていた条件を足してくれます。"
+   }
+  ],
+  "chat_day": [
+   {
+    "text": "打ち合わせの帰りなんです。今日はもう終わりで。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_life": [
+   {
+    "text": "家で仕事してると、ほんとに歩かなくなりますね。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_family": [
+   {
+    "text": "子どもが 2 歳で。仕事部屋に入ってきて、紙を全部引っ張り出すんですよ（笑）",
+    "reveals": [
+     "user"
+    ],
+    "quality": "good",
+    "feedback": "小さなお子さまがいるなら、紙が外に出っぱなしにならない、前から入れる形が喜ばれます。"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：契約書・棚の中・3 万円まで",
+   "difficulty": 2,
+   "params": {
+    "job": "contract",
+    "place": "shelf",
+    "budget": "b3"
+   },
+   "concern": "laser",
+   "firstKeys": [
+    "adf",
+    "size"
+   ]
+  },
+  {
+   "id": "b",
+   "title": "提案書のカラー・場所に余裕・6 万円まで",
+   "difficulty": 2,
+   "params": {
+    "job": "proposal",
+    "place": "free",
+    "budget": "b6"
+   },
+   "concern": "cost",
+   "firstKeys": [
+    "costc"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "提案書のカラー・棚の中・下調べ済み",
+   "difficulty": 3,
+   "params": {
+    "job": "proposal",
+    "place": "shelf",
+    "budget": "b6"
+   },
+   "concern": "cost",
+   "firstKeys": [
+    "costc",
+    "size"
+   ],
+   "mood": "researched"
+  },
+  {
+   "id": "d",
+   "title": "契約書・場所に余裕・口数少なめ",
+   "difficulty": 3,
+   "params": {
+    "job": "contract",
+    "place": "free",
+    "budget": "b3"
+   },
+   "concern": "phone",
+   "firstKeys": [
+    "adf"
+   ],
+   "mood": "quiet"
+  }
+ ],
+ "concerns": {
+  "laser": {
+   "line": "仕事で使うなら、やっぱりレーザーのほうがちゃんとしてますか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "レーザーは、速くて水にも強いのが良さです。ただ、お客様は月に 50 枚くらいで、棚の幅が 40 cm なので、黒が顔料のインクジェットのほうが収まります。文字の見本を並べますので、これで足りるか見てみてください。",
+     "score": 2,
+     "feedback": "良さを認めたうえで、枚数と置き場所で答えを出し、見本で確かめてもらえています。"
+    },
+    {
+     "id": "c2",
+     "text": "今はインクジェットでも、十分きれいですよ。",
+     "score": 1,
+     "feedback": "合っていますが、なぜお客様に合うのかが抜けています。"
+    },
+    {
+     "id": "c3",
+     "text": "そうですね、仕事ならレーザー一択です。",
+     "score": 0,
+     "feedback": "枚数も置き場所も見ずに決めると、棚に入らない機種をすすめることになります。"
+    }
+   ]
+  },
+  "cost": {
+   "line": "カラーって、結局 1 か月でいくらかかるんですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "月に 300 枚なら、普通のカートリッジは 1 枚 13 円ほどで月 4 千円くらい、大容量やタンクの機種は 1 枚 1〜4 円で月 300〜1,200 円くらいです。本体の差は、1 年ほどで戻る計算です。",
+     "score": 2,
+     "feedback": "月の枚数を掛けて、方式の違いを金額で示せています。"
+    },
+    {
+     "id": "c2",
+     "text": "こちらの方が、インク代は安く済みます。",
+     "score": 1,
+     "feedback": "方向は合っていますが、経費として見積もれません。"
+    },
+    {
+     "id": "c3",
+     "text": "使い方によるので、何とも言えないですね。",
+     "score": 0,
+     "feedback": "枚数を聞いているので、計算して答えられます。"
+    }
+   ]
+  },
+  "phone": {
+   "line": "スマホで撮れば、スキャンって要らないんじゃないですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "1、2 枚なら、スマホで十分です。契約書のように 10 ページあると、続けて読む装置で 1 分ほどで 1 つの PDF になります。影やゆがみも出ないので、相手に送る書類には、こちらが楽だと思います。",
+     "score": 2,
+     "feedback": "スマホで足りる場面を認めて、枚数の多い場面の違いを示せています。"
+    },
+    {
+     "id": "c2",
+     "text": "スキャナーの方が、きれいに写りますよ。",
+     "score": 1,
+     "feedback": "きれいさだけでは、手間の違いが伝わりません。"
+    },
+    {
+     "id": "c3",
+     "text": "スマホだと、相手に失礼になりますよ。",
+     "score": 0,
+     "feedback": "相手しだいのことを決めつけています。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "書類の中身、月の枚数と一度の枚数、スキャンの枚数、棚の幅と高さを聞く。",
+ "closing": "本体と消耗品を分けて総額を出し、棚に入れたときの前の空きと、ノートとつなぐ手順を確かめる。",
+ "remember": [
+  {
+   "key": "顔料の黒",
+   "text": "お客様に出す書類は、黒が顔料だと細い字と罫線がくっきりする",
+   "knowledgeId": "p-ink"
+  },
+  {
+   "key": "続けて読む",
+   "text": "10 ページの契約書は、続けて読む装置で 1 つの PDF になる",
+   "knowledgeId": "p-adf",
+   "when": {
+    "job": "contract"
+   }
+  },
+  {
+   "key": "カラーの費用",
+   "text": "カラーは方式で 1 枚 1 円から 20 円以上まで違う。月の枚数を掛けて話す",
+   "knowledgeId": "p-cost",
+   "when": {
+    "job": "proposal"
+   }
+  },
+  {
+   "key": "棚の中",
+   "text": "前から紙を入れる形を選び、手前に 20 cm ほど空ける",
+   "knowledgeId": "p-place"
+  }
+ ],
+ "customerAsks": [
+  {
+   "id": "pdf",
+   "line": "スキャンしたのって、どうやって送るんですか？",
+   "trigger": {
+    "afterIntent": "scan"
+   },
+   "points": [
+    {
+     "label": "PDF になる",
+     "keywords": [
+      "pdf",
+      "ファイル",
+      "データ"
+     ]
+    },
+    {
+     "label": "送り先を選ぶ",
+     "keywords": [
+      "パソコン",
+      "スマホ",
+      "アプリ",
+      "メール",
+      "クラウド",
+      "フォルダ"
+     ]
+    },
+    {
+     "label": "その場で見せる",
+     "keywords": [
+      "やってみ",
+      "見て",
+      "試し",
+      "お見せ"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "本体かアプリから読み取ると、PDF のファイルになって、パソコンかスマホに入ります。それをメールに付けて送れます。ここで一度やってみましょうか。",
+   "need": 2
+  },
+  {
+   "id": "duplex",
+   "line": "両面って、紙を自分で裏返すんじゃなくて？",
+   "trigger": {
+    "afterTurn": 3
+   },
+   "points": [
+    {
+     "label": "自動で裏返す",
+     "keywords": [
+      "自動",
+      "勝手に",
+      "機械が",
+      "自分で裏返さ"
+     ]
+    },
+    {
+     "label": "紙が半分で済む",
+     "keywords": [
+      "半分",
+      "紙代",
+      "節約",
+      "薄く",
+      "枚数"
+     ]
+    },
+    {
+     "label": "対応する紙が限られる",
+     "keywords": [
+      "普通紙",
+      "はがき",
+      "a4",
+      "対応",
+      "厚い"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "自動の両面なら、機械が紙を引き込んで裏返します。紙が半分で済みます。普通紙だけ対応の機種もあるので、はがきや厚い紙は別に確かめます。",
+   "need": 2
+  },
+  {
+   "id": "secure",
+   "line": "お客さんの情報が入ってるんですけど、捨てるとき大丈夫なんですか？",
+   "trigger": {
+    "afterIntent": "closing"
+   },
+   "points": [
+    {
+     "label": "中に残るものがある",
+     "keywords": [
+      "残",
+      "記録",
+      "履歴",
+      "メモリ",
+      "宛先",
+      "wi-fi",
+      "パスワード"
+     ]
+    },
+    {
+     "label": "消す手順",
+     "keywords": [
+      "初期化",
+      "消去",
+      "リセット",
+      "工場",
+      "設定を消"
+     ]
+    },
+    {
+     "label": "処分の方法",
+     "keywords": [
+      "回収",
+      "処分",
+      "引き取"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "本体には、Wi-Fi のパスワードや宛先が残ることがあります。手放す前に、設定の「初期化」で消してください。処分は、こちらで引き取りもできます。",
+   "need": 2
+  }
+ ],
+ "asides": [
+  {
+   "text": "会社にいたときは、紙が勝手に補充されてると思ってました（笑）",
+   "follow": "総務の人、すごかったんだなって。"
+  },
+  {
+   "text": "この間、コンビニで契約書を刷ったら、1 枚足りなくて。",
+   "follow": "トレイに残ってたんですよ。冷や汗かきました。"
+  },
+  {
+   "text": "最近は、はんこなしの契約も増えましたけどね。",
+   "follow": "でも、紙じゃないとっていうお客さんも、まだ多くて。"
+  }
+ ],
+ "story": {
+  "label": "最初の大きな取引で、書類の不備をしたくない（雑談から）",
+  "line": "実は来週、独立して初めての大きい契約なんです。前に書類の不備で待たせたことがあって、もう二度とやりたくなくて。"
+ },
+ "cues": {
+  "act": "（手帳を開いて、次の予定を見た）",
+  "wrap": "だいたい整理できました。僕だと、どれがいいですか？",
+  "over": "すみません、次の打ち合わせがあるので。おすすめだけ、聞いてもいいですか？"
+ },
+ "values": {
+  "colorShort": "カラーの印刷",
+  "photoShort": "写真の印刷",
+  "textShort": "普通紙の文字",
+  "costShort": "たくさん刷る使い方",
+  "costcShort": "カラーを多く刷る使い方",
+  "scanShort": "コピーやスキャン",
+  "adfShort": "何枚もの原稿のコピー",
+  "adf2Short": "両面の書類のスキャン",
+  "dupShort": "両面の印刷",
+  "a3Short": "A3 の用紙",
+  "hagShort": "年賀状",
+  "trayShort": "続けて刷る日",
+  "frontShort": "棚の中",
+  "sizeShort": "置く場所",
+  "speedShort": "何十枚も刷る日",
+  "wifiShort": "スマホからの印刷",
+  "faxShort": "ファクスのやり取り",
+  "deadlineShort": "使う日"
+ },
+ "constraints": {}
+}

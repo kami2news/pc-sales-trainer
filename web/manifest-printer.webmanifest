@@ -1,0 +1,24 @@
+{
+ "name": "プリンター接客トレーナー",
+ "short_name": "プリンタ接客",
+ "lang": "ja",
+ "start_url": "./printer.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#10218b",
+ "icons": [
+  {
+   "src": "icon-printer-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-printer-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./printer.html"
+}

@@ -25,6 +25,8 @@ PC の接客を練習し、接客に必要な PC の知識を覚えるための 
 
 カメラ売り場の版（9 つの型・36 の場面、知識 58 枚、機種 122 件。ミラーレス・コンパクト・アクションカム）もある。データは [`db/camera/`](db/camera/README.md)、画面は PC 版と同じしくみで動く。
 
+プリンター売り場の版（7 つの型・28 の場面、知識 39 枚、機種 100 件。家庭用インクジェットと A4 のレーザー）もある。提案は PC と同じ「売り場の 12 台から絞る」形。データは [`db/printer/`](db/printer/README.md)、画面は PC 版と共通のしくみを使う。
+
 画面の流れを確かめる Web 試作は `web/`（[`web/README.md`](web/README.md)）。`python3 tools/build_web.py` で作り、ブラウザで開ける。
 
 量販店の 2026 年以降の機種（FMV・Dell・dynabook・NEC・Lenovo は売り場に並ぶ 2025 年以前のモデルも）は `db/products/`（機種 DB）に、メーカーごとに少しずつ入れている。いまは FMV・NEC・dynabook・Lenovo・VAIO・Dell・ASUS・HP・Apple・Microsoft・MSI・Acer・GIGABYTE の 619 機種（すべて型番つき。うち量販店オリジナル 292 機種。オリジナルは比較表に「オリジナル（店名）」と出し、通常モデルと違うセルを色で示す。292 機種すべてを元モデル〈通常モデル〉と紐づけ、「元モデルと並べる」で横に並べて比べられる。価格は入れない）。中身は [`db/products/README.md`](db/products/README.md)。

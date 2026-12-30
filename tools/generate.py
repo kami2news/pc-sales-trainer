@@ -12,7 +12,7 @@ from pathlib import Path
 # 売り場ごとに、DB の場所と条件（rules_*.py）が違う / each department has its own DB folder and rules
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
-DEPTS = {'pc': ('db', 'rules_pc'), 'camera': ('db/camera', 'rules_camera')}
+DEPTS = {'pc': ('db', 'rules_pc'), 'camera': ('db/camera', 'rules_camera'), 'printer': ('db/printer', 'rules_printer')}
 
 
 def use(dept):
@@ -104,19 +104,17 @@ def choose(rows, prefer=None):
 
 
 SHELF_N = 12
-MK_ORDER = ['FMV', 'NEC', 'dynabook', 'VAIO', 'Lenovo', 'Dell', 'HP', 'ASUS', 'Acer', 'MSI', 'GIGABYTE', 'Microsoft']
 
 
 def shelf_of(base, sid, k, ctx, prefer=None):
     """棚から、このお客様に見せる売り場の 12 台を決める。合う 1〜4 台・惜しい 3〜4 台・合わない残り。
     いつ作っても同じ並びになるよう、くじの代わりに場面の id で順番を決める。
     Pick the 12 machines on show for this customer: some that fit, some near misses, the rest not suitable."""
-    pool = [c for c in SHELF if (c['kind'] != 'desktop' or base in ('gaming', 'video')) and (c['kind'] != 'aio' or base in ('senior', 'photo', 'family'))
-            and (not c.get('gpu') or base in ('gaming', 'video')) and ('minBattery' not in k or c.get('battery'))]
+    pool = [c for c in SHELF if RULES.on_shelf(c, base, k)]
     rows = evaluate(pool, k, ctx)
     lot = lambda r: hashlib.sha1((sid + r['c']['id']).encode()).hexdigest()
-    # 本命のお手本：条件をすべて満たす中で、手ごろなもの。Arm と 256 GB は、ほかに候補があれば後にする
-    cost = lambda r: r['c']['price'] + (5 if r['c'].get('arch') == 'arm' else 0) + (3 if r['c']['ssd'] < 500 else 0)
+    # 本命のお手本：条件をすべて満たす中で、手ごろなもの（売り場ごとの事情は rules_*.py の shelf_cost）
+    cost = lambda r: RULES.shelf_cost(r['c'], k)
     good = sorted([r for r in rows if r['fit'] == 2], key=lambda r: (-(r['c'].get(prefer) or 0) if prefer else 0, cost(r)))
     if not good:
         raise ValueError('本命になる機種（条件をすべて満たす機種）が棚にない')
@@ -126,7 +124,7 @@ def shelf_of(base, sid, k, ctx, prefer=None):
         for r in cands:
             if n <= 0 or len(L) >= SHELF_N:
                 return
-            if r in L or any(x['c']['short'] == r['c']['short'] for x in L) or sum(x['c']['mk'] == r['c']['mk'] for x in L) >= 3:
+            if r in L or any(x['c']['short'] == r['c']['short'] for x in L) or sum(x['c']['mk'] == r['c']['mk'] for x in L) >= RULES.SHELF_CAP:
                 continue
             L.append(r)
             n -= 1
@@ -145,26 +143,8 @@ def shelf_of(base, sid, k, ctx, prefer=None):
     model = [b] + rest[:2]
     if len(model) < 3:
         raise ValueError('比べる 3 台（合うか惜しい機種）がそろわない')
-    L.sort(key=lambda r: (MK_ORDER.index(r['c']['mk']), r['c']['size'] or 99, r['c']['price']))
+    L.sort(key=lambda r: (RULES.MK_ORDER.index(r['c']['mk']), RULES.shelf_order(r['c']), r['c']['price']))
     return b, model, L
-
-
-def compare_note(c, b, prefer):
-    """条件をすべて満たすが、お手本の本命ではない機種に添えるひと言。 / how a second full match differs from the model pick"""
-    if prefer == 'size' and b['size'] > c['size']:
-        return f"画面は {b['short']} の方が大きいので、見やすさの違いも一緒に見てもらいましょう。"
-    if prefer == 'gpuRank' and b.get('gpuRank', 0) > c.get('gpuRank', 0):
-        return f"GPU の性能は {b['short']} の方が上なので、違いも伝えましょう。"
-    if prefer == 'ssd' and b['ssd'] > c['ssd']:
-        return f"保存容量は {b['short']} の方が多いので、違いも伝えましょう。"
-    d = round(c['price'] - b['price'])
-    if d >= 1:
-        return f"同じ条件なら {b['short']} の方が {d} 万円ほど安いので、値段の差に見合う良さを添えて伝えましょう。"
-    if c.get('arch') == 'arm':
-        return 'Snapdragon（Arm）なので、使うソフトや周辺機器が動くかを先に確かめましょう。'
-    if c['ssd'] < 500 <= b['ssd']:
-        return f"保存容量は {c['ssd']} GB なので、写真や動画をどれくらい入れるかを確かめましょう。"
-    return ''
 
 
 def points_of(row, keys, ctx):
@@ -300,7 +280,7 @@ def build(t, var):
             val = {c['key']: c['value'] for c in ck}
             x = dict(id=r['c']['id'], fit=r['fit'], checks=[[c['status'], c['value'], intern(c['note'], c['value'])] for c in ck],
                      points={key: intern(p, val[key]) for key, p in points_of(r, keys[:4], ctx).items()})
-            more = compare_note(r['c'], b['c'], var.get('preferBy')) if r['fit'] == 2 and r is not b else ''
+            more = RULES.compare_note(r['c'], b['c'], var.get('preferBy')) if r['fit'] == 2 and r is not b else ''
             if more:
                 x['more'] = more
             proposal['shelf'].append(x)

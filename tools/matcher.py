@@ -9,7 +9,7 @@ Reference matcher for the conversation DB. The Dart app follows the same steps.
 import json, os, re, sys, unicodedata
 from pathlib import Path
 
-# 売り場は環境変数 DEPT で選ぶ（pc・camera） / choose the department with the DEPT variable
+# 売り場は環境変数 DEPT で選ぶ（pc・camera・printer） / choose the department with the DEPT variable
 DEPT = os.environ.get('DEPT', 'pc')
 ROOT = Path(__file__).resolve().parent.parent / ('db' if DEPT == 'pc' else 'db/' + DEPT)
 
@@ -183,7 +183,7 @@ def _ask_hits(sentence):
 
 # お客様から聞き出すための話題。説明や共感の文に言葉が出ただけでは、聞いたことにしない
 # Topics that only make sense as questions: a statement that mentions them does not count as asking
-HEARING = {'wear', 'subject_far', 'current_cam', 'lens', 'edit', 'video', 'selfie', 'purpose', 'purpose_more', 'carry', 'place', 'current_pc', 'pain', 'user', 'budget', 'deadline', 'years', 'data',
+HEARING = {'volume', 'paper', 'quality', 'scan', 'current_printer', 'ink_cost', 'connect', 'wear', 'subject_far', 'current_cam', 'lens', 'edit', 'video', 'selfie', 'purpose', 'purpose_more', 'carry', 'place', 'current_pc', 'pain', 'user', 'budget', 'deadline', 'years', 'data',
            'peripherals', 'software', 'screen', 'experience', 'preference', 'worry', 'internet', 'game'}
 _TELLS = re.compile(r'(ます|です|ました|でした|ません|ですね|ますね|ましたね|ですよ|ますよ|ですよね|ますよね|ください|くださいね)$')
 

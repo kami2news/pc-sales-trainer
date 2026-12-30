@@ -35,7 +35,7 @@ except SystemExit as e:
 
 intent_ids = {i['id'] for i in m.INTENTS}
 answer_keys = intent_ids | {i['afterHearing']['answerKey'] for i in m.INTENTS if i.get('afterHearing')}
-REQUIRED = ['propose', 'summarize', 'closing', 'mac' if m.DEPT == 'pc' else 'slr_vs', 'payment', 'trade_in', 'stock', 'compare_other']
+REQUIRED = ['propose', 'summarize', 'closing', {'pc': 'mac', 'camera': 'slr_vs', 'printer': 'type_vs'}[m.DEPT], 'payment', 'trade_in', 'stock', 'compare_other']
 generic_total = 0
 ask_total = 0
 for it in m.INTENTS:
@@ -98,7 +98,7 @@ for e in index['scenarios']:
         n = [sum(x['fit'] == i for x in sh) for i in (0, 1, 2)]
         if any(x['id'] not in by for x in sh): errors.append(f'{e["id"]}: 棚（shelf.json）にない機種がある')
         elif len({by[x['id']]['short'] for x in sh}) != len(sh): errors.append(f'{e["id"]}: 売り場に同じ呼び名の機種がある')
-        elif len({by[x['id']]['mk'] for x in sh}) < 5: errors.append(f'{e["id"]}: 売り場のメーカーが 5 社未満')
+        elif len({by[x['id']]['mk'] for x in sh}) < generate.RULES.SHELF_MAKERS: errors.append(f'{e["id"]}: 売り場のメーカーが {generate.RULES.SHELF_MAKERS} 社未満')
         if len(sh) != 12 or not 1 <= n[2] <= 4 or n[0] < 4: errors.append(f'{e["id"]}: 売り場の 12 台の内訳が不正（合う {n[2]}・惜しい {n[1]}・合わない {n[0]}）')
         fit = {x['id']: x['fit'] for x in sh}
         if len(pr['model']) != 3 or fit.get(pr['model'][0]) != 2 or any(not fit.get(i) for i in pr['model']): errors.append(f'{e["id"]}: お手本の 3 台が不正')
@@ -179,8 +179,10 @@ if acc < MIN_ACCURACY: errors.append(f'当てはめの正解率が {MIN_ACCURACY
 # 機種 DB / product DB
 if m.DEPT == 'pc':
     import check_products as cp  # noqa: E402
-else:
+elif m.DEPT == 'camera':
     import check_camera as cp  # noqa: E402
+else:
+    import check_printer as cp  # noqa: E402
 _pe, _pr = cp.check()
 print('\n'.join(_pr))
 errors += _pe

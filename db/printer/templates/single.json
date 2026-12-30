@@ -1,0 +1,896 @@
+{
+ "id": "single",
+ "title": "一人暮らしの大学生",
+ "difficulty": 1,
+ "maxTurns": 8,
+ "summary": "20 歳くらいの男性。大学の課題と手続きの書類を、家で刷りたい",
+ "situation": "4 月の土曜。いちばん安い札の付いたプリンターの前で、しゃがんでいる。",
+ "defaultSpeaker": "お客様",
+ "knownTerms": [
+  "Wi-Fi",
+  "PDF"
+ ],
+ "knows": "先輩に「安いのはインクが高いよ」と言われた",
+ "doesNotKnow": "どれくらい高いのか、コンビニとどちらが得か",
+ "honestWorry": "買ったのに、ほとんど使わず場所だけ取ること",
+ "opening": [
+  "一人暮らしを始めたので、プリンターもあった方がいいのかなって。",
+  "安いのでいいんですけど、何が違うのか分かんなくて。"
+ ],
+ "params": {
+  "freq": {
+   "label": "使い方",
+   "options": {
+    "rare": {
+     "label": "月に数枚（手続きの書類）",
+     "values": {
+      "useLine": "大学に出す書類とか、免許証のコピーとかですかね。課題は、ほとんどネットで出すので。",
+      "useNeed": "手続きの書類と、免許証のコピー",
+      "volLine": "月に 5 枚とか。使わない月もあると思います。",
+      "volNeed": "月に 5 枚くらい。使わない月もある",
+      "scanShort": "免許証のコピー",
+      "wifiShort": "スマホからの印刷"
+     },
+     "constraints": {
+      "needScan": true,
+      "needWifi": true
+     }
+    },
+    "report": {
+     "label": "毎週のレポート",
+     "values": {
+      "useLine": "実験のレポートが、毎週あるんです。紙で出せって言われてて。",
+      "useNeed": "毎週の実験レポート（紙で提出）",
+      "volLine": "毎週 10 枚から 20 枚くらいです。期末は、もっと。",
+      "volNeed": "毎週 10〜20 枚",
+      "textShort": "レポートの文字とグラフ",
+      "dupShort": "両面のレポート",
+      "scanShort": "教科書や友だちのノートのコピー"
+     },
+     "constraints": {
+      "needScan": true,
+      "needText": true,
+      "needDup": 1,
+      "vol": 60
+     }
+    }
+   }
+  },
+  "place": {
+   "label": "部屋",
+   "options": {
+    "tiny": {
+     "label": "棚が小さい（幅 40 cm）",
+     "values": {
+      "placeLine": "カラーボックスの上です。幅が 40 cm くらいしかなくて。",
+      "placeNeed": "カラーボックスの上（幅 40 cm）",
+      "sizeShort": "幅 40 cm のカラーボックス"
+     },
+     "constraints": {
+      "maxW": 400
+     }
+    }
+   }
+  },
+  "budget": {
+   "label": "予算",
+   "options": {
+    "b15": {
+     "label": "1 万 5 千円まで",
+     "values": {
+      "budgetLine": "1 万 5 千円までで。バイト代、まだ出てないんで。",
+      "budgetNeed": "予算：1 万 5 千円まで"
+     },
+     "constraints": {
+      "budget": 1.5
+     }
+    },
+    "b25": {
+     "label": "2 万 5 千円まで",
+     "values": {
+      "budgetLine": "親が 2 万 5 千円までなら出すって言ってくれてます。",
+      "budgetNeed": "予算：2 万 5 千円まで"
+     },
+     "constraints": {
+      "budget": 2.5
+     }
+    }
+   }
+  }
+ },
+ "people": [
+  {
+   "id": "customer",
+   "name": "お客様",
+   "profile": "20 歳くらいの男性。気さくで、分からないことは分からないと言う。"
+  }
+ ],
+ "needs": [
+  {
+   "id": "use",
+   "label": "刷るもの：{useNeed}",
+   "weight": 2
+  },
+  {
+   "id": "volume",
+   "label": "{volNeed}",
+   "weight": 2
+  },
+  {
+   "id": "place",
+   "label": "{placeNeed}",
+   "weight": 2
+  },
+  {
+   "id": "connect",
+   "label": "スマホとノートから刷る。Wi-Fi はある",
+   "weight": 1
+  },
+  {
+   "id": "pain",
+   "label": "大学のプリンターは、締切の前に混む",
+   "weight": 1
+  },
+  {
+   "id": "budget",
+   "label": "{budgetNeed}",
+   "weight": 2
+  },
+  {
+   "id": "years",
+   "label": "卒業までの 4 年は使いたい",
+   "weight": 1
+  },
+  {
+   "id": "first",
+   "label": "自分で買うのは初めて",
+   "weight": 1
+  }
+ ],
+ "responses": {
+  "payment": [
+   {
+    "text": "カードで払います。ポイントも使えますか。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "trade_in": [
+   {
+    "text": "古いのがあるんですけど、引き取ってもらえるんですか？",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "処分の話が出ると、買い替えのハードルが下がります。回収のしかたと費用まで伝えましょう。"
+   }
+  ],
+  "stock": [
+   {
+    "text": "持って帰れたら助かりますけど、急ぎではないです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "compare_other": [
+   {
+    "text": "ネットのランキングは見たんですけど、結局どれも同じに見えちゃって。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "type_vs": [
+   {
+    "text": "このボトルのやつ、高いのに人気なんですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "propose": [
+   {
+    "text": "あ、思ったより平たいんですね。紙はどこから入れるんですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "closing": [
+   {
+    "text": "うん、これがよさそうです。インクも一緒に買っておいたほうがいいですか？",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "spec_jargon": [
+   {
+    "text": "え…その数字は、大きいほうがいいんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "刷るものと枚数を聞けば、必要な性能は店員が判断できます。"
+   }
+  ],
+  "push_product": [
+   {
+    "text": "えっと…これは、何がいいんですか？",
+    "reveals": [],
+    "quality": "weak",
+    "feedback": "刷るものを聞く前だと、インク代や紙の大きさの条件を見落とします。"
+   }
+  ],
+  "show_print": [
+   {
+    "text": "へえ、並べると違いますね。こっちのほうが字がはっきりしてる。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "見本を並べると、数字を使わずに違いが伝わります。"
+   }
+  ],
+  "show_tray": [
+   {
+    "text": "あ、ここに入れるだけなんですね。前のは、後ろに立ててました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "紙の入れ方は、毎回さわる所です。見てもらうと安心につながります。"
+   }
+  ],
+  "show_ink": [
+   {
+    "text": "へえ、これで 1 年も持つんですか。ボトルから入れるだけなら、できそう。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "インクの替え方を見せると、「手が汚れそう」という不安が消えます。"
+   }
+  ],
+  "show_size": [
+   {
+    "text": "え、ふた開けたら上の棚に当たりますね、これ。",
+    "reveals": [
+     "place"
+    ],
+    "quality": "good",
+    "feedback": "コピーのふたを開ける高さは、見落としやすい所です。"
+   }
+  ],
+  "show_tag": [
+   {
+    "text": "あ、1 枚いくらって書いてあるんですね。気にしてなかった。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "本体の値段だけでなく、1 枚の費用にも目が向きました。"
+   }
+  ],
+  "explain": [
+   {
+    "text": [
+     "へえ、そういう意味だったんですね。",
+     "なるほど、それなら分かります。"
+    ],
+    "reveals": [],
+    "quality": "good",
+    "feedback": "身近な言葉で伝わりました。次に「お客様の刷り方だと、ここが効きます」まで話しましょう。"
+   }
+  ],
+  "tell_enough": [
+   {
+    "text": "よかった。高いのじゃないとだめなのかと思ってました。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「いらない」と言えると信頼されます。代わりに何が大事かを続けて話しましょう。"
+   }
+  ],
+  "tell_norm": [
+   {
+    "text": "そうなんですね。前に買ったときとは、だいぶ違うんだ。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "tell_cost": [
+   {
+    "text": "えっ、そんなに変わるんですか。本体の値段しか見てなかったです。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "1 枚の費用を月や年の金額に直すと、本体の値段との釣り合いが見えます。"
+   }
+  ],
+  "tell_clog": [
+   {
+    "text": "月に 1 回でいいんですか。それなら覚えていられそう。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "「どうすれば詰まらないか」まで言えると、買ったあとの不満を防げます。"
+   }
+  ],
+  "tell_store": [
+   {
+    "text": "あ、月に 5 枚なら、コンビニでもいいんですか。店員さんに言われると思わなかった（笑）",
+    "reveals": [
+     "volume"
+    ],
+    "quality": "good",
+    "feedback": "買わない選び方も言えると、そのあとのすすめ方が信用されます。"
+   }
+  ],
+  "next_step": [
+   {
+    "text": "はい、お願いします。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "offer_service": [
+   {
+    "text": "家に来てつないでもらえるなら、安心です。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_weather": [
+   {
+    "text": [
+     "ほんと、寒いですね。",
+     "外、風が強かったです。"
+    ],
+    "reveals": []
+   }
+  ],
+  "chat_congrats": [
+   {
+    "text": "ありがとうございます。",
+    "reveals": []
+   }
+  ],
+  "chat_self": [
+   {
+    "text": "へえ、そうなんですね。詰まったりしません？",
+    "reveals": []
+   }
+  ],
+  "quality": [
+   {
+    "text": "読めればいいです。グラフの線が見えれば。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "paper": [
+   {
+    "text": "普通の紙だけです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "connect": [
+   {
+    "text": "スマホか、大学のノートからです。Wi-Fi は来週つながります。",
+    "reveals": [
+     "connect"
+    ],
+    "quality": "good",
+    "feedback": "Wi-Fi が来る日を聞けました。それまでの使い方（直接つなぐ・USB）も案内できます。"
+   }
+  ],
+  "warranty": [
+   {
+    "text": "前のが急に壊れたので、保証はちょっと気になります。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "years": [
+   {
+    "text": "卒業までは使いたいです。4 年ですね。",
+    "reveals": [
+     "years"
+    ],
+    "quality": "good",
+    "feedback": "4 年分の枚数で見ると、本体の差とインクの差を並べられます。"
+   }
+  ],
+  "user": [
+   {
+    "text": "自分だけです。友だちに貸してって言われそうですけど。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "preference": [
+   {
+    "text": "メーカーは特に。前のと同じだと楽かなとは思いますけど。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "ink_cost": [
+   {
+    "text": "それ、先輩にも言われました。本体が安いやつは、インクで取られるって。",
+    "reveals": [],
+    "quality": "good",
+    "feedback": "先輩の話を認めたうえで、「月の枚数だと年にいくら」と計算して見せましょう。"
+   }
+  ],
+  "setup": [
+   {
+    "text": "Wi-Fi につなぐのって、自分でできるもんですか？",
+    "reveals": [
+     "connect"
+    ],
+    "quality": "good"
+   }
+  ],
+  "experience": [
+   {
+    "text": "スマホは得意ですけど、プリンターはさわったことないです。",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good"
+   }
+  ],
+  "greet": [
+   {
+    "text": [
+     "プリンターって、どれがいいんですか。",
+     "安いのを、ちょっと見に。"
+    ],
+    "reveals": []
+   }
+  ],
+  "purpose": [
+   {
+    "text": "{useLine}",
+    "reveals": [
+     "use"
+    ],
+    "quality": "key",
+    "feedback": "使い道が分かると、買うべきかどうかまで含めて答えられます。"
+   }
+  ],
+  "purpose_more": [
+   {
+    "text": "就活が始まったら、履歴書とかも刷るのかな。",
+    "reveals": [
+     "years"
+    ],
+    "quality": "good",
+    "feedback": "この先の使い道が見えました。何年使うかの話につなげられます。"
+   }
+  ],
+  "volume": [
+   {
+    "text": "{volLine}",
+    "reveals": [
+     "volume"
+    ],
+    "quality": "key",
+    "feedback": "枚数が少ない方には、コンビニとの使い分けも正直に話すと信頼されます。"
+   }
+  ],
+  "scan": [
+   {
+    "text": "免許証とか保険証のコピーは、けっこう言われます。",
+    "reveals": [
+     "use"
+    ],
+    "quality": "good"
+   }
+  ],
+  "current_printer": [
+   {
+    "text": "ないです。実家のは、父がやってたので。",
+    "reveals": [
+     "first"
+    ],
+    "quality": "good"
+   }
+  ],
+  "pain": [
+   {
+    "text": [
+     "大学のプリンター、授業の前はすごい並ぶんですよ。こないだ、それで遅刻しそうになって。",
+     "コンビニは遠くて、雨の日とかきついです。"
+    ],
+    "reveals": [
+     "pain"
+    ],
+    "quality": "key",
+    "feedback": "困っているのは、締切の朝でした。家にある良さが、はっきり伝えられます。"
+   }
+  ],
+  "place": [
+   {
+    "text": "{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "一人暮らしの方には、閉じた大きさより、使うときに前後へ伸びる長さが問題になります。"
+   }
+  ],
+  "budget": [
+   {
+    "text": "{budgetLine}",
+    "reveals": [
+     "budget"
+    ],
+    "quality": "key"
+   }
+  ],
+  "deadline": [
+   {
+    "text": "来週からレポートが始まるんで、早めがいいです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "worry": [
+   {
+    "text": "結局使わなくて、ただの置き物になったら、もったいないなって。",
+    "reveals": [
+     "volume"
+    ],
+    "quality": "key",
+    "feedback": "本音が出ました。使う見込みがなければ「買わない」も並べて話すと、信頼されます。"
+   }
+  ],
+  "summarize": [
+   {
+    "text": "そうっすね。あと、{placeLine}",
+    "reveals": [
+     "place"
+    ],
+    "quality": "key",
+    "feedback": "まとめると、言い忘れていた条件を足してくれます。"
+   }
+  ],
+  "chat_day": [
+   {
+    "text": "今日は、カーテンと炊飯器を買いに来ました。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_life": [
+   {
+    "text": "自炊するって言って出てきたんですけど、もう 3 日カレーです。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
+  "chat_family": [
+   {
+    "text": "母が、毎日ちゃんと食べてるかって電話してきます。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "a",
+   "title": "標準：毎週のレポート・2 万 5 千円まで",
+   "difficulty": 1,
+   "params": {
+    "freq": "report",
+    "place": "tiny",
+    "budget": "b25"
+   },
+   "concern": "ink",
+   "firstKeys": [
+    "dup",
+    "text"
+   ]
+  },
+  {
+   "id": "b",
+   "title": "月に数枚・1 万 5 千円まで",
+   "difficulty": 2,
+   "params": {
+    "freq": "rare",
+    "place": "tiny",
+    "budget": "b15"
+   },
+   "concern": "conv",
+   "firstKeys": [
+    "size"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "毎週のレポート・1 万 5 千円まで・話好き",
+   "difficulty": 2,
+   "params": {
+    "freq": "report",
+    "place": "tiny",
+    "budget": "b15"
+   },
+   "concern": "ink",
+   "firstKeys": [
+    "text"
+   ],
+   "mood": "chatty"
+  },
+  {
+   "id": "d",
+   "title": "月に数枚・2 万 5 千円まで・口数少なめ",
+   "difficulty": 3,
+   "params": {
+    "freq": "rare",
+    "place": "tiny",
+    "budget": "b25"
+   },
+   "concern": "dry",
+   "firstKeys": [
+    "size"
+   ],
+   "mood": "quiet"
+  }
+ ],
+ "concerns": {
+  "ink": {
+   "line": "安いやつは、インクで損するって聞いたんですけど、これも同じですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "先輩の言うとおり、入門の機種は 1 枚の費用が高めです。毎週 15 枚なら、年に 700 枚くらい。モノクロ 1 枚 5 円の機種なら年 3 千円台、8 円の機種なら 5 千円台です。4 年だと、本体の差より大きくなります。",
+     "score": 2,
+     "feedback": "聞いた話を認めて、お客様の枚数で 4 年の差を示せています。"
+    },
+    {
+     "id": "c2",
+     "text": "これは、そんなに高くない方ですよ。",
+     "score": 1,
+     "feedback": "何と比べて、どれくらいかが分かりません。"
+    },
+    {
+     "id": "c3",
+     "text": "どれを買っても、インク代は同じくらいです。",
+     "score": 0,
+     "feedback": "方式で何倍も違うので、事実と合いません。"
+    }
+   ]
+  },
+  "conv": {
+   "line": "月に 5 枚くらいなら、コンビニで足りますかね…？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "枚数だけなら、コンビニで足ります。月に 50 円くらいです。家にあってよかったと感じるのは、締切の朝と、免許証のコピーのように人に見られたくない書類です。そこが困っていなければ、今は買わなくても大丈夫ですよ。",
+     "score": 2,
+     "feedback": "費用を正直に答え、買う理由を場面で示して、選んでもらえています。"
+    },
+    {
+     "id": "c2",
+     "text": "家にあった方が、便利ですよ。",
+     "score": 1,
+     "feedback": "どんなときに便利かが言えていません。"
+    },
+    {
+     "id": "c3",
+     "text": "コンビニは高いので、買った方が得です。",
+     "score": 0,
+     "feedback": "月に 5 枚なら、費用ではコンビニの方が安くなります。"
+    }
+   ]
+  },
+  "dry": {
+   "line": "あんまり使わないと、インクって乾いちゃうんですか？",
+   "options": [
+    {
+     "id": "c1",
+     "text": "はい、何か月も置くと、出にくくなることがあります。月に 1 回、カラーのページを 1 枚刷ってもらえれば、だいたい防げます。電源は、本体のボタンで切ってください。",
+     "score": 2,
+     "feedback": "正直に認めて、続けられる防ぎ方を 2 つに絞れています。"
+    },
+    {
+     "id": "c2",
+     "text": "最近のは、乾きにくいですよ。",
+     "score": 1,
+     "feedback": "安心はしますが、何か月も放っておかれる心配が残ります。"
+    },
+    {
+     "id": "c3",
+     "text": "たくさん使ってもらえれば、大丈夫です。",
+     "score": 0,
+     "feedback": "あまり使わない方への答えになっていません。"
+    }
+   ]
+  }
+ },
+ "flowAsk": "刷るものと月の枚数、置く場所の幅、スマホからかノートからか、何年使うかを聞く。少ないなら、コンビニとの使い分けも話す。",
+ "closing": "本体と紙、替えのインクの値段を並べ、Wi-Fi につなぐ手順と、月に 1 回刷ることを伝える。",
+ "remember": [
+  {
+   "key": "コンビニとの境目",
+   "text": "月に数枚なら、費用はコンビニが安い。家の良さは、締切の朝と、見られたくない書類",
+   "knowledgeId": "p-store"
+  },
+  {
+   "key": "年で計算",
+   "text": "週に 15 枚は、年に約 700 枚。1 枚 5 円なら年 3,500 円",
+   "knowledgeId": "p-cost",
+   "when": {
+    "freq": "report"
+   }
+  },
+  {
+   "key": "詰まり",
+   "text": "月に 1 回カラーを刷り、電源は本体のボタンで切る",
+   "knowledgeId": "p-clog",
+   "when": {
+    "freq": "rare"
+   }
+  },
+  {
+   "key": "使うときの大きさ",
+   "text": "ふたを開ける高さと、紙が出る長さまで確かめる",
+   "knowledgeId": "p-place"
+  }
+ ],
+ "customerAsks": [
+  {
+   "id": "wifi",
+   "line": "Wi-Fi がまだなんですけど、それでも使えます？",
+   "trigger": {
+    "afterIntent": "connect"
+   },
+   "points": [
+    {
+     "label": "直接つなぐ方法",
+     "keywords": [
+      "直接",
+      "ダイレクト",
+      "direct",
+      "じか"
+     ]
+    },
+    {
+     "label": "USB でつなぐ方法",
+     "keywords": [
+      "usb",
+      "ケーブル",
+      "線"
+     ]
+    },
+    {
+     "label": "Wi-Fi が来たら切り替える",
+     "keywords": [
+      "来たら",
+      "つなが",
+      "あとで",
+      "設定し直",
+      "切り替"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "使えます。スマホとは直接つなぐ方法があり、ノートとは USB のケーブルでもつながります。Wi-Fi が来たら、設定をし直せば大丈夫です。",
+   "need": 2
+  },
+  {
+   "id": "blackonly",
+   "line": "黒いインクだけ入れて、使うのはだめなんですか？",
+   "trigger": {
+    "afterTurn": 3
+   },
+   "points": [
+    {
+     "label": "全部の色が要る機種が多い",
+     "keywords": [
+      "全部",
+      "全色",
+      "ほかの色",
+      "空",
+      "要る",
+      "必要",
+      "使えな"
+     ]
+    },
+    {
+     "label": "理由を言う",
+     "keywords": [
+      "掃除",
+      "固ま",
+      "詰ま",
+      "守る",
+      "少し使"
+     ]
+    },
+    {
+     "label": "節約の方法を言う",
+     "keywords": [
+      "モノクロ",
+      "設定",
+      "節約",
+      "下書き"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "多くの機種は、どれか 1 色でも空になると止まります。掃除にも全部の色を使うからです。普段の印刷を「モノクロ」に設定すると、カラーの減りは抑えられます。",
+   "need": 2
+  },
+  {
+   "id": "cheap",
+   "line": "いちばん安いのと、これとで、何が違うんですか？",
+   "trigger": {
+    "afterIntent": "budget"
+   },
+   "points": [
+    {
+     "label": "1 枚の費用",
+     "keywords": [
+      "インク代",
+      "1枚",
+      "1 枚",
+      "費用",
+      "インクが"
+     ]
+    },
+    {
+     "label": "速さや両面",
+     "keywords": [
+      "速",
+      "両面",
+      "待"
+     ]
+    },
+    {
+     "label": "お客様の使い方で差が出る所",
+     "keywords": [
+      "レポート",
+      "書類",
+      "毎週",
+      "4年",
+      "4 年",
+      "枚"
+     ]
+    }
+   ],
+   "ng": [],
+   "model": "いちばん安い機種は、1 枚のインク代が高めで、刷るのもゆっくりです。両面も、自分で裏返します。毎週レポートを出すなら、こちらの方が 4 年で得になります。",
+   "need": 2
+  }
+ ],
+ "asides": [
+  {
+   "text": "先輩の部屋、プリンターの上に服が積んであったんですよ。",
+   "follow": "ああはなりたくないなって。"
+  },
+  {
+   "text": "実家にいたとき、紙がなくなると父が不機嫌になってました。",
+   "follow": "今なら、ちょっと分かります。"
+  },
+  {
+   "text": "大学の売店、紙が 1 枚ずつ売ってるんですよ。",
+   "follow": "10 円です。なんか、くやしくて。"
+  }
+ ],
+ "story": {
+  "label": "奨学金の書類の締切で、焦ったことがある（雑談から）",
+  "line": "実は、奨学金の書類を出すとき、夜にコンビニの機械が止まってて。朝まで眠れなかったんです。ああいうのは、もう嫌で。"
+ },
+ "cues": {
+  "act": "（炊飯器の売り場の方を、ちらっと見た）",
+  "wrap": "なんか、分かってきました。自分だと、どれっすか？",
+  "over": "あ、すいません、友だち待たせてて。いちばんおすすめのだけ、聞いてもいいですか？"
+ },
+ "values": {
+  "colorShort": "カラーの印刷",
+  "photoShort": "写真の印刷",
+  "textShort": "普通紙の文字",
+  "costShort": "たくさん刷る使い方",
+  "costcShort": "カラーを多く刷る使い方",
+  "scanShort": "コピーやスキャン",
+  "adfShort": "何枚もの原稿のコピー",
+  "adf2Short": "両面の書類のスキャン",
+  "dupShort": "両面の印刷",
+  "a3Short": "A3 の用紙",
+  "hagShort": "年賀状",
+  "trayShort": "続けて刷る日",
+  "frontShort": "棚の中",
+  "sizeShort": "置く場所",
+  "speedShort": "何十枚も刷る日",
+  "wifiShort": "スマホからの印刷",
+  "faxShort": "ファクスのやり取り",
+  "deadlineShort": "使う日"
+ },
+ "constraints": {}
+}
