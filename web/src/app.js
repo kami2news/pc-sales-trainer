@@ -184,7 +184,7 @@ function home(){const now=new Date(),wd='日月火水木金土'[now.getDay()],ns
  const next=`<section class="band"><div class="tx"><small>次の練習</small><div class="ttl">${esc(ns.title)}</div><p>${bs!=null?`最高 ${bs} 点。${mi.length?`<b>${mi.map(esc).join('</b>と<b>')}</b>を聞き逃しがちです。`:''}`:esc(ns.summary)}（${esc(ns.persona.mood.label)}・約 5 分）</p></div><div class="go"><button class="km1-btn" data-start="${ns.id}">練習を始める</button>${canResume()?'<a class="km1-btn sec" href="#play">途中の練習に戻る</a>':''}</div></section>
   <div class="quick"><button type="button" id="apDrill">${ic('people')}<b>声かけだけ</b><span>1 分・最初のひと言</span></button><button type="button" id="toDrill">${ic('chat')}<b>締めだけ</b><span>1 分・「考えます」への答え</span></button>${due?`<button type="button" class="qk" data-qs="__rev">${ic('task-list')}<b>今日の復習 ${due} 問</b><span>忘れたころに、もう一度</span></button>`:`<a class="qk" href="#quiz">${ic('task-list')}<b>クイズを解く</b><span>5 問から</span></a>`}</div>`;
  return `<div class="page"><div class="scroll"><div class="date">${now.getMonth()+1}/${now.getDate()}（${wd}）</div><h1 class="h1">今日の練習</h1>${next}
-  <div class="two" style="margin-top:32px"><div>${list}</div><div>${wcard}${kcard}${qcard}${wordsCard()}<p class="note" style="margin:32px 0 0">PC 接客トレーナー　designed by KM1</p></div></div></div></div>`}
+  <div class="two" style="margin-top:32px"><div>${list}</div><div>${wcard}${kcard}${qcard}${wordsCard()}<p class="note" style="margin:32px 0 0">PC 接客トレーナー　designed by KM1<br><a class="klink" href="km2.html#home">KM2 版を見る</a></p></div></div></div></div>`}
 
 /* ===== 場面を選ぶ ===== */
 function scenes(){const b=S.base||bases()[0].base,L=D.scenarios.filter(s=>s.base===b),ph=isPhone(),cur=bases().find(s=>s.base===b);

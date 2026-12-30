@@ -5,6 +5,7 @@ Flutter 版を作る前に、画面の流れと会話 DB の動きを確かめ�
 *A web prototype to check the screen flow and the conversation DB before the Flutter app. The look follows the KM1 design canvas.*
 
 - 中身：ホーム、ロールプレイ（ヒアリング → 機種の提案 → 説明の順番 → 不安への対応 → 締め → 結果 → ふりかえり）、知識、クイズ、機種
+- KM2 で組んだ画面もある（`km2.html`、2026-12-30）。計算と中身は `src/app.js`・`src/models.js` を KM1 版と共有し、画面だけ `src/km2/app.js` で作る。記録も共通
 - 機種は「探す」と「比べる」に分けた（`src/models.js`、2026-12-30）
   - 探す：1 機種 1 行の一覧。使い方のボタン 6 つ、条件 14 まとまり（選択肢ごとの台数つき）、見出しで並べ替え。機種名を押すと仕様が全部開く。値が未確認で外れた台数も出す
   - 比べる：2〜6 台。42 項目から選べる（最初は 28 項目）。「よい点」「確かめる点」を値から作り、数の項目は棒と「いちばん」との差を出す。「違いだけ」では、同じ項目を 1 行にまとめる
@@ -31,7 +32,7 @@ python3 tools/build_web.py   # web/src/ と db/ から web/index.html・web/data
 cd web && python3 -m http.server 8000   # http://localhost:8000 で開く
 ```
 
-直すのは `web/src/`（`head.html` が見た目、`app.js` が動き）。`web/index.html`・`web/data.json`・`web/version.json` は作られるもの。`version.json` は版の番号で、開いたままのページがこれと見比べ、古ければ「更新する」を出す。`web/km1/` は KM1 デザイン標準の写し。
+直すのは `web/src/`（`head.html` が見た目、`app.js` が動き）。`web/index.html`・`web/data.json`・`web/version.json` は作られるもの。`version.json` は版の番号で、開いたままのページがこれと見比べ、古ければ「更新する」を出す。`web/km1/` は KM1 デザイン標準の写し。`src/km2/` の `km2.css`・`kata.css`・`parts.css` は KM2 の正本の写しで直さない。直すのは `src/km2/app.css` と `src/km2/app.js`。`web/km2.html` は作られるもの。
 
 ## 公開ページ / Live page
 
