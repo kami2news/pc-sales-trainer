@@ -38,6 +38,27 @@
    "notes": [],
    "sources": [
     "https://panasonic.jp/dc/products/DC-S1RM2/spec.html"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       105,
+       680
+      ]
+     ]
+    }
    ]
   },
   {
@@ -75,6 +96,87 @@
    "notes": [],
    "sources": [
     "https://panasonic.jp/dc/products/DC-S1M2/spec.html"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       105,
+       680
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panasonic-dc-s1m2es",
+   "name": "LUMIX S1IIE",
+   "partNumber": "DC-S1M2ES",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "L",
+   "sensor": "フルサイズ",
+   "mp": 2410,
+   "weightG": 795,
+   "sizeMm": [
+    134.3,
+    102.3,
+    91.8
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 8.0,
+   "fps": 30,
+   "fpsMech": 10,
+   "videoK": 6,
+   "video4kFps": 60,
+   "screen": "4 軸（チルト＋バリアングル）",
+   "touch": true,
+   "evf": true,
+   "shots": 370,
+   "shotsEvf": 330,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "S1II の弟分。動画は 6K 30p まで"
+   ],
+   "sources": [
+    "https://panasonic.jp/dc/products/DC-S1M2ES/spec.html"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       105,
+       680
+      ]
+     ]
+    }
    ]
   },
   {
@@ -112,6 +214,52 @@
    "notes": [],
    "sources": [
     "https://panasonic.jp/dc/products/DC-S5M2/spec.html"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       20,
+       60,
+       350
+      ]
+     ]
+    },
+    {
+     "name": "ダブルレンズ",
+     "lenses": [
+      [
+       20,
+       60,
+       350
+      ],
+      [
+       50,
+       50,
+       300
+      ]
+     ]
+    },
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       28,
+       200,
+       413
+      ]
+     ]
+    }
    ]
   },
   {
@@ -151,6 +299,42 @@
    ],
    "sources": [
     "https://panasonic.jp/dc/products/DC-S5M2X/spec.html"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       20,
+       60,
+       350
+      ]
+     ]
+    },
+    {
+     "name": "ダブルレンズ",
+     "lenses": [
+      [
+       20,
+       60,
+       350
+      ],
+      [
+       50,
+       50,
+       300
+      ]
+     ]
+    }
    ]
   },
   {
@@ -191,6 +375,47 @@
    ],
    "sources": [
     "https://panasonic.jp/dc/products/DC-S9/spec.html"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "広角ズーム",
+     "lenses": [
+      [
+       18,
+       40,
+       155
+      ]
+     ]
+    },
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       20,
+       60,
+       350
+      ]
+     ]
+    },
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       28,
+       200,
+       413
+      ]
+     ]
+    }
    ]
   },
   {
@@ -230,6 +455,27 @@
    ],
    "sources": [
     "https://panasonic.jp/dc/products/DC-GH7/spec.html"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "乗り物"
+   ],
+   "isoMax": 25600,
+   "evfMag": 1.6,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       12,
+       60,
+       320
+      ]
+     ]
+    }
    ]
   },
   {
@@ -267,6 +513,27 @@
    "notes": [],
    "sources": [
     "https://panasonic.jp/dc/products/DC-G9M2/spec.html"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "乗り物"
+   ],
+   "isoMax": 25600,
+   "evfMag": 1.6,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       12,
+       60,
+       320
+      ]
+     ]
+    }
    ]
   },
   {
@@ -304,6 +571,23 @@
    "notes": [],
    "sources": [
     "https://panasonic.jp/dc/products/DC-G99M2/spec.html"
+   ],
+   "subjects": null,
+   "isoMax": 25600,
+   "evfMag": 1.48,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       14,
+       140,
+       265
+      ]
+     ]
+    }
    ]
   },
   {
@@ -480,5 +764,6 @@
     "https://panasonic.jp/dc/products/DC-FZ85D/spec.html"
    ]
   }
- ]
+ ],
+ "updated": "2026-12-30"
 }

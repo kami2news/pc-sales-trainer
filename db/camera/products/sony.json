@@ -38,7 +38,18 @@
    "notes": [],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-1M2/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 0.9,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "sony-ilce-9m3",
@@ -77,7 +88,18 @@
    ],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-9M3/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 25600,
+   "evfMag": 0.9,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "sony-ilce-7rm6",
@@ -114,7 +136,18 @@
    "notes": [],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-7RM6/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 0.9,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "sony-ilce-7rm5",
@@ -151,7 +184,18 @@
    "notes": [],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-7RM5/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 0.9,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "sony-ilce-7m5",
@@ -188,6 +232,28 @@
    "notes": [],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-7M5/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       28,
+       70,
+       293
+      ]
+     ]
+    }
    ]
   },
   {
@@ -227,6 +293,27 @@
    ],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-7M4/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       28,
+       70,
+       293
+      ]
+     ]
+    }
    ]
   },
   {
@@ -264,6 +351,23 @@
    "notes": [],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-7M3/"
+   ],
+   "subjects": null,
+   "isoMax": 51200,
+   "evfMag": 0.78,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       28,
+       70,
+       293
+      ]
+     ]
+    }
    ]
   },
   {
@@ -303,7 +407,16 @@
    ],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-7SM3/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 102400,
+   "evfMag": 0.9,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "sony-ilce-7cm2",
@@ -342,6 +455,28 @@
    ],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-7CM2/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.7,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       28,
+       60,
+       167
+      ]
+     ]
+    }
    ]
   },
   {
@@ -379,7 +514,18 @@
    "notes": [],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-7CR/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 0.7,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "sony-ilce-6700",
@@ -416,6 +562,28 @@
    "notes": [],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-6700/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 1.07,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       18,
+       135,
+       325
+      ]
+     ]
+    }
    ]
   },
   {
@@ -453,6 +621,51 @@
    "notes": [],
    "sources": [
     "https://www.sony.jp/ichigan/products/ILCE-6400/"
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 1.07,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "パワーズーム",
+     "lenses": [
+      [
+       16,
+       50,
+       107
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       16,
+       50,
+       107
+      ],
+      [
+       55,
+       210,
+       345
+      ]
+     ]
+    },
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       18,
+       135,
+       325
+      ]
+     ]
+    }
    ]
   },
   {
@@ -492,6 +705,28 @@
    ],
    "sources": [
     "https://www.sony.jp/ichigan/products/ZV-E1/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 102400,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       28,
+       60,
+       167
+      ]
+     ]
+    }
    ]
   },
   {
@@ -531,6 +766,42 @@
    ],
    "sources": [
     "https://www.sony.jp/ichigan/products/ZV-E10M2/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥"
+   ],
+   "isoMax": 32000,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "パワーズーム",
+     "lenses": [
+      [
+       16,
+       50,
+       107
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       16,
+       50,
+       107
+      ],
+      [
+       55,
+       210,
+       345
+      ]
+     ]
+    }
    ]
   },
   {
@@ -570,6 +841,41 @@
    ],
    "sources": [
     "https://www.sony.jp/ichigan/products/ZV-E10/"
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 32000,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "パワーズーム",
+     "lenses": [
+      [
+       16,
+       50,
+       107
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       16,
+       50,
+       107
+      ],
+      [
+       55,
+       210,
+       345
+      ]
+     ]
+    }
    ]
   },
   {
@@ -795,5 +1101,6 @@
     "https://www.sony.jp/vlogcam/products/ZV-1F/"
    ]
   }
- ]
+ ],
+ "updated": "2026-12-30"
 }

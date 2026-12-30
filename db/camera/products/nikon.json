@@ -40,7 +40,18 @@
    ],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z9/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 25600,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "nikon-z-8",
@@ -79,7 +90,18 @@
    ],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z8/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 25600,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "nikon-z-7ii",
@@ -116,7 +138,16 @@
    "notes": [],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z7_2/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 25600,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "nikon-z6iii",
@@ -155,6 +186,28 @@
    ],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z6_3/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 64000,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準（長め）",
+     "lenses": [
+      [
+       24,
+       120,
+       630
+      ]
+     ]
+    }
    ]
   },
   {
@@ -192,6 +245,26 @@
    "notes": [],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z6_2/"
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       70,
+       500
+      ]
+     ]
+    }
    ]
   },
   {
@@ -229,6 +302,48 @@
    "notes": [],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z5_2/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 64000,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       50,
+       195
+      ]
+     ]
+    },
+    {
+     "name": "標準（長め）",
+     "lenses": [
+      [
+       24,
+       105,
+       350
+      ]
+     ]
+    },
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       24,
+       200,
+       570
+      ]
+     ]
+    }
    ]
   },
   {
@@ -268,6 +383,28 @@
    ],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z5_2c/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 64000,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       50,
+       195
+      ]
+     ]
+    }
    ]
   },
   {
@@ -305,6 +442,36 @@
    "notes": [],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z5/"
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       50,
+       195
+      ]
+     ]
+    },
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       24,
+       200,
+       570
+      ]
+     ]
+    }
    ]
   },
   {
@@ -345,6 +512,28 @@
    ],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/zf/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 64000,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "単焦点 40 mm",
+     "lenses": [
+      [
+       40,
+       40,
+       170
+      ]
+     ]
+    }
    ]
   },
   {
@@ -385,6 +574,28 @@
    ],
    "sources": [
     "https://nij.nikon.com/products/lineup/z_cinema/zr/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 64000,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       70,
+       500
+      ]
+     ]
+    }
    ]
   },
   {
@@ -425,6 +636,28 @@
    ],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z70/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 25600,
+   "evfMag": 1.2,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準（F2.8）",
+     "lenses": [
+      [
+       16,
+       50,
+       330
+      ]
+     ]
+    }
    ]
   },
   {
@@ -462,6 +695,53 @@
    "notes": [],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z50_2/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 1.02,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       16,
+       50,
+       135
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       16,
+       50,
+       135
+      ],
+      [
+       50,
+       250,
+       405
+      ]
+     ]
+    },
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       18,
+       140,
+       315
+      ]
+     ]
+    }
    ]
   },
   {
@@ -501,6 +781,51 @@
    ],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/z30/"
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 51200,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       16,
+       50,
+       135
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       16,
+       50,
+       135
+      ],
+      [
+       50,
+       250,
+       405
+      ]
+     ]
+    },
+    {
+     "name": "パワーズーム",
+     "lenses": [
+      [
+       12,
+       28,
+       205
+      ]
+     ]
+    }
    ]
   },
   {
@@ -540,123 +865,36 @@
    ],
    "sources": [
     "https://nij.nikon.com/products/lineup/mirrorless/zfc/"
-   ]
-  },
-  {
-   "id": "nikon-d850",
-   "name": "D850",
-   "partNumber": "D850",
-   "type": "dslr",
-   "grade": 3,
-   "mount": "F",
-   "sensor": "フルサイズ",
-   "mp": 4575,
-   "weightG": 1005,
-   "sizeMm": [
-    146,
-    124,
-    78.5
    ],
-   "lens": null,
-   "ibis": false,
-   "isSteps": null,
-   "fps": null,
-   "fpsMech": 7,
-   "videoK": 4,
-   "video4kFps": 30,
-   "screen": "チルト",
-   "touch": true,
-   "evf": "光学",
-   "shots": 1840,
-   "shotsEvf": null,
-   "weather": true,
-   "waterM": null,
-   "slots": 2,
-   "flash": false,
-   "year": 2017,
-   "notes": [
-    "一眼レフ。電池の枚数はファインダーで撮るとき"
+   "subjects": [
+    "人",
+    "動物"
    ],
-   "sources": [
-    "https://nij.nikon.com/products/lineup/slr/d850/"
-   ]
-  },
-  {
-   "id": "nikon-d780",
-   "name": "D780",
-   "partNumber": "D780",
-   "type": "dslr",
-   "grade": 3,
-   "mount": "F",
-   "sensor": "フルサイズ",
-   "mp": 2450,
-   "weightG": 840,
-   "sizeMm": [
-    143.5,
-    115.5,
-    76
-   ],
-   "lens": null,
-   "ibis": false,
-   "isSteps": null,
-   "fps": 12,
-   "fpsMech": 7,
-   "videoK": 4,
-   "video4kFps": 30,
-   "screen": "チルト",
-   "touch": true,
-   "evf": "光学",
-   "shots": 2260,
-   "shotsEvf": null,
-   "weather": true,
-   "waterM": null,
-   "slots": 2,
-   "flash": false,
-   "year": 2020,
-   "notes": [
-    "一眼レフ。電池の枚数はファインダーで撮るとき"
-   ],
-   "sources": [
-    "https://nij.nikon.com/products/lineup/slr/d780/"
-   ]
-  },
-  {
-   "id": "nikon-d7500",
-   "name": "D7500",
-   "partNumber": "D7500",
-   "type": "dslr",
-   "grade": 2,
-   "mount": "F",
-   "sensor": "APS-C",
-   "mp": 2088,
-   "weightG": 720,
-   "sizeMm": [
-    135.5,
-    104,
-    72.5
-   ],
-   "lens": null,
-   "ibis": false,
-   "isSteps": null,
-   "fps": 8,
-   "fpsMech": 8,
-   "videoK": 4,
-   "video4kFps": 30,
-   "screen": "チルト",
-   "touch": true,
-   "evf": "光学",
-   "shots": 950,
-   "shotsEvf": null,
-   "weather": true,
-   "waterM": null,
-   "slots": 1,
-   "flash": true,
-   "year": 2017,
-   "notes": [
-    "一眼レフ。電池の枚数はファインダーで撮るとき"
-   ],
-   "sources": [
-    "https://nij.nikon.com/products/lineup/slr/d7500/"
+   "isoMax": 51200,
+   "evfMag": 1.02,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       16,
+       50,
+       135
+      ]
+     ]
+    },
+    {
+     "name": "単焦点 28 mm",
+     "lenses": [
+      [
+       28,
+       28,
+       160
+      ]
+     ]
+    }
    ]
   },
   {
@@ -704,5 +942,6 @@
     "https://nij.nikon.com/products/lineup/cdsc/p1100/"
    ]
   }
- ]
+ ],
+ "updated": "2026-12-30"
 }

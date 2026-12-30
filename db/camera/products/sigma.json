@@ -1,0 +1,109 @@
+{
+ "maker": "sigma",
+ "makerName": "シグマ",
+ "checked": "2026-12-30",
+ "models": [
+  {
+   "id": "sigma-fp2",
+   "name": "Sigma FP2",
+   "partNumber": "FP2",
+   "type": "mirrorless",
+   "grade": 3,
+   "mount": "L",
+   "sensor": "フルサイズ",
+   "mp": 2450,
+   "weightG": 460,
+   "sizeMm": [
+    112.8,
+    69.9,
+    41.8
+   ],
+   "lens": null,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": 20,
+   "fpsMech": null,
+   "videoK": 6,
+   "video4kFps": 60,
+   "screen": "チルト",
+   "touch": true,
+   "evf": false,
+   "shots": 370,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": 1,
+   "flash": false,
+   "year": 2026,
+   "notes": [
+    "手のひらに近い大きさのフルサイズ。のぞくファインダーは別売り",
+    "手ブレ補正は動画のときだけ働く電子式",
+    "カードのほかに、約 70 GB のメモリを内蔵"
+   ],
+   "sources": [
+    "https://www.sigma-global.com/jp/cameras/fp2/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥"
+   ],
+   "isoMax": 102400,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
+  },
+  {
+   "id": "sigma-bf",
+   "name": "Sigma BF",
+   "partNumber": "BF",
+   "type": "mirrorless",
+   "grade": 2,
+   "mount": "L",
+   "sensor": "フルサイズ",
+   "mp": 2460,
+   "weightG": 446,
+   "sizeMm": [
+    130.1,
+    72.8,
+    36.8
+   ],
+   "lens": null,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": 8,
+   "fpsMech": null,
+   "videoK": 6,
+   "video4kFps": 30,
+   "screen": "固定",
+   "touch": true,
+   "evf": false,
+   "shots": 260,
+   "shotsEvf": null,
+   "weather": true,
+   "waterM": null,
+   "slots": null,
+   "flash": false,
+   "year": 2025,
+   "notes": [
+    "ボタンを減らした、かたまりのような形",
+    "カードは入らず、約 230 GB の内蔵メモリに残す",
+    "手ブレ補正は動画のときだけ働く電子式"
+   ],
+   "sources": [
+    "https://www.sigma-global.com/jp/cameras/bf/"
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 102400,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
+  }
+ ],
+ "updated": "2026-12-30"
+}

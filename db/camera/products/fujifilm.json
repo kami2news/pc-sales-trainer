@@ -38,7 +38,18 @@
    "notes": [],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-h2s/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "fujifilm-x-h2",
@@ -75,6 +86,28 @@
    "notes": [],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-h2/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準（長め）",
+     "lenses": [
+      [
+       16,
+       80,
+       440
+      ]
+     ]
+    }
    ]
   },
   {
@@ -112,6 +145,28 @@
    "notes": [],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-t6/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       16,
+       50,
+       240
+      ]
+     ]
+    }
    ]
   },
   {
@@ -149,6 +204,38 @@
    "notes": [],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-t5/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 0.8,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       16,
+       50,
+       240
+      ]
+     ]
+    },
+    {
+     "name": "標準（18-55）",
+     "lenses": [
+      [
+       18,
+       55,
+       310
+      ]
+     ]
+    }
    ]
   },
   {
@@ -186,6 +273,28 @@
    "notes": [],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-s20/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 0.62,
+   "mic": true,
+   "usbCharge": null,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       15,
+       45,
+       135
+      ]
+     ]
+    }
    ]
   },
   {
@@ -225,6 +334,28 @@
    ],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-t50/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 0.62,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       15,
+       45,
+       135
+      ]
+     ]
+    }
    ]
   },
   {
@@ -262,6 +393,28 @@
    "notes": [],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-t30-iii/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 0.62,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       13,
+       33,
+       125
+      ]
+     ]
+    }
    ]
   },
   {
@@ -299,6 +452,28 @@
    "notes": [],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-e5/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 0.62,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "単焦点 23 mm",
+     "lenses": [
+      [
+       23,
+       23,
+       90
+      ]
+     ]
+    }
    ]
   },
   {
@@ -338,6 +513,28 @@
    ],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-m5/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       15,
+       45,
+       135
+      ]
+     ]
+    }
    ]
   },
   {
@@ -377,7 +574,18 @@
    ],
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/gfx100s-ii/"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 0.84,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "fujifilm-gfx100rf",
@@ -516,6 +724,59 @@
    "sources": [
     "https://www.fujifilm-x.com/ja-jp/products/cameras/x-hf1/"
    ]
+  },
+  {
+   "id": "fujifilm-gfx100ii",
+   "name": "GFX100 II",
+   "partNumber": "GFX100 II",
+   "type": "mirrorless",
+   "grade": 4,
+   "mount": "G",
+   "sensor": "中判",
+   "mp": 10200,
+   "weightG": 948,
+   "sizeMm": [
+    152.4,
+    103.5,
+    73.5
+   ],
+   "lens": null,
+   "ibis": true,
+   "isSteps": 8.0,
+   "fps": 8.7,
+   "fpsMech": 8,
+   "videoK": 8,
+   "video4kFps": 60,
+   "screen": "3 方向チルト",
+   "touch": true,
+   "evf": true,
+   "shots": 540,
+   "shotsEvf": 460,
+   "weather": true,
+   "waterM": null,
+   "slots": 2,
+   "flash": false,
+   "year": 2023,
+   "notes": [
+    "フルサイズより大きい中判センサー",
+    "カードは CFexpress と SD の 1 枚ずつ",
+    "重さはファインダーを外したとき。付けると約 1,030 g"
+   ],
+   "sources": [
+    "https://www.fujifilm-x.com/ja-jp/products/cameras/gfx100-ii/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 12800,
+   "evfMag": 1.0,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   }
- ]
+ ],
+ "updated": "2026-12-30"
 }

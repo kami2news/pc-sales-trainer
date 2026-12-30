@@ -17,7 +17,7 @@ def load(p):
 
 
 PC_MAKERS = ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio', 'dell', 'asus', 'hp', 'apple', 'microsoft', 'msi', 'acer', 'gigabyte']
-CAMERA_MAKERS = ['canon', 'nikon', 'sony', 'fujifilm', 'panasonic', 'omsystem', 'ricoh', 'kodak']
+CAMERA_MAKERS = ['canon', 'nikon', 'sony', 'fujifilm', 'panasonic', 'omsystem', 'sigma', 'ricoh', 'kodak', 'dji', 'insta360', 'gopro']
 # 売り場：DB の場所・知識の場所・出すファイル / departments and their files
 DEPTS = [
     dict(id='pc', db='db', content='assets/content', makers=PC_MAKERS, page='index.html', data='data.json'),

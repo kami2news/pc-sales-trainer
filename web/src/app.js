@@ -161,7 +161,7 @@ const toolBtns=(find,un,c='hdt')=>{if(typeof openFind!=='function')return '';con
 const ttl=(t,sub='',find=1)=>`<div class="hd1"><h1 class="h1">${t}${sub?`<span>${sub}</span>`:''}</h1>${isPhone()?deptBtn()+toolBtns(find,1).replace(/<\/div>$/,PLUS&&S.view==='home'?`<a class="iconbtn" href="#settings" aria-label="設定">${ic('settings')}</a></div>`:'</div>'):''}</div>`;
 // 最高点。輪のグラフをやめ、数字だけを右にそろえる / best score as a plain right-aligned number
 /* 売り場：[id, 名前, ページ, アイコン, 中身]。切り替えの動きは settings.js / departments; the menu lives in settings.js */
-const DEPTS=[['pc','PC','./','devices','ノート・一体型'],['camera','カメラ','camera.html','camera','ミラーレス・一眼・コンパクト']];
+const DEPTS=[['pc','PC','./','devices','ノート・一体型'],['camera','カメラ','camera.html','camera','ミラーレス・コンパクト・アクションカム']];
 const deptBtn=()=>{if(!PLUS)return '';const x=DEPTS.find(d=>d[0]===DP.id);return `<button type="button" class="dbtn" id="deptBtn" aria-haspopup="true" aria-expanded="false" aria-label="売り場：${x[1]}。切り替える">${ic(x[3],1)}<span>${x[1]}${ic('chevron-down')}</span></button>`};
 const score=v=>v==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><b class="num">${Math.round(v)}</b> 点</span>`;
 /* 画面の幅：スマホ／iPad 縦／iPad 横 / breakpoints shared with the CSS */

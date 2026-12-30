@@ -40,7 +40,18 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r1"
-   ]
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 102400,
+   "evfMag": 0.9,
+   "mic": true,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "canon-r5mk2",
@@ -79,6 +90,28 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r5mk2"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 51200,
+   "evfMag": 0.76,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準（L）",
+     "lenses": [
+      [
+       24,
+       105,
+       700
+      ]
+     ]
+    }
    ]
   },
   {
@@ -118,6 +151,38 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r6mk3"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 64000,
+   "evfMag": 0.76,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       105,
+       395
+      ]
+     ]
+    },
+    {
+     "name": "標準（L）",
+     "lenses": [
+      [
+       24,
+       105,
+       700
+      ]
+     ]
+    }
    ]
   },
   {
@@ -155,6 +220,38 @@
    "notes": [],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r6mk2"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 102400,
+   "evfMag": 0.76,
+   "mic": true,
+   "usbCharge": null,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       105,
+       395
+      ]
+     ]
+    },
+    {
+     "name": "標準（L）",
+     "lenses": [
+      [
+       24,
+       105,
+       700
+      ]
+     ]
+    }
    ]
   },
   {
@@ -195,6 +292,28 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r6v"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 64000,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "パワーズーム（L）",
+     "lenses": [
+      [
+       20,
+       50,
+       420
+      ]
+     ]
+    }
    ]
   },
   {
@@ -234,6 +353,38 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r8mk2"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 102400,
+   "evfMag": 0.7,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       105,
+       395
+      ]
+     ]
+    },
+    {
+     "name": "単焦点 45 mm",
+     "lenses": [
+      [
+       45,
+       45,
+       346
+      ]
+     ]
+    }
    ]
   },
   {
@@ -273,6 +424,28 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r8"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 102400,
+   "evfMag": 0.7,
+   "mic": true,
+   "usbCharge": null,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       24,
+       50,
+       210
+      ]
+     ]
+    }
    ]
   },
   {
@@ -312,6 +485,28 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r7"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 1.15,
+   "mic": true,
+   "usbCharge": null,
+   "kits": [
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       18,
+       150,
+       310
+      ]
+     ]
+    }
    ]
   },
   {
@@ -351,6 +546,38 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r10"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 0.95,
+   "mic": true,
+   "usbCharge": null,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       18,
+       45,
+       130
+      ]
+     ]
+    },
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       18,
+       150,
+       310
+      ]
+     ]
+    }
    ]
   },
   {
@@ -392,6 +619,43 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r50v"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 32000,
+   "evfMag": null,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "パワーズーム",
+     "lenses": [
+      [
+       14,
+       30,
+       181
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       14,
+       30,
+       181
+      ],
+      [
+       55,
+       210,
+       270
+      ]
+     ]
+    }
    ]
   },
   {
@@ -431,6 +695,43 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r50"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 32000,
+   "evfMag": 0.95,
+   "mic": true,
+   "usbCharge": null,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       18,
+       45,
+       130
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       18,
+       45,
+       130
+      ],
+      [
+       55,
+       210,
+       270
+      ]
+     ]
+    }
    ]
   },
   {
@@ -470,45 +771,40 @@
    ],
    "sources": [
     "https://personal.canon.jp/product/camera/eos/r100"
-   ]
-  },
-  {
-   "id": "canon-kissx90",
-   "name": "EOS Kiss X90",
-   "partNumber": "KISSX90",
-   "type": "dslr",
-   "grade": 1,
-   "mount": "EF",
-   "sensor": "APS-C",
-   "mp": 2410,
-   "weightG": 475,
-   "sizeMm": [
-    129.0,
-    101.3,
-    77.6
    ],
-   "lens": null,
-   "ibis": false,
-   "isSteps": null,
-   "fps": 3,
-   "fpsMech": 3,
-   "videoK": 2,
-   "video4kFps": null,
-   "screen": "固定",
-   "touch": false,
-   "evf": "光学",
-   "shots": null,
-   "shotsEvf": null,
-   "weather": null,
-   "waterM": null,
-   "slots": 1,
-   "flash": true,
-   "year": 2018,
-   "notes": [
-    "一眼レフ。レンズは EF・EF-S マウント"
+   "subjects": [
+    "人"
    ],
-   "sources": [
-    "https://personal.canon.jp/product/camera/eos/kissx90"
+   "isoMax": 12800,
+   "evfMag": 0.95,
+   "mic": true,
+   "usbCharge": null,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       18,
+       45,
+       130
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       18,
+       45,
+       130
+      ],
+      [
+       55,
+       210,
+       270
+      ]
+     ]
+    }
    ]
   },
   {
@@ -732,5 +1028,6 @@
     "https://personal.canon.jp/product/compact-digital-camera/powershot/v10"
    ]
   }
- ]
+ ],
+ "updated": "2026-12-30"
 }

@@ -10,8 +10,8 @@
 <title>PC 接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap">
-<link rel="stylesheet" href="km1/tokens.css?v=87185908f9">
-<link rel="stylesheet" href="km1/bundle.css?v=87185908f9">
+<link rel="stylesheet" href="km1/tokens.css?v=c6621b6cbd">
+<link rel="stylesheet" href="km1/bundle.css?v=c6621b6cbd">
 <script>
 /* 見た目の設定は、描く前に当てる（あとから当てると、開いた瞬間に白く光る） / apply theme and size before first paint */
 window.look=s=>{const e=document.documentElement,t=s.theme;if(t==='light'||t==='dark')e.dataset.theme=t;else delete e.dataset.theme;e.classList.toggle('big',s.size==='big');
@@ -850,7 +850,7 @@ const toolBtns=(find,un,c='hdt')=>{if(typeof openFind!=='function')return '';con
 const ttl=(t,sub='',find=1)=>`<div class="hd1"><h1 class="h1">${t}${sub?`<span>${sub}</span>`:''}</h1>${isPhone()?deptBtn()+toolBtns(find,1).replace(/<\/div>$/,PLUS&&S.view==='home'?`<a class="iconbtn" href="#settings" aria-label="設定">${ic('settings')}</a></div>`:'</div>'):''}</div>`;
 // 最高点。輪のグラフをやめ、数字だけを右にそろえる / best score as a plain right-aligned number
 /* 売り場：[id, 名前, ページ, アイコン, 中身]。切り替えの動きは settings.js / departments; the menu lives in settings.js */
-const DEPTS=[['pc','PC','./','devices','ノート・一体型'],['camera','カメラ','camera.html','camera','ミラーレス・一眼・コンパクト']];
+const DEPTS=[['pc','PC','./','devices','ノート・一体型'],['camera','カメラ','camera.html','camera','ミラーレス・コンパクト・アクションカム']];
 const deptBtn=()=>{if(!PLUS)return '';const x=DEPTS.find(d=>d[0]===DP.id);return `<button type="button" class="dbtn" id="deptBtn" aria-haspopup="true" aria-expanded="false" aria-label="売り場：${x[1]}。切り替える">${ic(x[3],1)}<span>${x[1]}${ic('chevron-down')}</span></button>`};
 const score=v=>v==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><b class="num">${Math.round(v)}</b> 点</span>`;
 /* 画面の幅：スマホ／iPad 縦／iPad 横 / breakpoints shared with the CSS */
@@ -1329,7 +1329,7 @@ function mrowsSel(){if(!S.mrows){let v=null;try{v=JSON.parse(localStorage.getIte
 function mrowsSave(){try{localStorage.setItem(DP.pre+'mrows',JSON.stringify(S.mrows))}catch(e){}}
 // 店オリジナルで値が分からないときは、元モデルの値を「元モデルの値」と断って見せる / fall back to the base model's value, and say so
 const NOINH=new Set(['weight','batt','color','warr','season','office','cpu','mem','ssd','biometrics']);
-function cell(r,x){const t=r.t(x);if(t!=null&&t!=='')return{t,n:r.n?.(x)||'',v:r.v?r.v(x):null};const o=x.original,b=o?.baseExact&&!NOINH.has(r.k)&&mById(o.baseId),u=b&&r.t(b);return u!=null&&u!==false&&u!==''?{t:u,n:'元モデルの値',v:null,inh:1}:{t:null,n:'',v:null}}
+function cell(r,x){if(r.f&&!r.f(x))return{t:'—',n:'',v:null,off:1};const t=r.t(x);if(t!=null&&t!=='')return{t,n:r.n?.(x)||'',v:r.v?r.v(x):null};const o=x.original,b=o?.baseExact&&!NOINH.has(r.k)&&mById(o.baseId),u=b&&r.t(b);return u!=null&&u!==false&&u!==''?{t:u,n:'元モデルの値',v:null,inh:1}:{t:null,n:'',v:null}}
 
 const SHORT={'ヨドバシカメラ':'ヨドバシ','ビックカメラ':'ビック','ヤマダデンキ':'ヤマダ','ケーズデンキ':'ケーズ'},shop=s=>SHORT[s]||s;
 /* ---------- 部品 / pieces ---------- */
@@ -1337,7 +1337,7 @@ const cbox=(on,l,at)=>`<button type="button" class="mck${on?' on':''}" role="che
 function fpanel(n,sheet){const f=mfNow();return `<div class="mfp">${FG().map(g=>{const sel=f[g.k]||[],base=mFilter(g.m==='and'?null:g.k),open=S.mfo?.[g.k]??(!g.c||sel.length>0);
   return `<section class="mfg"><button type="button" class="mfh" data-mfo="${g.k}" aria-expanded="${open}"><span>${g.t}</span>${sel.length?`<span class="mfn">${sel.length} つ選択</span>`:''}${ic(open?'chevron-down':'chevron-right')}</button>${open?`<div role="group" aria-label="${g.t}">${g.o.map(([v,l,p])=>{const on=sel.includes(v),c=base.filter(p).length;if(!c&&!on&&!allModels().some(p))return'';
    return `<button type="button" class="mfo${on?' on':''}" role="${g.m==='one'?'radio':'checkbox'}" aria-checked="${on}" data-mfk="${g.k}" data-v="${esc(v)}" ${!c&&!on?'disabled':''}><span class="mfb${g.m==='one'?' r':''}">${on?(g.m==='one'?'<i></i>':ic('check')):''}</span><span class="mfl">${esc(l)}</span><span class="mfc">${c}</span></button>`}).join('')}</div>`:''}</section>`}).join('')}</div>`}
-function specList(x,bare){const G=CSEC.map(s=>[s,CR.filter(r=>r.s===s).map(r=>[r,cell(r,x)]).filter(a=>a[1].t!=null)]).filter(g=>g[1].length),un=CR.filter(r=>cell(r,x).t==null).map(r=>r.l),o=x.original,b=o&&mById(o.baseId),K=mKids(x.id);
+function specList(x,bare){const G=CSEC.map(s=>[s,CR.filter(r=>r.s===s).map(r=>[r,cell(r,x)]).filter(a=>a[1].t!=null&&!a[1].off)]).filter(g=>g[1].length),un=CR.filter(r=>cell(r,x).t==null).map(r=>r.l),o=x.original,b=o&&mById(o.baseId),K=mKids(x.id);
  return `<div class="mdt"><div class="mdg">${G.map(([s,R])=>`<section><h3>${s}</h3><dl>${R.map(([r,c])=>`<div><dt>${r.l}</dt><dd>${esc(c.t)}${c.n?`<span class="note">${esc(c.n)}</span>`:''}</dd></div>`).join('')}</dl></section>`).join('')}</div>
  ${o?`<p class="mdo"><b>${esc(o.label)}</b>　${esc(o.diff||'店の説明では違いを確認できていない')}<span class="note">元モデル：${esc(b?.name||o.baseModel||'')}（根拠：${esc(o.baseWhy||'')}）</span></p>`:''}
  ${x.notes.length?`<ul class="mnotes">${x.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
@@ -1390,7 +1390,7 @@ function mEmpty(){const f=mfNow(),T=FG().filter(g=>f[g.k]?.length).map(g=>[g,mFi
 function mcompare(){const L=S.msel.map(mById).filter(Boolean),show=!!S.mshow,staff=!!S.mstaff&&!show,narrow=isPhone(),diff=S.mdiff!==false&&L.length>1,pick=mrowsSel();
  const na=`<span class="na">${staff?'未確認':'—'}</span>`,opt=x=>new Set([...(x.original?.points||[]),...autoDiff(x).map(d=>d[0])]);const OP=new Map(L.map(x=>[x.id,opt(x)])),OK={mem:'mem',ssd:'ssd',warr:'warr',batt:'batt',bio:'bio',cam:'cam',surface:'surface',color:'color',os:'os',touch:'touch',cpu:'cpu',odd:'odd'};
  let unknown=[];const allSame=[];const sameTd=S0=>`<td colspan="${L.length}">${S0.map(([l,t])=>`<span><b>${l}</b> ${esc(t)}</span>`).join('')}</td>`;
- const sec=CSEC.map(s=>{const same=[];const rows=CR.filter(r=>r.s===s&&pick.has(r.k)).map(r=>{const C=L.map(x=>cell(r,x));
+ const sec=CSEC.map(s=>{const same=[];const rows=CR.filter(r=>r.s===s&&pick.has(r.k)&&(!r.f||L.some(r.f))).map(r=>{const C=L.map(x=>cell(r,x));
    if(C.every(c=>c.t==null)){unknown.push(r.l);return''}
    const kn=C.filter(c=>c.t!=null),un=C.length-kn.length,eq=L.length>1&&kn.length>1&&new Set(kn.map(c=>c.t)).size===1;if(eq&&diff){same.push([r.l,kn[0].t+(un?`（${un} 台は未確認）`:'')]);return''}
    const V=C.map(c=>c.v),full=V.every(v=>v!=null),kv=V.filter(v=>v!=null),bv=r.d&&kv.length>1&&full?(r.d>0?Math.max(...kv):Math.min(...kv)):null,uniq=bv!=null&&new Set(kv).size>1,mxv=Math.max(...kv,0);
@@ -1777,7 +1777,7 @@ document.addEventListener('keydown',e=>{if(!$('#dept'))return;if(e.key==='Escape
 addEventListener('resize',()=>shutDept());
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='87185908f9';
+const VER='c6621b6cbd';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

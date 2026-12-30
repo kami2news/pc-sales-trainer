@@ -34,7 +34,7 @@ function mrowsSel(){if(!S.mrows){let v=null;try{v=JSON.parse(localStorage.getIte
 function mrowsSave(){try{localStorage.setItem(DP.pre+'mrows',JSON.stringify(S.mrows))}catch(e){}}
 // 店オリジナルで値が分からないときは、元モデルの値を「元モデルの値」と断って見せる / fall back to the base model's value, and say so
 const NOINH=new Set(['weight','batt','color','warr','season','office','cpu','mem','ssd','biometrics']);
-function cell(r,x){const t=r.t(x);if(t!=null&&t!=='')return{t,n:r.n?.(x)||'',v:r.v?r.v(x):null};const o=x.original,b=o?.baseExact&&!NOINH.has(r.k)&&mById(o.baseId),u=b&&r.t(b);return u!=null&&u!==false&&u!==''?{t:u,n:'元モデルの値',v:null,inh:1}:{t:null,n:'',v:null}}
+function cell(r,x){if(r.f&&!r.f(x))return{t:'—',n:'',v:null,off:1};const t=r.t(x);if(t!=null&&t!=='')return{t,n:r.n?.(x)||'',v:r.v?r.v(x):null};const o=x.original,b=o?.baseExact&&!NOINH.has(r.k)&&mById(o.baseId),u=b&&r.t(b);return u!=null&&u!==false&&u!==''?{t:u,n:'元モデルの値',v:null,inh:1}:{t:null,n:'',v:null}}
 
 const SHORT={'ヨドバシカメラ':'ヨドバシ','ビックカメラ':'ビック','ヤマダデンキ':'ヤマダ','ケーズデンキ':'ケーズ'},shop=s=>SHORT[s]||s;
 /* ---------- 部品 / pieces ---------- */
@@ -42,7 +42,7 @@ const cbox=(on,l,at)=>`<button type="button" class="mck${on?' on':''}" role="che
 function fpanel(n,sheet){const f=mfNow();return `<div class="mfp">${FG().map(g=>{const sel=f[g.k]||[],base=mFilter(g.m==='and'?null:g.k),open=S.mfo?.[g.k]??(!g.c||sel.length>0);
   return `<section class="mfg"><button type="button" class="mfh" data-mfo="${g.k}" aria-expanded="${open}"><span>${g.t}</span>${sel.length?`<span class="mfn">${sel.length} つ選択</span>`:''}${ic(open?'chevron-down':'chevron-right')}</button>${open?`<div role="group" aria-label="${g.t}">${g.o.map(([v,l,p])=>{const on=sel.includes(v),c=base.filter(p).length;if(!c&&!on&&!allModels().some(p))return'';
    return `<button type="button" class="mfo${on?' on':''}" role="${g.m==='one'?'radio':'checkbox'}" aria-checked="${on}" data-mfk="${g.k}" data-v="${esc(v)}" ${!c&&!on?'disabled':''}><span class="mfb${g.m==='one'?' r':''}">${on?(g.m==='one'?'<i></i>':ic('check')):''}</span><span class="mfl">${esc(l)}</span><span class="mfc">${c}</span></button>`}).join('')}</div>`:''}</section>`}).join('')}</div>`}
-function specList(x,bare){const G=CSEC.map(s=>[s,CR.filter(r=>r.s===s).map(r=>[r,cell(r,x)]).filter(a=>a[1].t!=null)]).filter(g=>g[1].length),un=CR.filter(r=>cell(r,x).t==null).map(r=>r.l),o=x.original,b=o&&mById(o.baseId),K=mKids(x.id);
+function specList(x,bare){const G=CSEC.map(s=>[s,CR.filter(r=>r.s===s).map(r=>[r,cell(r,x)]).filter(a=>a[1].t!=null&&!a[1].off)]).filter(g=>g[1].length),un=CR.filter(r=>cell(r,x).t==null).map(r=>r.l),o=x.original,b=o&&mById(o.baseId),K=mKids(x.id);
  return `<div class="mdt"><div class="mdg">${G.map(([s,R])=>`<section><h3>${s}</h3><dl>${R.map(([r,c])=>`<div><dt>${r.l}</dt><dd>${esc(c.t)}${c.n?`<span class="note">${esc(c.n)}</span>`:''}</dd></div>`).join('')}</dl></section>`).join('')}</div>
  ${o?`<p class="mdo"><b>${esc(o.label)}</b>　${esc(o.diff||'店の説明では違いを確認できていない')}<span class="note">元モデル：${esc(b?.name||o.baseModel||'')}（根拠：${esc(o.baseWhy||'')}）</span></p>`:''}
  ${x.notes.length?`<ul class="mnotes">${x.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
@@ -95,7 +95,7 @@ function mEmpty(){const f=mfNow(),T=FG().filter(g=>f[g.k]?.length).map(g=>[g,mFi
 function mcompare(){const L=S.msel.map(mById).filter(Boolean),show=!!S.mshow,staff=!!S.mstaff&&!show,narrow=isPhone(),diff=S.mdiff!==false&&L.length>1,pick=mrowsSel();
  const na=`<span class="na">${staff?'未確認':'—'}</span>`,opt=x=>new Set([...(x.original?.points||[]),...autoDiff(x).map(d=>d[0])]);const OP=new Map(L.map(x=>[x.id,opt(x)])),OK={mem:'mem',ssd:'ssd',warr:'warr',batt:'batt',bio:'bio',cam:'cam',surface:'surface',color:'color',os:'os',touch:'touch',cpu:'cpu',odd:'odd'};
  let unknown=[];const allSame=[];const sameTd=S0=>`<td colspan="${L.length}">${S0.map(([l,t])=>`<span><b>${l}</b> ${esc(t)}</span>`).join('')}</td>`;
- const sec=CSEC.map(s=>{const same=[];const rows=CR.filter(r=>r.s===s&&pick.has(r.k)).map(r=>{const C=L.map(x=>cell(r,x));
+ const sec=CSEC.map(s=>{const same=[];const rows=CR.filter(r=>r.s===s&&pick.has(r.k)&&(!r.f||L.some(r.f))).map(r=>{const C=L.map(x=>cell(r,x));
    if(C.every(c=>c.t==null)){unknown.push(r.l);return''}
    const kn=C.filter(c=>c.t!=null),un=C.length-kn.length,eq=L.length>1&&kn.length>1&&new Set(kn.map(c=>c.t)).size===1;if(eq&&diff){same.push([r.l,kn[0].t+(un?`（${un} 台は未確認）`:'')]);return''}
    const V=C.map(c=>c.v),full=V.every(v=>v!=null),kv=V.filter(v=>v!=null),bv=r.d&&kv.length>1&&full?(r.d>0?Math.max(...kv):Math.min(...kv)):null,uniq=bv!=null&&new Set(kv).size>1,mxv=Math.max(...kv,0);

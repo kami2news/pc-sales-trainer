@@ -25,7 +25,7 @@ put(C / 'intents.json', intents.build())
 put(C / 'dictionary.json', common_db.dictionary())
 put(C / 'approach.json', common_db.approach())
 put(C / 'closing.json', common_db.closing())
-for name in ['kids', 'travel', 'vlog', 'bird', 'oshi', 'work']:
+for name in ['kids', 'travel', 'vlog', 'bird', 'oshi', 'work', 'stepup', 'active', 'gimbal']:
     runpy.run_path(str(HERE / f'{name}.py'), run_name='__main__')
 if (HERE / 'knowledge.py').exists():
     import knowledge, quiz  # noqa: E402,E401

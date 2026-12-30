@@ -81,7 +81,7 @@ save(dict(
         C('d', '入門ミラーレス D', 'ミラーレス', 'APS-C', 72, 480, 2, 2, 8.8, '8 万円台', stock=True, evf=True, mount='A'),
         C('e', 'タフコンパクト E（4K 対応）', 'コンパクト', '1/2.3 型', 140, 242, 1, 1, 5.8, '5 万円台', water=20, stock=True),
     ],
-    constraints=dict(needEasy=True),
+    constraints=dict(needEasy=True, photo=True),
     values=dict(easyShort='何人かで回して使う職場'),
     variants=[
         V('a', '標準：水道工事・明日使う・7 万円まで', 1, dict(site='wet', when='today', budget='b7'), 'break', ['water', 'stock'], mood='hurried'),

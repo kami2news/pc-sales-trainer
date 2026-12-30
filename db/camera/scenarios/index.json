@@ -1,39 +1,103 @@
 {
  "version": "2026-12-01",
  "note": "機種はすべて練習用の架空のものです。価格は練習用の目安で、実際の販売価格ではありません。",
- "count": 24,
+ "count": 36,
  "scenarios": [
+  {
+   "id": "active-a",
+   "base": "active",
+   "title": "アクションカムが初めての方",
+   "variant": "標準：スノーボード・5 万円まで",
+   "difficulty": 1,
+   "summary": "30 代の男性。趣味の様子を、手を使わずに撮りたい"
+  },
+  {
+   "id": "active-b",
+   "base": "active",
+   "title": "アクションカムが初めての方",
+   "variant": "シュノーケリング・5 万円まで",
+   "difficulty": 2,
+   "summary": "30 代の男性。趣味の様子を、手を使わずに撮りたい"
+  },
+  {
+   "id": "active-c",
+   "base": "active",
+   "title": "アクションカムが初めての方",
+   "variant": "自転車・下調べ済み",
+   "difficulty": 3,
+   "summary": "30 代の男性。趣味の様子を、手を使わずに撮りたい"
+  },
+  {
+   "id": "active-d",
+   "base": "active",
+   "title": "アクションカムが初めての方",
+   "variant": "スノーボード・話好き",
+   "difficulty": 2,
+   "summary": "30 代の男性。趣味の様子を、手を使わずに撮りたい"
+  },
   {
    "id": "bird-a",
    "base": "bird",
-   "title": "野鳥を撮る、一眼レフからの買い替え",
+   "title": "野鳥を撮る、10 年使ったカメラからの買い替え",
    "variant": "標準：手持ちのレンズを活かす・川沿いを歩く・25 万円まで",
    "difficulty": 3,
-   "summary": "60 代の男性。10 年使った一眼レフが重くなってきた"
+   "summary": "60 代の男性。10 年使った大きなカメラが重くなってきた"
   },
   {
    "id": "bird-b",
    "base": "bird",
-   "title": "野鳥を撮る、一眼レフからの買い替え",
+   "title": "野鳥を撮る、10 年使ったカメラからの買い替え",
    "variant": "レンズごと軽く・川沿いを歩く・25 万円まで",
    "difficulty": 2,
-   "summary": "60 代の男性。10 年使った一眼レフが重くなってきた"
+   "summary": "60 代の男性。10 年使った大きなカメラが重くなってきた"
   },
   {
    "id": "bird-c",
    "base": "bird",
-   "title": "野鳥を撮る、一眼レフからの買い替え",
+   "title": "野鳥を撮る、10 年使ったカメラからの買い替え",
    "variant": "手持ちのレンズを活かす・池で待つ・話好き",
    "difficulty": 3,
-   "summary": "60 代の男性。10 年使った一眼レフが重くなってきた"
+   "summary": "60 代の男性。10 年使った大きなカメラが重くなってきた"
   },
   {
    "id": "bird-d",
    "base": "bird",
-   "title": "野鳥を撮る、一眼レフからの買い替え",
+   "title": "野鳥を撮る、10 年使ったカメラからの買い替え",
    "variant": "レンズごと軽く・口数少なめ",
    "difficulty": 3,
-   "summary": "60 代の男性。10 年使った一眼レフが重くなってきた"
+   "summary": "60 代の男性。10 年使った大きなカメラが重くなってきた"
+  },
+  {
+   "id": "gimbal-a",
+   "base": "gimbal",
+   "title": "子どもの動画を残したいご夫婦",
+   "variant": "標準：夜の部屋・6 万円まで",
+   "difficulty": 2,
+   "summary": "30 代のご夫婦。1 歳の子の動画を、きれいに残したい"
+  },
+  {
+   "id": "gimbal-b",
+   "base": "gimbal",
+   "title": "子どもの動画を残したいご夫婦",
+   "variant": "お風呂と水遊び・6 万円まで",
+   "difficulty": 2,
+   "summary": "30 代のご夫婦。1 歳の子の動画を、きれいに残したい"
+  },
+  {
+   "id": "gimbal-c",
+   "base": "gimbal",
+   "title": "子どもの動画を残したいご夫婦",
+   "variant": "夜の部屋・急いでいる",
+   "difficulty": 2,
+   "summary": "30 代のご夫婦。1 歳の子の動画を、きれいに残したい"
+  },
+  {
+   "id": "gimbal-d",
+   "base": "gimbal",
+   "title": "子どもの動画を残したいご夫婦",
+   "variant": "お風呂と水遊び・話好き",
+   "difficulty": 3,
+   "summary": "30 代のご夫婦。1 歳の子の動画を、きれいに残したい"
   },
   {
    "id": "kids-a",
@@ -98,6 +162,38 @@
    "variant": "レンズ交換式は不可・時間がない",
    "difficulty": 3,
    "summary": "20 代の女性。撮影タイムのあるライブに行く"
+  },
+  {
+   "id": "stepup-a",
+   "base": "stepup",
+   "title": "ミラーレスを買い替えたい方",
+   "variant": "標準：体育館のバスケ・25 万円まで",
+   "difficulty": 2,
+   "summary": "40 代の女性。6 年使った入門ミラーレスからの買い替え"
+  },
+  {
+   "id": "stepup-b",
+   "base": "stepup",
+   "title": "ミラーレスを買い替えたい方",
+   "variant": "旅先の夜・25 万円まで",
+   "difficulty": 3,
+   "summary": "40 代の女性。6 年使った入門ミラーレスからの買い替え"
+  },
+  {
+   "id": "stepup-c",
+   "base": "stepup",
+   "title": "ミラーレスを買い替えたい方",
+   "variant": "体育館のバスケ・下調べ済み",
+   "difficulty": 3,
+   "summary": "40 代の女性。6 年使った入門ミラーレスからの買い替え"
+  },
+  {
+   "id": "stepup-d",
+   "base": "stepup",
+   "title": "ミラーレスを買い替えたい方",
+   "variant": "旅先の夜・急いでいる",
+   "difficulty": 3,
+   "summary": "40 代の女性。6 年使った入門ミラーレスからの買い替え"
   },
   {
    "id": "travel-a",

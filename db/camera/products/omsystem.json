@@ -40,6 +40,38 @@
    ],
    "sources": [
     "https://jp.omsystem.com/product/dslr/om-omd/om/om1mk2/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 25600,
+   "evfMag": 1.65,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準（PRO）",
+     "lenses": [
+      [
+       12,
+       40,
+       382
+      ]
+     ]
+    },
+    {
+     "name": "超望遠",
+     "lenses": [
+      [
+       100,
+       400,
+       1125
+      ]
+     ]
+    }
    ]
   },
   {
@@ -80,6 +112,28 @@
    ],
    "sources": [
     "https://jp.omsystem.com/product/dslr/om-omd/om/om3/"
+   ],
+   "subjects": [
+    "人",
+    "動物",
+    "鳥",
+    "乗り物"
+   ],
+   "isoMax": 25600,
+   "evfMag": 1.37,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準（PRO）",
+     "lenses": [
+      [
+       12,
+       45,
+       254
+      ]
+     ]
+    }
    ]
   },
   {
@@ -119,6 +173,35 @@
    ],
    "sources": [
     "https://jp.omsystem.com/product/dslr/om-omd/om/om5mk2/"
+   ],
+   "subjects": [
+    "人"
+   ],
+   "isoMax": 6400,
+   "evfMag": 1.37,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準（PRO）",
+     "lenses": [
+      [
+       12,
+       45,
+       254
+      ]
+     ]
+    },
+    {
+     "name": "高倍率ズーム",
+     "lenses": [
+      [
+       14,
+       150,
+       285
+      ]
+     ]
+    }
    ]
   },
   {
@@ -159,6 +242,41 @@
    ],
    "sources": [
     "https://jp.omsystem.com/product/dslr/pen/pen/"
+   ],
+   "subjects": [
+    "人",
+    "動物"
+   ],
+   "isoMax": 6400,
+   "evfMag": 1.23,
+   "mic": true,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       14,
+       42,
+       125
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       14,
+       42,
+       125
+      ],
+      [
+       40,
+       150,
+       190
+      ]
+     ]
+    }
    ]
   },
   {
@@ -196,7 +314,15 @@
    "notes": [],
    "sources": [
     "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk4/"
-   ]
+   ],
+   "subjects": [
+    "人"
+   ],
+   "isoMax": 6400,
+   "evfMag": 1.23,
+   "mic": false,
+   "usbCharge": true,
+   "kits": []
   },
   {
    "id": "omsystem-e-p7",
@@ -233,6 +359,40 @@
    "notes": [],
    "sources": [
     "https://jp.omsystem.com/product/dslr/pen/ep7/"
+   ],
+   "subjects": [
+    "人"
+   ],
+   "isoMax": 6400,
+   "evfMag": null,
+   "mic": false,
+   "usbCharge": true,
+   "kits": [
+    {
+     "name": "標準",
+     "lenses": [
+      [
+       14,
+       42,
+       93
+      ]
+     ]
+    },
+    {
+     "name": "ダブルズーム",
+     "lenses": [
+      [
+       14,
+       42,
+       93
+      ],
+      [
+       40,
+       150,
+       190
+      ]
+     ]
+    }
    ]
   },
   {
@@ -280,5 +440,6 @@
     "https://jp.omsystem.com/product/compact/tg7/"
    ]
   }
- ]
+ ],
+ "updated": "2026-12-30"
 }

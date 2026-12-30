@@ -73,7 +73,7 @@ save(dict(
         C('e', 'フルサイズ標準キット E', 'ミラーレス', 'フルサイズ', 105, 1090, 3, 3, 32.8, '32 万円台', vari=True, evf=True, sr=True, mount='A'),
         C('f', '高倍率コンパクト F', 'コンパクト', '1/2.3 型', 720, 322, 1, 1, 6.8, '6 万円台', vari=True),
     ],
-    constraints=dict(maxWeight=500),
+    constraints=dict(maxWeight=500, photo=True),
     values=dict(carryShort='小さなバッグでの一日の持ち歩き'),
     variants=[
         V('a', '標準：友だちと一緒に写る・昼が中心・14 万円まで', 2, dict(who='duo', light='day', budget='b14'), 'phone', ['vari', 'weight']),

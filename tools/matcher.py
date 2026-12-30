@@ -183,7 +183,7 @@ def _ask_hits(sentence):
 
 # お客様から聞き出すための話題。説明や共感の文に言葉が出ただけでは、聞いたことにしない
 # Topics that only make sense as questions: a statement that mentions them does not count as asking
-HEARING = {'subject_far', 'current_cam', 'lens', 'edit', 'video', 'selfie', 'purpose', 'purpose_more', 'carry', 'place', 'current_pc', 'pain', 'user', 'budget', 'deadline', 'years', 'data',
+HEARING = {'wear', 'subject_far', 'current_cam', 'lens', 'edit', 'video', 'selfie', 'purpose', 'purpose_more', 'carry', 'place', 'current_pc', 'pain', 'user', 'budget', 'deadline', 'years', 'data',
            'peripherals', 'software', 'screen', 'experience', 'preference', 'worry', 'internet', 'game'}
 _TELLS = re.compile(r'(ます|です|ました|でした|ません|ですね|ますね|ましたね|ですよ|ますよ|ですよね|ますよね|ください|くださいね)$')
 

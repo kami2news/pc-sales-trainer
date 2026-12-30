@@ -341,6 +341,13 @@
     "quality": "good"
    }
   ],
+  "wear": [
+   {
+    "text": "普通に、手で持って撮ると思います。",
+    "reveals": [],
+    "quality": "good"
+   }
+  ],
   "warranty": [
    {
     "text": "落としそうなので、保証はちょっと気になります。",
@@ -681,6 +688,11 @@
   "mountShort": "お持ちのレンズ",
   "easyShort": "カメラが初めての方",
   "ruledShort": "会場の決まり",
+  "clipShort": "体に付けて撮る",
+  "walkShort": "歩きながらの撮影",
+  "viewShort": "あとから向きを選ぶ",
+  "coldShort": "寒い所",
+  "runShort": "長い撮影",
   "deadlineShort": "使う日"
  },
  "variants": [

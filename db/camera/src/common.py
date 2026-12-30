@@ -18,7 +18,7 @@ def R(text, reveals=(), quality=None, feedback=None, speaker=None, when=None):
 def C(id, name, kind, sensor, tele, weight, af, low, price, label, **kw):
     """候補の機種。架空のもの。tele は 35 mm 判換算で寄れる長さ、weight はレンズこみ（コンパクトは電池こみ）の g"""
     d = dict(id=id, name=name, kind=kind, sensor=sensor, tele=tele, weight=weight, af=af, low=low, price=price, priceLabel=label)
-    if kind == 'コンパクト':
+    if kind != 'ミラーレス':
         d.update(easy=True, ruled=True)
     else:
         d['ruled'] = False
@@ -69,13 +69,14 @@ BASE = dict(
     chat_weather=[R(['ほんと、寒いですね。', '外、風が強かったです。'])],
     chat_congrats=[R('ありがとうございます。')],
     chat_self=[R('へえ、そうなんですね。どんなのを撮るんですか？')],
+    wear=[R('普通に、手で持って撮ると思います。', [], G)],
     warranty=[R('落としそうなので、保証はちょっと気になります。', [], G)],
     years=[R('せっかく買うので、長く使いたいです。', [], G)],
     battery=[R('一日もってくれたら大丈夫です。', [], G)],
     smartphone=[R('iPhone です。', [], G)],
 )
 VALUES = dict(teleShort='離れた所の撮影', afShort='動くものの撮影', lowShort='暗い所の撮影', carryShort='持ち歩き', variShort='自分も入れて撮ること', videoShort='動きのある動画',
-              srShort='手持ちの撮影', waterShort='ぬれる場所', evfShort='明るい屋外', mountShort='お持ちのレンズ', easyShort='カメラが初めての方', ruledShort='会場の決まり', deadlineShort='使う日')
+              srShort='手持ちの撮影', waterShort='ぬれる場所', evfShort='明るい屋外', mountShort='お持ちのレンズ', easyShort='カメラが初めての方', ruledShort='会場の決まり', clipShort='体に付けて撮る', walkShort='歩きながらの撮影', viewShort='あとから向きを選ぶ', coldShort='寒い所', runShort='長い撮影', deadlineShort='使う日')
 
 
 def save(t):

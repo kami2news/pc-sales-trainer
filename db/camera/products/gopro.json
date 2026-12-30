@@ -1,0 +1,322 @@
+{
+ "maker": "gopro",
+ "makerName": "GoPro",
+ "checked": "2026-12-30",
+ "models": [
+  {
+   "id": "gopro-mission-1",
+   "name": "MISSION 1",
+   "partNumber": "CHDHW-001-FW",
+   "type": "action",
+   "form": "wide",
+   "grade": 3,
+   "mount": null,
+   "sensor": "1 型",
+   "mp": 5000,
+   "weightG": 207,
+   "sizeMm": [
+    80.1,
+    52.1,
+    44.3
+   ],
+   "lens": {
+    "wide": 15,
+    "tele": 15,
+    "f": 2.8,
+    "fTele": null,
+    "zoom": 1
+   },
+   "fov": null,
+   "fNum": 2.8,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": 120,
+   "screen": "前後 2 画面",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "runMin": 300,
+   "runNote": "いちばん長い設定のとき",
+   "storageGB": 0,
+   "tempMin": -20,
+   "weather": null,
+   "waterM": 20,
+   "slots": 1,
+   "flash": false,
+   "year": 2026,
+   "released": "2026-05-28",
+   "notes": [
+    "アクションカムでは大きい 1 型センサー",
+    "8K は 30p まで"
+   ],
+   "sources": [
+    "https://gopro.com/ja/jp/compare"
+   ]
+  },
+  {
+   "id": "gopro-mission-1-pro",
+   "name": "MISSION 1 PRO",
+   "partNumber": "CHDHW-011-FW",
+   "type": "action",
+   "form": "wide",
+   "grade": 4,
+   "mount": null,
+   "sensor": "1 型",
+   "mp": 5000,
+   "weightG": 207,
+   "sizeMm": [
+    80.1,
+    52.1,
+    44.3
+   ],
+   "lens": {
+    "wide": 15,
+    "tele": 15,
+    "f": 2.8,
+    "fTele": null,
+    "zoom": 1
+   },
+   "fov": null,
+   "fNum": 2.8,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": 240,
+   "screen": "前後 2 画面",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "runMin": 300,
+   "runNote": "いちばん長い設定のとき",
+   "storageGB": 0,
+   "tempMin": -20,
+   "weather": null,
+   "waterM": 20,
+   "slots": 1,
+   "flash": false,
+   "year": 2026,
+   "released": "2026-05-28",
+   "notes": [
+    "8K 60p・4K 240p まで撮れる上位の機種"
+   ],
+   "sources": [
+    "https://gopro.com/ja/jp/compare"
+   ]
+  },
+  {
+   "id": "gopro-hero13-black",
+   "name": "HERO13 Black",
+   "partNumber": "CHDHX-131-FW",
+   "type": "action",
+   "form": "wide",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1/1.9 型",
+   "mp": 2760,
+   "weightG": 159,
+   "sizeMm": [
+    71.8,
+    50.8,
+    33.6
+   ],
+   "lens": {
+    "wide": 12,
+    "tele": 12,
+    "f": 2.5,
+    "fTele": null,
+    "zoom": 1
+   },
+   "fov": null,
+   "fNum": 2.5,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 5.3,
+   "video4kFps": 120,
+   "screen": "前後 2 画面",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "runMin": 150,
+   "runNote": "いちばん長い設定のとき",
+   "storageGB": 0,
+   "tempMin": -10,
+   "weather": null,
+   "waterM": 10,
+   "slots": 1,
+   "flash": false,
+   "year": 2024,
+   "released": "2024-09-11",
+   "notes": [
+    "レンズを付け替えて、超広角やマクロにできる（別売り）"
+   ],
+   "sources": [
+    "https://gopro.com/ja/jp/compare"
+   ]
+  },
+  {
+   "id": "gopro-lit-hero",
+   "name": "LIT HERO",
+   "partNumber": "CHDHF-132-JP",
+   "type": "action",
+   "form": "mini",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.8 型",
+   "mp": 1200,
+   "weightG": 93,
+   "sizeMm": [
+    56.6,
+    48.4,
+    29.45
+   ],
+   "lens": {
+    "wide": 15,
+    "tele": 15,
+    "f": 2.3,
+    "fTele": null,
+    "zoom": 1
+   },
+   "fov": null,
+   "fNum": 2.3,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 60,
+   "screen": "固定",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "runMin": null,
+   "runNote": null,
+   "storageGB": 0,
+   "tempMin": -10,
+   "weather": null,
+   "waterM": 5,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "released": "2025-11",
+   "notes": [
+    "小さなライト付き",
+    "手ブレ補正はスマホのアプリに送ってからかかる"
+   ],
+   "sources": [
+    "https://gopro.com/ja/jp/compare"
+   ]
+  },
+  {
+   "id": "gopro-hero",
+   "name": "HERO",
+   "partNumber": "CHDHF-131-JP",
+   "type": "action",
+   "form": "mini",
+   "grade": 1,
+   "mount": null,
+   "sensor": "1/2.8 型",
+   "mp": 1200,
+   "weightG": 86,
+   "sizeMm": [
+    56.6,
+    47.7,
+    29.4
+   ],
+   "lens": {
+    "wide": 15,
+    "tele": 15,
+    "f": 2.3,
+    "fTele": null,
+    "zoom": 1
+   },
+   "fov": null,
+   "fNum": 2.3,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 4,
+   "video4kFps": 30,
+   "screen": "固定",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "runMin": 60,
+   "runNote": "4K 30p のとき",
+   "storageGB": 0,
+   "tempMin": -10,
+   "weather": null,
+   "waterM": 5,
+   "slots": 1,
+   "flash": false,
+   "year": 2024,
+   "released": "2024-09-23",
+   "notes": [
+    "手ブレ補正はスマホのアプリに送ってからかかる"
+   ],
+   "sources": [
+    "https://gopro.com/ja/jp/compare"
+   ]
+  },
+  {
+   "id": "gopro-max2",
+   "name": "MAX2",
+   "partNumber": "CHDHZ-311-FW",
+   "type": "action",
+   "form": "360",
+   "grade": 2,
+   "mount": null,
+   "sensor": "1/2.3 型",
+   "mp": 2950,
+   "weightG": 195,
+   "sizeMm": [
+    64,
+    69.7,
+    48.7
+   ],
+   "lens": null,
+   "fov": null,
+   "fNum": 1.8,
+   "ibis": "電子式",
+   "isSteps": null,
+   "fps": null,
+   "fpsMech": null,
+   "videoK": 8,
+   "video4kFps": 100,
+   "screen": "固定",
+   "touch": true,
+   "evf": false,
+   "shots": null,
+   "shotsEvf": null,
+   "runMin": null,
+   "runNote": null,
+   "storageGB": 0,
+   "tempMin": -10,
+   "weather": null,
+   "waterM": 5,
+   "slots": 1,
+   "flash": false,
+   "year": 2025,
+   "released": "2025-10",
+   "notes": [
+    "レンズを自分で交換できる"
+   ],
+   "sources": [
+    "https://gopro.com/ja/jp/compare"
+   ]
+  }
+ ],
+ "updated": "2026-12-30"
+}
