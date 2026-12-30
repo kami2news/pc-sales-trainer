@@ -27,7 +27,7 @@ def check():
     ids = set()
     unknown = {f: 0 for f in FIELDS}
     total = originals = linked = 0
-    models = {}
+    models, codes = {}, {}
     for path in sorted(ROOT.glob('*.json')):
         if path.name == 'cpus.json':
             continue
@@ -112,6 +112,13 @@ def check():
                         errors.append(f'{where}: original.baseWhy（元モデルと判断した根拠）がない')
                 else:
                     errors.append(f'{where}: 店オリジナルに元モデル（original.baseId）がない')
+            # 売り場の表記（FMV + 品名など）。1 つの表記が 2 機種を指さないこと / shelf codes must point to one model
+            for code in m.get('codes', []):
+                if not re.match(r'^[A-Z0-9-]{5,20}$', code):
+                    errors.append(f'{where}: codes の書き方が違う（{code}）')
+                if code in codes:
+                    errors.append(f'{where}: codes「{code}」が {codes[code]} と重複')
+                codes[code] = mid
             if not m.get('sources') or not all(str(s).startswith('https://') for s in m['sources']):
                 errors.append(f'{where}: 出典（https）がない')
             for f in FIELDS:

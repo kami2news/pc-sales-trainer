@@ -1,6 +1,6 @@
 # 機種 DB / Product DB
 
-量販店で売られている 2026 年以降のノート PC を、メーカーごとに 1 ファイルで持つ。接客練習の候補、比較ページ、知識カードの例に使う。少しずつ足していく。
+量販店で売られている 2026 年以降のノート PC を、メーカーごとに 1 ファイルで持つ。FMV は、売り場にまだ並ぶ 2023〜2025 年のモデルも入れている。接客練習の候補、比較ページ、知識カードの例に使う。少しずつ足していく。
 
 *Retail laptops sold in Japanese electronics stores from 2026 on, one file per maker. Used for role-play candidates, the comparison page and knowledge cards. Grown in small batches.*
 
@@ -18,6 +18,7 @@
 | `id` | 全メーカーで重ならない名前（例：`fmv-ux-l3`） |
 | `series` | 同じファイルの `series[].id` |
 | `name` `partNumber` | 売り場での名前と型番。型番が分からなければ `null` |
+| `codes` | 売り場で使う型番の表記（FMV ＋品名。例：FMVU77L3W）。色違いも並べる。機種の検索で使い、1 つの表記が 2 機種を指すと検査が止める |
 | `season` `released` | 「2026 秋冬」などの時期と、発売日（YYYY-MM-DD） |
 | `cpu` | `cpus.json` の `name` |
 | `memoryGB` `storageGB` | メモリと SSD（GB） |
@@ -45,13 +46,14 @@
 - **量販店オリジナルは `original` で必ず明記する。** 調べる店は量販 7 社（ヨドバシカメラ・ビックカメラ〈コジマ〉・ヤマダデンキ・エディオン・ケーズデンキ・ジョーシン・ノジマ）。比較表では機種名の下に「オリジナル（店名）」と出し、「店オリジナル」で絞り込める
 - 2026-12-04 の調べ（各店の通販サイトの一覧と商品ページ、富士通の仕様ページの店向け型番）：ヨドバシカメラ 40 件、エディオン 37 件、ヤマダデンキ 15 件、ジョーシン 15 件、ノジマ 13 件、ビックカメラ 11 件、ケーズデンキ 7 件。価格は入れていない
 - 2026-12-29 の調べ（ヨドバシカメラの通販サイトの仕様欄）：専用 GPU 付き・一体型・Lenovo・Surface・Mac・MSI・Acer・GIGABYTE を 118 件足した。色違いは 1 件にまとめ、注文時に仕様を選ぶ機種と 8 型の携帯ゲーム機は入れていない。店オリジナルを調べた範囲は下にまとめた
+- 2026-12-30 の調べ（富士通の仕様ページ）：FMV を 33 件足した（通常モデル 23 件・ノジマの専用型番 10 件）。2026 年 10 月以降の FMV は型名が K0 で始まるので、売り場の表記を `codes` に持たせた
 - FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N。J はジャパネット、H は量販 7 社でないため入れていない）。型番だけで判断したものは `confirmed: false`
 - **どの機種にも型番を入れる。** 型番が分からない機種は入れない（`check_products.py` が止める）。色違いの型番はメモに書く
 - **店オリジナルは元モデル（通常モデル）と `baseId` で紐づける。** 元モデルはメーカーや店の資料で確かめる（FMV は富士通の仕様ページに店頭向けの品名と型名が並ぶ。dynabook は型番の 7 文字目が店の文字で、P にすると通常モデル。NEC は番号に 1 を足して店向けにする〈N1675 → N1676〉。エディオンは商品説明に「一般の市販モデル〈型番〉をベースに」と書く） 元モデルが DB になければ、通常モデルとして足してから紐づける（2026-12-04 は価格.com の仕様表から 34 機種を足した）。`baseExact: true` のときは、CPU・メモリ・SSD・タッチ・光学ドライブの違いを比較表が自動で出し、そのセルも色を付ける
 - 下の一覧表は `python3 tools/build_products_readme.py` で作り直す
 - 検査（`python3 tools/check_products.py`、`tools/check.py` からも呼ばれる）：CPU が `cpus.json` にあるか、`id` の重複、値の範囲、Copilot+ PC の食い違い（CPU が要件を満たさない・メモリ 16 GB 未満）、価格の欄がないこと、機種の出典、`baseId` が同じメーカーの通常モデルを指しているか
 
-## いま入っている機種（384 件、2026-12-29 時点） / Current models
+## いま入っている機種（417 件、2026-12-30 時点） / Current models
 
 | メーカー | 機種 | 型番 | 店 | 元モデル | 時期 | CPU | メモリ / SSD | 画面 | 重さ | GPU | Copilot+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -66,7 +68,7 @@
 | FMV | FMV Note A A77-L3 | K0AXJR01JF |  |  | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
 | FMV | FMV Note A A55-L3 | K0AXJR03JF |  |  | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
 | FMV | FMV Note U UQ-L1 | FMVUQSL1BA |  |  | 2026 春 | Snapdragon X X1-26-100 | 16 GB / 512 GB | 14.0 型 | 0.876 kg |  | ○ |
-| FMV | FMV Note U U59-L1 | FMVU59L1BA |  |  | 2026 春 | Core Ultra 5 226V | ? / 512 GB | 14.0 型 | 0.908 kg |  | ○ |
+| FMV | FMV Note U U59-L1 | FMVU59L1BA |  |  | 2026 春 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.908 kg |  | ○ |
 | FMV | FMV Note A FMVA75L2BC | FMVA75L2BC | オリジナル（ヨドバシカメラ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | — |
 | FMV | FMV Note A FMVA53L2SC | FMVA53L2SC | オリジナル（ヨドバシカメラ） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | — |
 | FMV | FMV Note A K0AXJR20JF | K0AXJR20JF | オリジナル（ヨドバシカメラ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
@@ -98,7 +100,7 @@
 | FMV | FMV Note M M55-L3SZ（K0NA0005JP） | K0NA0005JP | オリジナル（ジョーシン） | K0NA0000JP | 2026 冬 | Core 5 315 | 16 GB / 512 GB | 14.0 型 | 1.39 kg |  | — |
 | FMV | FMV Note A A53-L2 FMVA53L2BB | FMVA53L2BB | オリジナル（ビックカメラ） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
 | FMV | FMV Note U U77-L3BN（K0N60006JP） | K0N60006JP | オリジナル（ノジマ） | K0N60000JP | 2026 冬 | Ryzen AI 7 445 | 32 GB / 512 GB | 14.0 型 | 0.869 kg |  | ○ |
-| FMV | FMV Note A A78-L2 FMVA78L2LN | FMVA78L2LN | 専用型番（ノジマ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | ? |  | — |
+| FMV | FMV Note A A78-L2 FMVA78L2LN | FMVA78L2LN | 専用型番（ノジマ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
 | FMV | FMV Note A A77-L2 | FMVA77L2BA |  |  | 2026 夏 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
 | FMV | FMV Note A A75-L2 | FMVA75L2BA |  |  | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
 | FMV | FMV Note A A53-L2 | FMVA53L2BA |  |  | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
@@ -125,6 +127,39 @@
 | FMV | FMV Desktop F F75-L1（エディオン） | FMVF75L1B6 | 専用型番（エディオン） | FMVF75L1BA | 2026 春 | Ryzen 7 250 | 16 GB / 512 GB | 23.8 型 | 6.2 kg |  | — |
 | FMV | FMV Desktop F F55-L1（エディオン） | FMVF55L1B6 | 専用型番（エディオン） | FMVF55L1WA | 2026 春 | Ryzen 5 220 | 16 GB / 512 GB | 23.8 型 | 6.2 kg |  | — |
 | FMV | FMV Desktop F F56-L1（ジョーシン） | FMVF56L1BZ | 専用型番（ジョーシン） | FMVF55L1WA | 2026 春 | Ryzen 5 220 | 16 GB / 1 TB | 23.8 型 | 6.2 kg |  | — |
+| FMV | FMV Note A A79-L1 | FMVA79L1BA |  |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.89 kg |  | ○ |
+| FMV | FMV Note A A77-K3 | FMVA77K3BA |  |  | 2025 冬 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A A75-K3 | FMVA75K3BA |  |  | 2025 冬 | Core i7-1355U | 16 GB / 256 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A A53-K3 | FMVA53K3BA |  |  | 2025 冬 | Core i5-1335U | 16 GB / 256 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV LIFEBOOK AH53/J3 | FMVA53J3B |  |  | 2024 冬 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV LIFEBOOK AH50/J3 | FMVA50J3B |  |  | 2024 冬 | Core i7-1255U | 16 GB / 256 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A A750-L3 | K0AYJR02JF |  |  | 2026 冬 | Ryzen 7 5825U | 16 GB / 512 GB | 15.6 型 | 1.7 kg |  | — |
+| FMV | FMV Note A A700-L3 | K0AYJR03JF |  |  | 2026 冬 | Ryzen 7 5825U | 8 GB / 256 GB | 15.6 型 | 1.7 kg |  | — |
+| FMV | FMV Note A A500-L1 | FMVA500L1S |  |  | 2026 春 | Ryzen 5 5625U | 16 GB / 256 GB | 15.6 型 | 1.7 kg |  | — |
+| FMV | FMV Note A A750-K | FMVA750KSA |  |  | 2026 春 | Ryzen 7 5700U | 8 GB / 256 GB | 15.6 型 | 1.7 kg |  | — |
+| FMV | FMV Note A A500-K3 | FMVA500K3S |  |  | 2025 冬 | Ryzen 5 7430U | 16 GB / 256 GB | 15.6 型 | 1.7 kg |  | — |
+| FMV | FMV LIFEBOOK AH450/JA | FMVA450JSA |  |  | 2025 春 | Ryzen 5 5500U | 8 GB / 256 GB | 15.6 型 | 1.7 kg |  | — |
+| FMV | FMV LIFEBOOK PH77/J3 | FMVP77J3H |  |  | 2024 冬 | Core Ultra 7 155H | 16 GB / 512 GB | 16.0 型 | 1.68 kg |  | — |
+| FMV | FMV Note U UA-K1 | FMVUASK1BA |  |  | 2025 春 | Core Ultra 7 258V | 32 GB / 512 GB | 14.0 型 | 0.848 kg |  | ○ |
+| FMV | FMV Note U UX-K3 | FMVUXSK3BA |  |  | 2025 冬 | Core Ultra 7 255U | 16 GB / 512 GB | 14.0 型 | 0.634 kg |  | — |
+| FMV | FMV Note U U77-K3 | FMVU77K3BA |  |  | 2025 冬 | Core Ultra 7 155H | 16 GB / 512 GB | 14.0 型 | 0.869 kg |  | — |
+| FMV | FMV LIFEBOOK UH90/J3 | FMVU90J3B |  |  | 2024 冬 | Core Ultra 7 155H | 16 GB / 512 GB | 14.0 型 | 0.848 kg |  | — |
+| FMV | FMV LIFEBOOK UH-X/H1 | FMVUXH1B |  |  | 2023 春 | Core i7-1355U | 16 GB / 512 GB | 14.0 型 | 0.689 kg |  | — |
+| FMV | FMV Note U U500-L2 | FMVU500L2B |  |  | 2026 夏 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.868 kg |  | ○ |
+| FMV | FMV Note U U550-K3 | FMVU550K3W |  |  | 2025 冬 | Core i5-1335U | 16 GB / 512 GB | 14.0 型 | 0.89 kg |  | — |
+| FMV | FMV Note U U500-K3 | FMVU500K3B |  |  | 2025 冬 | Core i5-1335U | 16 GB / 512 GB | 14.0 型 | 0.86 kg |  | — |
+| FMV | FMV LIFEBOOK UH75/J3 | FMVU75J3B |  |  | 2024 冬 | Core i5-1235U | 16 GB / 256 GB | 14.0 型 | 0.868 kg |  | — |
+| FMV | FMV Note C CZ-K1 | FMVCZSK1EA |  |  | 2025 春 | Core Ultra 5 134U | 16 GB / 256 GB | 13.3 型 | 1.187 kg |  | — |
+| FMV | FMV Note A A79-L3BN（K0NF0001JP） | K0NF0001JP | 専用型番（ノジマ） | K0NF0000JP | 2026 冬 | Ryzen AI 7 445 | 32 GB / 512 GB | 16.0 型 | 1.89 kg |  | ○ |
+| FMV | FMV Note A A80-L1 FMVA80L1BN | FMVA80L1BN | 専用型番（ノジマ） | FMVA79L1BA | 2026 春 | Ryzen AI 7 445 | 32 GB / 512 GB | 16.0 型 | 1.89 kg |  | ○ |
+| FMV | FMV LIFEBOOK PH77/J3 FMVP77J3HN | FMVP77J3HN | 専用型番（ノジマ） | FMVP77J3H | 2024 冬 | Core Ultra 7 155H | 32 GB / 512 GB | 16.0 型 | 1.68 kg |  | — |
+| FMV | FMV Note A A78-K3 FMVA78K3LN | FMVA78K3LN | 専用型番（ノジマ） | FMVA77K3BA | 2025 冬 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV LIFEBOOK AH58/J3 FMVA58J3LN | FMVA58J3LN | 専用型番（ノジマ） | FMVA53J3B | 2024 冬 | Ryzen 7 7735U | 32 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note A A76-K3 FMVA76K3BN | FMVA76K3BN | 専用型番（ノジマ） | FMVA75K3BA | 2025 冬 | Core i7-1355U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV LIFEBOOK AH51/J3 FMVA51J3BN | FMVA51J3BN | 専用型番（ノジマ） | FMVA50J3B | 2024 冬 | Core i7-1255U | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | — |
+| FMV | FMV Note U U78-K3 FMVU78K3BN | FMVU78K3BN | 専用型番（ノジマ） | FMVU77K3BA | 2025 冬 | Core Ultra 7 155H | 32 GB / 512 GB | 14.0 型 | 0.869 kg |  | — |
+| FMV | FMV LIFEBOOK UH90/J3 FMVU90J3BN | FMVU90J3BN | 専用型番（ノジマ） | FMVU90J3B | 2024 冬 | Core Ultra 7 155H | 32 GB / 512 GB | 14.0 型 | 0.848 kg |  | — |
+| FMV | FMV LIFEBOOK UH-X/H FMVUXHBN | FMVUXHBN | 専用型番（ノジマ） | FMVUXH1B | 2023 冬 | Core i7-1355U | 16 GB / 512 GB | 14.0 型 | 0.689 kg |  | — |
 | NEC | LAVIE X14 | PC-X1475NAS |  |  | 2026 秋冬 | Core Ultra 7 355 | 32 GB / 512 GB | 14.0 型 | 1.021 kg |  | ○ |
 | NEC | LAVIE S13 | PC-S1375NAS |  |  | 2026 秋冬 | Core Ultra 7 355 | 16 GB / 512 GB | 13.3 型 | 1.088 kg |  | ○ |
 | NEC | LAVIE N13 | PC-N1355NAS |  |  | 2026 秋冬 | Core 5 320 | 16 GB / 256 GB | 13.3 型 | 1.177 kg |  | — |

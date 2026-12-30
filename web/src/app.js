@@ -609,7 +609,11 @@ function quiz(){const cats=D.knowledge.categories,z=S.quiz;
  ${done?`<div class="foot"><button class="km1-btn km1-btn--primary" id="qnext">${z.i+1<z.list.length?'次の問題':'結果を見る'}</button></div>`:''}</div>`}
 
 /* ===== 機種（比べる前提のリスト） ===== */
-const MSORT={new:['新しい順',x=>-Date.parse(x.released||'2026-01-01')],weight:['軽い順',x=>x.weightKg??99],battery:['電池の長い順',x=>-(x.batteryVideoHours??0)]};
+// 発売日が分からない機種は、時期（2025 冬 など）の始まりの月で並べる / unknown release dates fall back to the season's first month
+const seasonDate=x=>{const [y,s]=x.season.split(' ');return`${y}-${{春:'01',夏:'06',秋:'09',秋冬:'10',冬:'10'}[s]||'01'}-01`};
+// 型番の検索は、ハイフン・空白・スラッシュのあるなしを気にしない / model codes match with or without hyphens, spaces and slashes
+const codeKey=s=>s.normalize('NFKC').toLowerCase().replace(/[-\s\/]/g,''),mcodes=x=>codeKey([x.name,x.partNumber||'',...(x.codes||[]),...(x.notes||[])].join('|'));
+const MSORT={new:['新しい順',x=>-Date.parse(x.released||seasonDate(x))],weight:['軽い順',x=>x.weightKg??99],battery:['電池の長い順',x=>-(x.batteryVideoHours??0)]};
 let AMC=null;const allModels=()=>AMC||(AMC=D.makers.flatMap(m=>m.models.map(x=>({...x,maker:m.maker,mk:m.makerName.split('（')[0]}))));
 const mById=id=>allModels().find(x=>x.id===id);
 const mKids=id=>allModels().filter(x=>x.original?.baseId===id);
@@ -625,7 +629,7 @@ function mrowsSel(){if(!S.mrows){let v=null;try{v=JSON.parse(localStorage.getIte
 function mrowsSave(){try{localStorage.setItem('pst1.mrows',JSON.stringify(S.mrows))}catch(e){}}
 function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMedia('(max-width:899px)').matches;
  const KINDS=[['mobile','モバイル','12〜14 型'],['note','ノート','15〜18 型'],['desk','一体型','23〜27 型']].filter(([k])=>allModels().some(x=>kindOf(x)===k));
- let L=allModels().filter(x=>kindOf(x)===S.mkind&&(f.maker==='all'||x.maker===f.maker)&&(!f.cp||x.copilotPlus===true)&&(!f.light||(x.weightKg&&x.weightKg<1))&&(!f.odd||x.opticalDrive===true)&&(!f.gpu||!!x.gpu)&&(!f.orig||!!x.original)&&(f.store==='all'||x.original?.store===f.store)&&(!q||(x.name+x.cpu+x.mk+(x.original?'オリジナル'+x.original.store+x.original.label:'')).toLowerCase().includes(q))&&(!S.monly||S.msel.includes(x.id)));
+ let L=allModels().filter(x=>kindOf(x)===S.mkind&&(f.maker==='all'||x.maker===f.maker)&&(!f.cp||x.copilotPlus===true)&&(!f.light||(x.weightKg&&x.weightKg<1))&&(!f.odd||x.opticalDrive===true)&&(!f.gpu||!!x.gpu)&&(!f.orig||!!x.original)&&(f.store==='all'||x.original?.store===f.store)&&(!q||(x.name+x.cpu+x.mk+(x.original?'オリジナル'+x.original.store+x.original.label:'')).toLowerCase().includes(q)||(/^(?=.*\d)[a-z0-9]{3,}$/.test(codeKey(q))&&mcodes(x).includes(codeKey(q))))&&(!S.monly||S.msel.includes(x.id)));
  L.sort((a,b)=>MSORT[S.msort][1](a)-MSORT[S.msort][1](b));
  // 選んだ機種を左に寄せる / checked models come first
  L=[...L.filter(x=>S.msel.includes(x.id)),...L.filter(x=>!S.msel.includes(x.id))];
@@ -692,7 +696,7 @@ function models(){const f=S.pf,q=(S.mq||'').trim().toLowerCase(),narrow=matchMed
   <div class="scroll">${picker}${table}<div class="legend" style="color:var(--success-ink)">${ic('status-success',1)}<span style="font-weight:400;color:var(--ink-secondary)">は、この中で 1 台だけがいちばんの値です。バッテリーは動画再生時の目安です。</span></div></div></div>`;
  return `<div class="page"><div class="scroll"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px"><h1 class="h1" style="margin:0">機種</h1><span style="display:flex;gap:16px;align-items:center"><button class="tg" id="mstaff" aria-pressed="${staff}"><i></i>店員メモ</button><button class="km1-btn km1-btn--primary" id="mshowOn" style="min-height:40px;font-weight:700">お客様に見せる${S.msel.length?`（${S.msel.length} 台）`:''}</button></span></div>
  <div class="km1-tablist mkinds" role="tablist" aria-label="機種の種類">${KINDS.map(([k,l,sz])=>`<button class="km1-tab" role="tab" aria-selected="${S.mkind===k}" data-mkind="${k}">${l}<span class="mks">${sz}・${allModels().filter(x=>kindOf(x)===k).length}</span></button>`).join('')}</div>
- <div class="search">${ic('search')}<input id="mq" type="search" placeholder="機種名・CPU・店名で探す" value="${esc(S.mq||'')}" aria-label="機種を探す"></div>
+ <div class="search">${ic('search')}<input id="mq" type="search" placeholder="機種名・型番・CPU・店名で探す" value="${esc(S.mq||'')}" aria-label="機種を探す"></div>
  <div class="chips">${chip('maker','all','すべて')}${D.makers.map(m=>chip('maker',m.maker,m.makerName.split('（')[0])).join('')}</div>
  <div class="chips" style="align-items:center">${chip('cp',1,'Copilot+ PC')}${chip('light',1,'1 kg 未満')}${chip('odd',1,'DVD・CD')}${chip('gpu',1,'専用 GPU')}${chip('orig',1,'店オリジナル')}
   <span style="margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="tg" id="monly" aria-pressed="${!!S.monly}"><i></i>選んだ機種だけ（${S.msel.length}）</button><button class="tg" id="mdiff" aria-pressed="${!!S.mdiff}"><i></i>違いがある行だけ</button>${rowsBtn}

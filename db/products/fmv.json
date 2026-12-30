@@ -1,7 +1,7 @@
 {
  "maker": "fmv",
  "makerName": "FMV（富士通クライアントコンピューティング）",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "series": [
   {
    "id": "note-u",
@@ -28,7 +28,7 @@
    "id": "note-a",
    "name": "FMV Note A",
    "kind": "standard",
-   "summary": "16 型のオールインワン。DVD ドライブ付きの機種がある",
+   "summary": "16 型（一部は 15.6 型）のオールインワン。DVD・ブルーレイ付きの機種がある",
    "salesPoint": "家で大きな画面で使い、CD や DVD も使う人に"
   },
   {
@@ -90,6 +90,9 @@
    "thicknessMm": 17.8,
    "colors": [
     "ピクトブラック"
+   ],
+   "codes": [
+    "FMVUXL3B"
    ]
   },
   {
@@ -134,6 +137,10 @@
    "colors": [
     "ピクトブラック",
     "シルバーホワイト"
+   ],
+   "codes": [
+    "FMVU77L3B",
+    "FMVU77L3W"
    ]
   },
   {
@@ -180,6 +187,10 @@
    "colors": [
     "ピクトブラック",
     "シルバーホワイト"
+   ],
+   "codes": [
+    "FMVU59L3B",
+    "FMVU59L3W"
    ]
   },
   {
@@ -223,6 +234,10 @@
    "colors": [
     "ピクトブラック",
     "シルバーホワイト"
+   ],
+   "codes": [
+    "FMVU55L3B",
+    "FMVU55L3W"
    ]
   },
   {
@@ -310,6 +325,10 @@
    "colors": [
     "ホライゾンブルー",
     "ピンクゴールド"
+   ],
+   "codes": [
+    "FMVC77L3L",
+    "FMVC77L3P"
    ]
   },
   {
@@ -396,6 +415,9 @@
    "thicknessMm": 19.9,
    "colors": [
     "コールブラック"
+   ],
+   "codes": [
+    "FMVA79L3B"
    ]
   },
   {
@@ -440,6 +462,10 @@
    "colors": [
     "ブライトブラック",
     "シルキーホワイト"
+   ],
+   "codes": [
+    "FMVA77L3B",
+    "FMVA77L3W"
    ]
   },
   {
@@ -484,6 +510,11 @@
     "ブライトブラック",
     "シルキーホワイト",
     "メタリックブルー"
+   ],
+   "codes": [
+    "FMVA55L3B",
+    "FMVA55L3W",
+    "FMVA55L3L"
    ]
   },
   {
@@ -535,15 +566,15 @@
    "name": "FMV Note U U59-L1",
    "partNumber": "FMVU59L1BA",
    "season": "2026 春",
-   "released": null,
+   "released": "2026-02-13",
    "channel": "店頭",
    "cpu": "Core Ultra 5 226V",
-   "memoryGB": null,
+   "memoryGB": 16,
    "storageGB": 512,
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": true
    },
    "weightKg": 0.908,
    "batteryVideoHours": 14.5,
@@ -551,11 +582,12 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
    "notes": [
-    "メモリ容量は記事に記載なし（要確認）"
+    "タッチ対応"
    ],
    "sources": [
     "https://news.mynavi.jp/article/20260115-3972111/",
-    "https://kakaku.com/item/K0001764201/spec/"
+    "https://kakaku.com/item/K0001764201/spec/",
+    "https://www.fmworld.net/fmv/note_u_t/2601/spec/"
    ],
    "ports": {
     "usbC": 2,
@@ -566,7 +598,14 @@
    "thicknessMm": 17.3,
    "colors": [
     "ピクトブラック"
-   ]
+   ],
+   "codes": [
+    "FMVU59L1BA"
+   ],
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢"
   },
   {
    "id": "fmv-a75-l2-yodobashi",
@@ -2000,11 +2039,11 @@
    "storageGB": 512,
    "display": {
     "inch": 14.0,
-    "resolution": null,
-    "touch": null
+    "resolution": "WUXGA",
+    "touch": false
    },
    "weightKg": 0.869,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 17.5,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
@@ -2012,7 +2051,7 @@
     "store": "ノジマ",
     "label": "ノジマ限定",
     "confirmed": true,
-    "baseModel": null,
+    "baseModel": "K0N60000JP",
     "diff": "メモリ 32 GB",
     "points": [
      "mem"
@@ -2026,11 +2065,25 @@
    ],
    "sources": [
     "https://www.nojima.co.jp/campaign/student_pc_2027/",
-    "https://www.fmworld.net/fmv/note_u/2610/spec/"
+    "https://www.fmworld.net/fmv/note_u/2610/spec/",
+    "https://www.fmworld.net/fmv/etc/2610/u77l3bn.html"
    ],
    "colors": [
     "ピクトブラック"
-   ]
+   ],
+   "codes": [
+    "FMVU77L3BN"
+   ],
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   }
   },
   {
    "id": "fmv-a78-l2-nojima",
@@ -2045,11 +2098,11 @@
    "storageGB": 512,
    "display": {
     "inch": 16.0,
-    "resolution": null,
-    "touch": null
+    "resolution": "WUXGA",
+    "touch": false
    },
-   "weightKg": null,
-   "batteryVideoHours": null,
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.0,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -2058,7 +2111,7 @@
     "label": "ノジマ 専用型番",
     "confirmed": false,
     "baseModel": "FMVA75L2BA",
-    "diff": "メモリ 32 GB",
+    "diff": "メモリ 32 GB・光学ドライブはブルーレイ（BDXL）・色はメタリックブルー",
     "points": [
      "mem"
     ],
@@ -2067,14 +2120,28 @@
     "baseWhy": "富士通の Note A（2026 年 6 月）の仕様ページに並ぶ店頭向けの品名。同じ Ryzen 7 7735U・筐体で、メモリ 32 GB"
    },
    "notes": [
-    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない"
+    "ノジマ オンラインで扱う専用型番。「限定」の表記は出典にない",
+    "ブルーレイ（BDXL）付き"
    ],
    "sources": [
-    "https://online.nojima.co.jp/commodity/1/4570105182506/"
+    "https://online.nojima.co.jp/commodity/1/4570105182506/",
+    "https://www.fmworld.net/fmv/etc/2606/a78l2ln.html"
    ],
    "colors": [
     "メタリックブルー"
-   ]
+   ],
+   "codes": [
+    "FMVA78L2LN"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD",
+   "thicknessMm": 26.8
   },
   {
    "id": "fmv-a77-l2",
@@ -2143,7 +2210,10 @@
     "ベージュゴールド"
    ],
    "wifi": "Wi-Fi 7",
-   "thicknessMm": 26.8
+   "thicknessMm": 26.8,
+   "codes": [
+    "FMVA75L2BA"
+   ]
   },
   {
    "id": "fmv-a53-l2",
@@ -2176,7 +2246,10 @@
     "ファインシルバー"
    ],
    "wifi": "Wi-Fi 7",
-   "thicknessMm": 26.8
+   "thicknessMm": 26.8,
+   "codes": [
+    "FMVA53L2BA"
+   ]
   },
   {
    "id": "fmv-u59-l2",
@@ -2209,7 +2282,10 @@
    ],
    "biometrics": "指紋・顔認証",
    "wifi": "Wi-Fi 7",
-   "thicknessMm": 17.3
+   "thicknessMm": 17.3,
+   "codes": [
+    "FMVU59L2BA"
+   ]
   },
   {
    "id": "fmv-p75-l1",
@@ -2242,7 +2318,10 @@
    ],
    "biometrics": "顔認証",
    "wifi": "Wi-Fi 7",
-   "thicknessMm": 19.7
+   "thicknessMm": 19.7,
+   "codes": [
+    "FMVP75L1HA"
+   ]
   },
   {
    "id": "fmv-a77-l3-nojima-ln",
@@ -2295,6 +2374,9 @@
    ],
    "sources": [
     "https://www.fmworld.net/fmv/etc/2610/a77l3ln.html"
+   ],
+   "codes": [
+    "FMVA77L3LN"
    ]
   },
   {
@@ -3206,6 +3288,1668 @@
     "baseId": "fmv-fmvf55l1wa",
     "baseExact": true,
     "baseWhy": "富士通の仕様ページで、同じ Ryzen 5 220・23.8 型。SSD を増やしたもの"
+   }
+  },
+  {
+   "id": "fmv-a79-l1",
+   "series": "note-a",
+   "name": "FMV Note A A79-L1",
+   "partNumber": "FMVA79L1BA",
+   "season": "2026 春",
+   "released": "2026-02-11",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.89,
+   "batteryVideoHours": 15.2,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素（プライバシーシャッター付き）",
+   "thicknessMm": 19.9,
+   "tenkey": true,
+   "colors": [
+    "コールブラック"
+   ],
+   "notes": [
+    "Note A の中で光学ドライブがない機種",
+    "メモリは増設できない"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/note_a_c/2601/spec/",
+    "https://www.bcnretail.com/ranking/monthly/detail/id=679387"
+   ],
+   "codes": [
+    "FMVA79L1BA"
+   ]
+  },
+  {
+   "id": "fmv-a77-k3",
+   "series": "note-a",
+   "name": "FMV Note A A77-K3",
+   "partNumber": "FMVA77K3BA",
+   "season": "2025 冬",
+   "released": "2025-10-17",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.7,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "colors": [
+    "ブライトブラック",
+    "ベージュゴールド",
+    "ファインシルバー"
+   ],
+   "notes": [
+    "ブルーレイ（BDXL）付き",
+    "色ごとの型番：黒 FMVA77K3BA、ゴールド FMVA77K3GA、シルバー FMVA77K3SA",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/note_a/2510/spec/",
+    "https://ascii.jp/elem/000/004/324/4324293/"
+   ],
+   "codes": [
+    "FMVA77K3BA",
+    "FMVA77K3GA",
+    "FMVA77K3SA"
+   ]
+  },
+  {
+   "id": "fmv-a75-k3",
+   "series": "note-a",
+   "name": "FMV Note A A75-K3",
+   "partNumber": "FMVA75K3BA",
+   "season": "2025 冬",
+   "released": "2025-10-17",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "colors": [
+    "ブライトブラック",
+    "ベージュゴールド",
+    "ファインシルバー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き",
+    "色ごとの型番：黒 FMVA75K3BA、ゴールド FMVA75K3GA、シルバー FMVA75K3SA",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/note_a/2510/spec/",
+    "https://ascii.jp/elem/000/004/324/4324293/"
+   ],
+   "codes": [
+    "FMVA75K3BA",
+    "FMVA75K3GA",
+    "FMVA75K3SA"
+   ]
+  },
+  {
+   "id": "fmv-a53-k3",
+   "series": "note-a",
+   "name": "FMV Note A A53-K3",
+   "partNumber": "FMVA53K3BA",
+   "season": "2025 冬",
+   "released": "2025-10-17",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.8,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き",
+    "色ごとの型番：黒 FMVA53K3BA、シルバー FMVA53K3SA"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/note_a/2510/spec/",
+    "https://ascii.jp/elem/000/004/324/4324293/"
+   ],
+   "codes": [
+    "FMVA53K3BA",
+    "FMVA53K3SA"
+   ]
+  },
+  {
+   "id": "fmv-ah53-j3",
+   "series": "note-a",
+   "name": "FMV LIFEBOOK AH53/J3",
+   "partNumber": "FMVA53J3B",
+   "season": "2024 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 5.1,
+   "opticalDrive": true,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー",
+    "ベージュゴールド"
+   ],
+   "notes": [
+    "ブルーレイ（BDXL）付き",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/ah/2410/spec/"
+   ],
+   "codes": [
+    "FMVA53J3B",
+    "FMVA53J3S",
+    "FMVA53J3G"
+   ]
+  },
+  {
+   "id": "fmv-ah50-j3",
+   "series": "note-a",
+   "name": "FMV LIFEBOOK AH50/J3",
+   "partNumber": "FMVA50J3B",
+   "season": "2024 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1255U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 5.5,
+   "opticalDrive": true,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "colors": [
+    "ブライトブラック",
+    "ファインシルバー",
+    "ベージュゴールド"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/ah/2410/spec/"
+   ],
+   "codes": [
+    "FMVA50J3B",
+    "FMVA50J3S",
+    "FMVA50J3G"
+   ]
+  },
+  {
+   "id": "fmv-a750-l3",
+   "series": "note-a",
+   "name": "FMV Note A A750-L3",
+   "partNumber": "K0AYJR02JF",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 5825U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 6.2,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 25,
+   "camera": "フル HD",
+   "colors": [
+    "ファインシルバー",
+    "メタリックブルー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き",
+    "A750-L3S（シルバー）は K0AYJR02JF、A750-L3L（ブルー）は K0AYJR01JF",
+    "15.6 型でフル HD"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a750l3x.html"
+   ],
+   "codes": [
+    "FMVA750L3S",
+    "FMVA750L3L"
+   ]
+  },
+  {
+   "id": "fmv-a700-l3",
+   "series": "note-a",
+   "name": "FMV Note A A700-L3",
+   "partNumber": "K0AYJR03JF",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 5825U",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 6.6,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 25,
+   "camera": "フル HD",
+   "colors": [
+    "ファインシルバー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き",
+    "品名は A700-L3S",
+    "メモリ 8 GB（空きスロット 1 つ、最大 32 GB）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a700l3s.html"
+   ],
+   "codes": [
+    "FMVA700L3S"
+   ]
+  },
+  {
+   "id": "fmv-a500-l1",
+   "series": "note-a",
+   "name": "FMV Note A A500-L1",
+   "partNumber": "FMVA500L1S",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 5625U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 5.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 25,
+   "camera": "HD（プライバシーシャッター付き）",
+   "colors": [
+    "ファインシルバー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2604/a500l1s.html"
+   ],
+   "codes": [
+    "FMVA500L1S"
+   ]
+  },
+  {
+   "id": "fmv-a750-k",
+   "series": "note-a",
+   "name": "FMV Note A A750-K",
+   "partNumber": "FMVA750KSA",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 5700U",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 7.4,
+   "opticalDrive": true,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 25,
+   "camera": "HD（プライバシーシャッター付き）",
+   "colors": [
+    "ファインシルバー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き",
+    "メモリ 8 GB（空きスロット 1 つ、最大 32 GB）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/a750ksa.html"
+   ],
+   "codes": [
+    "FMVA750KSA"
+   ]
+  },
+  {
+   "id": "fmv-a500-k3",
+   "series": "note-a",
+   "name": "FMV Note A A500-K3",
+   "partNumber": "FMVA500K3S",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 7430U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 6.1,
+   "opticalDrive": true,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 25,
+   "camera": "HD（プライバシーシャッター付き）",
+   "colors": [
+    "ファインシルバー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a500k3s.html"
+   ],
+   "codes": [
+    "FMVA500K3S"
+   ]
+  },
+  {
+   "id": "fmv-ah450-ja",
+   "series": "note-a",
+   "name": "FMV LIFEBOOK AH450/JA",
+   "partNumber": "FMVA450JSA",
+   "season": "2025 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 5500U",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.7,
+   "batteryVideoHours": 7.2,
+   "opticalDrive": true,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 25,
+   "camera": "HD（プライバシーシャッター付き）",
+   "colors": [
+    "ファインシルバー"
+   ],
+   "notes": [
+    "DVD スーパーマルチ付き",
+    "メモリ 8 GB（空きスロット 1 つ、最大 32 GB）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2501/a450jsa.html"
+   ],
+   "codes": [
+    "FMVA450JSA"
+   ]
+  },
+  {
+   "id": "fmv-ph77-j3",
+   "series": "note-p",
+   "name": "FMV LIFEBOOK PH77/J3",
+   "partNumber": "FMVP77J3H",
+   "season": "2024 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": 10.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素（プライバシーシャッター付き）",
+   "thicknessMm": 19.7,
+   "tenkey": true,
+   "colors": [
+    "ストームグレー"
+   ],
+   "notes": [
+    "メモリは増設できない",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/ph/2410/spec/"
+   ],
+   "codes": [
+    "FMVP77J3H"
+   ]
+  },
+  {
+   "id": "fmv-ua-k1",
+   "series": "note-u",
+   "name": "FMV Note U UA-K1",
+   "partNumber": "FMVUASK1BA",
+   "season": "2025 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 258V",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.848,
+   "batteryVideoHours": 15.5,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.3,
+   "colors": [
+    "ピクトブラック"
+   ],
+   "notes": [
+    "メモリ 32 GB の Copilot+ PC",
+    "メモリは増設できない"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/note_u_a/2501/spec/"
+   ],
+   "codes": [
+    "FMVUASK1BA"
+   ]
+  },
+  {
+   "id": "fmv-ux-k3",
+   "series": "note-u",
+   "name": "FMV Note U UX-K3",
+   "partNumber": "FMVUXSK3BA",
+   "season": "2025 冬",
+   "released": "2025-11",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 255U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.634,
+   "batteryVideoHours": 7.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "ピクトブラック"
+   ],
+   "notes": [
+    "14 型で約 634 g",
+    "軽さと引き換えに電池は約 7 時間"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/note_u/2510/spec/",
+    "https://news.mynavi.jp/article/20251014-3548261/"
+   ],
+   "codes": [
+    "FMVUXSK3BA"
+   ]
+  },
+  {
+   "id": "fmv-u77-k3",
+   "series": "note-u",
+   "name": "FMV Note U U77-K3",
+   "partNumber": "FMVU77K3BA",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.869,
+   "batteryVideoHours": 13.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト",
+    "フロストグレー"
+   ],
+   "notes": [
+    "重さは黒が約 869 g、白とグレーが約 879 g",
+    "色ごとの型番：黒 FMVU77K3BA、白 FMVU77K3WA、グレー FMVU77K3HA"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/note_u/2510/spec/"
+   ],
+   "codes": [
+    "FMVU77K3BA",
+    "FMVU77K3WA",
+    "FMVU77K3HA"
+   ]
+  },
+  {
+   "id": "fmv-uh90-j3",
+   "series": "note-u",
+   "name": "FMV LIFEBOOK UH90/J3",
+   "partNumber": "FMVU90J3B",
+   "season": "2024 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.848,
+   "batteryVideoHours": 11.5,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.3,
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト",
+    "フロストグレー"
+   ],
+   "notes": [
+    "重さは黒が約 848 g、白とグレーが約 858 g",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/uh/2410/spec/"
+   ],
+   "codes": [
+    "FMVU90J3B",
+    "FMVU90J3W",
+    "FMVU90J3H"
+   ]
+  },
+  {
+   "id": "fmv-uhx-h1",
+   "series": "note-u",
+   "name": "FMV LIFEBOOK UH-X/H1",
+   "partNumber": "FMVUXH1B",
+   "season": "2023 春",
+   "released": "2023-03",
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.689,
+   "batteryVideoHours": 4.3,
+   "opticalDrive": false,
+   "office": "Office H&B 2021 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.3,
+   "colors": [
+    "ピクトブラック"
+   ],
+   "notes": [
+    "OS は Windows 11 Pro",
+    "店オリジナルの元モデル（通常モデル）として追加"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/uh/2301/spec/",
+    "https://shop.tsukumo.co.jp/goods/4580620256323/"
+   ],
+   "codes": [
+    "FMVUXH1B"
+   ]
+  },
+  {
+   "id": "fmv-u500-l2",
+   "series": "note-u",
+   "name": "FMV Note U U500-L2",
+   "partNumber": "FMVU500L2B",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.868,
+   "batteryVideoHours": 15.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD",
+   "surface": "非光沢",
+   "thicknessMm": 17.3,
+   "colors": [
+    "ピクトブラック"
+   ],
+   "notes": [
+    "メモリは増設できない"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2606/u500l2b.html"
+   ],
+   "codes": [
+    "FMVU500L2B"
+   ]
+  },
+  {
+   "id": "fmv-u550-k3",
+   "series": "note-u",
+   "name": "FMV Note U U550-K3",
+   "partNumber": "FMVU550K3W",
+   "season": "2025 冬",
+   "released": "2025-11-13",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 0.89,
+   "batteryVideoHours": 9.6,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "シルバーホワイト"
+   ],
+   "notes": [
+    "タッチ対応"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/u550k3w.html",
+    "https://www.ksdenki.com/shop/g/g4570105180625/"
+   ],
+   "codes": [
+    "FMVU550K3W"
+   ]
+  },
+  {
+   "id": "fmv-u500-k3",
+   "series": "note-u",
+   "name": "FMV Note U U500-K3",
+   "partNumber": "FMVU500K3B",
+   "season": "2025 冬",
+   "released": "2025-11-13",
+   "channel": "店頭",
+   "cpu": "Core i5-1335U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.86,
+   "batteryVideoHours": 10.6,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "ピクトブラック",
+    "シルバーホワイト"
+   ],
+   "notes": [
+    "重さは黒が約 860 g、白が約 870 g",
+    "色ごとの型番：黒 FMVU500K3B、白 FMVU500K3W"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/u500k3x.html",
+    "https://www.ksdenki.com/shop/g/g4570105180564/"
+   ],
+   "codes": [
+    "FMVU500K3B",
+    "FMVU500K3W"
+   ]
+  },
+  {
+   "id": "fmv-uh75-j3",
+   "series": "note-u",
+   "name": "FMV LIFEBOOK UH75/J3",
+   "partNumber": "FMVU75J3B",
+   "season": "2024 冬",
+   "released": "2024-11-15",
+   "channel": "店頭",
+   "cpu": "Core i5-1235U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.868,
+   "batteryVideoHours": 10.5,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.3,
+   "colors": [
+    "ピクトブラック"
+   ],
+   "notes": [
+    "メモリは増設できない"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2411/u75j3b.html",
+    "https://www.biccamera.com/bc/item/13624818/"
+   ],
+   "codes": [
+    "FMVU75J3B"
+   ]
+  },
+  {
+   "id": "fmv-cz-k1",
+   "series": "note-c",
+   "name": "FMV Note C CZ-K1",
+   "partNumber": "FMVCZSK1EA",
+   "season": "2025 春",
+   "released": "2025-01-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 134U",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.187,
+   "batteryVideoHours": 13.9,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD",
+   "thicknessMm": 13.9,
+   "colors": [
+    "エクルベージュ",
+    "ミストグリーン",
+    "スモークグレー"
+   ],
+   "notes": [
+    "ファンがなく静か",
+    "端子は USB Type-C だけ（2 つ）。HDMI や USB-A を使うには変換アダプターがいる",
+    "色ごとの型番：ベージュ FMVCZSK1EA、グリーン FMVCZSK1MA、グレー FMVCZSK1SA"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/note_c/2501/spec/",
+    "https://www.ksdenki.com/shop/g/g4580620259874/"
+   ],
+   "codes": [
+    "FMVCZSK1EA",
+    "FMVCZSK1MA",
+    "FMVCZSK1SA"
+   ]
+  },
+  {
+   "id": "fmv-a79-l3-nojima",
+   "series": "note-a",
+   "name": "FMV Note A A79-L3BN（K0NF0001JP）",
+   "partNumber": "K0NF0001JP",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.89,
+   "batteryVideoHours": 14.7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素（プライバシーシャッター付き）",
+   "thicknessMm": 19.9,
+   "tenkey": true,
+   "colors": [
+    "コールブラック"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2610/a79l3bn.html"
+   ],
+   "codes": [
+    "FMVA79L3BN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "K0NF0000JP",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）",
+    "points": [
+     "mem"
+    ],
+    "baseId": "fmv-a79-l3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。品名も同じ A79-L3"
+   }
+  },
+  {
+   "id": "fmv-a80-l1-nojima",
+   "series": "note-a",
+   "name": "FMV Note A A80-L1 FMVA80L1BN",
+   "partNumber": "FMVA80L1BN",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.89,
+   "batteryVideoHours": 14.7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素（プライバシーシャッター付き）",
+   "thicknessMm": 19.9,
+   "tenkey": true,
+   "colors": [
+    "コールブラック"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2601/a80l1bn.html"
+   ],
+   "codes": [
+    "FMVA80L1BN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA79L1BA",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）",
+    "points": [
+     "mem"
+    ],
+    "baseId": "fmv-a79-l1",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。同じ 2026 年 1 月発表"
+   }
+  },
+  {
+   "id": "fmv-p77-j3-nojima",
+   "series": "note-p",
+   "name": "FMV LIFEBOOK PH77/J3 FMVP77J3HN",
+   "partNumber": "FMVP77J3HN",
+   "season": "2024 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155H",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": 10.0,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "約 500 万画素（プライバシーシャッター付き）",
+   "thicknessMm": 19.7,
+   "tenkey": true,
+   "colors": [
+    "ストームグレー"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2410/p77j3hn.html"
+   ],
+   "codes": [
+    "FMVP77J3HN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVP77J3H",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）",
+    "points": [
+     "mem"
+    ],
+    "baseId": "fmv-ph77-j3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。品名も同じ PH77/J3"
+   }
+  },
+  {
+   "id": "fmv-a78-k3-nojima",
+   "series": "note-a",
+   "name": "FMV Note A A78-K3 FMVA78K3LN",
+   "partNumber": "FMVA78K3LN",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 6.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "colors": [
+    "メタリックブルー"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）",
+    "ブルーレイ（BDXL）付き"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a78k3ln.html"
+   ],
+   "codes": [
+    "FMVA78K3LN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA77K3BA",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）。色はメタリックブルー",
+    "points": [
+     "mem",
+     "color"
+    ],
+    "baseId": "fmv-a77-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。どちらもブルーレイ付き"
+   }
+  },
+  {
+   "id": "fmv-a58-j3-nojima",
+   "series": "note-a",
+   "name": "FMV LIFEBOOK AH58/J3 FMVA58J3LN",
+   "partNumber": "FMVA58J3LN",
+   "season": "2024 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 7 7735U",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 5.1,
+   "opticalDrive": true,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "colors": [
+    "メタリックブルー"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）",
+    "ブルーレイ（BDXL）付き"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2410/a58j3ln.html"
+   ],
+   "codes": [
+    "FMVA58J3LN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA53J3B",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）。色はメタリックブルー",
+    "points": [
+     "mem",
+     "color"
+    ],
+    "baseId": "fmv-ah53-j3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。どちらもブルーレイ付き"
+   }
+  },
+  {
+   "id": "fmv-a76-k3-nojima",
+   "series": "note-a",
+   "name": "FMV Note A A76-K3 FMVA76K3BN",
+   "partNumber": "FMVA76K3BN",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 4.5,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "colors": [
+    "ブライトブラック"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）",
+    "DVD スーパーマルチ付き"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/a76k3bn.html"
+   ],
+   "codes": [
+    "FMVA76K3BN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA75K3BA",
+    "diff": "SSD 512 GB（元モデルは 256 GB）",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-a75-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。どちらも DVD 付き"
+   }
+  },
+  {
+   "id": "fmv-a51-j3-nojima",
+   "series": "note-a",
+   "name": "FMV LIFEBOOK AH51/J3 FMVA51J3BN",
+   "partNumber": "FMVA51J3BN",
+   "season": "2024 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1255U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": 5.5,
+   "opticalDrive": true,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "thicknessMm": 26.8,
+   "tenkey": true,
+   "colors": [
+    "ブライトブラック"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）",
+    "DVD スーパーマルチ付き"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2410/a51j3bn.html"
+   ],
+   "codes": [
+    "FMVA51J3BN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVA50J3B",
+    "diff": "SSD 512 GB（元モデルは 256 GB）",
+    "points": [
+     "ssd"
+    ],
+    "baseId": "fmv-ah50-j3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。どちらも DVD 付き"
+   }
+  },
+  {
+   "id": "fmv-u78-k3-nojima",
+   "series": "note-u",
+   "name": "FMV Note U U78-K3 FMVU78K3BN",
+   "partNumber": "FMVU78K3BN",
+   "season": "2025 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155H",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.869,
+   "batteryVideoHours": 13.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.8,
+   "colors": [
+    "ピクトブラック"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2510/u78k3bn.html"
+   ],
+   "codes": [
+    "FMVU78K3BN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVU77K3BA",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）",
+    "points": [
+     "mem"
+    ],
+    "baseId": "fmv-u77-k3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。電池と重さも同じ"
+   }
+  },
+  {
+   "id": "fmv-u90-j3-nojima",
+   "series": "note-u",
+   "name": "FMV LIFEBOOK UH90/J3 FMVU90J3BN",
+   "partNumber": "FMVU90J3BN",
+   "season": "2024 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 155H",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.848,
+   "batteryVideoHours": 11.5,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2024 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.3,
+   "colors": [
+    "ピクトブラック"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2410/u90j3bn.html"
+   ],
+   "codes": [
+    "FMVU90J3BN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVU90J3B",
+    "diff": "メモリ 32 GB（元モデルは 16 GB）",
+    "points": [
+     "mem"
+    ],
+    "baseId": "fmv-uh90-j3",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。品名も同じ UH90/J3"
+   }
+  },
+  {
+   "id": "fmv-uhx-h-nojima",
+   "series": "note-u",
+   "name": "FMV LIFEBOOK UH-X/H FMVUXHBN",
+   "partNumber": "FMVUXHBN",
+   "season": "2023 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-1355U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.689,
+   "batteryVideoHours": 4.3,
+   "opticalDrive": false,
+   "office": "M365 Basic と Office H&B 2021 付き",
+   "copilotPlus": false,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "指紋",
+   "camera": "フル HD（プライバシーシャッター付き）",
+   "surface": "非光沢",
+   "thicknessMm": 17.3,
+   "colors": [
+    "ピクトブラック"
+   ],
+   "notes": [
+    "富士通の仕様ページに店向けとして載る型番（店の文字 N）",
+    "14 型で約 689 g",
+    "軽さと引き換えに電池は約 4.3 時間"
+   ],
+   "sources": [
+    "https://www.fmworld.net/fmv/etc/2312/uxhbn.html"
+   ],
+   "codes": [
+    "FMVUXHBN"
+   ],
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "FMVUXH1B",
+    "diff": "OS は Windows 11 Home（元モデルは Pro）",
+    "points": [
+     "os"
+    ],
+    "baseId": "fmv-uhx-h1",
+    "baseExact": true,
+    "baseWhy": "富士通の仕様表で、元モデルと同じ CPU・画面・大きさ。メモリ・SSD・電池・重さも同じ"
    }
   }
  ]
