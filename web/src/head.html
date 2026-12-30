@@ -166,6 +166,9 @@ svg.i{width:20px;height:20px;flex:none}
 .act{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--stroke-strong);border-radius:4px;background:var(--surface);color:var(--ink);font:400 14px/20px var(--font-sans);cursor:pointer}.act.did{border-style:dashed;color:var(--ink-secondary)}
 .act.sel{background:var(--brand-tint);border-color:var(--brand-stroke);color:var(--brand-ink);font-weight:600}
 .box{display:flex;gap:8px;align-items:flex-end}
+/* 声で練習 / voice practice */
+.vxm{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid var(--stroke-strong);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer;flex:none}.vxm svg{width:24px;height:24px}.vxm.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}.vxm.on .i{color:inherit}
+.vxs{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;min-height:24px;margin-bottom:4px;font-size:14px;line-height:20px;color:var(--ink-secondary)}.vxs .klink{min-height:44px}
 .field{flex:1;border:1px solid var(--stroke-strong);border-bottom:2px solid var(--brand-stroke);border-radius:4px;padding:11px 12px 10px;background:var(--surface)}
 .field:focus-within{outline:2px solid var(--brand-stroke);outline-offset:-1px}
 .field label{display:block;font-size:12px;line-height:18px;color:var(--ink-secondary)}
@@ -428,7 +431,7 @@ a.mu{text-decoration:none;color:inherit}.mu.ch{border-color:var(--brand-stroke);
 /* 背の低い画面（スマホ横） / short screens */
 @media(max-height:480px){.side{padding-top:4px;padding-bottom:4px}.side nav,.rtl{gap:0}.rtl{padding-top:4px}.side nav a,.rtb{min-height:48px;gap:0}.scene p{font:600 16px/24px var(--font-sans)}.comp .top{min-height:0}.memobar,.persona,.stick{display:none!important}.lr{padding-top:8px;padding-bottom:8px}}
 /* スマホ横は、様子とボタンを 1 行にまとめて、会話の場所を広げる / phone landscape: one row of controls, more room for the talk */
-@media(max-height:480px) and (min-width:700px){.hear form.comp:has(.acts){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px}.hear form.comp>.acts{margin:0 0 8px;padding:0}.hear form.comp>.acts:first-child,.hear form.comp>.box{grid-column:1/-1}}
+@media(max-height:480px) and (min-width:700px){.hear form.comp:has(.acts){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px}.hear form.comp>.acts{margin:0 0 8px;padding:0}.hear form.comp>.acts:first-child,.hear form.comp>.box,.hear form.comp>.vxs{grid-column:1/-1}}
 /* とても狭い画面（320 px）では、つながった言葉も折り返す / let long phrases wrap on 320 px screens */
 @media(max-width:359px){.nw,.mcs span{white-space:normal}}
 @media(prefers-reduced-motion:no-preference){.lr:last-child{animation:in var(--duration-normal) ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
