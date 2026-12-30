@@ -10,8 +10,8 @@
 <title>カメラ接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap">
-<link rel="stylesheet" href="km1/tokens.css?v=ddec3d7b98">
-<link rel="stylesheet" href="km1/bundle.css?v=ddec3d7b98">
+<link rel="stylesheet" href="km1/tokens.css?v=34a8fd8a4f">
+<link rel="stylesheet" href="km1/bundle.css?v=34a8fd8a4f">
 <script>
 /* 見た目の設定は、描く前に当てる（あとから当てると、開いた瞬間に白く光る） / apply theme and size before first paint */
 window.look=s=>{const e=document.documentElement,t=s.theme;if(t==='light'||t==='dark')e.dataset.theme=t;else delete e.dataset.theme;e.classList.toggle('big',s.size==='big');
@@ -855,7 +855,13 @@ const PHONE='(max-width:699px)',isPhone=()=>matchMedia(PHONE).matches,TOUCH=matc
 function go(){let h=location.hash.slice(1)||'home';S.wipe=false;S.mshow=false;S.mfopen=false;
  // #compare=機種,機種 で比べる画面を開く（戻る・共有ができる） / the compared models live in the URL
  if(h.startsWith('compare=')){const I=decodeURIComponent(h.slice(8)).split(',').filter(mById).slice(0,MCMAX);S.mv=I.length?'cmp':'list';if(I.length)S.msel=I;h='models'}else if(h.startsWith('model=')){const id=decodeURIComponent(h.slice(6));S.mv='list';S.mdet=mById(id)?id:null;h='models'}else if(h==='models'){S.mv='list';S.mdet=null}else if(PLUS&&(h==='records'||h.startsWith('records='))){S.rec=+h.slice(8)||null;h='records'}
- S.view=['home','scenes','play','learn','quiz','models',...(PLUS?['records','choose','settings',...(S.day?['day']:[])]:[])].includes(h)?h:'home';if(S.view==='play'&&!R)S.view='scenes';render()}
+ S.view=['home','scenes','play','learn','quiz','models',...(PLUS?['records','choose','settings',...(S.day?['day']:[])]:[])].includes(h)?h:'home';if(S.view==='play'&&!R)S.view='scenes';
+ // 出せない画面のときは別の画面を出し、URL もそれに合わせる。食い違ったままだと、次に押しても「もう開いている」とみなされて動かない
+ // When a screen is unavailable, fix the URL too: a stale #play made the next press look like "already there" and do nothing
+ if(S.view!==h)history.replaceState(null,'','#'+S.view);
+ render()}
+// 画面を移る。URL が同じでも、必ず画面を選び直す / always re-resolve the view, even when the hash is unchanged
+const nav=h=>{if(location.hash!=='#'+h)location.hash=h;else go()};
 window.addEventListener('hashchange',go);
 
 /* ===== ホーム ===== */
@@ -906,7 +912,7 @@ const STAGE_I={approach:0,hear:1,compare:2,explain:3,concern:4,close:5};
 const newRun=sc=>({sc,stage:'approach',turn:0,st:newState(),asked:new Set,rev:new Set,log:[],utt:[],asks:[],done:new Set,dodged:new Set,back:null,pending:null,pickId:null,order:[],concern:null,memo:false,short:[],short0:null,sf:{},cmpOn:false,diffOnly:false,staffMemo:false,cmpB:null,hints:0,appr:null});
 function start(id,opt={}){const sc=D.scenarios.find(s=>s.id===id),a=sc.approach,work=Math.random()<.5;
  R={...newRun(sc),appr:{...newAppr(),work,scene:work?pick(D.approach.work)+a.come:a.seen,said:[],drill:!!opt.drill,day:!!opt.day,end:null}};
- if(location.hash!=='#play')location.hash='play';else render()}
+ nav('play')}
 const newAppr=()=>({tries:0,push:0,cold:0,left:false,talked:false,greeted:false,touched:false});
 const hasK=(n,ks)=>ks.some(k=>{const x=norm(k,false);return!!x&&n.includes(x)});
 // 目の前のものを指しているか / does the line point at what the customer is looking at?
@@ -1411,6 +1417,7 @@ function mlist(){const f=mfNow(),L=mSorted(mFilter()),narrow=isPhone(),cur=S.mde
  // 未確認で外れた台数を断る / say how many were left out because the value is unknown
  const unk=FG().filter(g=>g.u&&f[g.k]?.length).map(g=>{const c=mFilter(g.k).filter(x=>g.u(x)==null&&DP.unk(x)).length;return c?`${g.un}が未確認の ${c} 台`:''}).filter(Boolean);
  const th=(k,c='')=>`<th scope="col" class="${c}" ${sk===k?`aria-sort="${sd>0?'ascending':'descending'}"`:''}><button type="button" data-msrt="${k}">${MS[k][0]}${sk===k?ic(sd>0?'sort-up':'sort-down'):''}</button></th>`;
+ S.mshownNow=n; // いま実際に出ている台数。「さらに表示」はここから足す / the next page starts from what is on screen
  const A=L.slice(0,n),na='<span class="na">—</span>';
  const nm=(x,ln=1)=>`<button type="button" class="mln" data-mdet="${x.id}" ${S.mdet===x.id?'aria-current="true"':''}><b>${esc(x.name)}</b>${ln?`<span class="mlk">${mline(x)}</span>`:''}</button>`;
  // 詳細を開いている間の細い一覧 / the narrow list beside an open detail
@@ -1473,9 +1480,9 @@ function modelsClick(t,d){
  if(d.madd){if(S.msel.length>=MCMAX){toast(`比べられるのは ${MCMAX} 台までです。`);return 1}S.msel.push(d.madd);history.replaceState(null,'','#'+cmpHash());keepSide(render);return 1}
  if(d.mpair){const x=mById(d.mpair),k=x.original?[x]:mKids(x.id).slice().sort((a,b)=>(b.original.points.length-a.original.points.length)),b=x.original?mById(x.original.baseId):x;mOpen([b.id,...k.map(y=>y.id)]);if(k.length+1>MCMAX)toast(`違いの多い ${MCMAX-1} 機種を元モデルと並べました（ほかに ${k.length+1-MCMAX} 機種）。`);return 1}
  if(d.mrow){const i=S.mrows.indexOf(d.mrow);if(i>=0){if(S.mrows.length===1){toast('項目は 1 つ以上選んでください。');return 1}S.mrows.splice(i,1)}else S.mrows=MROWS_ALL.filter(k=>k===d.mrow||S.mrows.includes(k));mrowsSave();keepSide(render);refocus(`[data-mrow="${d.mrow}"]`);return 1}
- if(d.mrp){S.mrows=d.mrp==='all'?[...MROWS_ALL]:[...CRB];mrowsSave();keepSide(render);return 1}
+ if(d.mrp){const was=[...mrowsSel()].sort().join();S.mrows=d.mrp==='all'?[...MROWS_ALL]:[...CRB];if([...mrowsSel()].sort().join()===was)toast(d.mrp==='all'?'もう、すべての項目を出しています。':'もう、おすすめの項目になっています。');mrowsSave();keepSide(render);return 1}
  const I={mdx(){mDet(null)},mgo(){if(S.msel.length<2)toast('比べるには、あと 1 台選んでください。');else mOpen(S.msel)},mclear(){S.msel=[];keepSide(render)},mfclr(){S.mf={};S.mshowN=0;render()},mqclr(){S.mq='';render()},mfopen(){S.mfopen=true;render();$('#mfclose')?.focus()},mfclose(){S.mfopen=false;render();$('#mfopen')?.focus()},mfscrim(){S.mfopen=false;render()},mfapply(){S.mfopen=false;render();window.scrollTo(0,0)},
-  mmore(){S.mshowN=(S.mshowN||PAGE)+PAGE;keepSide(render)},mback(){location.hash='models'},mback2(){location.hash='models'},mstaff(){S.mstaff=!S.mstaff;keepSide(render)},mshowOn(){S.mshow=true;S.mrowsOpen=false;render();window.scrollTo(0,0)},mshowOff(){S.mshow=false;render()},mdiff(){S.mdiff=S.mdiff===false;keepSide(render);refocus('#mdiff')},mrowsBtn(){S.mrowsOpen=!S.mrowsOpen;render();refocus('#mrowsBtn')},mrowsClose(){S.mrowsOpen=false;render();refocus('#mrowsBtn')}};
+  mmore(){S.mshowN=(S.mshownNow||PAGE)+PAGE;keepSide(render)},mback(){location.hash='models'},mback2(){location.hash='models'},mstaff(){S.mstaff=!S.mstaff;keepSide(render)},mshowOn(){S.mshow=true;S.mrowsOpen=false;render();window.scrollTo(0,0)},mshowOff(){S.mshow=false;render()},mdiff(){if(S.msel.length<2){toast('違いを見るには、2 台以上を並べてください。');return}S.mdiff=S.mdiff===false;keepSide(render);refocus('#mdiff')},mrowsBtn(){S.mrowsOpen=!S.mrowsOpen;render();refocus('#mrowsBtn')},mrowsClose(){S.mrowsOpen=false;render();refocus('#mrowsBtn')}};
  if(I[t.id]){I[t.id]();return 1}
  return 0}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||S.view!=='models')return;if(S.mfopen){S.mfopen=false;render()}else if(S.mrowsOpen){S.mrowsOpen=false;render()}else if(S.mshow){S.mshow=false;render()}else if(S.mdet&&S.mv==='list'&&!document.querySelector('#find'))mDet(null)});
@@ -1515,8 +1522,8 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const on=TOUCH&&docum
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kcard]');if(!t)return;const d=t.dataset;
  if(d.start){start(d.start);return}
- if(d.base){S.base=d.base;if(location.hash!=='#scenes')location.hash='scenes';else render();return}
- if(d.kcard){e.preventDefault();S.kcard=d.kcard;S.kq='';if(location.hash!=='#learn')location.hash='learn';else{render();window.scrollTo(0,0)}return}
+ if(d.base){S.base=d.base;nav('scenes');return}
+ if(d.kcard){e.preventDefault();S.kcard=d.kcard;S.kq='';const here=location.hash==='#learn';nav('learn');if(here)window.scrollTo(0,0);return}
  if(d.kcat){S.kcat=d.kcat;S.kcard=isPhone()?null:(itemsOf(d.kcat)[0]||{}).id;render();return}
  if(t.id==='kback'||t.id==='kback2'){if(S.kcard)S.kcard=null;else S.kcat=null;render();return}
  // 確認問題の答え・解き直し。画面の位置はそのままにする / answer a check question, keep the scroll position
@@ -1525,7 +1532,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
   if(z.ans.every(x=>x!=null)){const all=card.check.every((q,k)=>z.ord[k][z.ans[k]]===q.answer);if(all){ST.mastered=ST.mastered||{};ST.mastered[card.id]=Date.now()}}
   save();keepScroll(render);return}
  if(d.kretry){S.kchk=null;keepScroll(render);return}
- if(d.qs!==undefined){quizStart(d.qs||null);if(location.hash!=='#quiz')location.hash='quiz';else render();return}
+ if(d.qs!==undefined){quizStart(d.qs||null);nav('quiz');return}
  if(d.qn){ST.qn=+d.qn;save();if(PLUS)setSave('qn',ST.qn);render();return}
  if(d.qa!==undefined&&S.quiz&&S.quiz.ans==null){const z=S.quiz;z.ans=+d.qa;quizMark(z.ans===z.list[z.i].answer);keepScroll(render);const e=$('#qres');if(e)e.scrollIntoView({block:'nearest'});return}
  if(t.id==='qown'){quizOverride();return}
@@ -1540,7 +1547,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
  if(t.id==='apGo'){R.appr.drill=false;R.appr.end=null;R.back=null;R.stage='hear';render();return}
  if(t.id==='apWatch'){apprSend(null);return}
  if(t.id==='apHint'){apprHint();return}
- if(t.id==='toDrill'){drill();if(location.hash!=='#play')location.hash='play';else render();window.scrollTo(0,0);return}
+ if(t.id==='toDrill'){drill();nav('play');window.scrollTo(0,0);return}
  if(!R)return;
  if(d.act){send(`（${ACTL[d.act]}）`);return}
  if(t.id==='takeBack'){typeof undo==='function'?undo():takeBack();return}
@@ -1597,7 +1604,7 @@ function partStart(k,id){const sc=D.scenarios.find(s=>s.id===id)||pick(D.scenari
  else{R.only=k;
   if(k==='h'){R.stage='hear';R.log=[{t:'cu',who:'',text:'声かけのあと、お客様が話し始めました。',kind:'act'},{t:'cu',who:sc.persona.defaultSpeaker,text:pick(sc.opening)}];if(sc.persona.mood.id!=='normal')R.log.push({t:'sys',text:`お客様の様子（${sc.persona.mood.label}）：${sc.persona.mood.note}`})}
   else{sc.needs.forEach(n=>R.rev.add(n.id));R.stage={pr:'compare',ex:'explain',co:'concern'}[k];if(k!=='pr')R.pickId=(sc.proposal.candidates.find(c=>c.fit===2)||sc.proposal.candidates[0]).id}}
- if(location.hash!=='#play')location.hash='play';else render();window.scrollTo(0,0)}
+ nav('play');window.scrollTo(0,0)}
 function partEnd(){const k=R.only,p=scoreOf()[k],prev=partPrev(k,R.sc.id);partSave(k,p);R.part={k,p,m:PARTS[k][1],prev:prev&&prev.p};R.stage='part';HI.play=[];render();window.scrollTo(0,0)}
 // 要望を聞き出せる質問の手本 / a model question that would have surfaced the need
 function askFor(sc,n){const i=Object.keys(sc.responses).find(k=>(sc.responses[k].reveals||[]).includes(n.id)&&D.intents.some(i=>i.id===k&&(i.kind||'ask')==='ask'&&i.defaultQuality!=='weak'));return D.intents.find(x=>x.id===i)?.model||''}
@@ -1615,8 +1622,8 @@ function partView(){const {k,p,m,prev}=R.part,sc=R.sc,P=sc.proposal,r=p/m,ok=r>=
 /* ---------- 今日の 3 分：クイズ 3 問 → 知識 1 枚 → 声かけ 1 回 / the daily three minutes ---------- */
 function dayStart(){const due=dueIds().map(id=>({id})).slice(0,12).map(x=>qById(x.id)).filter(q=>q&&q.kind!=='w').slice(0,3),used=new Set(due.map(q=>q.id)),
   L=[...due,...qPick(quizPool().filter(q=>!used.has(q.id)),3-due.length).map(qPrep)],A=D.knowledge.items,un=A.filter(k=>!mastered(k.id)),k=un.find(k=>wrongK(k.id))||un.find(k=>ST.read[k.id])||un[0]||pick(A);
- S.day={st:1,kid:k.id,n:L.length,ok:0,ap:null};S.kchk=null;S.quiz={cat:'__day',list:L,i:0,ans:null,ok:0,log:[]};if(location.hash!=='#quiz')location.hash='quiz';else render();window.scrollTo(0,0)}
-const goDay=()=>{if(location.hash!=='#day')location.hash='day';else render();window.scrollTo(0,0)};
+ S.day={st:1,kid:k.id,n:L.length,ok:0,ap:null};S.kchk=null;S.quiz={cat:'__day',list:L,i:0,ans:null,ok:0,log:[]};nav('quiz');window.scrollTo(0,0)}
+const goDay=()=>{nav('day');window.scrollTo(0,0)};
 function dayPage(){const z=S.day,k=D.knowledge.items.find(x=>x.id===z.kid),bar=t=>`<header class="bar"><a class="iconbtn" href="#home" aria-label="ホームに戻る">${ic('arrow-left')}</a><h1 class="one">今日の 3 分<span class="sub">${t}</span></h1></header>`;
  if(z.st===1)return `<div class="page full">${bar('1 / 3 クイズ')}<div class="scroll"><div class="prose"><p>クイズが途中です。</p></div></div><div class="foot"><button class="km1-btn km1-btn--primary" id="dayGo">最初から始める</button></div></div>`;
  if(z.st===2){if(!ST.read[k.id]){ST.read[k.id]=1;save()}
@@ -1765,8 +1772,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('#find button');i
  const r=d.fm?'m:'+d.fm:d.fr;if(r){FR=[r,...FR.filter(x=>x!==r)].slice(0,6);try{localStorage.setItem(DP.pre+'found',JSON.stringify(FR))}catch(e){}}
  const q=fq.trim(),live=S.view==='play'&&canResume();shutFind();
  if(d.fm){S.mv='list';mDet(d.fm);if(!isPhone())setTimeout(mShowRow,60)}
- if(d.fall==='m'){if(S.view==='models')undoPush('探した機種を一覧で見る');S.mq=q;S.mf={};S.mdet=null;S.mv='list';if(location.hash!=='#models')location.hash='models';else render();window.scrollTo(0,0)}
- if(d.fall==='k'){S.kq=q;S.kcard=isPhone()?null:S.kcard;if(location.hash!=='#learn')location.hash='learn';else render()}
+ if(d.fall==='m'){if(S.view==='models')undoPush('探した機種を一覧で見る');S.mq=q;S.mf={};S.mdet=null;S.mv='list';nav('models');window.scrollTo(0,0)}
+ if(d.fall==='k'){S.kq=q;S.kcard=isPhone()?null:S.kcard;nav('learn')}
  if(live)toast('練習は途中のまま残っています。ホームから戻れます。')},true);
 document.addEventListener('keydown',e=>{const tx=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName),c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
  if($('#find')){if(e.key==='Escape'){e.preventDefault();shutFind(true)}else if(e.target.id==='fq'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('#fr .rowi')?.click();
@@ -1923,7 +1930,7 @@ const vSettings=()=>`<div class="lbl"><span>声で練習</span></div>
  <p class="note" style="margin:8px 0 0">話した声は、文字にするためにブラウザーの会社（Apple・Google など）へ送られることがあります。このアプリに録音は残りません。練習だけに使い、本物のお客様との会話には使わないでください。</p>`;
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='ddec3d7b98';
+const VER='34a8fd8a4f';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

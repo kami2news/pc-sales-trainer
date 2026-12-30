@@ -67,8 +67,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('#find button');i
  const r=d.fm?'m:'+d.fm:d.fr;if(r){FR=[r,...FR.filter(x=>x!==r)].slice(0,6);try{localStorage.setItem(DP.pre+'found',JSON.stringify(FR))}catch(e){}}
  const q=fq.trim(),live=S.view==='play'&&canResume();shutFind();
  if(d.fm){S.mv='list';mDet(d.fm);if(!isPhone())setTimeout(mShowRow,60)}
- if(d.fall==='m'){if(S.view==='models')undoPush('探した機種を一覧で見る');S.mq=q;S.mf={};S.mdet=null;S.mv='list';if(location.hash!=='#models')location.hash='models';else render();window.scrollTo(0,0)}
- if(d.fall==='k'){S.kq=q;S.kcard=isPhone()?null:S.kcard;if(location.hash!=='#learn')location.hash='learn';else render()}
+ if(d.fall==='m'){if(S.view==='models')undoPush('探した機種を一覧で見る');S.mq=q;S.mf={};S.mdet=null;S.mv='list';nav('models');window.scrollTo(0,0)}
+ if(d.fall==='k'){S.kq=q;S.kcard=isPhone()?null:S.kcard;nav('learn')}
  if(live)toast('練習は途中のまま残っています。ホームから戻れます。')},true);
 document.addEventListener('keydown',e=>{const tx=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName),c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
  if($('#find')){if(e.key==='Escape'){e.preventDefault();shutFind(true)}else if(e.target.id==='fq'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('#fr .rowi')?.click();

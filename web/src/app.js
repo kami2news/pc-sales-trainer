@@ -188,7 +188,13 @@ const PHONE='(max-width:699px)',isPhone=()=>matchMedia(PHONE).matches,TOUCH=matc
 function go(){let h=location.hash.slice(1)||'home';S.wipe=false;S.mshow=false;S.mfopen=false;
  // #compare=機種,機種 で比べる画面を開く（戻る・共有ができる） / the compared models live in the URL
  if(h.startsWith('compare=')){const I=decodeURIComponent(h.slice(8)).split(',').filter(mById).slice(0,MCMAX);S.mv=I.length?'cmp':'list';if(I.length)S.msel=I;h='models'}else if(h.startsWith('model=')){const id=decodeURIComponent(h.slice(6));S.mv='list';S.mdet=mById(id)?id:null;h='models'}else if(h==='models'){S.mv='list';S.mdet=null}else if(PLUS&&(h==='records'||h.startsWith('records='))){S.rec=+h.slice(8)||null;h='records'}
- S.view=['home','scenes','play','learn','quiz','models',...(PLUS?['records','choose','settings',...(S.day?['day']:[])]:[])].includes(h)?h:'home';if(S.view==='play'&&!R)S.view='scenes';render()}
+ S.view=['home','scenes','play','learn','quiz','models',...(PLUS?['records','choose','settings',...(S.day?['day']:[])]:[])].includes(h)?h:'home';if(S.view==='play'&&!R)S.view='scenes';
+ // 出せない画面のときは別の画面を出し、URL もそれに合わせる。食い違ったままだと、次に押しても「もう開いている」とみなされて動かない
+ // When a screen is unavailable, fix the URL too: a stale #play made the next press look like "already there" and do nothing
+ if(S.view!==h)history.replaceState(null,'','#'+S.view);
+ render()}
+// 画面を移る。URL が同じでも、必ず画面を選び直す / always re-resolve the view, even when the hash is unchanged
+const nav=h=>{if(location.hash!=='#'+h)location.hash=h;else go()};
 window.addEventListener('hashchange',go);
 
 /* ===== ホーム ===== */
@@ -239,7 +245,7 @@ const STAGE_I={approach:0,hear:1,compare:2,explain:3,concern:4,close:5};
 const newRun=sc=>({sc,stage:'approach',turn:0,st:newState(),asked:new Set,rev:new Set,log:[],utt:[],asks:[],done:new Set,dodged:new Set,back:null,pending:null,pickId:null,order:[],concern:null,memo:false,short:[],short0:null,sf:{},cmpOn:false,diffOnly:false,staffMemo:false,cmpB:null,hints:0,appr:null});
 function start(id,opt={}){const sc=D.scenarios.find(s=>s.id===id),a=sc.approach,work=Math.random()<.5;
  R={...newRun(sc),appr:{...newAppr(),work,scene:work?pick(D.approach.work)+a.come:a.seen,said:[],drill:!!opt.drill,day:!!opt.day,end:null}};
- if(location.hash!=='#play')location.hash='play';else render()}
+ nav('play')}
 const newAppr=()=>({tries:0,push:0,cold:0,left:false,talked:false,greeted:false,touched:false});
 const hasK=(n,ks)=>ks.some(k=>{const x=norm(k,false);return!!x&&n.includes(x)});
 // 目の前のものを指しているか / does the line point at what the customer is looking at?
@@ -703,8 +709,8 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const on=TOUCH&&docum
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kcard]');if(!t)return;const d=t.dataset;
  if(d.start){start(d.start);return}
- if(d.base){S.base=d.base;if(location.hash!=='#scenes')location.hash='scenes';else render();return}
- if(d.kcard){e.preventDefault();S.kcard=d.kcard;S.kq='';if(location.hash!=='#learn')location.hash='learn';else{render();window.scrollTo(0,0)}return}
+ if(d.base){S.base=d.base;nav('scenes');return}
+ if(d.kcard){e.preventDefault();S.kcard=d.kcard;S.kq='';const here=location.hash==='#learn';nav('learn');if(here)window.scrollTo(0,0);return}
  if(d.kcat){S.kcat=d.kcat;S.kcard=isPhone()?null:(itemsOf(d.kcat)[0]||{}).id;render();return}
  if(t.id==='kback'||t.id==='kback2'){if(S.kcard)S.kcard=null;else S.kcat=null;render();return}
  // 確認問題の答え・解き直し。画面の位置はそのままにする / answer a check question, keep the scroll position
@@ -713,7 +719,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
   if(z.ans.every(x=>x!=null)){const all=card.check.every((q,k)=>z.ord[k][z.ans[k]]===q.answer);if(all){ST.mastered=ST.mastered||{};ST.mastered[card.id]=Date.now()}}
   save();keepScroll(render);return}
  if(d.kretry){S.kchk=null;keepScroll(render);return}
- if(d.qs!==undefined){quizStart(d.qs||null);if(location.hash!=='#quiz')location.hash='quiz';else render();return}
+ if(d.qs!==undefined){quizStart(d.qs||null);nav('quiz');return}
  if(d.qn){ST.qn=+d.qn;save();if(PLUS)setSave('qn',ST.qn);render();return}
  if(d.qa!==undefined&&S.quiz&&S.quiz.ans==null){const z=S.quiz;z.ans=+d.qa;quizMark(z.ans===z.list[z.i].answer);keepScroll(render);const e=$('#qres');if(e)e.scrollIntoView({block:'nearest'});return}
  if(t.id==='qown'){quizOverride();return}
@@ -728,7 +734,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
  if(t.id==='apGo'){R.appr.drill=false;R.appr.end=null;R.back=null;R.stage='hear';render();return}
  if(t.id==='apWatch'){apprSend(null);return}
  if(t.id==='apHint'){apprHint();return}
- if(t.id==='toDrill'){drill();if(location.hash!=='#play')location.hash='play';else render();window.scrollTo(0,0);return}
+ if(t.id==='toDrill'){drill();nav('play');window.scrollTo(0,0);return}
  if(!R)return;
  if(d.act){send(`（${ACTL[d.act]}）`);return}
  if(t.id==='takeBack'){typeof undo==='function'?undo():takeBack();return}

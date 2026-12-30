@@ -166,10 +166,10 @@ const k2open=()=>{K2.find='';render();$('#k2q')?.focus()},k2shut=()=>{K2.find=nu
 document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(K2.find!=null&&!e.target.closest('.find')&&t?.id!=='k2find'){K2.find=null;if(!t)return render()}
  if(!t)return;const d=t.dataset;
- if(d.nav){K2.filt=false;S.mshow=false;if(d.nav==='learn')S.kcard=null;if(d.nav==='models')S.mdet=null;if(d.nav==='quiz'&&V0quiz())S.quiz=null;if(location.hash!=='#'+d.nav)location.hash=d.nav;else render();return}
+ if(d.nav){K2.filt=false;S.mshow=false;if(d.nav==='learn')S.kcard=null;if(d.nav==='models')S.mdet=null;if(d.nav==='quiz'&&V0quiz())S.quiz=null;nav(d.nav);return}
  if(d.k2d){K2.diff=K2.diff===+d.k2d?null:+d.k2d;return render()}if(d.k2t){K2.todo=!K2.todo;return render()}if(d.k2b){K2.base=K2.base===d.k2b?null:d.k2b;return render()}if(d.k2c){K2.cat=K2.cat===d.k2c?null:d.k2c;S.kcard=null;return render()}if(d.k2s){K2.st=K2.st===d.k2s?null:d.k2s;S.kcard=null;return render()}
  if(d.k2m){K2.find=null;S.mq='';S.mf={};S.mv='list';if(location.hash!=='#model='+d.k2m)location.hash='model='+d.k2m;else render();return}
- if(d.k2q){S.mq=K2.last||'';S.mf={};S.mdet=null;K2.find=null;if(location.hash!=='#models')location.hash='models';else render();return}
+ if(d.k2q){S.mq=K2.last||'';S.mf={};S.mdet=null;K2.find=null;nav('models');return}
  const I={k2undo:()=>k2back(HI,RE,'戻しました'),k2redo:()=>k2back(RE,HI,'やり直しました'),k2find:()=>K2.find!=null?k2shut():k2open(),k2filt:()=>{K2.filt=!K2.filt;render()},k2mb:()=>{location.hash='models'},k2chk:()=>$('.kcheck')?.scrollIntoView({behavior:'smooth',block:'start'}),mfclr:()=>{S.mq='';render()}};I[t.id]?.()});
 const V0quiz=()=>S.quiz&&(S.view==='quiz');
 document.addEventListener('keydown',e=>{const tx=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);if((e.key==='/'&&!tx)||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();k2open()}else if(e.key==='Escape'&&K2.find!=null)k2shut();else if(e.key==='Escape'&&K2.filt){K2.filt=false;render()}

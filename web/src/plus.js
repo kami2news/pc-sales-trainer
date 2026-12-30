@@ -14,7 +14,7 @@ function partStart(k,id){const sc=D.scenarios.find(s=>s.id===id)||pick(D.scenari
  else{R.only=k;
   if(k==='h'){R.stage='hear';R.log=[{t:'cu',who:'',text:'声かけのあと、お客様が話し始めました。',kind:'act'},{t:'cu',who:sc.persona.defaultSpeaker,text:pick(sc.opening)}];if(sc.persona.mood.id!=='normal')R.log.push({t:'sys',text:`お客様の様子（${sc.persona.mood.label}）：${sc.persona.mood.note}`})}
   else{sc.needs.forEach(n=>R.rev.add(n.id));R.stage={pr:'compare',ex:'explain',co:'concern'}[k];if(k!=='pr')R.pickId=(sc.proposal.candidates.find(c=>c.fit===2)||sc.proposal.candidates[0]).id}}
- if(location.hash!=='#play')location.hash='play';else render();window.scrollTo(0,0)}
+ nav('play');window.scrollTo(0,0)}
 function partEnd(){const k=R.only,p=scoreOf()[k],prev=partPrev(k,R.sc.id);partSave(k,p);R.part={k,p,m:PARTS[k][1],prev:prev&&prev.p};R.stage='part';HI.play=[];render();window.scrollTo(0,0)}
 // 要望を聞き出せる質問の手本 / a model question that would have surfaced the need
 function askFor(sc,n){const i=Object.keys(sc.responses).find(k=>(sc.responses[k].reveals||[]).includes(n.id)&&D.intents.some(i=>i.id===k&&(i.kind||'ask')==='ask'&&i.defaultQuality!=='weak'));return D.intents.find(x=>x.id===i)?.model||''}
@@ -32,8 +32,8 @@ function partView(){const {k,p,m,prev}=R.part,sc=R.sc,P=sc.proposal,r=p/m,ok=r>=
 /* ---------- 今日の 3 分：クイズ 3 問 → 知識 1 枚 → 声かけ 1 回 / the daily three minutes ---------- */
 function dayStart(){const due=dueIds().map(id=>({id})).slice(0,12).map(x=>qById(x.id)).filter(q=>q&&q.kind!=='w').slice(0,3),used=new Set(due.map(q=>q.id)),
   L=[...due,...qPick(quizPool().filter(q=>!used.has(q.id)),3-due.length).map(qPrep)],A=D.knowledge.items,un=A.filter(k=>!mastered(k.id)),k=un.find(k=>wrongK(k.id))||un.find(k=>ST.read[k.id])||un[0]||pick(A);
- S.day={st:1,kid:k.id,n:L.length,ok:0,ap:null};S.kchk=null;S.quiz={cat:'__day',list:L,i:0,ans:null,ok:0,log:[]};if(location.hash!=='#quiz')location.hash='quiz';else render();window.scrollTo(0,0)}
-const goDay=()=>{if(location.hash!=='#day')location.hash='day';else render();window.scrollTo(0,0)};
+ S.day={st:1,kid:k.id,n:L.length,ok:0,ap:null};S.kchk=null;S.quiz={cat:'__day',list:L,i:0,ans:null,ok:0,log:[]};nav('quiz');window.scrollTo(0,0)}
+const goDay=()=>{nav('day');window.scrollTo(0,0)};
 function dayPage(){const z=S.day,k=D.knowledge.items.find(x=>x.id===z.kid),bar=t=>`<header class="bar"><a class="iconbtn" href="#home" aria-label="ホームに戻る">${ic('arrow-left')}</a><h1 class="one">今日の 3 分<span class="sub">${t}</span></h1></header>`;
  if(z.st===1)return `<div class="page full">${bar('1 / 3 クイズ')}<div class="scroll"><div class="prose"><p>クイズが途中です。</p></div></div><div class="foot"><button class="km1-btn km1-btn--primary" id="dayGo">最初から始める</button></div></div>`;
  if(z.st===2){if(!ST.read[k.id]){ST.read[k.id]=1;save()}
