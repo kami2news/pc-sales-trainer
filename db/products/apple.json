@@ -46,7 +46,7 @@
    "storageGB": 256,
    "display": {
     "inch": 13.0,
-    "resolution": null,
+    "resolution": "2408×1506",
     "touch": false
    },
    "weightKg": 1.23,
@@ -59,14 +59,34 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009758042/"
+    "https://www.yodobashi.com/product/100000001009758042/",
+    "https://www.apple.com/jp/macbook-neo/specs/"
    ],
    "batteryOther": {
     "hours": 16,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 6E",
-   "os": "macOS"
+   "os": "macOS",
+   "widthMm": 297.5,
+   "depthMm": 206.4,
+   "thicknessMm": 12.7,
+   "colors": [
+    "シルバー"
+   ],
+   "memoryExpandable": false,
+   "camera": "フル HD",
+   "usbPd": true,
+   "keyboardBacklight": false,
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "biometrics": "なし",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mhfe4j-a",
@@ -81,7 +101,7 @@
    "storageGB": 512,
    "display": {
     "inch": 13.0,
-    "resolution": null,
+    "resolution": "2408×1506",
     "touch": false
    },
    "weightKg": 1.23,
@@ -94,14 +114,34 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009758045/"
+    "https://www.yodobashi.com/product/100000001009758045/",
+    "https://www.apple.com/jp/macbook-neo/specs/"
    ],
    "batteryOther": {
     "hours": 16,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 6E",
-   "os": "macOS"
+   "os": "macOS",
+   "biometrics": "指紋",
+   "widthMm": 297.5,
+   "depthMm": 206.4,
+   "thicknessMm": 12.7,
+   "colors": [
+    "シトラス"
+   ],
+   "memoryExpandable": false,
+   "camera": "フル HD",
+   "usbPd": true,
+   "keyboardBacklight": false,
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mdh74j-a",
@@ -115,8 +155,8 @@
    "memoryGB": 16,
    "storageGB": 512,
    "display": {
-    "inch": 13.0,
-    "resolution": null,
+    "inch": 13.6,
+    "resolution": "2560×1664",
     "touch": false
    },
    "weightKg": 1.23,
@@ -128,14 +168,35 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009754714/"
+    "https://www.yodobashi.com/product/100000001009754714/",
+    "https://www.apple.com/jp/macbook-air/specs/"
    ],
    "batteryOther": {
     "hours": 18,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "widthMm": 304.1,
+   "depthMm": 215,
+   "thicknessMm": 11.3,
+   "colors": [
+    "シルバー"
+   ],
+   "biometrics": "指紋",
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mdh84j-a",
@@ -149,8 +210,8 @@
    "memoryGB": 16,
    "storageGB": 1024,
    "display": {
-    "inch": 13.0,
-    "resolution": null,
+    "inch": 13.6,
+    "resolution": "2560×1664",
     "touch": false
    },
    "weightKg": 1.23,
@@ -162,14 +223,35 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009754718/"
+    "https://www.yodobashi.com/product/100000001009754718/",
+    "https://www.apple.com/jp/macbook-air/specs/"
    ],
    "batteryOther": {
     "hours": 18,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "widthMm": 304.1,
+   "depthMm": 215,
+   "thicknessMm": 11.3,
+   "colors": [
+    "シルバー"
+   ],
+   "biometrics": "指紋",
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mdhg4j-a",
@@ -183,8 +265,8 @@
    "memoryGB": 24,
    "storageGB": 1024,
    "display": {
-    "inch": 13.0,
-    "resolution": null,
+    "inch": 13.6,
+    "resolution": "2560×1664",
     "touch": false
    },
    "weightKg": 1.23,
@@ -196,14 +278,35 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009754729/"
+    "https://www.yodobashi.com/product/100000001009754729/",
+    "https://www.apple.com/jp/macbook-air/specs/"
    ],
    "batteryOther": {
     "hours": 18,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "widthMm": 304.1,
+   "depthMm": 215,
+   "thicknessMm": 11.3,
+   "colors": [
+    "ミッドナイト"
+   ],
+   "biometrics": "指紋",
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mdv94j-a",
@@ -217,8 +320,8 @@
    "memoryGB": 16,
    "storageGB": 512,
    "display": {
-    "inch": 15.0,
-    "resolution": null,
+    "inch": 15.3,
+    "resolution": "2880×1864",
     "touch": false
    },
    "weightKg": 1.51,
@@ -230,14 +333,35 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009754722/"
+    "https://www.yodobashi.com/product/100000001009754722/",
+    "https://www.apple.com/jp/macbook-air/specs/"
    ],
    "batteryOther": {
     "hours": 18,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "widthMm": 340.4,
+   "depthMm": 237.6,
+   "thicknessMm": 11.5,
+   "colors": [
+    "シルバー"
+   ],
+   "biometrics": "指紋",
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mdva4j-a",
@@ -251,8 +375,8 @@
    "memoryGB": 16,
    "storageGB": 1024,
    "display": {
-    "inch": 15.0,
-    "resolution": null,
+    "inch": 15.3,
+    "resolution": "2880×1864",
     "touch": false
    },
    "weightKg": 1.51,
@@ -264,14 +388,35 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009754730/"
+    "https://www.yodobashi.com/product/100000001009754730/",
+    "https://www.apple.com/jp/macbook-air/specs/"
    ],
    "batteryOther": {
     "hours": 18,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "widthMm": 340.4,
+   "depthMm": 237.6,
+   "thicknessMm": 11.5,
+   "colors": [
+    "シルバー"
+   ],
+   "biometrics": "指紋",
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mdvu4j-a",
@@ -285,8 +430,8 @@
    "memoryGB": 24,
    "storageGB": 1024,
    "display": {
-    "inch": 15.0,
-    "resolution": null,
+    "inch": 15.3,
+    "resolution": "2880×1864",
     "touch": false
    },
    "weightKg": 1.51,
@@ -298,14 +443,35 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009754735/"
+    "https://www.yodobashi.com/product/100000001009754735/",
+    "https://www.apple.com/jp/macbook-air/specs/"
    ],
    "batteryOther": {
     "hours": 18,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "widthMm": 340.4,
+   "depthMm": 237.6,
+   "thicknessMm": 11.5,
+   "colors": [
+    "スカイブルー"
+   ],
+   "biometrics": "指紋",
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mhwt4j-a",
@@ -319,8 +485,8 @@
    "memoryGB": 16,
    "storageGB": 1024,
    "display": {
-    "inch": 14.0,
-    "resolution": null,
+    "inch": 14.2,
+    "resolution": "3024×1964",
     "touch": false
    },
    "weightKg": 1.55,
@@ -332,14 +498,36 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010292239/"
+    "https://www.yodobashi.com/product/100000001010292239/",
+    "https://www.apple.com/jp/macbook-pro/liquid-retina-xdr-display/specs/"
    ],
    "batteryOther": {
     "hours": 24,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 312.6,
+   "depthMm": 221.2,
+   "thicknessMm": 15.5,
+   "colors": [
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true
   },
   {
    "id": "appl-mhwu4j-a",
@@ -353,8 +541,8 @@
    "memoryGB": 24,
    "storageGB": 1024,
    "display": {
-    "inch": 14.0,
-    "resolution": null,
+    "inch": 14.2,
+    "resolution": "3024×1964",
     "touch": false
    },
    "weightKg": 1.55,
@@ -366,14 +554,36 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010292240/"
+    "https://www.yodobashi.com/product/100000001010292240/",
+    "https://www.apple.com/jp/macbook-pro/liquid-retina-xdr-display/specs/"
    ],
    "batteryOther": {
     "hours": 24,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 312.6,
+   "depthMm": 221.2,
+   "thicknessMm": 15.5,
+   "colors": [
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true
   },
   {
    "id": "appl-mj2g4j-a",
@@ -387,8 +597,8 @@
    "memoryGB": 24,
    "storageGB": 1024,
    "display": {
-    "inch": 14.0,
-    "resolution": null,
+    "inch": 14.2,
+    "resolution": "3024×1986",
     "touch": true
    },
    "weightKg": 1.38,
@@ -400,14 +610,37 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010299668/"
+    "https://www.yodobashi.com/product/100000001010299668/",
+    "https://www.apple.com/jp/macbook-pro/proled-xdr-display/specs/"
    ],
    "batteryOther": {
     "hours": 22,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "panel": "有機 EL",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 310.8,
+   "depthMm": 216.3,
+   "thicknessMm": 15,
+   "colors": [
+    "シルバー"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true
   },
   {
    "id": "appl-mmf64j-a",
@@ -421,8 +654,8 @@
    "memoryGB": 48,
    "storageGB": 1024,
    "display": {
-    "inch": 14.0,
-    "resolution": null,
+    "inch": 14.2,
+    "resolution": "3024×1986",
     "touch": true
    },
    "weightKg": 1.38,
@@ -434,14 +667,37 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010299679/"
+    "https://www.yodobashi.com/product/100000001010299679/",
+    "https://www.apple.com/jp/macbook-pro/proled-xdr-display/specs/"
    ],
    "batteryOther": {
     "hours": 22,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "panel": "有機 EL",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 310.8,
+   "depthMm": 216.3,
+   "thicknessMm": 15,
+   "colors": [
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true
   },
   {
    "id": "appl-mj2j4j-a",
@@ -455,8 +711,8 @@
    "memoryGB": 36,
    "storageGB": 2048,
    "display": {
-    "inch": 14.0,
-    "resolution": null,
+    "inch": 14.2,
+    "resolution": "3024×1986",
     "touch": true
    },
    "weightKg": 1.4,
@@ -468,14 +724,37 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010299669/"
+    "https://www.yodobashi.com/product/100000001010299669/",
+    "https://www.apple.com/jp/macbook-pro/proled-xdr-display/specs/"
    ],
    "batteryOther": {
     "hours": 20,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "panel": "有機 EL",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 310.8,
+   "depthMm": 216.3,
+   "thicknessMm": 15,
+   "colors": [
+    "シルバー"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true
   },
   {
    "id": "appl-mj2w4j-a",
@@ -489,8 +768,8 @@
    "memoryGB": 24,
    "storageGB": 1024,
    "display": {
-    "inch": 16.0,
-    "resolution": null,
+    "inch": 16.2,
+    "resolution": "3472×2266",
     "touch": true
    },
    "weightKg": 1.82,
@@ -502,14 +781,37 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010299672/"
+    "https://www.yodobashi.com/product/100000001010299672/",
+    "https://www.apple.com/jp/macbook-pro/proled-xdr-display/specs/"
    ],
    "batteryOther": {
     "hours": 24,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "panel": "有機 EL",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 355.5,
+   "depthMm": 244.2,
+   "thicknessMm": 16,
+   "colors": [
+    "シルバー"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true
   },
   {
    "id": "appl-mmf94j-a",
@@ -523,8 +825,8 @@
    "memoryGB": 48,
    "storageGB": 1024,
    "display": {
-    "inch": 16.0,
-    "resolution": null,
+    "inch": 16.2,
+    "resolution": "3472×2266",
     "touch": true
    },
    "weightKg": 1.82,
@@ -536,14 +838,37 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010299680/"
+    "https://www.yodobashi.com/product/100000001010299680/",
+    "https://www.apple.com/jp/macbook-pro/proled-xdr-display/specs/"
    ],
    "batteryOther": {
     "hours": 24,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "panel": "有機 EL",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 355.5,
+   "depthMm": 244.2,
+   "thicknessMm": 16,
+   "colors": [
+    "シルバー"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true
   },
   {
    "id": "appl-mj2x4j-a",
@@ -557,8 +882,8 @@
    "memoryGB": 36,
    "storageGB": 2048,
    "display": {
-    "inch": 16.0,
-    "resolution": null,
+    "inch": 16.2,
+    "resolution": "3472×2266",
     "touch": true
    },
    "weightKg": 1.84,
@@ -570,14 +895,37 @@
     "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010299673/"
+    "https://www.yodobashi.com/product/100000001010299673/",
+    "https://www.apple.com/jp/macbook-pro/proled-xdr-display/specs/"
    ],
    "batteryOther": {
     "hours": 22,
     "how": "動画配信の視聴、最大"
    },
    "wifi": "Wi-Fi 7",
-   "os": "macOS"
+   "os": "macOS",
+   "panel": "有機 EL",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 355.5,
+   "depthMm": 244.2,
+   "thicknessMm": 16,
+   "colors": [
+    "シルバー"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true
   },
   {
    "id": "appl-mh064j-a",
@@ -591,8 +939,8 @@
    "memoryGB": 16,
    "storageGB": 256,
    "display": {
-    "inch": 24.0,
-    "resolution": null,
+    "inch": 23.5,
+    "resolution": "4480×2520",
     "touch": false
    },
    "weightKg": 4.42,
@@ -605,12 +953,27 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010292245/",
-    "https://kakaku.com/item/K0001808254/spec/"
+    "https://kakaku.com/item/K0001808254/spec/",
+    "https://www.apple.com/jp/imac/specs/"
    ],
    "wifi": "Wi-Fi 7",
    "os": "macOS",
-   "memoryMaxGB": 24,
-   "memoryType": "ユニファイドメモリ"
+   "memoryType": "ユニファイドメモリ",
+   "usb4": "Thunderbolt 4",
+   "wiredLanGbps": 0,
+   "widthMm": 547,
+   "depthMm": 147,
+   "colors": [
+    "シルバー"
+   ],
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mh1d4j-a",
@@ -624,8 +987,8 @@
    "memoryGB": 16,
    "storageGB": 256,
    "display": {
-    "inch": 24.0,
-    "resolution": null,
+    "inch": 23.5,
+    "resolution": "4480×2520",
     "touch": false
    },
    "weightKg": 4.44,
@@ -638,13 +1001,28 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010292252/",
-    "https://kakaku.com/item/K0001808259/spec/"
+    "https://kakaku.com/item/K0001808259/spec/",
+    "https://www.apple.com/jp/imac/specs/"
    ],
    "wifi": "Wi-Fi 7",
    "os": "macOS",
-   "memoryMaxGB": 32,
    "memoryType": "ユニファイドメモリ",
-   "wiredLanGbps": 2.5
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "biometrics": "指紋",
+   "widthMm": 547,
+   "depthMm": 147,
+   "colors": [
+    "グリーン"
+   ],
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "ports": {
+    "usbC": 4,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mh1f4j-a",
@@ -658,8 +1036,8 @@
    "memoryGB": 16,
    "storageGB": 512,
    "display": {
-    "inch": 24.0,
-    "resolution": null,
+    "inch": 23.5,
+    "resolution": "4480×2520",
     "touch": false
    },
    "weightKg": 4.44,
@@ -672,13 +1050,28 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010292253/",
-    "https://kakaku.com/item/K0001808263/spec/"
+    "https://kakaku.com/item/K0001808263/spec/",
+    "https://www.apple.com/jp/imac/specs/"
    ],
    "wifi": "Wi-Fi 7",
    "os": "macOS",
-   "memoryMaxGB": 32,
    "memoryType": "ユニファイドメモリ",
-   "wiredLanGbps": 2.5
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "biometrics": "指紋",
+   "widthMm": 547,
+   "depthMm": 147,
+   "colors": [
+    "グリーン"
+   ],
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "ports": {
+    "usbC": 4,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "appl-mh1n4j-a",
@@ -692,8 +1085,8 @@
    "memoryGB": 24,
    "storageGB": 512,
    "display": {
-    "inch": 24.0,
-    "resolution": null,
+    "inch": 23.5,
+    "resolution": "4480×2520",
     "touch": false
    },
    "weightKg": 4.44,
@@ -706,13 +1099,28 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010292257/",
-    "https://kakaku.com/item/K0001808265/spec/"
+    "https://kakaku.com/item/K0001808265/spec/",
+    "https://www.apple.com/jp/imac/specs/"
    ],
    "wifi": "Wi-Fi 7",
    "os": "macOS",
-   "memoryMaxGB": 32,
    "memoryType": "ユニファイドメモリ",
-   "wiredLanGbps": 2.5
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "biometrics": "指紋",
+   "widthMm": 547,
+   "depthMm": 147,
+   "colors": [
+    "ブルー"
+   ],
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "ports": {
+    "usbC": 4,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   }
  ]
 }

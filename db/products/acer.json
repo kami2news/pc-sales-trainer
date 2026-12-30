@@ -76,7 +76,8 @@
    "wiredLanGbps": 1,
    "widthMm": 362.3,
    "depthMm": 239.89,
-   "thicknessMm": 23.5
+   "thicknessMm": 23.5,
+   "biometrics": "指紋"
   },
   {
    "id": "acer-anv16-i31-n76y55",
@@ -128,7 +129,11 @@
    "wiredLanGbps": 1,
    "widthMm": 356.5,
    "depthMm": 260,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "biometrics": "指紋",
+   "colors": [
+    "オブシディアンブラック"
+   ]
   },
   {
    "id": "acer-anv16-i31-n73y56",
@@ -180,7 +185,11 @@
    "wiredLanGbps": 1,
    "widthMm": 356.5,
    "depthMm": 260,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "biometrics": "指紋",
+   "colors": [
+    "オブシディアンブラック"
+   ]
   },
   {
    "id": "acer-anv16-i31-n73z56",
@@ -232,7 +241,8 @@
    "wiredLanGbps": 1,
    "widthMm": 356.5,
    "depthMm": 260,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "biometrics": "指紋"
   },
   {
    "id": "acer-anv16-i31-a73y57",
@@ -283,7 +293,11 @@
    "wiredLanGbps": 1,
    "widthMm": 356.5,
    "depthMm": 260,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "biometrics": "指紋",
+   "colors": [
+    "オブシディアンブラック"
+   ]
   },
   {
    "id": "acer-anv16s-41-a76y56",
@@ -335,7 +349,8 @@
    "wiredLanGbps": 1,
    "widthMm": 357.7,
    "depthMm": 264,
-   "thicknessMm": 19.95
+   "thicknessMm": 19.95,
+   "biometrics": "指紋"
   },
   {
    "id": "acer-anv16s-41-n76y56",
@@ -387,7 +402,11 @@
    "wiredLanGbps": 1,
    "widthMm": 357.7,
    "depthMm": 264,
-   "thicknessMm": 19.95
+   "thicknessMm": 19.95,
+   "biometrics": "指紋",
+   "colors": [
+    "オブシディアンブラック"
+   ]
   },
   {
    "id": "acer-anv16-a71-n73y56",
@@ -440,7 +459,10 @@
    "wiredLanGbps": 1,
    "widthMm": 356.5,
    "depthMm": 260,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "colors": [
+    "オブシディアンブラック"
+   ]
   },
   {
    "id": "acer-anv16-a71-n73z56",
@@ -546,7 +568,10 @@
    "wiredLanGbps": 1,
    "widthMm": 356.5,
    "depthMm": 260,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "colors": [
+    "オブシディアンブラック"
+   ]
   },
   {
    "id": "acer-anv16-i51-n73y57",
@@ -599,7 +624,10 @@
    "wiredLanGbps": 1,
    "widthMm": 356.5,
    "depthMm": 260,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "colors": [
+    "オブシディアンブラック"
+   ]
   },
   {
    "id": "acer-phn16s-i51-n73z56",
@@ -648,7 +676,14 @@
    "camera": "約 207 万画素",
    "tenkey": true,
    "biometrics": "顔認証",
-   "wiredLanGbps": 2.5
+   "wiredLanGbps": 2.5,
+   "keyboardBacklight": true,
+   "widthMm": 356.78,
+   "depthMm": 275.5,
+   "thicknessMm": 18.9,
+   "colors": [
+    "黒"
+   ]
   },
   {
    "id": "acer-phn16s-i51-n93z57",
@@ -697,7 +732,14 @@
    "camera": "約 207 万画素",
    "tenkey": true,
    "biometrics": "顔認証",
-   "wiredLanGbps": 2.5
+   "wiredLanGbps": 2.5,
+   "keyboardBacklight": true,
+   "widthMm": 356.78,
+   "depthMm": 275.5,
+   "thicknessMm": 18.9,
+   "colors": [
+    "黒"
+   ]
   },
   {
    "id": "acer-ph18-i71-a93z58-e",
@@ -752,7 +794,10 @@
    "wiredLanGbps": 2.5,
    "widthMm": 400.96,
    "depthMm": 307.9,
-   "thicknessMm": 29.55
+   "thicknessMm": 29.55,
+   "colors": [
+    "アビサルブラック"
+   ]
   },
   {
    "id": "acer-a14-i71m-n56y-f",
@@ -803,7 +848,11 @@
    "biometrics": "顔認証",
    "widthMm": 312.4,
    "depthMm": 225.9,
-   "thicknessMm": 15.8
+   "thicknessMm": 15.8,
+   "tenkey": false,
+   "colors": [
+    "ピュアシルバー"
+   ]
   },
   {
    "id": "acer-a14-i71m-n76z-f",
@@ -854,7 +903,11 @@
    "biometrics": "顔認証",
    "widthMm": 312.4,
    "depthMm": 225.9,
-   "thicknessMm": 15.8
+   "thicknessMm": 15.8,
+   "tenkey": false,
+   "colors": [
+    "ピュアシルバー"
+   ]
   }
  ]
 }

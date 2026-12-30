@@ -87,7 +87,10 @@
    "wiredLanGbps": 1,
    "widthMm": 359.36,
    "depthMm": 250.34,
-   "thicknessMm": 22.9
+   "thicknessMm": 22.9,
+   "colors": [
+    "ブラック"
+   ]
   },
   {
    "id": "msi-cyborg-15-c13wfo-5899jp",
@@ -168,7 +171,18 @@
    "wifi": "Wi-Fi 6E",
    "ports": {
     "hdmi": true
-   }
+   },
+   "refreshHz": 144,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR4",
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 359,
+   "depthMm": 249,
+   "thicknessMm": 22.9
   },
   {
    "id": "msi-cyborg-15-b13wfkg-5066jp",
@@ -196,7 +210,21 @@
     "https://www.yodobashi.com/product/100000001009835326/"
    ],
    "gpu": "GeForce RTX 5060",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "refreshHz": 144,
+   "memoryMaxGB": 96,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "hdmi": true
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 359.3,
+   "depthMm": 245.25,
+   "thicknessMm": 23.15
   },
   {
    "id": "msi-cyborg-17-b13wgkg-2759jp",
@@ -659,7 +687,10 @@
    "wiredLanGbps": 1,
    "widthMm": 315.9,
    "depthMm": 223.9,
-   "thicknessMm": 17.9
+   "thicknessMm": 17.9,
+   "colors": [
+    "アーバンシルバー"
+   ]
   },
   {
    "id": "msi-modern-16s-g3mg-2645jp",
@@ -709,7 +740,10 @@
    "wiredLanGbps": 1,
    "widthMm": 359.6,
    "depthMm": 250.9,
-   "thicknessMm": 17.9
+   "thicknessMm": 17.9,
+   "colors": [
+    "プラチナグレイ"
+   ]
   },
   {
    "id": "msi-modern-16s-ai-g3mg-2649jp",
@@ -760,7 +794,10 @@
    "wiredLanGbps": 1,
    "widthMm": 359.6,
    "depthMm": 250.9,
-   "thicknessMm": 17.9
+   "thicknessMm": 17.9,
+   "colors": [
+    "プラチナグレイ"
+   ]
   },
   {
    "id": "msi-cyborg-15-c13weo-edion",

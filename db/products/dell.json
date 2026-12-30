@@ -89,7 +89,7 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.62,
    "batteryVideoHours": null,
@@ -97,7 +97,8 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
-    "末尾の文字は仕入れ先や店で違う（C：ヨドバシ・ビックなど、D：ノジマなど、文字なし：ヤマダ・ツクモ）。D はエディオンが「一般の市販モデル」と説明しており、店専用とは言えない"
+    "末尾の文字は仕入れ先や店で違う（C：ヨドバシ・ビックなど、D：ノジマなど、文字なし：ヤマダ・ツクモ）。D はエディオンが「一般の市販モデル」と説明しており、店専用とは言えない",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010020047/"
@@ -109,9 +110,21 @@
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
    "ports": {
-    "card": "SD"
+    "card": "SD",
+    "usbA": 1,
+    "hdmi": true
    },
-   "tenkey": true
+   "tenkey": true,
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryType": "DDR5",
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-gnm3sc",
@@ -127,24 +140,45 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
-   "weightKg": null,
+   "weightKg": 1.62,
    "batteryVideoHours": null,
    "opticalDrive": null,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
     "カーボンブラックは ND55-GNM3BC",
-    "8 月に出た後継の型番は ND55-GWM3SC"
+    "8 月に出た後継の型番は ND55-GWM3SC",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
-    "https://www.sofmap.com/product_detail.aspx?sku=102025442"
+    "https://www.sofmap.com/product_detail.aspx?sku=102025442",
+    "https://www.yodobashi.com/product/100000001009840947/"
    ],
    "colors": [
     "プラチナシルバー",
     "カーボンブラック"
-   ]
+   ],
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryMaxGB": 16,
+   "memoryType": "DDR5",
+   "ports": {
+    "usbC": 1,
+    "usbA": 1,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "camera": "HD",
+   "tenkey": true,
+   "wifi": "Wi-Fi 6",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-d15260-u5",
@@ -160,16 +194,19 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.66,
    "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "notes": [],
+   "notes": [
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
+   ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010020049/"
+    "https://www.yodobashi.com/product/100000001010020049/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
    "colors": [
     "プラチナシルバー",
@@ -177,7 +214,22 @@
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
-   "tenkey": true
+   "tenkey": true,
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-d15260-u7",
@@ -193,7 +245,7 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.66,
    "batteryVideoHours": null,
@@ -201,11 +253,13 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
-    "32 GB・1 TB の ND95 もある"
+    "32 GB・1 TB の ND95 もある",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010020051/",
-    "https://www.yodobashi.com/product/100000001010020053/"
+    "https://www.yodobashi.com/product/100000001010020053/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
    "colors": [
     "プラチナシルバー",
@@ -213,7 +267,22 @@
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
-   "tenkey": true
+   "tenkey": true,
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-14s-ai5",
@@ -269,7 +338,9 @@
    "biometrics": "顔認証",
    "widthMm": 313.7,
    "depthMm": 224,
-   "thicknessMm": 15.3
+   "thicknessMm": 15.3,
+   "memoryExpandable": false,
+   "camera": "フル HD"
   },
   {
    "id": "dell-14s-ai7",
@@ -326,7 +397,9 @@
    "biometrics": "顔認証",
    "widthMm": 313.7,
    "depthMm": 224,
-   "thicknessMm": 15.3
+   "thicknessMm": 15.3,
+   "memoryExpandable": false,
+   "camera": "フル HD"
   },
   {
    "id": "dell-16s-ai5",
@@ -383,7 +456,10 @@
    "biometrics": "顔認証",
    "widthMm": 356.8,
    "depthMm": 251.4,
-   "thicknessMm": 15.3
+   "thicknessMm": 15.3,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "フル HD"
   },
   {
    "id": "dell-16s-ai7",
@@ -440,7 +516,10 @@
    "biometrics": "顔認証",
    "widthMm": 356.8,
    "depthMm": 251.4,
-   "thicknessMm": 15.3
+   "thicknessMm": 15.3,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "フル HD"
   },
   {
    "id": "dell-14s-ds14270",
@@ -465,13 +544,30 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010322306/"
+    "https://www.yodobashi.com/product/100000001010322306/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell14sds14270"
    ],
    "colors": [
     "リネン"
    ],
    "wifi": "Wi-Fi 6E",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "hdmi": true,
+    "usbA": 0,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 313,
+   "depthMm": 217,
+   "thicknessMm": 13.5,
+   "tenkey": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "dell-xps14",
@@ -501,7 +597,22 @@
    "colors": [
     "グラファイト"
    ],
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "hdmi": false
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 309.52,
+   "depthMm": 209.71,
+   "thicknessMm": 14.62
   },
   {
    "id": "dell-16plus-2in1",
@@ -536,7 +647,21 @@
    "wifi": "Wi-Fi 7",
    "surface": "光沢",
    "tenkey": true,
-   "convertible": true
+   "convertible": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 356.78,
+   "depthMm": 250.6,
+   "thicknessMm": 16.99
   },
   {
    "id": "dell-15-yodobashi",
@@ -552,7 +677,7 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.62,
    "batteryVideoHours": null,
@@ -560,7 +685,8 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [
-    "店の仕様欄は 1920×1200 だが、Dell の資料では 1920×1080（フル HD）"
+    "店の仕様欄は 1920×1200 だが、Dell の資料では 1920×1080（フル HD）",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001009840947/",
@@ -581,7 +707,24 @@
     "プラチナシルバー"
    ],
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryType": "DDR5",
+   "ports": {
+    "usbC": 1,
+    "usbA": 1,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "camera": "HD",
+   "tenkey": true,
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-16-yodobashi",
@@ -627,7 +770,20 @@
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
-   "warranty": "1 年間のアクシデンタルダメージ サービス付き（事故による破損の修理）"
+   "warranty": "1 年間のアクシデンタルダメージ サービス付き（事故による破損の修理）",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "tenkey": true,
+   "widthMm": 357.3,
+   "depthMm": 250.6,
+   "thicknessMm": 19.99
   },
   {
    "id": "dell-16-yodobashi-16",
@@ -675,7 +831,20 @@
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
-   "warranty": "1 年間のアクシデンタルダメージ サービス付き（事故による破損の修理）"
+   "warranty": "1 年間のアクシデンタルダメージ サービス付き（事故による破損の修理）",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "tenkey": true,
+   "widthMm": 357.3,
+   "depthMm": 250.6,
+   "thicknessMm": 19.99
   },
   {
    "id": "dell-15-u5-yd",
@@ -691,7 +860,7 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.66,
    "batteryVideoHours": null,
@@ -700,10 +869,12 @@
    "copilotPlus": false,
    "notes": [
     "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
-    "通常モデルとの違いは出典で未確認"
+    "通常モデルとの違いは出典で未確認",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009878820/"
+    "https://www.yodobashi.com/product/100000001009878820/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
    "original": {
     "store": "ヨドバシカメラ",
@@ -717,7 +888,27 @@
     "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "wifi": "Wi-Fi 6",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "tenkey": true,
+   "wiredLanGbps": 0,
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "colors": [
+    "プラチナシルバー"
+   ],
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-14plus-yd",
@@ -759,7 +950,25 @@
     "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "wifi": "Wi-Fi 7",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "wiredLanGbps": 0,
+   "widthMm": 314,
+   "depthMm": 226.15,
+   "thicknessMm": 16.95,
+   "colors": [
+    "アイスブルー"
+   ]
   },
   {
    "id": "dell-16plus-yd",
@@ -802,7 +1011,23 @@
    },
    "wifi": "Wi-Fi 7",
    "surface": "非光沢",
-   "tenkey": true
+   "tenkey": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 356.78,
+   "depthMm": 250.6,
+   "thicknessMm": 16.99,
+   "colors": [
+    "アイスブルー"
+   ]
   },
   {
    "id": "dell-14-yd",
@@ -844,10 +1069,24 @@
     "baseWhy": "型番の末尾に店の記号を付けたもの"
    },
    "ports": {
-    "card": "SD"
+    "card": "SD",
+    "usbA": 2,
+    "hdmi": true
    },
    "wifi": "Wi-Fi 6E",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 314,
+   "depthMm": 226.15,
+   "thicknessMm": 18.9,
+   "colors": [
+    "プラチナシルバー"
+   ]
   },
   {
    "id": "dell-xps13-16-yd",
@@ -863,7 +1102,7 @@
    "display": {
     "inch": 13.4,
     "resolution": "WQXGA",
-    "touch": null
+    "touch": true
    },
    "weightKg": 1.0,
    "batteryVideoHours": null,
@@ -875,7 +1114,8 @@
     "通常モデルとの違いは出典で未確認"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010037546/"
+    "https://www.yodobashi.com/product/100000001010037546/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "original": {
     "store": "ヨドバシカメラ",
@@ -888,7 +1128,26 @@
     "baseExact": true,
     "baseWhy": "型番 MAX53T-GWM3SC の末尾にヨドバシの YD を付けたもの"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "thicknessMm": 12.7,
+   "colors": [
+    "スカイ"
+   ],
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-8-yd",
@@ -904,7 +1163,7 @@
    "display": {
     "inch": 13.4,
     "resolution": "WQXGA",
-    "touch": null
+    "touch": true
    },
    "weightKg": 1.0,
    "batteryVideoHours": null,
@@ -916,7 +1175,8 @@
     "通常モデルとの違いは出典で未確認"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010037544/"
+    "https://www.yodobashi.com/product/100000001010037544/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "original": {
     "store": "ヨドバシカメラ",
@@ -929,7 +1189,26 @@
     "baseExact": true,
     "baseWhy": "型番 MAX43T-GWM3SC の末尾にヨドバシの YD を付けたもの"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "thicknessMm": 12.7,
+   "colors": [
+    "スカイ"
+   ],
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-edion",
@@ -945,7 +1224,7 @@
    "display": {
     "inch": 13.4,
     "resolution": "2560×1600",
-    "touch": null
+    "touch": true
    },
    "weightKg": 1.0,
    "batteryVideoHours": null,
@@ -957,7 +1236,8 @@
    ],
    "sources": [
     "https://www.edion.com/detail.html?p_cd=00086322225",
-    "https://www.edion.com/detail.html?p_cd=00086322218"
+    "https://www.edion.com/detail.html?p_cd=00086322218",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "original": {
     "store": "エディオン",
@@ -975,7 +1255,10 @@
    "colors": [
     "スカイ"
    ],
-   "warranty": "4 年（初年度は Dell Care Plus）"
+   "warranty": "4 年（初年度は Dell Care Plus）",
+   "refreshHz": 120,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-15-edion",
@@ -991,14 +1274,16 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.62,
    "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
-   "notes": [],
+   "notes": [
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
+   ],
    "sources": [
     "https://www.edion.com/detail.html?p_cd=00086962490"
    ],
@@ -1020,7 +1305,11 @@
    ],
    "ports": {
     "card": "SD"
-   }
+   },
+   "wiredLanGbps": 0,
+   "tenkey": true,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-yamada",
@@ -1087,7 +1376,7 @@
    "display": {
     "inch": 15.6,
     "resolution": null,
-    "touch": null
+    "touch": false
    },
    "weightKg": null,
    "batteryVideoHours": null,
@@ -1096,10 +1385,12 @@
    "copilotPlus": false,
    "notes": [
     "型番の末尾「J」がジョーシン向け。Office なしの ND85-GWSJ・GWBJ もある",
-    "通常モデルとの違いは出典で未確認"
+    "通常モデルとの違いは出典で未確認",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
-    "https://joshinweb.jp/pc/69736.html"
+    "https://joshinweb.jp/pc/69736.html",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
    "original": {
     "store": "ジョーシン",
@@ -1116,7 +1407,11 @@
     "カーボンブラック",
     "プラチナシルバー"
    ],
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "wiredLanGbps": 0,
+   "tenkey": true,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-14plus-fnc",
@@ -1142,7 +1437,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001701644/spec/"
+    "https://kakaku.com/item/K0001701644/spec/",
+    "https://www.yodobashi.com/product/100000001009194382/"
    ],
    "colors": [
     "アイスブルー"
@@ -1165,7 +1461,10 @@
    },
    "keyboardBacklight": true,
    "widthMm": 314,
-   "depthMm": 226.15
+   "depthMm": 226.15,
+   "memoryExpandable": false,
+   "camera": "フル HD",
+   "wiredLanGbps": 0
   },
   {
    "id": "dell-16plus-fnc",
@@ -1191,7 +1490,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001701636/spec/"
+    "https://kakaku.com/item/K0001701636/spec/",
+    "https://www.yodobashi.com/product/100000001009194390/"
    ],
    "colors": [
     "アイスブルー"
@@ -1215,7 +1515,10 @@
    "keyboardBacklight": true,
    "tenkey": true,
    "widthMm": 356.78,
-   "depthMm": 250.6
+   "depthMm": 250.6,
+   "memoryExpandable": false,
+   "camera": "フル HD",
+   "wiredLanGbps": 0
   },
   {
    "id": "dell-16-dc16250",
@@ -1243,7 +1546,8 @@
    ],
    "sources": [
     "https://kakaku.com/item/K0001807920/spec/",
-    "https://www.sofmap.com/product_detail.aspx?sku=415518970"
+    "https://www.sofmap.com/product_detail.aspx?sku=415518970",
+    "https://www.yodobashi.com/product/100000001009840952/"
    ],
    "colors": [
     "プラチナシルバー"
@@ -1261,7 +1565,10 @@
    },
    "tenkey": true,
    "widthMm": 357.3,
-   "depthMm": 250.6
+   "depthMm": 250.6,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "camera": "HD"
   },
   {
    "id": "dell-14-dc14255",
@@ -1292,7 +1599,8 @@
    "sources": [
     "https://kakaku.com/item/J0000049972/spec/",
     "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-14-dc14255-laptop-bic-1pager.pdf",
-    "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf"
+    "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf",
+    "https://www.yodobashi.com/product/100000001009559373/"
    ],
    "colors": [
     "ミッドナイトブルー",
@@ -1311,7 +1619,14 @@
    },
    "surface": "非光沢",
    "memoryMaxGB": 32,
-   "memoryExpandable": true
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 314,
+   "depthMm": 226.15,
+   "thicknessMm": 18.9
   },
   {
    "id": "dell-xps13-16",
@@ -1340,11 +1655,30 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/dx13260-1pager-noima-dl12teet-nojima.pdf",
-    "https://www.edion.com/"
+    "https://www.edion.com/",
+    "https://www.yodobashi.com/product/100000001010037546/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "colors": [
     "スカイ"
-   ]
+   ],
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "thicknessMm": 12.7,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-8",
@@ -1371,11 +1705,30 @@
     "一般の市販モデル。同じ仕様の MAX43T-GWM3SD もある（エディオンは「MAX43T-GWM3SD をベースにした」と説明）"
    ],
    "sources": [
-    "https://i.dell.com/assetlink/doc/ja/dx13260-1pager-noima-dl12teet-nojima.pdf"
+    "https://i.dell.com/assetlink/doc/ja/dx13260-1pager-noima-dl12teet-nojima.pdf",
+    "https://www.yodobashi.com/product/100000001010037544/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "colors": [
     "スカイ"
-   ]
+   ],
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "thicknessMm": 12.7,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-naa65-gnc",
@@ -1400,14 +1753,30 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010031341/"
+    "https://www.yodobashi.com/product/100000001010031341/",
+    "https://dell.com/ja-jp/shop/cty/pdp/spd/alienware-da15265-gaming-laptop"
    ],
    "gpu": "GeForce RTX 5050",
    "wifi": "Wi-Fi 6",
    "tenkey": true,
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbA": 2,
+    "usbC": 1
+   },
+   "refreshHz": 165,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "camera": "HD",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 1,
+   "widthMm": 349.5,
+   "depthMm": 250.3,
+   "thicknessMm": 22.95,
+   "colors": [
+    "ノバ ブラック"
+   ]
   },
   {
    "id": "dell-naa96-gnc",
@@ -1436,7 +1805,27 @@
    ],
    "gpu": "GeForce RTX 5070 Ti",
    "wifi": "Wi-Fi 7",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "有機 EL",
+   "refreshHz": 240,
+   "memoryMaxGB": 64,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "camera": "フル HD",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 356.98,
+   "depthMm": 265.43,
+   "thicknessMm": 23.4,
+   "colors": [
+    "インターステラー インディゴ"
+   ]
   },
   {
    "id": "dell-naa108-gnc",
@@ -1467,8 +1856,24 @@
    "wifi": "Wi-Fi 7",
    "surface": "非光沢",
    "ports": {
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbA": 3,
+    "hdmi": true
+   },
+   "refreshHz": 300,
+   "memoryMaxGB": 64,
+   "memoryType": "DDR5",
+   "usb4": "Thunderbolt 5",
+   "camera": "フル HD",
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 2.5,
+   "widthMm": 410,
+   "depthMm": 243.2,
+   "thicknessMm": 30.5,
+   "colors": [
+    "リキッド ティール"
+   ]
   },
   {
    "id": "dell-ad47-ghm3bc",
@@ -1498,7 +1903,22 @@
     "https://www.yodobashi.com/product/100000001009840962/"
    ],
    "wifi": "Wi-Fi 6E",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "ports": {
+    "usbC": 1,
+    "usbA": 4,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "camera": "約 500 万画素",
+   "biometrics": "顔認証",
+   "widthMm": 539.1,
+   "depthMm": 199.6,
+   "colors": [
+    "ダークシャドウグレー"
+   ]
   },
   {
    "id": "dell-15-nojima",
@@ -1580,7 +2000,8 @@
    ],
    "sources": [
     "https://kakaku.com/item/K0001811318/spec/",
-    "https://online.nojima.co.jp/commodity/1/4580887772925/"
+    "https://online.nojima.co.jp/commodity/1/4580887772925/",
+    "https://www.yodobashi.com/product/100000001010020065/"
    ],
    "codes": [
     "MCS94TGWM3D"
@@ -1599,7 +2020,9 @@
    "biometrics": "顔認証",
    "widthMm": 313.7,
    "depthMm": 224,
-   "thicknessMm": 15.3
+   "thicknessMm": 15.3,
+   "memoryExpandable": false,
+   "camera": "フル HD"
   },
   {
    "id": "dell-16s-ai7-32",
@@ -1637,7 +2060,8 @@
    ],
    "sources": [
     "https://kakaku.com/item/K0001811321/spec/",
-    "https://online.nojima.co.jp/commodity/1/4580887773151/"
+    "https://online.nojima.co.jp/commodity/1/4580887773151/",
+    "https://www.yodobashi.com/product/100000001010020071/"
    ],
    "codes": [
     "NCS96TGWM3D"
@@ -1656,7 +2080,10 @@
    "biometrics": "顔認証",
    "widthMm": 356.8,
    "depthMm": 251.4,
-   "thicknessMm": 15.3
+   "thicknessMm": 15.3,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "フル HD"
   },
   {
    "id": "dell-16plus-fnhbc",
@@ -1694,7 +2121,8 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf",
-    "https://kakaku.com/item/K0001701637/spec/"
+    "https://kakaku.com/item/K0001701637/spec/",
+    "https://www.yodobashi.com/product/100000001009194391/"
    ],
    "codes": [
     "NCL56FNHBC"
@@ -1711,7 +2139,10 @@
    "usbPd": true,
    "keyboardBacklight": true,
    "widthMm": 356.78,
-   "depthMm": 250.6
+   "depthMm": 250.6,
+   "memoryExpandable": false,
+   "camera": "フル HD",
+   "wiredLanGbps": 0
   },
   {
    "id": "dell-16plus-76-fnhbc",
@@ -1749,7 +2180,8 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf",
-    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-16-plus-laptop-dis-1pager.pdf"
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-16-plus-laptop-dis-1pager.pdf",
+    "https://www.yodobashi.com/product/100000001009194393/"
    ],
    "codes": [
     "NCL76FNHBC"
@@ -1762,7 +2194,14 @@
     "card": null
    },
    "tenkey": true,
-   "refreshHz": 120
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "usbPd": true,
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 356.78,
+   "depthMm": 250.6
   },
   {
    "id": "dell-14plus-2in1-fnhbc",
@@ -1808,7 +2247,8 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf",
-    "https://kakaku.com/item/K0001701641/spec/"
+    "https://kakaku.com/item/K0001701641/spec/",
+    "https://www.yodobashi.com/product/100000001009194387/"
    ],
    "codes": [
     "CCL54PFNHBC"
@@ -1818,7 +2258,10 @@
    "usbPd": true,
    "keyboardBacklight": true,
    "widthMm": 314,
-   "depthMm": 226.15
+   "depthMm": 226.15,
+   "memoryExpandable": false,
+   "camera": "フル HD",
+   "wiredLanGbps": 0
   },
   {
    "id": "dell-naa75",
@@ -1845,7 +2288,9 @@
    "wifi": "Wi-Fi 6",
    "tenkey": true,
    "ports": {
-    "hdmi": true
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 2
    },
    "notes": [
     "ゲーム向け。専用 GPU 付き",
@@ -1854,7 +2299,8 @@
    ],
    "sources": [
     "https://online.nojima.co.jp/commodity/1/4580887774813/",
-    "https://search.kakaku.com/NAA75-GNC/"
+    "https://search.kakaku.com/NAA75-GNC/",
+    "https://dell.com/ja-jp/shop/cty/pdp/spd/alienware-da15265-gaming-laptop"
    ],
    "codes": [
     "NAA75GND"
@@ -1863,7 +2309,9 @@
     "ノバ ブラック"
    ],
    "memoryMaxGB": 32,
-   "memoryExpandable": true
+   "memoryExpandable": true,
+   "keyboardBacklight": true,
+   "usbPd": true
   },
   {
    "id": "dell-16-dc16256-ai5",
@@ -1959,7 +2407,8 @@
    "sources": [
     "https://kakaku.com/item/K0001810613/spec/",
     "https://www.edion.com/detail.html?p_cd=00085169517",
-    "https://www.sofmap.com/product_detail.aspx?sku=101913355"
+    "https://www.sofmap.com/product_detail.aspx?sku=101913355",
+    "https://www.yodobashi.com/product/100000001009695289/"
    ],
    "codes": [
     "MCR54GHHB"
@@ -1972,7 +2421,10 @@
    "keyboardBacklight": true,
    "wiredLanGbps": 1,
    "widthMm": 313.7,
-   "depthMm": 225.3
+   "depthMm": 225.3,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "フル HD"
   },
   {
    "id": "dell-15-fwhb-i7",
@@ -2012,18 +2464,24 @@
    "notes": [
     "USB Type-C はデータ用で、充電や画面出力には使えない",
     "シルバーは ND85-FWHBS",
-    "店オリジナルの元モデル（通常モデル）として追加"
+    "店オリジナルの元モデル（通常モデル）として追加",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://shop.tsukumo.co.jp/goods/4573661270670/",
-    "https://kakaku.com/item/J0000049034/spec/"
+    "https://kakaku.com/item/J0000049034/spec/",
+    "https://www.yodobashi.com/product/100000001009297557/"
    ],
    "codes": [],
    "refreshHz": 120,
    "memoryMaxGB": 16,
    "memoryType": "DDR4",
    "widthMm": 358.5,
-   "depthMm": 235.56
+   "depthMm": 235.56,
+   "camera": "HD",
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-fwhb-i5",
@@ -2063,18 +2521,24 @@
    "notes": [
     "USB Type-C はデータ用で、充電や画面出力には使えない",
     "シルバーは ND65-FWHBS",
-    "店オリジナルの元モデル（通常モデル）として追加"
+    "店オリジナルの元モデル（通常モデル）として追加",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://kakaku.com/item/J0000049032/spec/",
-    "https://search.kakaku.com/ND65-FWHBB/"
+    "https://search.kakaku.com/ND65-FWHBB/",
+    "https://www.yodobashi.com/product/100000001009297553/"
    ],
    "codes": [],
    "refreshHz": 120,
    "memoryMaxGB": 16,
    "memoryType": "DDR4",
    "widthMm": 358.5,
-   "depthMm": 235.56
+   "depthMm": 235.56,
+   "camera": "HD",
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-fwhb-c3",
@@ -2113,13 +2577,22 @@
    "notes": [
     "USB Type-C はデータ用で、充電や画面出力には使えない",
     "メモリ 8 GB（最大 16 GB）",
-    "店オリジナルの元モデル（通常モデル）として追加"
+    "店オリジナルの元モデル（通常モデル）として追加",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
-    "https://search.kakaku.com/ND25-FWHBB/"
+    "https://search.kakaku.com/ND25-FWHBB/",
+    "https://www.yodobashi.com/product/100000001009297545/"
    ],
    "codes": [],
-   "memoryMaxGB": 16
+   "memoryMaxGB": 16,
+   "refreshHz": 120,
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-ghm3-i5",
@@ -2159,17 +2632,25 @@
    "notes": [
     "USB Type-C はデータ用で、充電や画面出力には使えない",
     "シルバーは ND65-GHM3S",
-    "店オリジナルの元モデル（通常モデル）として追加"
+    "店オリジナルの元モデル（通常モデル）として追加",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://shop.tsukumo.co.jp/goods/4573661274777/",
     "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf",
-    "https://kakaku.com/item/K0001808780/spec/"
+    "https://kakaku.com/item/K0001808780/spec/",
+    "https://www.yodobashi.com/product/100000001009559365/"
    ],
    "codes": [],
    "refreshHz": 120,
    "memoryMaxGB": 16,
-   "memoryType": "DDR5"
+   "memoryType": "DDR5",
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-ghm3-c3",
@@ -2210,14 +2691,24 @@
     "USB Type-C はデータ用で、充電や画面出力には使えない",
     "メモリ 8 GB（最大 16 GB）",
     "シルバーは ND25-GHM3S",
-    "店オリジナルの元モデル（通常モデル）として追加"
+    "店オリジナルの元モデル（通常モデル）として追加",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://shop.tsukumo.co.jp/goods/4573661274753/",
-    "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf"
+    "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf",
+    "https://www.yodobashi.com/product/100000001009559357/"
    ],
    "codes": [],
-   "memoryMaxGB": 16
+   "memoryMaxGB": 16,
+   "refreshHz": 120,
+   "memoryType": "DDR5",
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-gnyhb",
@@ -2282,7 +2773,7 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.66,
    "batteryVideoHours": null,
@@ -2296,12 +2787,30 @@
    "surface": "非光沢",
    "tenkey": true,
    "notes": [
-    "店オリジナルの元モデル（通常モデル）として追加"
+    "店オリジナルの元モデル（通常モデル）として追加",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
-    "https://search.kakaku.com/ND95-GWM3SC/"
+    "https://search.kakaku.com/ND95-GWM3SC/",
+    "https://www.yodobashi.com/product/100000001010020053/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
-   "codes": []
+   "codes": [],
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-d15260-u7-gn",
@@ -2317,7 +2826,7 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.66,
    "batteryVideoHours": null,
@@ -2331,12 +2840,31 @@
    "surface": "非光沢",
    "tenkey": true,
    "notes": [
-    "店オリジナルの元モデル（通常モデル）として追加"
+    "店オリジナルの元モデル（通常モデル）として追加",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
-    "https://search.kakaku.com/ND85-GNM3SC/"
+    "https://search.kakaku.com/ND85-GNM3SC/",
+    "https://www.yodobashi.com/product/100000001009878822/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
-   "codes": []
+   "codes": [],
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "wiredLanGbps": 0,
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-xps13-u7-83-m3",
@@ -2369,7 +2897,9 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/fy27q3-dx13260-1pager-bic-dl12s739-bic.pdf",
-    "https://search.kakaku.com/MCX83T-GW1M3SC/"
+    "https://search.kakaku.com/MCX83T-GW1M3SC/",
+    "https://www.yodobashi.com/product/100000001010346555/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "codes": [],
    "wifi": "Wi-Fi 7",
@@ -2382,7 +2912,17 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-u7-83-no",
@@ -2415,7 +2955,9 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/fy27q3-dx13260-1pager-bic-dl12s739-bic.pdf",
-    "https://search.kakaku.com/MCX83T-GW1SC/"
+    "https://search.kakaku.com/MCX83T-GW1SC/",
+    "https://www.yodobashi.com/product/100000001010346554/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "codes": [],
    "wifi": "Wi-Fi 7",
@@ -2428,7 +2970,17 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-u7-73-m3",
@@ -2461,7 +3013,9 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/fy27q3-dx13260-1pager-bic-dl12s739-bic.pdf",
-    "https://search.kakaku.com/MCX73T-GW1M3SC/"
+    "https://search.kakaku.com/MCX73T-GW1M3SC/",
+    "https://www.yodobashi.com/product/100000001010346553/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "codes": [],
    "wifi": "Wi-Fi 7",
@@ -2474,7 +3028,17 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-u7-73-no",
@@ -2507,7 +3071,9 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/fy27q3-dx13260-1pager-bic-dl12s739-bic.pdf",
-    "https://search.kakaku.com/MCX73T-GW1SC/"
+    "https://search.kakaku.com/MCX73T-GW1SC/",
+    "https://www.yodobashi.com/product/100000001010346552/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "codes": [],
    "wifi": "Wi-Fi 7",
@@ -2520,7 +3086,17 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "tenkey": false
   },
   {
    "id": "dell-15-d15260-u7-32-nojima",
@@ -2536,7 +3112,7 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.66,
    "batteryVideoHours": null,
@@ -2550,10 +3126,12 @@
    "surface": "非光沢",
    "tenkey": true,
    "notes": [
-    "型番の末尾 N から判断。店の「限定」の表記は未確認"
+    "型番の末尾 N から判断。店の「限定」の表記は未確認",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
-    "https://search.kakaku.com/ND95-GWM3SC/"
+    "https://search.kakaku.com/ND95-GWM3SC/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
    "codes": [
     "ND95GWM3SN"
@@ -2568,7 +3146,10 @@
     "baseId": "dell-15-d15260-u7-32",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND95-GWM3SC）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-d15260-u7-nojima",
@@ -2584,7 +3165,7 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.66,
    "batteryVideoHours": null,
@@ -2598,11 +3179,13 @@
    "surface": "非光沢",
    "tenkey": true,
    "notes": [
-    "型番の末尾 N から判断。店の「限定」の表記は未確認"
+    "型番の末尾 N から判断。店の「限定」の表記は未確認",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010020051/",
-    "https://www.yodobashi.com/product/100000001010020053/"
+    "https://www.yodobashi.com/product/100000001010020053/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
    "codes": [
     "ND85GWM3SN"
@@ -2617,7 +3200,22 @@
     "baseId": "dell-15-d15260-u7",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND85-GWM3SC）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-d15260-u7-gn-nojima",
@@ -2633,7 +3231,7 @@
    "display": {
     "inch": 15.6,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.66,
    "batteryVideoHours": null,
@@ -2647,10 +3245,12 @@
    "surface": "非光沢",
    "tenkey": true,
    "notes": [
-    "型番の末尾 N から判断。店の「限定」の表記は未確認"
+    "型番の末尾 N から判断。店の「限定」の表記は未確認",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
-    "https://search.kakaku.com/ND85-GNM3SC/"
+    "https://search.kakaku.com/ND85-GNM3SC/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
    "codes": [
     "ND85GNM3SN"
@@ -2665,7 +3265,10 @@
     "baseId": "dell-15-d15260-u7-gn",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND85-GNM3SC）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-fwhb-i7-nojima",
@@ -2703,7 +3306,8 @@
    ],
    "notes": [
     "型番の末尾 N から判断。店の「限定」の表記は未確認",
-    "USB Type-C はデータ用で、充電や画面出力には使えない"
+    "USB Type-C はデータ用で、充電や画面出力には使えない",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://shop.tsukumo.co.jp/goods/4573661270670/",
@@ -2727,7 +3331,10 @@
    "memoryMaxGB": 16,
    "memoryType": "DDR4",
    "widthMm": 358.5,
-   "depthMm": 235.56
+   "depthMm": 235.56,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-fwhb-i5-nojima",
@@ -2765,7 +3372,8 @@
    ],
    "notes": [
     "型番の末尾 N から判断。店の「限定」の表記は未確認",
-    "USB Type-C はデータ用で、充電や画面出力には使えない"
+    "USB Type-C はデータ用で、充電や画面出力には使えない",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://kakaku.com/item/J0000049032/spec/",
@@ -2789,7 +3397,10 @@
    "memoryMaxGB": 16,
    "memoryType": "DDR4",
    "widthMm": 358.5,
-   "depthMm": 235.56
+   "depthMm": 235.56,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-fwhb-c3-nojima",
@@ -2828,7 +3439,8 @@
    "notes": [
     "型番の末尾 N から判断。店の「限定」の表記は未確認",
     "USB Type-C はデータ用で、充電や画面出力には使えない",
-    "メモリ 8 GB（最大 16 GB）"
+    "メモリ 8 GB（最大 16 GB）",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://search.kakaku.com/ND25-FWHBB/"
@@ -2847,7 +3459,10 @@
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND25-FWHBB）と同じで、末尾に店の文字 N が付く"
    },
-   "memoryMaxGB": 16
+   "memoryMaxGB": 16,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-ghm3-i5-nojima",
@@ -2885,7 +3500,8 @@
    ],
    "notes": [
     "型番の末尾 N から判断。店の「限定」の表記は未確認",
-    "USB Type-C はデータ用で、充電や画面出力には使えない"
+    "USB Type-C はデータ用で、充電や画面出力には使えない",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf",
@@ -2904,7 +3520,10 @@
     "baseId": "dell-15-ghm3-i5",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND65-GHM3B）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-15-ghm3-c3-nojima",
@@ -2943,7 +3562,8 @@
    "notes": [
     "型番の末尾 N から判断。店の「限定」の表記は未確認",
     "USB Type-C はデータ用で、充電や画面出力には使えない",
-    "メモリ 8 GB（最大 16 GB）"
+    "メモリ 8 GB（最大 16 GB）",
+    "キーボードのライトと指紋認証は、Dell 直販の標準構成（どちらもなし）から"
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/nojima-general-catalog-dl12t73a-nojima.pdf",
@@ -2963,7 +3583,10 @@
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（ND25-GHM3B）と同じで、末尾に店の文字 N が付く"
    },
-   "memoryMaxGB": 16
+   "memoryMaxGB": 16,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dell-xps13-u7-83-m3-nojima",
@@ -3007,7 +3630,8 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/fy27q3-dx13260-1pager-bic-dl12s739-bic.pdf",
-    "https://search.kakaku.com/MCX83T-GW1M3SC/"
+    "https://search.kakaku.com/MCX83T-GW1M3SC/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "codes": [
     "MCX83TGW1M3SN"
@@ -3022,7 +3646,10 @@
     "baseId": "dell-xps13-u7-83-m3",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（MCX83T-GW1M3SC）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "refreshHz": 120,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-u7-83-no-nojima",
@@ -3066,7 +3693,8 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/fy27q3-dx13260-1pager-bic-dl12s739-bic.pdf",
-    "https://search.kakaku.com/MCX83T-GW1SC/"
+    "https://search.kakaku.com/MCX83T-GW1SC/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "codes": [
     "MCX83TGW1SN"
@@ -3081,7 +3709,10 @@
     "baseId": "dell-xps13-u7-83-no",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（MCX83T-GW1SC）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "refreshHz": 120,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-u7-73-m3-nojima",
@@ -3125,7 +3756,8 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/fy27q3-dx13260-1pager-bic-dl12s739-bic.pdf",
-    "https://search.kakaku.com/MCX73T-GW1M3SC/"
+    "https://search.kakaku.com/MCX73T-GW1M3SC/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "codes": [
     "MCX73TGW1M3SN"
@@ -3140,7 +3772,10 @@
     "baseId": "dell-xps13-u7-73-m3",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（MCX73T-GW1M3SC）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "refreshHz": 120,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-u7-73-no-nojima",
@@ -3184,7 +3819,8 @@
    ],
    "sources": [
     "https://i.dell.com/assetlink/doc/ja/fy27q3-dx13260-1pager-bic-dl12s739-bic.pdf",
-    "https://search.kakaku.com/MCX73T-GW1SC/"
+    "https://search.kakaku.com/MCX73T-GW1SC/",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "codes": [
     "MCX73TGW1SN"
@@ -3199,7 +3835,10 @@
     "baseId": "dell-xps13-u7-73-no",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（MCX73T-GW1SC）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "refreshHz": 120,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-14s-ds14270-nojima",
@@ -3231,7 +3870,8 @@
     "型番の末尾 N から判断。店の「限定」の表記は未確認"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010322306/"
+    "https://www.yodobashi.com/product/100000001010322306/",
+    "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell14sds14270"
    ],
    "codes": [
     "MAS54GW1M3LIN"
@@ -3246,7 +3886,23 @@
     "baseId": "dell-14s-ds14270",
     "baseExact": true,
     "baseWhy": "型番の前半が元モデル（MAS54-GW1M3LIC）と同じで、末尾に店の文字 N が付く"
-   }
+   },
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "hdmi": true,
+    "usbA": 0,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 313,
+   "depthMm": 217,
+   "thicknessMm": 13.5,
+   "tenkey": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "dell-xps13-edion-nooffice",
@@ -3271,7 +3927,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00086322195"
+    "https://www.edion.com/detail.html?p_cd=00086322195",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "colors": [
     "スカイ"
@@ -3286,7 +3943,10 @@
     "baseId": "dell-xps13-16",
     "baseExact": true,
     "baseWhy": "型番の末尾に店の記号を付けたもの。Office 付きの MAX53T-GWM3SE6 と同じ構成"
-   }
+   },
+   "refreshHz": 120,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "dell-xps13-8-edion-nooffice",
@@ -3311,7 +3971,8 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00086322195"
+    "https://www.edion.com/detail.html?p_cd=00086322195",
+    "https://dell.com/ja-jp/shop/dell-laptops/xps-13-laptop-2026/spd/xps13dx13260laptop"
    ],
    "colors": [
     "スカイ"
@@ -3326,7 +3987,10 @@
     "baseId": "dell-xps13-8",
     "baseExact": true,
     "baseWhy": "店は一般の市販モデルをベースにしたと説明。型番の末尾に店の記号を付けたもの"
-   }
+   },
+   "refreshHz": 120,
+   "wiredLanGbps": 0,
+   "tenkey": false
   }
  ]
 }

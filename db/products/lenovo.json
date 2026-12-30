@@ -75,7 +75,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.47,
    "batteryVideoHours": 10.9,
@@ -88,7 +88,8 @@
    "sources": [
     "https://www.biccamera.com/bc/item/15031538/",
     "https://www.yodobashi.com/product/100000001009832508/",
-    "https://kakaku.com/item/K0001783154/spec/"
+    "https://kakaku.com/item/K0001783154/spec/",
+    "https://psref.lenovo.com/search?kw=83HX00CVJP"
    ],
    "surface": "非光沢",
    "ports": {
@@ -114,7 +115,10 @@
    "usbPd": true,
    "keyboardBacklight": true,
    "widthMm": 313.4,
-   "depthMm": 222
+   "depthMm": 222,
+   "refreshHz": 60,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "len-83uq003mjp",
@@ -130,7 +134,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.43,
    "batteryVideoHours": 23.3,
@@ -140,7 +144,8 @@
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/community/product/100000001009933721/index.html",
-    "https://kakaku.com/item/K0001790479/spec/"
+    "https://kakaku.com/item/K0001790479/spec/",
+    "https://psref.lenovo.com/search?kw=83UQ003MJP"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
@@ -160,7 +165,16 @@
    },
    "widthMm": 314.4,
    "depthMm": 222.1,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "camera": "フル HD",
+   "keyboardBacklight": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "colors": [
+    "ルナグレー"
+   ],
+   "tenkey": false
   },
   {
    "id": "len-83us0007jp",
@@ -176,7 +190,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.73,
    "batteryVideoHours": 16.3,
@@ -188,7 +202,8 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001009838723/",
-    "https://kakaku.com/item/K0001783086/spec/"
+    "https://kakaku.com/item/K0001783086/spec/",
+    "https://psref.lenovo.com/search?kw=83US0007JP"
    ],
    "ports": {
     "usbC": 1,
@@ -214,7 +229,10 @@
    "tenkey": true,
    "widthMm": 360,
    "depthMm": 251,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "keyboardBacklight": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "len-83nc002yjp",
@@ -230,9 +248,9 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
-   "weightKg": null,
+   "weightKg": 1.39,
    "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
@@ -241,18 +259,34 @@
     "メモリ 24 GB と多めだが、Copilot+ PC ではない"
    ],
    "sources": [
-    "https://nttxstore.jp/shop/g/gLV223625/"
+    "https://nttxstore.jp/shop/g/gLV223625/",
+    "https://psref.lenovo.com/search?kw=83NC002YJP"
    ],
    "ports": {
     "usbC": 2,
     "hdmi": true,
-    "card": "microSD"
+    "card": "microSD",
+    "usbA": 2
    },
    "wifi": "Wi-Fi 7",
    "biometrics": "顔認証（IR カメラ）",
    "camera": "フル HD（IR・プライバシーシャッター付き）",
    "surface": "光沢",
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "panel": "有機 EL",
+   "memoryMaxGB": 24,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 313.4,
+   "depthMm": 222,
+   "colors": [
+    "ルナグレー"
+   ]
   },
   {
    "id": "len-83uq003me6-edion",
@@ -313,17 +347,18 @@
    "display": {
     "inch": 15.3,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 2.1,
    "batteryVideoHours": 6.2,
-   "opticalDrive": null,
+   "opticalDrive": false,
    "office": null,
    "copilotPlus": false,
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001010010076/",
-    "https://kakaku.com/item/K0001798574/spec/"
+    "https://kakaku.com/item/K0001798574/spec/",
+    "https://psref.lenovo.com/search?kw=83TN008SJP"
    ],
    "gpu": "GeForce RTX 5060",
    "wifi": "Wi-Fi 6",
@@ -350,7 +385,11 @@
    "wiredLanGbps": 1,
    "widthMm": 344.9,
    "depthMm": 254.83,
-   "thicknessMm": 23.25
+   "thicknessMm": 23.25,
+   "biometrics": "なし",
+   "colors": [
+    "ルナグレー"
+   ]
   },
   {
    "id": "leno-83jh00exjp",
@@ -366,7 +405,7 @@
    "display": {
     "inch": 17.3,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 2.9,
    "batteryVideoHours": 4.4,
@@ -376,7 +415,8 @@
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009926409/",
-    "https://kakaku.com/item/K0001791898/spec/"
+    "https://kakaku.com/item/K0001791898/spec/",
+    "https://psref.lenovo.com/search?kw=83JH00EXJP"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 6",
@@ -402,7 +442,11 @@
    "wiredLanGbps": 1,
    "widthMm": 398.4,
    "depthMm": 276.2,
-   "thicknessMm": 25.25
+   "thicknessMm": 25.25,
+   "biometrics": "なし",
+   "colors": [
+    "ルナグレー"
+   ]
   },
   {
    "id": "leno-83jh00eujp",
@@ -418,7 +462,7 @@
    "display": {
     "inch": 17.3,
     "resolution": "フル HD",
-    "touch": null
+    "touch": false
    },
    "weightKg": 2.9,
    "batteryVideoHours": 4.4,
@@ -428,7 +472,8 @@
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009926410/",
-    "https://kakaku.com/item/K0001791897/spec/"
+    "https://kakaku.com/item/K0001791897/spec/",
+    "https://psref.lenovo.com/search?kw=83JH00EUJP"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 6",
@@ -454,7 +499,11 @@
    "wiredLanGbps": 1,
    "widthMm": 398.4,
    "depthMm": 276.2,
-   "thicknessMm": 25.25
+   "thicknessMm": 25.25,
+   "biometrics": "なし",
+   "colors": [
+    "ルナグレー"
+   ]
   },
   {
    "id": "leno-83ly00uvjp",
@@ -470,7 +519,7 @@
    "display": {
     "inch": 15.1,
     "resolution": "WQXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.9,
    "batteryVideoHours": 5,
@@ -480,7 +529,8 @@
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009926411/",
-    "https://kakaku.com/item/K0001790478/spec/"
+    "https://kakaku.com/item/K0001790478/spec/",
+    "https://psref.lenovo.com/search?kw=83LY00UVJP"
    ],
    "gpu": "GeForce RTX 5070",
    "wifi": "Wi-Fi 7",
@@ -506,7 +556,11 @@
    "wiredLanGbps": 1,
    "widthMm": 344.9,
    "depthMm": 255.35,
-   "thicknessMm": 21.54
+   "thicknessMm": 21.54,
+   "biometrics": "なし",
+   "colors": [
+    "エクリプスブラック"
+   ]
   },
   {
    "id": "leno-83rs003djp",
@@ -522,7 +576,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.68,
    "batteryVideoHours": null,
@@ -534,7 +588,8 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001009950760/",
-    "https://kakaku.com/item/K0001792622/spec/"
+    "https://kakaku.com/item/K0001792622/spec/",
+    "https://psref.lenovo.com/search?kw=83RS003DJP"
    ],
    "batteryOther": {
     "hours": 18.7,
@@ -552,7 +607,22 @@
    "tenkey": true,
    "widthMm": 360,
    "depthMm": 251,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "camera": "HD",
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "wiredLanGbps": 0,
+   "colors": [
+    "ルナグレー"
+   ],
+   "batteryIdleHours": 18.7
   },
   {
    "id": "leno-83rs0014jp",
@@ -568,17 +638,18 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.68,
    "batteryVideoHours": 8.5,
-   "opticalDrive": null,
+   "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009933722/",
-    "https://kakaku.com/item/K0001792619/spec/"
+    "https://kakaku.com/item/K0001792619/spec/",
+    "https://psref.lenovo.com/search?kw=83RS0014JP"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
@@ -593,7 +664,21 @@
    "usbPd": true,
    "widthMm": 360,
    "depthMm": 251,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "memoryMaxGB": 32,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "camera": "HD",
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "wiredLanGbps": 0,
+   "colors": [
+    "ルナグレー"
+   ],
+   "batteryIdleHours": 17.8
   },
   {
    "id": "leno-83rs0018jp",
@@ -609,17 +694,18 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.68,
    "batteryVideoHours": 8.5,
-   "opticalDrive": null,
+   "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009933723/",
-    "https://kakaku.com/item/K0001792620/spec/"
+    "https://kakaku.com/item/K0001792620/spec/",
+    "https://psref.lenovo.com/search?kw=83RS0018JP"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
@@ -634,7 +720,21 @@
    "usbPd": true,
    "widthMm": 360,
    "depthMm": 251,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "memoryMaxGB": 32,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "camera": "HD",
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "wiredLanGbps": 0,
+   "colors": [
+    "ルナグレー"
+   ],
+   "batteryIdleHours": 17.8
   },
   {
    "id": "leno-83uq003ljp",
@@ -650,7 +750,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.43,
    "batteryVideoHours": 23.3,
@@ -660,7 +760,8 @@
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009933720/",
-    "https://kakaku.com/item/K0001792618/spec/"
+    "https://kakaku.com/item/K0001792618/spec/",
+    "https://psref.lenovo.com/search?kw=83UQ003LJP"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
@@ -674,7 +775,22 @@
    "usbPd": true,
    "widthMm": 314.4,
    "depthMm": 222.1,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "memoryMaxGB": 16,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "camera": "フル HD",
+   "keyboardBacklight": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "colors": [
+    "ルナグレー"
+   ],
+   "batteryIdleHours": 24.1,
+   "tenkey": false
   },
   {
    "id": "leno-83us0008jp",
@@ -690,7 +806,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.73,
    "batteryVideoHours": 16.3,
@@ -702,7 +818,8 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001009838724/",
-    "https://kakaku.com/item/K0001783087/spec/"
+    "https://kakaku.com/item/K0001783087/spec/",
+    "https://psref.lenovo.com/search?kw=83US0008JP"
    ],
    "wifi": "Wi-Fi 6",
    "panel": "IPS 液晶",
@@ -723,7 +840,15 @@
    "tenkey": true,
    "widthMm": 360,
    "depthMm": 251,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "camera": "フル HD",
+   "keyboardBacklight": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "colors": [
+    "ルナグレー"
+   ]
   },
   {
    "id": "leno-83n30080jp",
@@ -739,7 +864,7 @@
    "display": {
     "inch": 15.3,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.55,
    "batteryVideoHours": 13.2,
@@ -748,15 +873,34 @@
    "copilotPlus": true,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009933724/"
+    "https://www.yodobashi.com/product/100000001009933724/",
+    "https://psref.lenovo.com/search?kw=83N30080JP"
    ],
    "wifi": "Wi-Fi 7",
    "surface": "非光沢",
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbC": 1,
+    "usbA": 2
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "keyboardBacklight": false,
+   "biometrics": "指紋",
+   "wiredLanGbps": 0,
+   "widthMm": 343.4,
+   "depthMm": 239.5,
+   "thicknessMm": 17.9,
+   "colors": [
+    "ルナグレー"
+   ],
+   "batteryIdleHours": 16.1
   },
   {
    "id": "leno-83yv00cfjp",
@@ -772,7 +916,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": true
    },
    "weightKg": 1.14,
    "batteryVideoHours": 20.6,
@@ -781,10 +925,34 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010346548/"
+    "https://www.yodobashi.com/product/100000001010346548/",
+    "https://psref.lenovo.com/search?kw=83YV00CFJP"
    ],
    "wifi": "Wi-Fi 7",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 311,
+   "depthMm": 217,
+   "thicknessMm": 12.9,
+   "colors": [
+    "ローキーグレー"
+   ],
+   "batteryIdleHours": 28.7,
+   "tenkey": false
   },
   {
    "id": "leno-83yv00cgjp",
@@ -800,7 +968,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": true
    },
    "weightKg": 1.14,
    "batteryVideoHours": 20.6,
@@ -809,10 +977,34 @@
    "copilotPlus": false,
    "notes": [],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010346549/"
+    "https://www.yodobashi.com/product/100000001010346549/",
+    "https://psref.lenovo.com/search?kw=83YV00CGJP"
    ],
    "wifi": "Wi-Fi 7",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 311,
+   "depthMm": 217,
+   "thicknessMm": 12.9,
+   "colors": [
+    "ローキーグレー"
+   ],
+   "batteryIdleHours": 28.7,
+   "tenkey": false
   },
   {
    "id": "leno-83xm001pjp",
@@ -828,7 +1020,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.38,
    "batteryVideoHours": 11.3,
@@ -842,7 +1034,8 @@
    "sources": [
     "https://www.yodobashi.com/product/100000001010358699/",
     "https://kakaku.com/item/K0001814631/spec/",
-    "https://online.nojima.co.jp/commodity/1/4570242041414/"
+    "https://online.nojima.co.jp/commodity/1/4570242041414/",
+    "https://psref.lenovo.com/search?kw=83XM001PJP"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
@@ -879,7 +1072,11 @@
    "biometrics": "顔認証",
    "widthMm": 313.6,
    "depthMm": 222.3,
-   "thicknessMm": 15.8
+   "thicknessMm": 15.8,
+   "keyboardBacklight": false,
+   "wiredLanGbps": 0,
+   "batteryIdleHours": 18.9,
+   "tenkey": false
   },
   {
    "id": "leno-83xk0019jp",
@@ -895,7 +1092,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.38,
    "batteryVideoHours": 11.4,
@@ -906,7 +1103,8 @@
     "色はほかにムーディーブルー（型番は色ごとに違う）"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010358701/"
+    "https://www.yodobashi.com/product/100000001010358701/",
+    "https://psref.lenovo.com/search?kw=83XK0019JP"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
@@ -918,7 +1116,33 @@
     "83XK001DJP",
     "83XK001EJP",
     "83XK001FJP"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 500 万画素",
+   "keyboardBacklight": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 313.6,
+   "depthMm": 222.3,
+   "thicknessMm": 15.8,
+   "colors": [
+    "ローキーグレー"
+   ],
+   "batteryIdleHours": 17.9,
+   "tenkey": false
   },
   {
    "id": "leno-83xn001xjp",
@@ -934,7 +1158,7 @@
    "display": {
     "inch": 15.3,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.55,
    "batteryVideoHours": null,
@@ -945,7 +1169,8 @@
     "色はほかにローキーグレー（型番は色ごとに違う）"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010358689/"
+    "https://www.yodobashi.com/product/100000001010358689/",
+    "https://psref.lenovo.com/search?kw=83XN001XJP"
    ],
    "batteryOther": {
     "hours": 15,
@@ -960,7 +1185,33 @@
     "83XN001YJP",
     "83XN0020JP",
     "83XN0021JP"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 500 万画素",
+   "keyboardBacklight": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 343.6,
+   "depthMm": 239.7,
+   "thicknessMm": 15.8,
+   "colors": [
+    "ムーディーブルー"
+   ],
+   "batteryIdleHours": 15,
+   "tenkey": true
   },
   {
    "id": "leno-83xl0012jp",
@@ -976,7 +1227,7 @@
    "display": {
     "inch": 15.3,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.55,
    "batteryVideoHours": null,
@@ -987,7 +1238,8 @@
     "色はほかにラディアントコーラル・ゼングリーン（型番は色ごとに違う）"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010358713/"
+    "https://www.yodobashi.com/product/100000001010358713/",
+    "https://psref.lenovo.com/search?kw=83XL0012JP"
    ],
    "batteryOther": {
     "hours": 14.6,
@@ -1002,7 +1254,33 @@
     "83XL0014JP",
     "83XL0015JP",
     "83XL0016JP"
-   ]
+   ],
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 500 万画素",
+   "keyboardBacklight": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 343.6,
+   "depthMm": 239.7,
+   "thicknessMm": 15.8,
+   "colors": [
+    "ローキーグレー"
+   ],
+   "batteryIdleHours": 14.6,
+   "tenkey": true
   },
   {
    "id": "leno-83qm007wjp",
@@ -1018,7 +1296,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.14,
    "batteryVideoHours": 14.5,
@@ -1031,7 +1309,8 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001009950765/",
-    "https://kakaku.com/item/K0001804604/spec/"
+    "https://kakaku.com/item/K0001804604/spec/",
+    "https://psref.lenovo.com/search?kw=83QM007WJP"
    ],
    "wifi": "Wi-Fi 7",
    "codes": [
@@ -1061,7 +1340,9 @@
    "biometrics": "顔認証",
    "widthMm": 312,
    "depthMm": 221,
-   "thicknessMm": 13.9
+   "thicknessMm": 13.9,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "leno-83qm006gjp",
@@ -1077,7 +1358,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.14,
    "batteryVideoHours": 14.5,
@@ -1090,7 +1371,8 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001009950763/",
-    "https://kakaku.com/item/K0001804605/spec/"
+    "https://kakaku.com/item/K0001804605/spec/",
+    "https://psref.lenovo.com/search?kw=83QM006GJP"
    ],
    "wifi": "Wi-Fi 7",
    "codes": [
@@ -1120,7 +1402,9 @@
    "biometrics": "顔認証",
    "widthMm": 312,
    "depthMm": 221,
-   "thicknessMm": 13.9
+   "thicknessMm": 13.9,
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "leno-83n7002bjp",
@@ -1148,7 +1432,8 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010312626/",
-    "https://kakaku.com/item/K0001810003/spec/"
+    "https://kakaku.com/item/K0001810003/spec/",
+    "https://psref.lenovo.com/search?kw=83N7002BJP"
    ],
    "gpu": "RTX（N1X に内蔵・6144 コア）",
    "wifi": "Wi-Fi 7",
@@ -1162,14 +1447,23 @@
    "usbPd": true,
    "ports": {
     "hdmi": true,
-    "card": "SD"
+    "card": "SD",
+    "usbC": 2,
+    "usbA": 2
    },
    "camera": "約 920 万画素",
    "keyboardBacklight": true,
    "biometrics": "顔認証",
    "widthMm": 360,
    "depthMm": 243.8,
-   "thicknessMm": 17.5
+   "thicknessMm": 17.5,
+   "wiredLanGbps": 0,
+   "colors": [
+    "コズミックブルー"
+   ],
+   "memoryExpandable": false,
+   "batteryIdleHours": 16,
+   "tenkey": true
   },
   {
    "id": "leno-83xk0058jp-yamada",
@@ -1187,7 +1481,7 @@
     "resolution": "WUXGA",
     "touch": false
    },
-   "weightKg": null,
+   "weightKg": 1.38,
    "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
@@ -1197,7 +1491,8 @@
     "画面・大きさは元モデルと同じ系列。重さは店の仕様に記載なし"
    ],
    "sources": [
-    "https://www.yamada-denkiweb.com/4920875014/"
+    "https://www.yamada-denkiweb.com/4920875014/",
+    "https://psref.lenovo.com/search?kw=83XK0058JP"
    ],
    "warranty": "メーカー保証 3 年（ヤマダ限定。標準は 1 年）",
    "original": {
@@ -1220,6 +1515,31 @@
     "83XK0055JP",
     "83XK0056JP",
     "83XK0057JP"
+   ],
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 500 万画素",
+   "keyboardBacklight": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 313.6,
+   "depthMm": 222.3,
+   "thicknessMm": 15.8,
+   "colors": [
+    "ローキーグレー"
    ]
   },
   {
@@ -1238,7 +1558,7 @@
     "resolution": "WUXGA",
     "touch": false
    },
-   "weightKg": null,
+   "weightKg": 1.55,
    "batteryVideoHours": null,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
@@ -1248,7 +1568,8 @@
     "画面・大きさは元モデルと同じ系列。重さは店の仕様に記載なし"
    ],
    "sources": [
-    "https://www.yamada-denkiweb.com/4920878015/"
+    "https://www.yamada-denkiweb.com/4920878015/",
+    "https://psref.lenovo.com/search?kw=83XL004EJP"
    ],
    "warranty": "メーカー保証 3 年（ヤマダ限定。標準は 1 年）",
    "original": {
@@ -1271,6 +1592,31 @@
     "83XL004HJP",
     "83XL004JJP",
     "83XL004KJP"
+   ],
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 500 万画素",
+   "keyboardBacklight": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 343.6,
+   "depthMm": 239.7,
+   "thicknessMm": 15.8,
+   "colors": [
+    "ローキーグレー"
    ]
   },
   {
@@ -1318,7 +1664,24 @@
     "baseId": "leno-83jh00eujp",
     "baseExact": true,
     "baseWhy": "同じ LOQ 17IRX10 で、CPU・GPU・メモリ・SSD・画面・重さが元モデルと同じ"
-   }
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 165,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 7.2,
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "widthMm": 398.4,
+   "depthMm": 276.2,
+   "thicknessMm": 25.25,
+   "colors": [
+    "ルナグレー"
+   ]
   },
   {
    "id": "leno-83hy0041jp",
@@ -1348,7 +1711,9 @@
    "sources": [
     "https://kakaku.com/item/K0001691377/spec/",
     "https://online.nojima.co.jp/commodity/1/4582764781617/",
-    "https://www.e-trend.co.jp/items/1293868"
+    "https://www.e-trend.co.jp/items/1293868",
+    "https://psref.lenovo.com/search?kw=83HY0041JP",
+    "https://www.yodobashi.com/product/100000001009096231/"
    ],
    "wifi": "Wi-Fi 7",
    "surface": "光沢",
@@ -1374,7 +1739,10 @@
    "tenkey": true,
    "widthMm": 356.5,
    "depthMm": 250.6,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "camera": "フル HD",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0
   },
   {
    "id": "leno-83k8007hjp",
@@ -1390,7 +1758,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.68,
    "batteryVideoHours": 8.4,
@@ -1403,7 +1771,8 @@
    "sources": [
     "https://kakaku.com/item/K0001724834/spec/",
     "https://www.yodobashi.com/product/100000001009579759/",
-    "https://www.sofmap.com/product_detail.aspx?sku=101863564"
+    "https://www.sofmap.com/product_detail.aspx?sku=101863564",
+    "https://psref.lenovo.com/search?kw=83K8007HJP"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
@@ -1428,7 +1797,11 @@
    "usbPd": true,
    "biometrics": "顔認証",
    "widthMm": 360,
-   "depthMm": 251
+   "depthMm": 251,
+   "camera": "フル HD",
+   "keyboardBacklight": false,
+   "wiredLanGbps": 0,
+   "batteryIdleHours": 14.6
   },
   {
    "id": "leno-83k20019jp",
@@ -1444,17 +1817,19 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.68,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 7.9,
    "opticalDrive": false,
    "office": "Office H&B 2024 付き",
    "copilotPlus": false,
    "notes": [],
    "sources": [
     "https://kakaku.com/item/K0001679219/spec/",
-    "https://review.kakaku.com/review/K0001679219/"
+    "https://review.kakaku.com/review/K0001679219/",
+    "https://psref.lenovo.com/search?kw=83K20019JP",
+    "https://www.yodobashi.com/product/100000001008913765/"
    ],
    "wifi": "Wi-Fi 6",
    "biometrics": "顔認証",
@@ -1473,7 +1848,17 @@
    "tenkey": true,
    "widthMm": 360,
    "depthMm": 251,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "surface": "非光沢",
+   "memoryMaxGB": 24,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "batteryIdleHours": 15.6
   },
   {
    "id": "leno-83nv000sjp",
@@ -1489,7 +1874,7 @@
    "display": {
     "inch": 13.3,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.25,
    "batteryVideoHours": 7.5,
@@ -1506,7 +1891,9 @@
     "https://kakaku.com/item/K0001709264/spec/",
     "https://p2-ofp.static.pub/ShareResource/JPCatalog/20250902-j13-rt.pdf",
     "https://www.ksdenki.com/shop/g/g4573680763535/",
-    "https://shop.tsukumo.co.jp/goods/4573680763535/"
+    "https://shop.tsukumo.co.jp/goods/4573680763535/",
+    "https://psref.lenovo.com/search?kw=83NV000SJP",
+    "https://www.yodobashi.com/product/100000001009690505/"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
@@ -1534,7 +1921,9 @@
    "camera": "約 500 万画素",
    "wiredLanGbps": 1,
    "widthMm": 300,
-   "depthMm": 207
+   "depthMm": 207,
+   "refreshHz": 60,
+   "keyboardBacklight": false
   },
   {
    "id": "leno-83jx004yjp",
@@ -1550,10 +1939,10 @@
    "display": {
     "inch": 14.0,
     "resolution": "2880×1800",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.19,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 16.3,
    "opticalDrive": false,
    "office": "Office H&B 2024 付き",
    "copilotPlus": true,
@@ -1564,7 +1953,9 @@
    ],
    "sources": [
     "https://kakaku.com/item/K0001691371/spec/",
-    "https://shop.tsukumo.co.jp/goods/4582764681269/"
+    "https://shop.tsukumo.co.jp/goods/4582764681269/",
+    "https://psref.lenovo.com/search?kw=83JX004YJP",
+    "https://www.yodobashi.com/product/100000001009096238/"
    ],
    "wifi": "Wi-Fi 7",
    "surface": "光沢",
@@ -1583,7 +1974,15 @@
    "camera": "約 500 万画素",
    "widthMm": 312,
    "depthMm": 219.31,
-   "thicknessMm": 13.9
+   "thicknessMm": 13.9,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "batteryIdleHours": 23.4,
+   "tenkey": false
   },
   {
    "id": "leno-83j20053jp",
@@ -1612,7 +2011,9 @@
    ],
    "sources": [
     "https://kakaku.com/item/K0001725303/spec/",
-    "https://www.yamada-denkiweb.com/9424224016/"
+    "https://www.yamada-denkiweb.com/9424224016/",
+    "https://psref.lenovo.com/search?kw=83J20053JP",
+    "https://www.yodobashi.com/product/100000001009579761/"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
@@ -1635,7 +2036,10 @@
    "keyboardBacklight": true,
    "biometrics": "顔認証",
    "widthMm": 295.58,
-   "depthMm": 206.95
+   "depthMm": 206.95,
+   "camera": "フル HD",
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "leno-83j20054jp",
@@ -1665,7 +2069,9 @@
    "sources": [
     "https://kakaku.com/item/K0001725304/spec/",
     "https://shop.tsukumo.co.jp/goods/4573681463243/",
-    "https://www.e-trend.co.jp/items/1296952"
+    "https://www.e-trend.co.jp/items/1296952",
+    "https://psref.lenovo.com/search?kw=83J20054JP",
+    "https://www.yodobashi.com/product/100000001009579760/"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
@@ -1688,7 +2094,10 @@
    "keyboardBacklight": true,
    "biometrics": "顔認証",
    "widthMm": 295.58,
-   "depthMm": 206.95
+   "depthMm": 206.95,
+   "camera": "フル HD",
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "leno-83w70014jp",
@@ -1719,7 +2128,9 @@
    "sources": [
     "https://kakaku.com/item/K0001797917/spec/",
     "https://helentech.jp/news-lenovo-chromebook-m-15-10-90629/",
-    "https://nttxstore.jp/shop/g/gLV212542/"
+    "https://nttxstore.jp/shop/g/gLV212542/",
+    "https://psref.lenovo.com/search?kw=83W70014JP",
+    "https://www.yodobashi.com/product/100000001010010295/"
    ],
    "os": "ChromeOS",
    "storageType": "UFS",
@@ -1747,7 +2158,11 @@
    "memoryType": "LPDDR5X",
    "usbPd": true,
    "widthMm": 344,
-   "depthMm": 241.8
+   "depthMm": 241.8,
+   "refreshHz": 60,
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "wiredLanGbps": 0
   },
   {
    "id": "leno-83sx003hjp",
@@ -1777,7 +2192,9 @@
    ],
    "sources": [
     "https://kakaku.com/item/K0001790480/spec/",
-    "https://www.yamada-denkiweb.com/9427888017/"
+    "https://www.yamada-denkiweb.com/9427888017/",
+    "https://psref.lenovo.com/search?kw=83SX003HJP",
+    "https://www.yodobashi.com/product/100000001009930329/"
    ],
    "os": "ChromeOS",
    "storageType": "UFS",
@@ -1804,7 +2221,11 @@
    "usbPd": true,
    "widthMm": 319.2,
    "depthMm": 223.3,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "wiredLanGbps": 0,
+   "tenkey": false
   },
   {
    "id": "leno-83hh000ujp",
@@ -1838,7 +2259,8 @@
     "https://www.yamada-denkiweb.com/9294463010/",
     "https://www.e-trend.co.jp/items/1280412",
     "https://www.sofmap.com/product_detail.aspx?sku=101295535",
-    "https://kakaku.com/item/K0001661609/spec/"
+    "https://kakaku.com/item/K0001661609/spec/",
+    "https://psref.lenovo.com/search?kw=83HH000UJP"
    ],
    "os": "ChromeOS",
    "storageType": "eMMC",
@@ -1854,7 +2276,10 @@
    "usbPd": true,
    "widthMm": 255.37,
    "depthMm": 166.92,
-   "convertible": true
+   "convertible": true,
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "wiredLanGbps": 0
   },
   {
    "id": "leno-83rs16c705",

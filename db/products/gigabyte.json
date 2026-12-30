@@ -79,7 +79,9 @@
    "wiredLanGbps": 1,
    "widthMm": 358.3,
    "depthMm": 262.5,
-   "thicknessMm": 22.9
+   "thicknessMm": 22.9,
+   "camera": "フル HD",
+   "keyboardBacklight": true
   },
   {
    "id": "giga-evhs3jp894sp",
@@ -134,7 +136,11 @@
    "wiredLanGbps": 1,
    "widthMm": 358.3,
    "depthMm": 262.5,
-   "thicknessMm": 22.9
+   "thicknessMm": 22.9,
+   "keyboardBacklight": true,
+   "colors": [
+    "ブラックスチール"
+   ]
   },
   {
    "id": "giga-ewhs3jp894sp",
@@ -168,7 +174,12 @@
     "hours": 12,
     "how": "測定方法の記載なし"
    },
-   "wifi": "Wi-Fi 6E"
+   "wifi": "Wi-Fi 6E",
+   "memoryType": "DDR5",
+   "ports": {
+    "hdmi": true
+   },
+   "keyboardBacklight": true
   },
   {
    "id": "giga-dxjg3jpbc4jh",
@@ -216,7 +227,13 @@
    "wiredLanGbps": 1,
    "widthMm": 403.9,
    "depthMm": 293.4,
-   "thicknessMm": 24.9
+   "thicknessMm": 24.9,
+   "memoryType": "DDR5",
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "colors": [
+    "ブラックスチール"
+   ]
   },
   {
    "id": "giga-dyjg3jpbc4jh",
@@ -264,7 +281,13 @@
    "wiredLanGbps": 1,
    "widthMm": 403.9,
    "depthMm": 293.4,
-   "thicknessMm": 24.9
+   "thicknessMm": 24.9,
+   "memoryType": "DDR5",
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "colors": [
+    "ブラックスチール"
+   ]
   },
   {
    "id": "giga-4phn4jpc64dh",
@@ -318,7 +341,12 @@
    "wiredLanGbps": 1,
    "widthMm": 355,
    "depthMm": 250.7,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "colors": [
+    "ルーナーホワイト"
+   ]
   },
   {
    "id": "giga-6xjm4jpe64sp",
@@ -375,7 +403,11 @@
    "wiredLanGbps": 1,
    "widthMm": 357,
    "depthMm": 255,
-   "thicknessMm": 25
+   "thicknessMm": 25,
+   "camera": "フル HD",
+   "colors": [
+    "ブラックグレー"
+   ]
   },
   {
    "id": "giga-6yjm5jpe64sp",
@@ -432,7 +464,11 @@
    "wiredLanGbps": 1,
    "widthMm": 357,
    "depthMm": 255,
-   "thicknessMm": 25
+   "thicknessMm": 25,
+   "camera": "フル HD",
+   "colors": [
+    "ブラックグレー"
+   ]
   },
   {
    "id": "giga-6zjm6jpe64sp",
@@ -489,7 +525,11 @@
    "wiredLanGbps": 1,
    "widthMm": 357,
    "depthMm": 255,
-   "thicknessMm": 25
+   "thicknessMm": 25,
+   "camera": "フル HD",
+   "colors": [
+    "ブラックグレー"
+   ]
   }
  ]
 }

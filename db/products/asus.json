@@ -106,7 +106,8 @@
    "biometrics": "顔認証",
    "widthMm": 357,
    "depthMm": 250.6,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "wiredLanGbps": 0
   },
   {
    "id": "asus-vivo16-u5",
@@ -153,7 +154,10 @@
    "biometrics": "顔認証",
    "widthMm": 357,
    "depthMm": 250.6,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "memoryMaxGB": 32,
+   "batteryIdleHours": 20.1,
+   "wiredLanGbps": 0
   },
   {
    "id": "asus-vivo16-snap",
@@ -190,7 +194,20 @@
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "memoryMaxGB": 8,
-   "biometrics": "顔認証"
+   "biometrics": "顔認証",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 22.2,
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 0
   },
   {
    "id": "asus-vivo15-c5",
@@ -217,12 +234,28 @@
     "Office 付きは末尾 S"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010166905/"
+    "https://www.yodobashi.com/product/100000001010166905/",
+    "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
    ],
    "colors": [
     "クールシルバー"
    ],
-   "wifi": "Wi-Fi 6"
+   "wifi": "Wi-Fi 6",
+   "refreshHz": 60,
+   "surface": "非光沢",
+   "memoryType": "DDR5",
+   "batteryIdleHours": 10.7,
+   "ports": {
+    "hdmi": true,
+    "usbC": 1,
+    "usbA": 3,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "tenkey": true,
+   "widthMm": 359.7,
+   "depthMm": 232.5,
+   "thicknessMm": 17.9
   },
   {
    "id": "asus-vivos16",
@@ -254,7 +287,19 @@
     "マットグレー"
    ],
    "wifi": "Wi-Fi 6E",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "ports": {
+    "usbC": 2,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "biometrics": "顔認証",
+   "widthMm": 354.2,
+   "depthMm": 248.7,
+   "thicknessMm": 16.9
   },
   {
    "id": "asus-vivos14",
@@ -353,7 +398,10 @@
    "biometrics": "顔認証",
    "widthMm": 312.4,
    "depthMm": 220.1,
-   "thicknessMm": 14.9
+   "thicknessMm": 14.9,
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "asus-zen14-um-ai7",
@@ -402,7 +450,10 @@
    "biometrics": "顔認証",
    "widthMm": 312.4,
    "depthMm": 220.1,
-   "thicknessMm": 14.9
+   "thicknessMm": 14.9,
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "asus-zen14-ux-ai5",
@@ -453,7 +504,10 @@
    "biometrics": "顔認証",
    "widthMm": 311.2,
    "depthMm": 215.8,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "asus-zen14-ux-ai7",
@@ -505,7 +559,10 @@
    "biometrics": "顔認証",
    "widthMm": 311.2,
    "depthMm": 215.8,
-   "thicknessMm": 16.9
+   "thicknessMm": 16.9,
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "asus-zen14-ux-snap",
@@ -542,7 +599,24 @@
    "batteryOther": {
     "hours": 30,
     "how": "測定方法の記載なし"
-   }
+   },
+   "panel": "有機 EL",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 311.1,
+   "depthMm": 215.8,
+   "thicknessMm": 16.9
   },
   {
    "id": "asus-sora16",
@@ -576,7 +650,25 @@
     "ザブリスキーベージュ"
    ],
    "wifi": "Wi-Fi 6E",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "biometrics": "顔認証",
+   "widthMm": 353.5,
+   "depthMm": 242.4,
+   "thicknessMm": 16.5
   },
   {
    "id": "asus-zens14",
@@ -608,7 +700,25 @@
     "アントリムグレー"
    ],
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "biometrics": "顔認証",
+   "widthMm": 310.3,
+   "depthMm": 214.7,
+   "thicknessMm": 12.9
   },
   {
    "id": "asus-zenduo",
@@ -645,7 +755,20 @@
    "surface": "光沢",
    "panel": "有機 EL",
    "usbPd": true,
-   "biometrics": "顔認証"
+   "biometrics": "顔認証",
+   "refreshHz": 144,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "約 207 万画素",
+   "tenkey": false,
+   "widthMm": 310.1,
+   "depthMm": 208,
+   "thicknessMm": 23.4
   },
   {
    "id": "asus-tuf-a16",
@@ -699,7 +822,8 @@
    "wiredLanGbps": 1,
    "widthMm": 354,
    "depthMm": 269,
-   "thicknessMm": 25.7
+   "thicknessMm": 25.7,
+   "keyboardBacklight": true
   },
   {
    "id": "asus-vivo16-edion",
@@ -921,7 +1045,8 @@
     "通常モデルとの違いは出典で未確認"
    ],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00086502757"
+    "https://www.edion.com/detail.html?p_cd=00086502757",
+    "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
    ],
    "original": {
     "store": "エディオン",
@@ -941,8 +1066,14 @@
    "ports": {
     "usbC": 1,
     "usbA": 3,
-    "hdmi": true
-   }
+    "hdmi": true,
+    "card": null
+   },
+   "widthMm": 359.7,
+   "depthMm": 232.5,
+   "thicknessMm": 17.9,
+   "camera": "HD",
+   "tenkey": true
   },
   {
    "id": "asus-vivo15-c5-edion",
@@ -969,7 +1100,8 @@
     "通常モデルとの違いは出典で未確認"
    ],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00086502740"
+    "https://www.edion.com/detail.html?p_cd=00086502740",
+    "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
    ],
    "original": {
     "store": "エディオン",
@@ -989,8 +1121,14 @@
    "ports": {
     "usbC": 1,
     "usbA": 3,
-    "hdmi": true
-   }
+    "hdmi": true,
+    "card": null
+   },
+   "widthMm": 359.7,
+   "depthMm": 232.5,
+   "thicknessMm": 17.9,
+   "camera": "HD",
+   "tenkey": true
   },
   {
    "id": "asus-vivo15-r7-edion",
@@ -1017,7 +1155,8 @@
     "通常モデルとの違いは出典で未確認"
    ],
    "sources": [
-    "https://www.edion.com/detail.html?p_cd=00085722446"
+    "https://www.edion.com/detail.html?p_cd=00085722446",
+    "https://www.asus.com/laptops/for-home/vivobook/vivobook-15-m1502/techspec/"
    ],
    "original": {
     "store": "エディオン",
@@ -1029,7 +1168,11 @@
     "baseId": "asus-vivo15-m1502naq",
     "baseExact": true,
     "baseWhy": "店は「一般の市販モデルをベースに仕様変更」と説明。同じ Ryzen 7 170・16 GB・512 GB"
-   }
+   },
+   "widthMm": 359.7,
+   "depthMm": 232.5,
+   "refreshHz": 60,
+   "surface": "非光沢"
   },
   {
    "id": "asus-vivo16-yamada",
@@ -1185,7 +1328,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001705561/spec/"
+    "https://kakaku.com/item/K0001705561/spec/",
+    "https://www.yodobashi.com/product/100000001009293225/"
    ],
    "colors": [
     "マットグレー"
@@ -1211,7 +1355,9 @@
    },
    "camera": "約 207 万画素",
    "widthMm": 315.2,
-   "depthMm": 223.4
+   "depthMm": 223.4,
+   "tenkey": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "asus-vivo16-m1607ka",
@@ -1237,7 +1383,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001704873/spec/"
+    "https://kakaku.com/item/K0001704873/spec/",
+    "https://www.yodobashi.com/product/100000001009293515/"
    ],
    "colors": [
     "クワイエットブルー"
@@ -1263,7 +1410,8 @@
    "camera": "約 207 万画素",
    "tenkey": true,
    "widthMm": 357,
-   "depthMm": 250.6
+   "depthMm": 250.6,
+   "wiredLanGbps": 0
   },
   {
    "id": "asus-vivogo15-r3",
@@ -1379,13 +1527,18 @@
    ],
    "sources": [
     "https://search.kakaku.com/M1502NAQ-R7165/",
-    "https://www.edion.com/detail.html?p_cd=00085722446"
+    "https://www.edion.com/detail.html?p_cd=00085722446",
+    "https://www.asus.com/laptops/for-home/vivobook/vivobook-15-m1502/techspec/"
    ],
    "colors": [
     "クールシルバー"
    ],
    "wifi": "Wi-Fi 6E",
-   "thicknessMm": 19.0
+   "thicknessMm": 19.0,
+   "widthMm": 359.7,
+   "depthMm": 232.5,
+   "refreshHz": 60,
+   "surface": "非光沢"
   },
   {
    "id": "asus-vivo15-x1504ma-c3",
@@ -1413,13 +1566,24 @@
    ],
    "sources": [
     "https://digimaga.jp/81749/",
-    "https://www.edion.com/detail.html?p_cd=00086502757"
+    "https://www.edion.com/detail.html?p_cd=00086502757",
+    "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
    ],
    "colors": [
     "クワイエットブルー"
    ],
    "wifi": "Wi-Fi 6",
-   "thicknessMm": 17.9
+   "thicknessMm": 17.9,
+   "widthMm": 359.7,
+   "depthMm": 232.5,
+   "camera": "HD",
+   "tenkey": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": null
+   }
   },
   {
    "id": "asus-fa506ncg-r7r3050t16g",
@@ -1450,8 +1614,19 @@
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbA": 1
+   },
+   "refreshHz": 144,
+   "memoryMaxGB": 64,
+   "memoryType": "DDR5",
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 359.8,
+   "depthMm": 256,
+   "thicknessMm": 24.5
   },
   {
    "id": "asus-fa608umi-r7r5060s",
@@ -1501,7 +1676,12 @@
    "wiredLanGbps": 1,
    "widthMm": 354,
    "depthMm": 269,
-   "thicknessMm": 25.7
+   "thicknessMm": 25.7,
+   "batteryIdleHours": 15.5,
+   "keyboardBacklight": true,
+   "colors": [
+    "イェーガーグレー"
+   ]
   },
   {
    "id": "asus-fa401uh-r7r505016g",
@@ -1535,8 +1715,25 @@
    "surface": "非光沢",
    "ports": {
     "hdmi": true,
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbA": 1
+   },
+   "refreshHz": 165,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 18.1,
+   "usb4": "USB4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "biometrics": "顔認証",
+   "widthMm": 311,
+   "depthMm": 227,
+   "thicknessMm": 19.9,
+   "colors": [
+    "イェーガーグレー"
+   ]
   },
   {
    "id": "asus-fa608uhi-r7r5050",
@@ -1581,7 +1778,12 @@
    "wiredLanGbps": 1,
    "widthMm": 354,
    "depthMm": 269,
-   "thicknessMm": 25.7
+   "thicknessMm": 25.7,
+   "memoryMaxGB": 64,
+   "keyboardBacklight": true,
+   "colors": [
+    "イェーガーグレー"
+   ]
   },
   {
    "id": "asus-fa401gm-ai9r506016g",
@@ -1628,7 +1830,12 @@
    "biometrics": "顔認証",
    "widthMm": 311,
    "depthMm": 227,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "colors": [
+    "イェーガーグレー"
+   ]
   },
   {
    "id": "asus-fa401gm-ai9r5060",
@@ -1675,7 +1882,12 @@
    "biometrics": "顔認証",
    "widthMm": 311,
    "depthMm": 227,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "colors": [
+    "イェーガーグレー"
+   ]
   },
   {
    "id": "asus-fx608jpr-i7r5070321t",
@@ -1707,8 +1919,25 @@
    "surface": "非光沢",
    "tenkey": true,
    "ports": {
-    "hdmi": true
-   }
+    "hdmi": true,
+    "usbA": 1
+   },
+   "refreshHz": 165,
+   "memoryMaxGB": 64,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 21,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 354,
+   "depthMm": 269,
+   "thicknessMm": 27.3,
+   "colors": [
+    "イェーガーグレー"
+   ]
   },
   {
    "id": "asus-g614fr-r9x3d5070ti300",
@@ -1758,7 +1987,11 @@
    "wiredLanGbps": 1,
    "widthMm": 354,
    "depthMm": 264,
-   "thicknessMm": 30.4
+   "thicknessMm": 30.4,
+   "tenkey": false,
+   "colors": [
+    "エクリプスグレー"
+   ]
   },
   {
    "id": "asus-g835lwg-u9r5080",
@@ -1810,7 +2043,8 @@
    "wiredLanGbps": 2.5,
    "widthMm": 399,
    "depthMm": 298,
-   "thicknessMm": 35
+   "thicknessMm": 35,
+   "keyboardBacklight": true
   },
   {
    "id": "asus-ga403gm-ai9r5060w",
@@ -1839,7 +2073,28 @@
    ],
    "gpu": "GeForce RTX 5060",
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "hdmi": true
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 311,
+   "depthMm": 220,
+   "thicknessMm": 16.3,
+   "colors": [
+    "プラチナホワイト"
+   ]
   },
   {
    "id": "asus-gu405ar-u9r5070tig",
@@ -1887,7 +2142,13 @@
    "biometrics": "顔認証",
    "widthMm": 311,
    "depthMm": 220,
-   "thicknessMm": 18.3
+   "thicknessMm": 18.3,
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "colors": [
+    "エクリプスグレー"
+   ]
   },
   {
    "id": "asus-gu606ap-u9r5070g",
@@ -1931,7 +2192,10 @@
     "card": "SD"
    },
    "camera": "約 207 万画素",
-   "biometrics": "顔認証"
+   "biometrics": "顔認証",
+   "batteryIdleHours": 19.5,
+   "keyboardBacklight": true,
+   "tenkey": false
   },
   {
    "id": "asus-gx651ax-u9r5090",
@@ -1969,7 +2233,22 @@
    },
    "panel": "有機 EL",
    "usbPd": true,
-   "biometrics": "顔認証"
+   "biometrics": "顔認証",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21,
+   "usb4": "Thunderbolt 4",
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "widthMm": 355,
+   "depthMm": 247,
+   "thicknessMm": 24.9,
+   "colors": [
+    "ステラーグレー"
+   ]
   },
   {
    "id": "asus-h7407ba-sunx1281blp",
@@ -2001,7 +2280,23 @@
    ],
    "gpu": "RTX（N1X に内蔵・6144 コア）",
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 3
+   },
+   "camera": "約 207 万画素",
+   "biometrics": "顔認証",
+   "widthMm": 310.7,
+   "depthMm": 218.9,
+   "thicknessMm": 15.9,
+   "colors": [
+    "ナノブラック"
+   ]
   },
   {
    "id": "asus-h7607ba-nx1281blp",
@@ -2033,7 +2328,23 @@
    ],
    "gpu": "RTX（N1X に内蔵・6144 コア）",
    "wifi": "Wi-Fi 7",
-   "surface": "光沢"
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 3
+   },
+   "camera": "約 207 万画素",
+   "biometrics": "顔認証",
+   "widthMm": 354.1,
+   "depthMm": 243,
+   "thicknessMm": 15.9,
+   "colors": [
+    "ナノブラック"
+   ]
   },
   {
    "id": "asus-vm640ga-wpc006w",
@@ -2073,7 +2384,14 @@
    "memoryExpandable": true,
    "memoryType": "DDR5",
    "biometrics": "顔認証",
-   "wiredLanGbps": 1
+   "wiredLanGbps": 1,
+   "refreshHz": 100,
+   "camera": "約 500 万画素",
+   "widthMm": 541,
+   "depthMm": 244,
+   "colors": [
+    "ホワイト"
+   ]
   },
   {
    "id": "asus-vm640ga-wpc006ws",
@@ -2113,7 +2431,14 @@
    "memoryExpandable": true,
    "memoryType": "DDR5",
    "biometrics": "顔認証",
-   "wiredLanGbps": 1
+   "wiredLanGbps": 1,
+   "refreshHz": 100,
+   "camera": "約 500 万画素",
+   "widthMm": 541,
+   "depthMm": 244,
+   "colors": [
+    "ホワイト"
+   ]
   },
   {
    "id": "asus-vm670ga-wpe047w",
@@ -2153,7 +2478,14 @@
    "memoryExpandable": true,
    "memoryType": "DDR5",
    "biometrics": "顔認証",
-   "wiredLanGbps": 1
+   "wiredLanGbps": 1,
+   "refreshHz": 100,
+   "camera": "約 500 万画素",
+   "widthMm": 612,
+   "depthMm": 244,
+   "colors": [
+    "ホワイト"
+   ]
   },
   {
    "id": "asus-vm670ga-wpe005ws",
@@ -2193,7 +2525,14 @@
    "memoryExpandable": true,
    "memoryType": "DDR5",
    "biometrics": "顔認証",
-   "wiredLanGbps": 1
+   "wiredLanGbps": 1,
+   "refreshHz": 100,
+   "camera": "約 500 万画素",
+   "widthMm": 612,
+   "depthMm": 244,
+   "colors": [
+    "ホワイト"
+   ]
   },
   {
    "id": "asus-vivogo14-r5",
@@ -2360,7 +2699,19 @@
     "baseId": "asus-vivogo14-r5",
     "baseExact": true,
     "baseWhy": "型番の前半（E1404FA）が元モデルと同じ。CPU・メモリ・SSD も同じ"
-   }
+   },
+   "refreshHz": 60,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "batteryIdleHours": 15.6,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "tenkey": false,
+   "widthMm": 324.5,
+   "depthMm": 213.9
   },
   {
    "id": "asus-vivo14-yodobashi",
@@ -2402,7 +2753,21 @@
     "baseId": "asus-vivo14-x1404va",
     "baseExact": true,
     "baseWhy": "型番の前半（X1404VA-C38D42）が元モデルと同じ。CPU・メモリ・SSD も同じ"
-   }
+   },
+   "refreshHz": 60,
+   "surface": "非光沢",
+   "memoryMaxGB": 16,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 9.2,
+   "ports": {
+    "usbA": 2,
+    "hdmi": true
+   },
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "widthMm": 324.9,
+   "depthMm": 213.9,
+   "thicknessMm": 19
   },
   {
    "id": "asus-vivogo14-bic",

@@ -165,7 +165,20 @@
    "batteryOther": {
     "hours": 24,
     "how": "メーカー測定の最大値"
-   }
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "camera": "フル HD",
+   "biometrics": "顔認証",
+   "widthMm": 315,
+   "depthMm": 226,
+   "thicknessMm": 14.8
   },
   {
    "id": "hp-ob3-16-c5",
@@ -297,7 +310,21 @@
    "colors": [
     "グレイシャーシルバー"
    ],
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "camera": "フル HD",
+   "tenkey": true,
+   "biometrics": "顔認証",
+   "widthMm": 359,
+   "depthMm": 252,
+   "thicknessMm": 14.7
   },
   {
    "id": "hp-ob5-16",
@@ -388,7 +415,8 @@
    "usbPd": true,
    "ports": {
     "hdmi": true,
-    "card": null
+    "card": null,
+    "usbC": 2
    },
    "camera": "約 500 万画素",
    "keyboardBacklight": true,
@@ -433,7 +461,21 @@
    "batteryOther": {
     "hours": 7,
     "how": "測定方法の記載なし"
-   }
+   },
+   "panel": "IPS 液晶",
+   "refreshHz": 180,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "camera": "約 207 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 343,
+   "depthMm": 253,
+   "thicknessMm": 25.99
   }
  ]
 }

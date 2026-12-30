@@ -96,7 +96,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 0.999,
    "batteryVideoHours": 15.5,
@@ -110,7 +110,8 @@
    "sources": [
     "https://kakaku.com/item/K0001796673/",
     "https://dynabook.com/press-release/20260805.html",
-    "https://www.ksdenki.com/shop/g/g4571588194369/"
+    "https://www.ksdenki.com/shop/g/g4571588194369/",
+    "https://www.yodobashi.com/product/100000001010027721/"
    ],
    "replaceableBattery": true,
    "thicknessMm": 18.9,
@@ -134,7 +135,9 @@
    "wifi": "Wi-Fi 7",
    "wiredLanGbps": 1,
    "widthMm": 312.4,
-   "depthMm": 222.5
+   "depthMm": 222.5,
+   "keyboardBacklight": false,
+   "tenkey": false
   },
   {
    "id": "dyn-xp7",
@@ -150,7 +153,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 0.999,
    "batteryVideoHours": 15.5,
@@ -160,7 +163,8 @@
    "notes": [],
    "sources": [
     "https://kakaku.com/item/K0001796674/",
-    "https://dynabook.com/press-release/20260805.html"
+    "https://dynabook.com/press-release/20260805.html",
+    "https://www.yodobashi.com/product/100000001010027722/"
    ],
    "replaceableBattery": true,
    "colors": [
@@ -184,7 +188,9 @@
    "wiredLanGbps": 1,
    "widthMm": 312.4,
    "depthMm": 222.5,
-   "thicknessMm": 18.9
+   "thicknessMm": 18.9,
+   "keyboardBacklight": false,
+   "tenkey": false
   },
   {
    "id": "dyn-x9",
@@ -200,7 +206,7 @@
    "display": {
     "inch": 13.3,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 0.948,
    "batteryVideoHours": 17.0,
@@ -239,7 +245,9 @@
    "usbPd": true,
    "wiredLanGbps": 1,
    "widthMm": 298.8,
-   "depthMm": 212
+   "depthMm": 212,
+   "keyboardBacklight": false,
+   "tenkey": false
   },
   {
    "id": "dyn-x7",
@@ -255,7 +263,7 @@
    "display": {
     "inch": 13.3,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 0.948,
    "batteryVideoHours": 17.0,
@@ -268,7 +276,8 @@
    "sources": [
     "https://kakaku.com/item/J0000051098/",
     "https://dynabook.com/press-release/20260805.html",
-    "https://dynabook.com/personal/mobile-notebook/x-series/2026-fall-winter-model/spec.html"
+    "https://dynabook.com/personal/mobile-notebook/x-series/2026-fall-winter-model/spec.html",
+    "https://www.yodobashi.com/product/100000001010027727/"
    ],
    "replaceableBattery": true,
    "ports": {
@@ -293,7 +302,9 @@
    "usbPd": true,
    "wiredLanGbps": 1,
    "widthMm": 298.8,
-   "depthMm": 212
+   "depthMm": 212,
+   "keyboardBacklight": false,
+   "tenkey": false
   },
   {
    "id": "dyn-g9",
@@ -309,7 +320,7 @@
    "display": {
     "inch": 13.3,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 0.899,
    "batteryVideoHours": 17.0,
@@ -322,7 +333,8 @@
    "sources": [
     "https://kakaku.com/item/J0000051099/",
     "https://dynabook.com/press-release/20260805.html",
-    "https://dynabook.com/personal/mobile-notebook/g-series/2026-fall-winter-model/spec.html"
+    "https://dynabook.com/personal/mobile-notebook/g-series/2026-fall-winter-model/spec.html",
+    "https://www.yodobashi.com/product/100000001010027720/"
    ],
    "ports": {
     "usbC": 2,
@@ -342,7 +354,12 @@
    "wiredLanGbps": 1,
    "widthMm": 298.8,
    "depthMm": 212,
-   "thicknessMm": 18.7
+   "thicknessMm": 18.7,
+   "keyboardBacklight": false,
+   "tenkey": false,
+   "colors": [
+    "ネビュラブラック"
+   ]
   },
   {
    "id": "dyn-t7",
@@ -358,7 +375,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.99,
    "batteryVideoHours": 5,
@@ -404,7 +421,8 @@
    "opticalType": "ブルーレイ",
    "wiredLanGbps": 1,
    "widthMm": 360,
-   "depthMm": 251.5
+   "depthMm": 251.5,
+   "keyboardBacklight": false
   },
   {
    "id": "dyn-t6",
@@ -420,7 +438,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.99,
    "batteryVideoHours": 5.0,
@@ -433,7 +451,8 @@
    ],
    "sources": [
     "https://kakaku.com/item/J0000051101/spec/",
-    "https://dynabook.com/personal/standard-notebook/t-series/2026-fall-winter-model/spec.html"
+    "https://dynabook.com/personal/standard-notebook/t-series/2026-fall-winter-model/spec.html",
+    "https://www.yodobashi.com/product/100000001010027713/"
    ],
    "ports": {
     "usbC": 1,
@@ -463,7 +482,8 @@
    "opticalType": "DVD",
    "wiredLanGbps": 1,
    "widthMm": 360,
-   "depthMm": 251.5
+   "depthMm": 251.5,
+   "keyboardBacklight": false
   },
   {
    "id": "dyn-c7",
@@ -479,10 +499,10 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.85,
-   "batteryVideoHours": null,
+   "batteryVideoHours": 5,
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
@@ -509,7 +529,19 @@
    "camera": "約 200 万画素（シャッター付き）",
    "surface": "非光沢",
    "thicknessMm": 21.9,
-   "tenkey": true
+   "tenkey": true,
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": false,
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5
   },
   {
    "id": "dyn-t9-spring",
@@ -525,7 +557,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.99,
    "batteryVideoHours": 5,
@@ -538,7 +570,25 @@
     "https://www.yodobashi.com/product/100000001009722125/"
    ],
    "surface": "非光沢",
-   "thicknessMm": 25.7
+   "thicknessMm": 25.7,
+   "memoryMaxGB": 32,
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "ブルーレイ",
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5,
+   "colors": [
+    "アッシュブルー"
+   ]
   },
   {
    "id": "dyn-g6-yodobashi",
@@ -590,9 +640,21 @@
    "surface": "非光沢",
    "camera": "約 200 万画素",
    "ports": {
-    "card": "microSD"
+    "card": "microSD",
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
    },
-   "memoryExpandable": false
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21.5,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 298.8,
+   "depthMm": 212,
+   "thicknessMm": 19.4
   },
   {
    "id": "dyn-g8-yodobashi",
@@ -643,8 +705,21 @@
    "surface": "非光沢",
    "camera": "約 200 万画素",
    "ports": {
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21.5,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 298.8,
+   "depthMm": 212,
+   "thicknessMm": 19.4
   },
   {
    "id": "dyn-g7-yodobashi",
@@ -695,8 +770,20 @@
    "surface": "非光沢",
    "camera": "約 500 万画素",
    "ports": {
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 298.8,
+   "depthMm": 212,
+   "thicknessMm": 19.4
   },
   {
    "id": "dyn-gs5-yodobashi",
@@ -743,8 +830,20 @@
    "surface": "非光沢",
    "camera": "約 92 万画素",
    "ports": {
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true
+   },
+   "memoryMaxGB": 16,
+   "batteryIdleHours": 28,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "biometrics": "指紋",
+   "wiredLanGbps": 1,
+   "widthMm": 298.8,
+   "depthMm": 212,
+   "thicknessMm": 18.7
   },
   {
    "id": "dyn-v6-yodobashi",
@@ -793,9 +892,21 @@
    "surface": "非光沢",
    "camera": "約 800 万画素",
    "ports": {
-    "card": "microSD"
+    "card": "microSD",
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": true
    },
-   "convertible": true
+   "convertible": true,
+   "memoryMaxGB": 16,
+   "batteryIdleHours": 27,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 303.9,
+   "depthMm": 197.4,
+   "thicknessMm": 17.9
   },
   {
    "id": "dyn-m6-yodobashi",
@@ -839,7 +950,21 @@
     "オニキスブルー"
    ],
    "wifi": "Wi-Fi 6E",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "batteryIdleHours": 12.5,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 92 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 323.9,
+   "depthMm": 211.8,
+   "thicknessMm": 18.75
   },
   {
    "id": "dyn-m-yodobashi-c7",
@@ -883,7 +1008,22 @@
     "スターリンググレー"
    ],
    "wifi": "Wi-Fi 6E",
-   "surface": "非光沢"
+   "surface": "非光沢",
+   "memoryMaxGB": 16,
+   "batteryIdleHours": 15.5,
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 314,
+   "depthMm": 226.8,
+   "thicknessMm": 19.9
   },
   {
    "id": "dyn-r7-yodobashi",
@@ -930,8 +1070,21 @@
    "surface": "非光沢",
    "ports": {
     "hdmi": true,
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbA": 2
+   },
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 20.5,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 200 万画素",
+   "tenkey": false,
+   "biometrics": "指紋",
+   "wiredLanGbps": 1,
+   "widthMm": 312.4,
+   "depthMm": 224,
+   "thicknessMm": 15.9
   },
   {
    "id": "dyn-x9-yodobashi",
@@ -981,8 +1134,21 @@
    "surface": "非光沢",
    "ports": {
     "hdmi": true,
-    "card": "microSD"
-   }
+    "card": "microSD",
+    "usbA": 2
+   },
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 32.5,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "tenkey": false,
+   "biometrics": "指紋・顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 298.8,
+   "depthMm": 212,
+   "thicknessMm": 18.9
   },
   {
    "id": "dyn-t6-yodobashi",
@@ -1033,9 +1199,21 @@
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": "SD"
+    "card": "SD",
+    "usbA": 3
    },
-   "opticalType": "ブルーレイ"
+   "opticalType": "ブルーレイ",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5,
+   "thicknessMm": 25.7
   },
   {
    "id": "dyn-t5-yodobashi",
@@ -1087,9 +1265,21 @@
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": "SD"
+    "card": "SD",
+    "usbA": 3
    },
-   "opticalType": "DVD"
+   "opticalType": "DVD",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5,
+   "thicknessMm": 25.7
   },
   {
    "id": "dyn-c7-yodobashi",
@@ -1140,8 +1330,20 @@
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbA": 3
+   },
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5,
+   "thicknessMm": 21.9
   },
   {
    "id": "dyn-c6-yodobashi",
@@ -1192,8 +1394,20 @@
    "tenkey": true,
    "ports": {
     "hdmi": true,
-    "card": "SD"
-   }
+    "card": "SD",
+    "usbA": 3
+   },
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5,
+   "thicknessMm": 21.9
   },
   {
    "id": "dyn-t8-edion",
@@ -2745,7 +2959,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/J0000050563/spec/"
+    "https://kakaku.com/item/J0000050563/spec/",
+    "https://www.yodobashi.com/product/100000001009907668/"
    ],
    "colors": [
     "ネビュラブラック",
@@ -2769,7 +2984,9 @@
    "camera": "約 200 万画素",
    "wiredLanGbps": 1,
    "widthMm": 298.8,
-   "depthMm": 212
+   "depthMm": 212,
+   "keyboardBacklight": false,
+   "tenkey": false
   },
   {
    "id": "dyn-g8-a",
@@ -2795,7 +3012,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/J0000050561/spec/"
+    "https://kakaku.com/item/J0000050561/spec/",
+    "https://www.yodobashi.com/product/100000001009907664/"
    ],
    "colors": [
     "ネビュラブラック",
@@ -2819,7 +3037,9 @@
    "camera": "約 200 万画素",
    "wiredLanGbps": 1,
    "widthMm": 298.8,
-   "depthMm": 212
+   "depthMm": 212,
+   "keyboardBacklight": false,
+   "tenkey": false
   },
   {
    "id": "dyn-g7-a",
@@ -2869,7 +3089,9 @@
    "camera": "約 500 万画素",
    "wiredLanGbps": 1,
    "widthMm": 298.8,
-   "depthMm": 212
+   "depthMm": 212,
+   "keyboardBacklight": false,
+   "tenkey": false
   },
   {
    "id": "dyn-gs5-a",
@@ -2895,7 +3117,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001786165/spec/"
+    "https://kakaku.com/item/K0001786165/spec/",
+    "https://www.yodobashi.com/product/100000001009907669/"
    ],
    "colors": [
     "ネビュラブラック"
@@ -2968,7 +3191,9 @@
    "camera": "約 200 万画素",
    "keyboardBacklight": true,
    "widthMm": 303.9,
-   "depthMm": 197.4
+   "depthMm": 197.4,
+   "tenkey": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "dyn-m6-a2",
@@ -2995,7 +3220,8 @@
    ],
    "sources": [
     "https://kakaku.com/item/K0001810990/spec/",
-    "https://pc.watch.impress.co.jp/docs/news/2157285.html"
+    "https://pc.watch.impress.co.jp/docs/news/2157285.html",
+    "https://www.yodobashi.com/product/100000001010320641/"
    ],
    "colors": [
     "スターリンググレー"
@@ -3016,7 +3242,10 @@
    },
    "wiredLanGbps": 1,
    "widthMm": 314,
-   "depthMm": 226.8
+   "depthMm": 226.8,
+   "keyboardBacklight": false,
+   "tenkey": false,
+   "biometrics": "なし"
   },
   {
    "id": "dyn-m6-a",
@@ -3042,7 +3271,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001769955/spec/"
+    "https://kakaku.com/item/K0001769955/spec/",
+    "https://www.yodobashi.com/product/100000001009722138/"
    ],
    "colors": [
     "オニキスブルー"
@@ -3089,7 +3319,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001797922/spec/"
+    "https://kakaku.com/item/K0001797922/spec/",
+    "https://www.yodobashi.com/product/100000001010027724/"
    ],
    "colors": [
     "ダークテックブルー"
@@ -3112,7 +3343,9 @@
    "camera": "約 200 万画素",
    "wiredLanGbps": 1,
    "widthMm": 312.4,
-   "depthMm": 224
+   "depthMm": 224,
+   "keyboardBacklight": false,
+   "tenkey": false
   },
   {
    "id": "dyn-t5-a3",
@@ -3138,7 +3371,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001796686/spec/"
+    "https://kakaku.com/item/K0001796686/spec/",
+    "https://www.yodobashi.com/product/100000001010027715/"
    ],
    "colors": [
     "アッシュブルー"
@@ -3167,7 +3401,8 @@
    "tenkey": true,
    "wiredLanGbps": 1,
    "widthMm": 360,
-   "depthMm": 251.5
+   "depthMm": 251.5,
+   "keyboardBacklight": false
   },
   {
    "id": "dyn-c6-a3",
@@ -3221,7 +3456,8 @@
    "tenkey": true,
    "wiredLanGbps": 1,
    "widthMm": 360,
-   "depthMm": 251.5
+   "depthMm": 251.5,
+   "keyboardBacklight": false
   },
   {
    "id": "dyn-c5-a3",
@@ -3274,7 +3510,9 @@
    "tenkey": true,
    "wiredLanGbps": 1,
    "widthMm": 360,
-   "depthMm": 251.5
+   "depthMm": 251.5,
+   "keyboardBacklight": false,
+   "biometrics": "なし"
   },
   {
    "id": "dyn-t5-ab",
@@ -3301,7 +3539,8 @@
     "DVD ドライブ付き"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001788226/spec/"
+    "https://kakaku.com/item/K0001788226/spec/",
+    "https://www.yodobashi.com/product/100000001009907651/"
    ],
    "colors": [
     "サテンゴールド"
@@ -3354,7 +3593,8 @@
     "DVD ドライブ付き"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001788225/spec/"
+    "https://kakaku.com/item/K0001788225/spec/",
+    "https://www.yodobashi.com/product/100000001009907650/"
    ],
    "colors": [
     "サテンゴールド"
@@ -3407,7 +3647,8 @@
     "ブルーレイドライブ付き"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001788224/spec/"
+    "https://kakaku.com/item/K0001788224/spec/",
+    "https://www.yodobashi.com/product/100000001009907649/"
    ],
    "colors": [
     "プレシャスブルー"
@@ -3460,7 +3701,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001769953/spec/"
+    "https://kakaku.com/item/K0001769953/spec/",
+    "https://www.yodobashi.com/product/100000001009722139/"
    ],
    "colors": [
     "プレミアムシルバー"
@@ -3508,7 +3750,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001788228/spec/"
+    "https://kakaku.com/item/K0001788228/spec/",
+    "https://www.yodobashi.com/product/100000001009907653/"
    ],
    "colors": [
     "プレシャスブルー"
@@ -3559,7 +3802,8 @@
     "店オリジナルの元モデル（通常モデル）として追加。仕様は価格.com の仕様表から（2026-12-04 確認）"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001788227/spec/"
+    "https://kakaku.com/item/K0001788227/spec/",
+    "https://www.yodobashi.com/product/100000001009907652/"
    ],
    "colors": [
     "サテンゴールド"
@@ -3631,7 +3875,8 @@
    "sources": [
     "https://dynabook.com/c/catalog/26-fw-lu.pdf",
     "https://online.nojima.co.jp/commodity/1/4571588187941/",
-    "https://kakaku.com/item/K0001796681/spec/"
+    "https://kakaku.com/item/K0001796681/spec/",
+    "https://www.yodobashi.com/product/100000001010027710/"
    ],
    "codes": [
     "P2T9A3PL"
@@ -3645,7 +3890,8 @@
    "opticalType": "ブルーレイ",
    "wiredLanGbps": 1,
    "widthMm": 360,
-   "depthMm": 251.5
+   "depthMm": 251.5,
+   "keyboardBacklight": false
   },
   {
    "id": "dyn-c7-y",
@@ -3689,7 +3935,8 @@
    ],
    "sources": [
     "https://dynabook.com/c/catalog/25-sp-lu.pdf",
-    "https://kakaku.com/item/J0000047268/spec/"
+    "https://kakaku.com/item/J0000047268/spec/",
+    "https://www.yodobashi.com/product/100000001008925790/"
    ],
    "codes": [],
    "memoryMaxGB": 32,
@@ -3746,7 +3993,8 @@
    ],
    "sources": [
     "https://dynabook.com/c/catalog/25-sp-lu.pdf",
-    "https://kakaku.com/item/K0001675947/"
+    "https://kakaku.com/item/K0001675947/",
+    "https://www.yodobashi.com/product/100000001008925801/"
    ],
    "codes": [],
    "memorySlots": 2,
@@ -3802,7 +4050,8 @@
    ],
    "sources": [
     "https://dynabook.com/c/catalog/25-sp-lu.pdf",
-    "https://kakaku.com/item/K0001675971/"
+    "https://kakaku.com/item/K0001675971/",
+    "https://www.yodobashi.com/product/100000001008925794/"
    ],
    "codes": [],
    "memorySlots": 2,
@@ -3966,7 +4215,8 @@
    ],
    "sources": [
     "https://kakaku.com/item/J0000048691/spec/",
-    "https://dynabook.com/c/catalog/26-sp-lu.pdf"
+    "https://dynabook.com/c/catalog/26-sp-lu.pdf",
+    "https://www.yodobashi.com/product/100000001009360018/"
    ],
    "codes": [],
    "memoryExpandable": false,
@@ -4018,7 +4268,8 @@
    ],
    "sources": [
     "https://dynabook.com/c/catalog/25-sm-lu.pdf",
-    "https://kakaku.com/item/K0001689553/spec/"
+    "https://kakaku.com/item/K0001689553/spec/",
+    "https://www.yodobashi.com/product/100000001009098765/"
    ],
    "codes": [],
    "memorySlots": 2,
@@ -4070,7 +4321,8 @@
    ],
    "sources": [
     "https://kakaku.com/item/K0001769954/spec/",
-    "https://joshinweb.jp/pc/73664/4571588160333.html"
+    "https://joshinweb.jp/pc/73664/4571588160333.html",
+    "https://www.yodobashi.com/product/100000001009722137/"
    ],
    "codes": [],
    "memoryExpandable": false,
@@ -4832,7 +5084,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.99,
    "batteryVideoHours": 5.0,
@@ -4854,7 +5106,8 @@
     "店オリジナルの元モデル（通常モデル）として追加"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001769945/spec/"
+    "https://kakaku.com/item/K0001769945/spec/",
+    "https://www.yodobashi.com/product/100000001009722129/"
    ],
    "colors": [
     "アッシュブルー"
@@ -4900,7 +5153,8 @@
     "店オリジナルの元モデル（通常モデル）として追加"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001769947/spec/"
+    "https://kakaku.com/item/K0001769947/spec/",
+    "https://www.yodobashi.com/product/100000001009722131/"
    ],
    "colors": [
     "アッシュブルー"
@@ -4942,7 +5196,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.85,
    "batteryVideoHours": 5.0,
@@ -4965,7 +5219,8 @@
     "色ごとの型番：ゴールド P1C7APEG、シルバー P1C7APES"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001769948/spec/"
+    "https://kakaku.com/item/K0001769948/spec/",
+    "https://www.yodobashi.com/product/100000001009722133/"
    ],
    "codes": [
     "P1C7APEG",
@@ -5016,7 +5271,8 @@
     "店オリジナルの元モデル（通常モデル）として追加"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001769951/spec/"
+    "https://kakaku.com/item/K0001769951/spec/",
+    "https://www.yodobashi.com/product/100000001009722135/"
    ],
    "colors": [
     "アッシュブルー"
@@ -5070,7 +5326,8 @@
     "2026 年春の通常モデル"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001769952/spec/"
+    "https://kakaku.com/item/K0001769952/spec/",
+    "https://www.yodobashi.com/product/100000001009722136/"
    ],
    "colors": [
     "アッシュシルバー"
@@ -5124,7 +5381,8 @@
     "店オリジナルの元モデル（通常モデル）として追加"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001788229/spec/"
+    "https://kakaku.com/item/K0001788229/spec/",
+    "https://www.yodobashi.com/product/100000001009907654/"
    ],
    "colors": [
     "プレシャスシルバー"
@@ -5163,7 +5421,7 @@
    "display": {
     "inch": 14.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 0.958,
    "batteryVideoHours": 15.0,
@@ -5175,7 +5433,8 @@
     "2025 年 12 月発売の通常モデル"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001724522/spec/"
+    "https://kakaku.com/item/K0001724522/spec/",
+    "https://www.yodobashi.com/product/100000001009586429/"
    ],
    "biometrics": "指紋・顔認証",
    "wifi": "Wi-Fi 7",
@@ -5238,7 +5497,8 @@
     "シルバーは P2T7YPBS"
    ],
    "sources": [
-    "https://kakaku.com/item/J0000047266/spec/"
+    "https://kakaku.com/item/J0000047266/spec/",
+    "https://www.yodobashi.com/product/100000001008925796/"
    ],
    "codes": [
     "P2T7YPBS"
@@ -5255,7 +5515,10 @@
    "camera": "約 92 万画素",
    "wiredLanGbps": 1,
    "widthMm": 360,
-   "depthMm": 251.5
+   "depthMm": 251.5,
+   "colors": [
+    "アッシュブルー"
+   ]
   },
   {
    "id": "dyn-v8-a",
@@ -5303,7 +5566,9 @@
    "camera": "約 200 万画素",
    "keyboardBacklight": true,
    "widthMm": 303.9,
-   "depthMm": 197.4
+   "depthMm": 197.4,
+   "tenkey": false,
+   "wiredLanGbps": 0
   },
   {
    "id": "dyn-r8-a",
@@ -5333,7 +5598,8 @@
     "店オリジナルではない通常モデル"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001797923/spec/"
+    "https://kakaku.com/item/K0001797923/spec/",
+    "https://www.yodobashi.com/product/100000001010027723/"
    ],
    "surface": "非光沢",
    "memoryExpandable": false,
@@ -5350,7 +5616,12 @@
    "camera": "約 200 万画素",
    "wiredLanGbps": 1,
    "widthMm": 312.4,
-   "depthMm": 224
+   "depthMm": 224,
+   "keyboardBacklight": false,
+   "tenkey": false,
+   "colors": [
+    "ダークテックブルー"
+   ]
   },
   {
    "id": "dyn-c8-a3",
@@ -5366,7 +5637,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.79,
    "batteryVideoHours": 12.0,
@@ -5379,7 +5650,8 @@
     "店オリジナルではない通常モデル"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001810989/spec/"
+    "https://kakaku.com/item/K0001810989/spec/",
+    "https://www.yodobashi.com/product/100000001010320640/"
    ],
    "surface": "非光沢",
    "memoryExpandable": false,
@@ -5398,7 +5670,11 @@
    "wiredLanGbps": 1,
    "widthMm": 357,
    "depthMm": 248.9,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "keyboardBacklight": false,
+   "colors": [
+    "ダークブルー"
+   ]
   },
   {
    "id": "dyn-c9-a3",
@@ -5414,7 +5690,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.79,
    "batteryVideoHours": 12.0,
@@ -5427,7 +5703,8 @@
     "店オリジナルではない通常モデル"
    ],
    "sources": [
-    "https://kakaku.com/item/K0001810988/spec/"
+    "https://kakaku.com/item/K0001810988/spec/",
+    "https://www.yodobashi.com/product/100000001010320639/"
    ],
    "surface": "非光沢",
    "memoryExpandable": false,
@@ -5446,7 +5723,11 @@
    "wiredLanGbps": 1,
    "widthMm": 357,
    "depthMm": 248.9,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "keyboardBacklight": false,
+   "colors": [
+    "ダークブルー"
+   ]
   },
   {
    "id": "dyn-p1t6adbl",
@@ -5464,7 +5745,7 @@
     "resolution": "WUXGA",
     "touch": null
    },
-   "weightKg": null,
+   "weightKg": 1.99,
    "batteryVideoHours": 5.0,
    "opticalDrive": true,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
@@ -5484,7 +5765,8 @@
     "ブルーレイドライブ付き"
    ],
    "sources": [
-    "https://dynabook.com/c/catalog/dbi-584.pdf"
+    "https://dynabook.com/c/catalog/dbi-584.pdf",
+    "https://www.yodobashi.com/product/100000001009722116/"
    ],
    "codes": [
     "P1T6ADBS"
@@ -5506,7 +5788,16 @@
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
    },
-   "opticalType": "ブルーレイ"
+   "opticalType": "ブルーレイ",
+   "memoryMaxGB": 32,
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5
   },
   {
    "id": "dyn-p1c7adel",
@@ -5522,7 +5813,7 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.85,
    "batteryVideoHours": 5.0,
@@ -5565,7 +5856,15 @@
     "baseId": "dyn-c7-ap",
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
-   }
+   },
+   "memoryMaxGB": 32,
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5
   },
   {
    "id": "dyn-p1t5adel",
@@ -5615,7 +5914,21 @@
     "baseId": "dyn-t5-ap",
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
-   }
+   },
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   },
+   "opticalType": "DVD",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5
   },
   {
    "id": "dyn-p1c6adel",
@@ -5664,7 +5977,21 @@
     "baseId": "dyn-c6-ap",
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
-   }
+   },
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "batteryIdleHours": 8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   },
+   "camera": "約 200 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 360,
+   "depthMm": 251.5
   },
   {
    "id": "dyn-p1m7adel",
@@ -5714,7 +6041,15 @@
     "baseId": "dyn-m7-a",
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
-   }
+   },
+   "memoryMaxGB": 32,
+   "batteryIdleHours": 12.5,
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 323.9,
+   "depthMm": 211.8
   },
   {
    "id": "dyn-p1s6ades",
@@ -5758,7 +6093,20 @@
     "baseId": "dyn-s6-a",
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
-   }
+   },
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "batteryIdleHours": 16.5,
+   "usbPd": true,
+   "ports": {
+    "usbA": 3,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "camera": "約 92 万画素",
+   "wiredLanGbps": 1,
+   "widthMm": 305.9,
+   "depthMm": 201.7
   },
   {
    "id": "dyn-p2t6abel",
@@ -6360,7 +6708,22 @@
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
    },
-   "opticalType": "ブルーレイ"
+   "opticalType": "ブルーレイ",
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 8.5,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 361,
+   "depthMm": 244
   },
   {
    "id": "dyn-p1t5abdg",
@@ -6413,7 +6776,22 @@
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
    },
-   "opticalType": "ブルーレイ"
+   "opticalType": "ブルーレイ",
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 8.5,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 361,
+   "depthMm": 244
   },
   {
    "id": "dyn-p1t5abvg",
@@ -6466,7 +6844,22 @@
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
    },
-   "opticalType": "ブルーレイ"
+   "opticalType": "ブルーレイ",
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 8.5,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 361,
+   "depthMm": 244
   },
   {
    "id": "dyn-p1c7abdg",
@@ -6514,7 +6907,22 @@
     "baseId": "dyn-c7-ab",
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
-   }
+   },
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 8.5,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 361,
+   "depthMm": 244
   },
   {
    "id": "dyn-p1c6abdg",
@@ -6564,7 +6972,22 @@
     "baseId": "dyn-c6-ab",
     "baseExact": true,
     "baseWhy": "dynabook の店頭カタログに「当社とヨドバシカメラとの独自仕様のモデル」とある。型番の 7 文字目が店の文字で、通常モデルは P"
-   }
+   },
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memoryType": "DDR4",
+   "batteryIdleHours": 8.5,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "wiredLanGbps": 1,
+   "widthMm": 361,
+   "depthMm": 244
   },
   {
    "id": "dyn-p1e8abjl",
@@ -7102,7 +7525,18 @@
     "baseId": "dyn-c6-ab",
     "baseExact": false,
     "baseWhy": "P5 の通常モデルは見つからなかった。同じ 15.6 型・約 1.77 kg・光学ドライブなしの C6/AB を並べている"
-   }
+   },
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wiredLanGbps": 1,
+   "widthMm": 361,
+   "depthMm": 244
   },
   {
    "id": "dyn-p1e6a3jl",

@@ -45,7 +45,8 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010066183/",
-    "https://kakaku.com/item/K0001806383/spec/"
+    "https://kakaku.com/item/K0001806383/spec/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-laptop"
    ],
    "batteryOther": {
     "hours": 23,
@@ -53,7 +54,24 @@
    },
    "wifi": "Wi-Fi 7",
    "memoryMaxGB": 8,
-   "biometrics": "指紋"
+   "biometrics": "指紋",
+   "refreshHz": 60,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 285.65,
+   "depthMm": 214.14,
+   "thicknessMm": 15.6,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0
   },
   {
    "id": "micr-ep2-59027",
@@ -80,13 +98,33 @@
     "色違いはブラック・デューン・ジェイド（型番は色ごとに違う）"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009923259/"
+    "https://www.yodobashi.com/product/100000001009923259/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-laptop"
    ],
    "batteryOther": {
     "hours": 20,
     "how": "端末内の動画再生"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 301,
+   "depthMm": 220,
+   "thicknessMm": 17.5,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0
   },
   {
    "id": "micr-ep2-60874",
@@ -112,7 +150,8 @@
    "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009923282/",
-    "https://kakaku.com/item/K0001791000/spec/"
+    "https://kakaku.com/item/K0001791000/spec/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-laptop"
    ],
    "batteryOther": {
     "hours": 19,
@@ -133,7 +172,12 @@
    "biometrics": "顔認証",
    "widthMm": 329,
    "depthMm": 239,
-   "thicknessMm": 18.3
+   "thicknessMm": 18.3,
+   "camera": "フル HD",
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0
   },
   {
    "id": "micr-ep2-58086",
@@ -161,7 +205,8 @@
    ],
    "sources": [
     "https://www.yodobashi.com/product/100000001010244031/",
-    "https://kakaku.com/item/K0001806050/spec/"
+    "https://kakaku.com/item/K0001806050/spec/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-laptop-ultra"
    ],
    "gpu": "RTX（N1X に内蔵・5120 コア）",
    "batteryOther": {
@@ -182,7 +227,12 @@
    "biometrics": "顔認証",
    "widthMm": 328.8,
    "depthMm": 238.7,
-   "thicknessMm": 19.16
+   "thicknessMm": 19.16,
+   "camera": "フル HD",
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0
   },
   {
    "id": "micr-ep2-58026",
@@ -210,7 +260,8 @@
     "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010244034/"
+    "https://www.yodobashi.com/product/100000001010244034/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-laptop-ultra"
    ],
    "gpu": "RTX（N1X に内蔵・5120 コア）",
    "batteryOther": {
@@ -219,8 +270,23 @@
    },
    "wifi": "Wi-Fi 7",
    "ports": {
-    "card": "SD"
-   }
+    "card": "SD",
+    "hdmi": true,
+    "usbC": 3,
+    "usbA": 1
+   },
+   "refreshHz": 120,
+   "usb4": "USB4",
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 328.8,
+   "depthMm": 238.7,
+   "thicknessMm": 17.99,
+   "colors": [
+    "ナイトフォール"
+   ],
+   "wiredLanGbps": 0
   },
   {
    "id": "micr-ep2-81991",
@@ -247,13 +313,31 @@
     "メモリが 8 GB なので Copilot+ PC ではない。保存は UFS。キーボードは別売りか、買う前に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010066182/"
+    "https://www.yodobashi.com/product/100000001010066182/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-pro"
    ],
    "batteryOther": {
     "hours": 16,
     "how": "端末内の動画再生"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 90,
+   "camera": "フル HD",
+   "biometrics": "顔認証",
+   "widthMm": 274,
+   "depthMm": 190,
+   "thicknessMm": 7.8,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0,
+   "convertible": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   }
   },
   {
    "id": "micr-ep2-83415",
@@ -280,13 +364,34 @@
     "保存は UFS。キーボードは別売りか、買う前に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010204031/"
+    "https://www.yodobashi.com/product/100000001010204031/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-pro"
    ],
    "batteryOther": {
     "hours": 15.5,
     "how": "端末内の動画再生"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 90,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "biometrics": "顔認証",
+   "widthMm": 274,
+   "depthMm": 190,
+   "thicknessMm": 7.8,
+   "colors": [
+    "ブラック"
+   ],
+   "wiredLanGbps": 0,
+   "convertible": true
   },
   {
    "id": "micr-ep2-74791",
@@ -313,13 +418,34 @@
     "保存は UFS。キーボードは別売りか、買う前に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001010204036/"
+    "https://www.yodobashi.com/product/100000001010204036/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-pro"
    ],
    "batteryOther": {
     "hours": 15.5,
     "how": "端末内の動画再生"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 90,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "biometrics": "顔認証",
+   "widthMm": 274,
+   "depthMm": 190,
+   "thicknessMm": 7.8,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0,
+   "convertible": true
   },
   {
    "id": "micr-ep2-71937",
@@ -346,13 +472,33 @@
     "キーボードは別売りか、買う前に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009923244/"
+    "https://www.yodobashi.com/product/100000001009923244/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-pro"
    ],
    "batteryOther": {
     "hours": 15.5,
     "how": "端末内の動画再生"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "widthMm": 287,
+   "depthMm": 209,
+   "thicknessMm": 9.3,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0,
+   "convertible": true
   },
   {
    "id": "micr-ep2-73304",
@@ -379,13 +525,33 @@
     "キーボードは別売りか、買う前に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009923247/"
+    "https://www.yodobashi.com/product/100000001009923247/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-pro"
    ],
    "batteryOther": {
     "hours": 15.5,
     "how": "端末内の動画再生"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "widthMm": 287,
+   "depthMm": 209,
+   "thicknessMm": 9.3,
+   "colors": [
+    "デューン"
+   ],
+   "wiredLanGbps": 0,
+   "convertible": true
   },
   {
    "id": "micr-ep2-65227",
@@ -412,13 +578,34 @@
     "キーボードは別売りか、買う前に確かめる"
    ],
    "sources": [
-    "https://www.yodobashi.com/product/100000001009923254/"
+    "https://www.yodobashi.com/product/100000001009923254/",
+    "https://www.microsoft.com/ja-jp/surface/devices/surface-pro"
    ],
    "batteryOther": {
     "hours": 15.5,
     "how": "端末内の動画再生"
    },
-   "wifi": "Wi-Fi 7"
+   "wifi": "Wi-Fi 7",
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "biometrics": "顔認証",
+   "widthMm": 287,
+   "depthMm": 209,
+   "thicknessMm": 9.3,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0,
+   "convertible": true
   }
  ]
 }

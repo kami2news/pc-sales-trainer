@@ -91,7 +91,7 @@ def check():
             if m.get('surface') not in (None, '光沢', '非光沢'):
                 errors.append(f'{where}: 画面の表面は 光沢 か 非光沢')
             # 比べる表で使う項目の範囲 / ranges for the comparison fields
-            for k, lo, hi in (('refreshHz', 50, 600), ('memorySlots', 1, 4), ('memoryFreeSlots', 0, 4), ('batteryIdleHours', 2, 80), ('widthMm', 200, 700), ('depthMm', 130, 420), ('wiredLanGbps', .1, 10)):
+            for k, lo, hi in (('refreshHz', 50, 600), ('memorySlots', 1, 4), ('memoryFreeSlots', 0, 4), ('batteryIdleHours', 2, 80), ('widthMm', 200, 700), ('depthMm', 130, 420), ('wiredLanGbps', 0, 10)):
                 v = m.get(k)
                 if v is not None and not lo <= v <= hi:
                     errors.append(f'{where}: {k} {v} が不自然')

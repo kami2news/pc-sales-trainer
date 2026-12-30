@@ -1106,7 +1106,7 @@ const CR=[
  {k:'usba',s:'つなぐ',l:'USB-A',t:x=>cnt0(P0(x).usbA),v:x=>P0(x).usbA??null},
  {k:'hdmi',s:'つなぐ',l:'HDMI',t:x=>yn(P0(x).hdmi)},
  {k:'card',s:'つなぐ',l:'カードの差し込み口',t:x=>'card' in P0(x)?P0(x).card||'なし':null},
- {k:'lan',s:'つなぐ',l:'有線 LAN',t:x=>x.wiredLanGbps?`あり（${x.wiredLanGbps} Gbps）`:null},
+ {k:'lan',s:'つなぐ',l:'有線 LAN',t:x=>x.wiredLanGbps?`あり（${x.wiredLanGbps} Gbps）`:x.wiredLanGbps===0?'なし':null},
  {k:'wifi',s:'つなぐ',l:'Wi-Fi',t:x=>x.wifi},
  {k:'odd',s:'使い勝手',l:'光学ドライブ',t:x=>x.opticalDrive===true?x.opticalType||'あり':yn(x.opticalDrive)},
  {k:'tenkey',s:'使い勝手',l:'テンキー',t:x=>yn(x.tenkey)},
@@ -1145,7 +1145,7 @@ function merits(L,x){const o=[],bestBy=(k,fmt,min)=>{const r=CR.find(r=>r.k===k)
  return o.slice(0,4)}
 function checks(L,x){const o=[],c=mcpu(x.cpu);if(x.os)o.push(`${x.os}。Windows のソフトは動かない`);else if(c.arch==='Arm')o.push('Arm 系の CPU。使うソフトとプリンターが動くか確かめる');
  if(x.memoryGB&&x.memoryGB<=8)o.push('メモリが 8 GB。同時に多く開くと遅くなりやすい');if(x.memoryExpandable===false&&x.memoryGB<=16)o.push('メモリは後から増やせない');
- if(L.length>1&&x.opticalDrive===false&&L.some(y=>y.opticalDrive))o.push('CD・DVD は外付けのドライブが要る');if(offK(x)==='なし')o.push('Office は付いていない');
+ if(L.length>1&&x.opticalDrive===false&&L.some(y=>y.opticalDrive))o.push('CD・DVD は外付けのドライブが要る');if(offK(x)==='なし')o.push('Office は付いていない');if(L.length>1&&P0(x).hdmi===false&&L.some(y=>P0(y).hdmi))o.push('テレビにつなぐには HDMI の変換が要る');
  if(L.length>1&&x.weightKg&&L.every(y=>y===x||(y.weightKg&&x.weightKg-y.weightKg>=.3)))o.push('この中でいちばん重い');
  if(L.length>1&&x.batteryVideoHours&&L.every(y=>y===x||(y.batteryVideoHours&&y.batteryVideoHours-x.batteryVideoHours>=2)))o.push('この中で電池がいちばん短い');
  return o.slice(0,3)}

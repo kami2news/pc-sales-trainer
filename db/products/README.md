@@ -32,7 +32,7 @@
 | `memoryMaxGB` `memoryExpandable` `memorySlots` `memoryFreeSlots` `memoryType` | 最大メモリ、後から増やせるか、差し込み口の数と空き、種類（DDR5・LPDDR5X など） |
 | `panel` `refreshHz` `convertible` | 画面のパネル（IPS 液晶・有機 EL）、1 秒の書き換え回数、2-in-1 か |
 | `widthMm` `depthMm` `batteryIdleHours` `usbPd` | 幅と奥行（mm）、待機時の電池（JEITA 3.0 アイドル時）、USB-C で充電できるか |
-| `usb4` `wiredLanGbps` | USB4・Thunderbolt の種類、有線 LAN の速さ（Gbps） |
+| `usb4` `wiredLanGbps` | USB4・Thunderbolt の種類、有線 LAN の速さ（Gbps。端子がなければ 0） |
 | `opticalType` `keyboardBacklight` | 光学ドライブの種類（DVD・ブルーレイ）、キーボードのライト |
 | `original` | 量販店オリジナル（その店だけで売る仕様）のときだけ置く。`store`（量販 7 社のどれか）、`label`（店の呼び方。例：ヨドバシカメラ限定、Joshin オリジナル）、`baseModel`（元の型番。分からなければ `null`）、`baseId`（元モデル＝通常モデルの `id`。比較表で「元モデルと並べる」に使う）、`baseExact`（`true` は元モデルそのもの。`false` は近い通常モデルの仮の紐づけで、いまは 0 件）、`baseWhy`（元モデルと判断した根拠。型番の規則・メーカーや店の資料・同じ筐体と仕様など）、`diff`（通常モデルとの違い。分からなければ `null` にして `notes` に「違いは未確認」と書く）、`confirmed`（店が「オリジナル」「限定」と書いていれば `true`、型番から判断しただけなら `false`）、`points`（通常モデルと違う項目。比較表でそのセルを色で示す：`touch` `mem` `ssd` `warr` `batt` `bio` `cam` `surface` `color`、表にない項目は `os` `kb` `btn` `svc` `made`） |
 | `gpu` | 専用 GPU があるときだけ、その名前（例：GeForce RTX 5060）。ないときは置かない（CPU に内蔵） |
@@ -59,6 +59,10 @@
 - 元の通常モデルが見つからなかった 7 件（FMV E51・E53・E55-K3、dynabook P5、Vivobook 14 M1405NAQ 2 件、Cyborg 15 B2RW）は `baseExact: false`（近い通常モデル）にした。画面にも「近い通常モデル」と出る
 - dynabook の型番の 2 文字目はメーカー保証の年数（P1＝1 年、P2＝2 年、P3＝3 年、P4＝4 年）。店頭カタログの記載と、ビックカメラ・エディオン・ヤマダの店モデルで一致した
 - 2026-12-30 の調べ（価格.com の仕様表）：318 機種の仕様表を型番で突き合わせ、最大メモリ・寸法・リフレッシュレートなど 18 項目を足し、空いていた端子・カメラ・顔認証などを埋めた（合わせて約 3,900 個の値）。載っていない項目は「なし」とせず空のままにした
+- 2026-12-30 の調べ（メーカーと店のサイト）：富士通・dynabook・NEC・Lenovo（PSREF）・Apple・Microsoft・Dell・ASUS の仕様ページと、ヨドバシカメラの仕様欄 355 件を型番で突き合わせ、約 3,400 個の値を足した。メーカーの表と違っていた値（FMV の店モデル 5 件のタッチ対応など）はメーカーに合わせた
+- 販売が終わった機種（2024 年以前など）の空欄は追わない
+- メーカーの仕様表に項目がない機能は「なし」にした（富士通・dynabook・NEC のキーボードのライト、顔認証・指紋）。店の仕様欄に書いていないだけのものは空のまま
+- Mac の画面は実寸（13.6 型・14.2 型など）で入れる。細かさ（ppi）を正しく計算するため
 - Dell の型番の末尾は、C と D が一般の市販モデル、N がノジマ、YD がヨドバシ、E6 がエディオン、J がジョーシン。D は店専用ではないので、C の機種の `codes` に入れる
 - FMV・dynabook・NEC は店ごとに型番の末尾が違う（例：FMV はヨドバシ C・ヤマダ Y・ジョーシン Z・エディオン 6 / E・ケーズ K・ビック B・ノジマ N。J はジャパネット、H は量販 7 社でないため入れていない）。型番だけで判断したものは `confirmed: false`
 - **どの機種にも型番を入れる。** 型番が分からない機種は入れない（`check_products.py` が止める）。色違いの型番はメモに書く
@@ -84,8 +88,8 @@
 | FMV | FMV Note U U59-L1 | FMVU59L1BA |  |  | 2026 春 | Core Ultra 5 226V | 16 GB / 512 GB | 14.0 型 | 0.908 kg |  | ○ |
 | FMV | FMV Note A FMVA75L2BC | FMVA75L2BC | オリジナル（ヨドバシカメラ） | FMVA75L2BA | 2026 夏 | Ryzen 7 7735U | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | — |
 | FMV | FMV Note A FMVA53L2SC | FMVA53L2SC | オリジナル（ヨドバシカメラ） | FMVA53L2BA | 2026 夏 | Ryzen 5 7535U | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | — |
-| FMV | FMV Note A K0AXJR20JF | K0AXJR20JF | オリジナル（ヨドバシカメラ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
-| FMV | FMV Note A K0AXJR08JF | K0AXJR08JF | オリジナル（ヨドバシカメラ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.9 kg |  | ○ |
+| FMV | FMV Note A K0AXJR20JF | K0AXJR20JF | オリジナル（ヨドバシカメラ） | K0AXJR03JF | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | ○ |
+| FMV | FMV Note A K0AXJR08JF | K0AXJR08JF | オリジナル（ヨドバシカメラ） | K0AXJR01JF | 2026 冬 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 2.0 kg |  | ○ |
 | FMV | FMV Note U UX-L3BC（K0N70009JP） | K0N70009JP | オリジナル（ヨドバシカメラ） | K0N70000JP | 2026 冬 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 0.634 kg |  | ○ |
 | FMV | FMV Note U U77-L3BC（K0N7000AJP） | K0N7000AJP | オリジナル（ヨドバシカメラ） | K0N60000JP | 2026 冬 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 0.889 kg |  | ○ |
 | FMV | FMV Note U U59-L3BC（K0N7000BJP） | K0N7000BJP | オリジナル（ヨドバシカメラ） | K0N60002JP | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 0.932 kg |  | ○ |
@@ -382,7 +386,7 @@
 | dynabook | dynabook R8 P1R8APBL | P1R8APBL |  |  | 2026 夏 | Core Ultra 7 255H | 16 GB / 512 GB | 14.0 型 | 0.94 kg |  | — |
 | dynabook | dynabook C8 P1C8A3PB | P1C8A3PB |  |  | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 16.0 型 | 1.79 kg |  | ○ |
 | dynabook | dynabook C9 P1C9A3PB | P1C9A3PB |  |  | 2026 冬 | Core Ultra 7 355 | 16 GB / 512 GB | 16.0 型 | 1.79 kg |  | ○ |
-| dynabook | dynabook T6 P1T6ADBL | P1T6ADBL | オリジナル（ヨドバシカメラ） | P1T6APEL | 2026 春 | Core 7 150U | 32 GB / 512 GB | 16.0 型 | ? |  | — |
+| dynabook | dynabook T6 P1T6ADBL | P1T6ADBL | オリジナル（ヨドバシカメラ） | P1T6APEL | 2026 春 | Core 7 150U | 32 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
 | dynabook | dynabook C7 P1C7ADEL | P1C7ADEL | オリジナル（ヨドバシカメラ） | P1C7APEL | 2026 春 | Core 7 150U | 32 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
 | dynabook | dynabook T5 P1T5ADEL | P1T5ADEL | オリジナル（ヨドバシカメラ） | P1T5APEL | 2026 春 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.99 kg |  | — |
 | dynabook | dynabook C6 P1C6ADEL | P1C6ADEL | オリジナル（ヨドバシカメラ） | P1C6APEL | 2026 春 | Core 5 120U | 16 GB / 512 GB | 16.0 型 | 1.85 kg |  | — |
@@ -430,7 +434,7 @@
 | Lenovo | IdeaPad Slim 5 Gen 10 83HX00CVJP | 83HX00CVJP |  |  | 2026 春 | Ryzen AI 5 330 | 16 GB / 512 GB | 14.0 型 | 1.47 kg |  | ○ |
 | Lenovo | IdeaPad Slim 3i Gen 11 83UQ003MJP | 83UQ003MJP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 1.43 kg |  | ○ |
 | Lenovo | IdeaPad Slim 3i Gen 11 83US0007JP | 83US0007JP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 16.0 型 | 1.73 kg |  | ○ |
-| Lenovo | IdeaPad Slim 5i Gen 10 83NC002YJP | 83NC002YJP |  |  | 2026 秋 | Core Ultra 5 225H | 24 GB / 512 GB | 14.0 型 | ? |  | — |
+| Lenovo | IdeaPad Slim 5i Gen 10 83NC002YJP | 83NC002YJP |  |  | 2026 秋 | Core Ultra 5 225H | 24 GB / 512 GB | 14.0 型 | 1.39 kg |  | — |
 | Lenovo | IdeaPad Slim 3i Gen 11 83UQ003ME6 | 83UQ003ME6 | オリジナル（エディオン） | 83UQ003MJP | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 1.43 kg |  | ○ |
 | Lenovo | LOQ 15AHP11 | 83TN008SJP |  |  | 2026 夏 | Ryzen 7 250 | 16 GB / 1 TB | 15.3 型 | 2.1 kg | GeForce RTX 5060 | — |
 | Lenovo | LOQ 17IRX10（16 GB） | 83JH00EXJP |  |  | 2026 夏 | Core i7-14700HX | 16 GB / 1 TB | 17.3 型 | 2.9 kg | GeForce RTX 5070 | — |
@@ -451,8 +455,8 @@
 | Lenovo | Yoga Slim 7i Gen 11 Aura Edition（Core Ultra 5） | 83QM007WJP |  |  | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 1.14 kg |  | ○ |
 | Lenovo | Yoga Slim 7i Gen 11 Aura Edition（Core Ultra 7） | 83QM006GJP |  |  | 2026 夏 | Core Ultra 7 355 | 16 GB / 512 GB | 14.0 型 | 1.14 kg |  | ○ |
 | Lenovo | Yoga 9n 2-in-1 Gen 11 | 83N7002BJP |  |  | 2026 冬 | RTX Spark N1X | 64 GB / 1 TB | 16.0 型 | 1.94 kg | RTX（N1X に内蔵・6144 コア） | ○ |
-| Lenovo | IdeaPad Vibe Gen 12 14 型（ヤマダ・Ryzen AI 5 430） | 83XK0058JP | オリジナル（ヤマダデンキ） | 83XK0019JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | ? |  | ○ |
-| Lenovo | IdeaPad Vibe Gen 12 15.3 型（ヤマダ・Ryzen AI 5 430） | 83XL004EJP | オリジナル（ヤマダデンキ） | 83XL0012JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 15.3 型 | ? |  | ○ |
+| Lenovo | IdeaPad Vibe Gen 12 14 型（ヤマダ・Ryzen AI 5 430） | 83XK0058JP | オリジナル（ヤマダデンキ） | 83XK0019JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 1.38 kg |  | ○ |
+| Lenovo | IdeaPad Vibe Gen 12 15.3 型（ヤマダ・Ryzen AI 5 430） | 83XL004EJP | オリジナル（ヤマダデンキ） | 83XL0012JP | 2026 冬 | Ryzen AI 5 430 | 16 GB / 512 GB | 15.3 型 | 1.55 kg |  | ○ |
 | Lenovo | LOQ 17IRX10（ヨドバシ向け型番） | 83LJ22GWYC | 専用型番（ヨドバシカメラ） | 83JH00EUJP | 2026 冬 | Core i7-14700HX | 32 GB / 1 TB | 17.3 型 | 2.9 kg | GeForce RTX 5070 | — |
 | Lenovo | IdeaPad Slim 5 Gen 10 16 型（32 GB・有機 EL） | 83HY0041JP |  |  | 2025 夏 | Ryzen AI 7 350 | 32 GB / 512 GB | 16.0 型 | 1.69 kg |  | ○ |
 | Lenovo | IdeaPad Slim 3 Gen 10 16 型（Ryzen 7・1 TB） | 83K8007HJP |  |  | 2025 冬 | Ryzen 7 7735HS | 16 GB / 1 TB | 16.0 型 | 1.68 kg |  | — |
@@ -475,7 +479,7 @@
 | VAIO | VAIO T（2026 年 9 月） | VCTNN195103B | オリジナル（ノジマ） | VCTNN18 | 2026 秋冬 | Core Ultra 5 325 | 16 GB / 512 GB | 13.3 型 | 1.262 kg |  | ? |
 | VAIO | VAIO T VCTNN18（直販） | VCTNN18 |  |  | 2026 秋冬 | Core Ultra 5 325 | 16 GB / 512 GB | 13.3 型 | 1.262 kg |  | ○ |
 | Dell | Dell 15 DC15250（Core i5） | ND55-GWM3SC |  |  | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
-| Dell | Dell 15 DC15250（Core i5、春夏） | ND55-GNM3SC |  |  | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | ? |  | — |
+| Dell | Dell 15 DC15250（Core i5、春夏） | ND55-GNM3SC |  |  | 2026 夏 | Core i5-1334U | 16 GB / 512 GB | 15.6 型 | 1.62 kg |  | — |
 | Dell | Dell 15 D15260（Core Ultra 5） | ND65-GWM3SC |  |  | 2026 夏 | Core Ultra 5 225H | 16 GB / 512 GB | 15.6 型 | 1.66 kg |  | — |
 | Dell | Dell 15 D15260（Core Ultra 7） | ND85-GWM3SC |  |  | 2026 夏 | Core Ultra 7 255H | 16 GB / 512 GB | 15.6 型 | 1.66 kg |  | — |
 | Dell | Dell 14S DS14265（Ryzen AI 5） | MCS54T-GWM3C |  |  | 2026 夏 | Ryzen AI 5 430 | 16 GB / 512 GB | 14.0 型 | 1.51 kg |  | ○ |
@@ -618,24 +622,24 @@
 | HP | HyperX OMEN 15 G1 | D5DM6PA-AACB |  |  | 2026 秋冬 | Core i7-14650HX | 24 GB / 1 TB | 15.3 型 | 2.21 kg | GeForce RTX 5060 | — |
 | Apple | MacBook Neo（256 GB） | MHFA4J/A |  |  | 2026 春 | Apple A18 Pro | 8 GB / 256 GB | 13.0 型 | 1.23 kg |  | — |
 | Apple | MacBook Neo（512 GB） | MHFE4J/A |  |  | 2026 春 | Apple A18 Pro | 8 GB / 512 GB | 13.0 型 | 1.23 kg |  | — |
-| Apple | MacBook Air 13 インチ M5（512 GB） | MDH74J/A |  |  | 2026 春 | Apple M5 | 16 GB / 512 GB | 13.0 型 | 1.23 kg |  | — |
-| Apple | MacBook Air 13 インチ M5（1 TB） | MDH84J/A |  |  | 2026 春 | Apple M5 | 16 GB / 1 TB | 13.0 型 | 1.23 kg |  | — |
-| Apple | MacBook Air 13 インチ M5（24 GB・1 TB） | MDHG4J/A |  |  | 2026 春 | Apple M5 | 24 GB / 1 TB | 13.0 型 | 1.23 kg |  | — |
-| Apple | MacBook Air 15 インチ M5（512 GB） | MDV94J/A |  |  | 2026 春 | Apple M5 | 16 GB / 512 GB | 15.0 型 | 1.51 kg |  | — |
-| Apple | MacBook Air 15 インチ M5（1 TB） | MDVA4J/A |  |  | 2026 春 | Apple M5 | 16 GB / 1 TB | 15.0 型 | 1.51 kg |  | — |
-| Apple | MacBook Air 15 インチ M5（24 GB・1 TB） | MDVU4J/A |  |  | 2026 春 | Apple M5 | 24 GB / 1 TB | 15.0 型 | 1.51 kg |  | — |
-| Apple | MacBook Pro 14 インチ M6（16 GB） | MHWT4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 1 TB | 14.0 型 | 1.55 kg |  | — |
-| Apple | MacBook Pro 14 インチ M6（24 GB） | MHWU4J/A |  |  | 2026 冬 | Apple M6 | 24 GB / 1 TB | 14.0 型 | 1.55 kg |  | — |
-| Apple | MacBook Pro 14 インチ M5 Pro（24 GB） | MJ2G4J/A |  |  | 2026 冬 | Apple M5 Pro | 24 GB / 1 TB | 14.0 型 | 1.38 kg |  | — |
-| Apple | MacBook Pro 14 インチ M5 Pro（48 GB） | MMF64J/A |  |  | 2026 冬 | Apple M5 Pro | 48 GB / 1 TB | 14.0 型 | 1.38 kg |  | — |
-| Apple | MacBook Pro 14 インチ M5 Max | MJ2J4J/A |  |  | 2026 冬 | Apple M5 Max | 36 GB / 2 TB | 14.0 型 | 1.4 kg |  | — |
-| Apple | MacBook Pro 16 インチ M5 Pro（24 GB） | MJ2W4J/A |  |  | 2026 冬 | Apple M5 Pro | 24 GB / 1 TB | 16.0 型 | 1.82 kg |  | — |
-| Apple | MacBook Pro 16 インチ M5 Pro（48 GB） | MMF94J/A |  |  | 2026 冬 | Apple M5 Pro | 48 GB / 1 TB | 16.0 型 | 1.82 kg |  | — |
-| Apple | MacBook Pro 16 インチ M5 Max | MJ2X4J/A |  |  | 2026 冬 | Apple M5 Max | 36 GB / 2 TB | 16.0 型 | 1.84 kg |  | — |
-| Apple | iMac 24 インチ M6（10 コア） | MH064J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 256 GB | 24.0 型 | 4.42 kg |  | — |
-| Apple | iMac 24 インチ M6（12 コア・256 GB） | MH1D4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 256 GB | 24.0 型 | 4.44 kg |  | — |
-| Apple | iMac 24 インチ M6（12 コア・512 GB） | MH1F4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 512 GB | 24.0 型 | 4.44 kg |  | — |
-| Apple | iMac 24 インチ M6（24 GB） | MH1N4J/A |  |  | 2026 冬 | Apple M6 | 24 GB / 512 GB | 24.0 型 | 4.44 kg |  | — |
+| Apple | MacBook Air 13 インチ M5（512 GB） | MDH74J/A |  |  | 2026 春 | Apple M5 | 16 GB / 512 GB | 13.6 型 | 1.23 kg |  | — |
+| Apple | MacBook Air 13 インチ M5（1 TB） | MDH84J/A |  |  | 2026 春 | Apple M5 | 16 GB / 1 TB | 13.6 型 | 1.23 kg |  | — |
+| Apple | MacBook Air 13 インチ M5（24 GB・1 TB） | MDHG4J/A |  |  | 2026 春 | Apple M5 | 24 GB / 1 TB | 13.6 型 | 1.23 kg |  | — |
+| Apple | MacBook Air 15 インチ M5（512 GB） | MDV94J/A |  |  | 2026 春 | Apple M5 | 16 GB / 512 GB | 15.3 型 | 1.51 kg |  | — |
+| Apple | MacBook Air 15 インチ M5（1 TB） | MDVA4J/A |  |  | 2026 春 | Apple M5 | 16 GB / 1 TB | 15.3 型 | 1.51 kg |  | — |
+| Apple | MacBook Air 15 インチ M5（24 GB・1 TB） | MDVU4J/A |  |  | 2026 春 | Apple M5 | 24 GB / 1 TB | 15.3 型 | 1.51 kg |  | — |
+| Apple | MacBook Pro 14 インチ M6（16 GB） | MHWT4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 1 TB | 14.2 型 | 1.55 kg |  | — |
+| Apple | MacBook Pro 14 インチ M6（24 GB） | MHWU4J/A |  |  | 2026 冬 | Apple M6 | 24 GB / 1 TB | 14.2 型 | 1.55 kg |  | — |
+| Apple | MacBook Pro 14 インチ M5 Pro（24 GB） | MJ2G4J/A |  |  | 2026 冬 | Apple M5 Pro | 24 GB / 1 TB | 14.2 型 | 1.38 kg |  | — |
+| Apple | MacBook Pro 14 インチ M5 Pro（48 GB） | MMF64J/A |  |  | 2026 冬 | Apple M5 Pro | 48 GB / 1 TB | 14.2 型 | 1.38 kg |  | — |
+| Apple | MacBook Pro 14 インチ M5 Max | MJ2J4J/A |  |  | 2026 冬 | Apple M5 Max | 36 GB / 2 TB | 14.2 型 | 1.4 kg |  | — |
+| Apple | MacBook Pro 16 インチ M5 Pro（24 GB） | MJ2W4J/A |  |  | 2026 冬 | Apple M5 Pro | 24 GB / 1 TB | 16.2 型 | 1.82 kg |  | — |
+| Apple | MacBook Pro 16 インチ M5 Pro（48 GB） | MMF94J/A |  |  | 2026 冬 | Apple M5 Pro | 48 GB / 1 TB | 16.2 型 | 1.82 kg |  | — |
+| Apple | MacBook Pro 16 インチ M5 Max | MJ2X4J/A |  |  | 2026 冬 | Apple M5 Max | 36 GB / 2 TB | 16.2 型 | 1.84 kg |  | — |
+| Apple | iMac 24 インチ M6（10 コア） | MH064J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 256 GB | 23.5 型 | 4.42 kg |  | — |
+| Apple | iMac 24 インチ M6（12 コア・256 GB） | MH1D4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 256 GB | 23.5 型 | 4.44 kg |  | — |
+| Apple | iMac 24 インチ M6（12 コア・512 GB） | MH1F4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 512 GB | 23.5 型 | 4.44 kg |  | — |
+| Apple | iMac 24 インチ M6（24 GB） | MH1N4J/A |  |  | 2026 冬 | Apple M6 | 24 GB / 512 GB | 23.5 型 | 4.44 kg |  | — |
 | Microsoft | Surface Laptop 13 型（8 GB） | EP2-82092 |  |  | 2026 夏 | Snapdragon X Plus | 8 GB / 256 GB | 13.0 型 | 1.22 kg |  | — |
 | Microsoft | Surface Laptop 第 8 世代 13.8 型 | EP2-59027 |  |  | 2026 夏 | Snapdragon X2 Plus | 16 GB / 512 GB | 13.8 型 | 1.36 kg |  | ○ |
 | Microsoft | Surface Laptop 第 8 世代 15 型 | EP2-60874 |  |  | 2026 夏 | Snapdragon X2 Plus | 16 GB / 512 GB | 15.0 型 | 1.66 kg |  | ○ |
