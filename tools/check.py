@@ -107,6 +107,14 @@ for t, i, s, g in _cok:
     if s != g: print(f'  締め「{t}」（{i}） 期待 {s} → 結果 {g}')
 if sum(s == g for *_, s, g in _cok) < 0.85 * len(_cok): errors.append('締めの採点の一致が 85% を下回った')
 
+# 打ち消した言い方を、約束と取り違えない。急かしていない短い返事には、別の反応がある / negated promises and plain short answers
+_ng = dict(points=[dict(label='a', keywords=['状態']), dict(label='b', keywords=['サービス'])], ng=[dict(keywords=['必ず'], feedback='ng')], model='')
+for _t, _s in (('状態によります。必ずできるとは言えないので、サービスもご案内します', 2), ('状態を見なくても、必ず取り出せます', 0)):
+    if m.judge_ask(_ng, _t)['score'] != _s: errors.append(f'打ち消しの判定が外れた：{_t}')
+for p in CL['patterns']:
+    if not p.get('plain'): errors.append(f'締め/{p["id"]}: 急かしていない短い返事への反応（plain）がない')
+if 'plain' not in CL['outcome']: errors.append('締め: outcome に plain がない')
+
 # 声かけ：必ず店員から始まる。見える様子に用件を書かず、手本はそのまま話してもらえること
 _ap = m.load_json(ROOT / 'tests' / 'approach_cases.json')['cases']
 _sc = {p.stem: m.load_json(p) for p in (ROOT / 'scenarios').glob('*-*.json')}
@@ -129,7 +137,7 @@ _nat = m.load_json(ROOT / 'tests' / 'natural_cases.json')['sets']
 for _name, _cs in _nat.items():
     _ng = []
     for t, e in _cs:
-        h = [x for x in m.match(t) if x in m.HEARING | {'office', 'setup', 'school_info', 'battery'}]
+        h = [x for x in m.match(t) if x in m.HEARING | {'office', 'setup', 'school_info', 'battery', 'smartphone', 'ai_interest'}]
         if not (set(e.split('|')) & set(h) if e else not h): _ng.append((t, e, h))
     print(f'自然な発言（{_name}） {len(_cs) - len(_ng)} / {len(_cs)}')
     if '-v' in sys.argv:

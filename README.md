@@ -31,6 +31,8 @@ PC の接客を練習し、接客に必要な PC の知識を覚えるための 
 
 アプリ側（`lib/`）はまだ選択式のロールプレイのまま。次に、当てはめの処理（`tools/matcher.py`）を Dart に移し、画面を新しいデザインに合わせる。
 
+仮想の店員に画面を通しで使わせて、聞き取りと採点の外れを数える道具が [`tools/sim/`](tools/sim/README.md) にある。
+
 ## はじめ方 / Setup（Windows・PowerShell）
 
 ```powershell

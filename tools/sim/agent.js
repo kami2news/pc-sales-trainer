@@ -12,7 +12,7 @@ window.simRun=async(p,PH)=>{
   if(de.scrollWidth>innerWidth+1){const bad=qa('main *').find(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).position!=='fixed');uis('横にはみ出す:'+w,(bad?bad.className||bad.tagName:'')+' '+de.scrollWidth+'>'+innerWidth)}
   const t=q('#app').innerText;const m=t.match(/.{0,20}(undefined|NaN|\[object|\{\w+\}).{0,20}/);if(m)uis('壊れた文字:'+w,m[0]);
   for(const b of qa('button,a[href]')){const r=b.getBoundingClientRect();if(!r.width||!r.height)continue;if(!b.innerText.trim()&&!b.getAttribute('aria-label')&&!b.getAttribute('title')&&!b.closest('[aria-hidden]'))uis('名前のないボタン:'+w,b.outerHTML.slice(0,90));
-   if(r.height<24||r.width<24)uis('小さいボタン:'+w,(b.innerText||b.getAttribute('aria-label')||'').slice(0,16)+` ${r.width|0}x${r.height|0}`);
+   if((r.height<24||r.width<24)&&['','none','normal'].includes(getComputedStyle(b,'::after').content))uis('小さいボタン:'+w,(b.innerText||b.getAttribute('aria-label')||'').slice(0,16)+` ${r.width|0}x${r.height|0}`);
    if(b.scrollWidth>b.clientWidth+2&&getComputedStyle(b).overflowX!=='visible'&&getComputedStyle(b).textOverflow!=='ellipsis')uis('ボタンの字切れ:'+w,b.innerText.slice(0,20))}
   const i=q('#in');if(i){const r=i.getBoundingClientRect();if(r.top>=0&&r.bottom<=innerHeight){const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(e&&e!==i&&!i.contains(e)&&!e.contains(i))uis('入力欄が隠れる:'+w,e.className||e.tagName)}else uis('入力欄が画面の外:'+w,`${r.top|0}-${r.bottom|0}/${innerHeight}`)}
   if(w==='聞く'){const L=qa('#log .lr.cu'),l=L[L.length-1],c=q('.comp');if(l&&c){const a=l.getBoundingClientRect(),b=c.getBoundingClientRect();if(a.bottom>b.top+4&&b.top>0&&b.top<innerHeight)uis('お客様の返事が入力欄に隠れる',`${a.bottom|0}>${b.top|0}`);if(a.top<0)uis('お客様の返事が画面の上に外れる',`${a.top|0}`)}}
@@ -53,7 +53,7 @@ window.simRun=async(p,PH)=>{
    if(kind==='ask'){let L=pool.filter(x=>lines(x.v).some(y=>!used.has(y)));if(['expert','normal'].includes(p.skill)){const w=todo.find(n=>L.some(x=>reveals([x.ids[0]]).includes(n.id)&&!R().asked.has(x.ids[0])));if(w)L=L.filter(x=>reveals([x.ids[0]]).includes(w.id)&&!R().asked.has(x.ids[0]))}e=one(L)}
    else e=one(Object.entries(kind==='weak'?PH.WEAK:kind==='chat'?PH.CHAT:PH.SAY).map(([ids,v])=>({ids:ids.split('|'),v})));
    if(!e)break;const b=phrase(e.v);if(!b)continue;const t=dress(b,kind==='ask');await say(t,'聞く');spoke(kind,e.ids,b,t);
-   if(ch(.03)&&q('#takeBack')){const n=R().turn;await click('#takeBack','取り消し');if(R().stage==='hear'&&R().turn>=n)uis('取り消しが効かない','');}
+   if(ch(.03)&&q('#takeBack')){const n=R().turn;out.lines[out.lines.length-1].undone=true;await click('#takeBack','取り消し');if(R().stage==='hear'&&R().turn>=n)uis('取り消しが効かない','');}
    if(ch(.03)&&q('#hint')){await click('#hint','ヒント')}
    if(ch(.05)&&q('#memoT')&&q('#memoT').offsetParent){await click('#memoT','メモ');await click('#memoT','メモ')}
    if(ch(.02)){for(const z of ['😀','a','。。。','<b>テスト</b>','あ'.repeat(600)]){if(R().pending||R().st.over||!q('#in'))break;await say(z,'聞く');if(qa('#log b').some(x=>x.textContent==='テスト'))uis('入力がそのままHTMLになる','')}}
@@ -80,7 +80,7 @@ window.simRun=async(p,PH)=>{
      else{const g=ch(p.know),B=qa('[data-qa]');await click(B[g?x.answer:Math.floor(rnd()*B.length)],'クイズ')}if(q('#qnext'))await click('#qnext','クイズ');else break}}
   if(p.id%4===1){location.hash='#learn';await tick();await tick();audit('知識');const K=D.knowledge.items[p.id>>2<<0?(p.id>>2)%D.knowledge.items.length:0];S0.S.kcard=K.id;S0.S.kcat=K.category;S0.render();audit('知識カード:');
    for(let i=0;i<(K.check||[]).length;i++){const b=qa(`[data-kc="${i}"]`);if(!b.length){uis('確認問題が出ない',K.id);break}const z=S0.S.kchk;await click(b.find(x=>z.ord[i][+x.dataset.j]===K.check[i].answer),'知識')}if(!(S0.ST.mastered||{})[K.id])uis('全問正解でも習得にならない',K.id)}
-  if(p.id%4===2){location.hash='#models';await tick();await tick();audit('機種');const i=q('#mq'),M=D.makers.flatMap(m=>m.models.filter(x=>!x.refOnly)),m=one(M);if(i){const w=ch(.5)?m.name:(m.code||m.id);i.value=w;i.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,30));audit('機種の検索');out.search={w,hit:q('#app').innerText.includes(m.name)}}}
+  if(p.id%4===2){location.hash='#models';await tick();await tick();audit('機種');const i=q('#mq'),M=D.makers.flatMap(m=>m.models.filter(x=>!x.refOnly)),m=one(M);if(i){const w=ch(.5)?m.name:((m.codes||[])[0]||m.name);i.value=w;i.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,30));audit('機種の検索');out.search={w,hit:q('#app').innerText.includes(m.name)}}}
   if(p.id%4===3){location.hash='#home';await tick();await tick();const b=q('#toDrill');if(b){await click(b,'締めの練習');for(let i=0;i<3;i++){const id=R().close.id;let c=0;while(!R().close.end&&c++<3)await say(PH.CLOSE[id][ch(.7)?(p.hold?1:0):2],'締めの練習');if(q('#cNext'))await click('#cNext','締めの練習')}}}
  }catch(e){out.err2=String(e&&e.stack||e).slice(0,300)}
  return out};

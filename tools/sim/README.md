@@ -1,0 +1,16 @@
+# 仮想の店員で試す / Virtual clerks
+
+公開しているのと同じ画面を、性格の違う仮想の店員に通しで使わせて、聞き取り・返事・採点・画面の崩れを数える道具。人が使った感想の代わりにはならない。
+
+*Drives the real pages with scripted virtual clerks to count misheard lines, odd replies, scoring errors and layout problems. It is not a substitute for people trying the app.*
+
+```
+python3 tools/build_web.py
+python3 tools/sim/run.py 1000 /tmp/sim      # PC とカメラで 1000 人ずつ（2 コアで約 30 分）
+python3 tools/sim/report.py /tmp/sim -v     # まとめ。-v で、直す用の外れだけを並べる
+```
+
+- `phrases_pc.py`・`phrases_camera.py`：店員が話す言葉。DB の言い方の例を見る前に書いた
+- **直す用と測る用**：言葉の 1・3・5 番目は直すとき用、2・4・6 番目は測るとき用。測る用の外れは中身を見ない・DB に足さない（足すと、次から実力を測れない）
+- 店員の違い：話し方 7 種（ふつう・ていねい・くだけた・たどたどしい・前置きが長い・短い・音声入力で「？」なし）、腕前 5 種、画面 11 種（320〜1366 px、縦と横）
+- 直した言い方は `db/tests/natural_cases.json` の `sim` に入れてあり、push のたびに確かめる

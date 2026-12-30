@@ -141,9 +141,19 @@ _TELLEND = re.compile(r'(です|ます|ました|ません|でした|ですよ|�
 _TAIL = re.compile(r'.*(?:けど|けれど|ので|んで|が|から)、')
 
 
+_OPENA = re.compile(r'(どんな|どう(?!ぞ|も)|どの(?!よう|メーカー|機種)|どこ(?!でも)|どちら(?!でも|も)|どれ(?!でも|も)|誰|いつ(?!でも)|何(?!か|でも|度か)|なに(?!か)|いくら(?!でも)|いくつ(?!か)).*(ます|です|ました)$|(って|とか|ところ|こと|もの|くらい).*(あります|います|ありました|されます|使います|ですか)$|(って|とか|何か).*(てます|分かります)$|たりします$')
+_CLOSEDA = re.compile(r'か(は|で|に|を|が|も|によ|どうか)|ください|ますので|ますから|変わ|決まり|で決ま|次第|できます|こともあります|場合|私|僕|うち|当店|こちら|お店|みなさん')
+
+
+def _open_ask(sentence):
+    """「？」を付けない話し方（音声入力など）も、聞く言葉と「〜ます」で終われば質問とみなす。 / A question word plus a plain ending"""
+    s = _PUNCT.sub('', _flat(sentence))
+    return len(s) <= 32 and bool(_OPENA.search(s)) and not _CLOSEDA.search(s)
+
+
 def asks(sentence, mark=''):
     """質問や、聞かせてほしいと頼む文か。 / Is this sentence a question or a request to be told?"""
-    if '？' in mark or '?' in mark:
+    if '？' in mark or '?' in mark or (not mark and _open_ask(sentence)):
         return True
     s = normalize(sentence, strip_endings=False)
     return bool(_ASKEND2.search(s)) or any(normalize(w, strip_endings=False) in s for w in COMMON['askWords'])
@@ -194,9 +204,20 @@ def is_telling(text):
     return bool(parts) and all(not asks(p, m) and _TELLS.search(_PUNCT.sub('', _flat(p))) for p, m in parts)
 
 
+def _prefer_ask(text, h):
+    """質問の文に、相づちや説明の言葉がまざっていても、聞いたことのほうを受け取る。 / A question containing a nod is still a question"""
+    p = split_parts(text)
+    if not h or len(p) != 1 or not asks(*p[0]):
+        return h
+    ex = h[0] == 'explain' and not jargon(text) and not _PUNCT.sub('', _flat(text)).endswith('ね')
+    if not ex and h[0] not in ('acknowledge', 'thanks'):
+        return h
+    return _ask_hits(p[0][0])[:1] or h
+
+
 def match(text):
     """聞きたいことの id の並び。言い切りの文だけなら、聞き出す話題は外す。"""
-    h = match_all(text)
+    h = _prefer_ask(text, match_all(text))
     if h and is_telling(text):
         h = [x for x in h if x not in HEARING] or match_one(text, lambda i: i not in HEARING)[:1]
     return h
@@ -312,6 +333,14 @@ def is_question(text):
     return bool(re.search(r'(か|かね|かな|でしょう)$', s)) or len(s) <= 4
 
 
+def is_noise(text):
+    return not re.search(r'[ぁ-んァ-ヶ一-龠]{2}', text) or bool(re.search(r'(.)\1{7}', text))
+
+
+def heard_enough(sc, ids):
+    return coverage(sc, ids) >= COMMON['patience']['enough']
+
+
 def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     """お客様の返事と評価を、DB の決まった文から組み立てる。
     asked：これまでに当たった聞きたいこと、revealed：聞き出せた要望、turn：何回目のやりとりか（1 から）、
@@ -322,6 +351,8 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     who = pe['defaultSpeaker']
     asked = set(asked)
     hits = match(text)
+    if any(h not in SOCIAL for h in hits):
+        hits = [h for h in hits if h != 'greet']  # 本題を聞かれたら、来店の用件をもう一度言わない / the topic wins over the greeting
     biz = [h for h in hits if KIND[h] not in ('talk', 'chat') or h in TOPIC]
     lines, reveals, notes = [], [], []
 
@@ -333,14 +364,18 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
         told = normalize(''.join(p + '。' for p, m in split_parts(text) if not asks(p, m)), strip_endings=False)
         cue = cue and (not biz or any(normalize(c, strip_endings=False) in told for c in chat['cues']))  # 質問の中の言葉は、受け止めに数えない
         received = cue or not biz or any(KIND[h] == 'chat' or h == 'acknowledge' for h in hits)
-        if received:
+        noise = not hits and not cue and is_noise(text)  # 絵文字や 1 文字だけの入力は、受け止めたことにしない / noise is not a reaction
+        if noise:
+            pass
+        elif received:
             st['rapport'] += 1
             notes.append(dict(intent=None, quality='good', feedback=chat['notes']['asideBack' if biz else 'asideOnly']))
             if not biz:
                 lines.append(dict(speaker=who, text=pe['asides'][st['aside']]['follow'], kind='follow'))
         else:
             notes.append(dict(intent=None, quality='tip', feedback=chat['notes']['asideIgnored']))
-        st['aside'] = -1
+        if not noise:
+            st['aside'] = -1
     if not hits and not lines and not is_question(text):
         lines = [dict(speaker=who, text=COMMON['heard'][0])]
         notes.append(dict(intent=None, quality='info', feedback=COMMON['heardFeedback']))
@@ -356,7 +391,7 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
         hits = [hits[1], hits[0]] + hits[2:]
     # 雑談には先に答える（「寒いですね。今日は…」→ 寒さの返事が先）/ answer small talk first
     hits = [h for h in hits if KIND[h] == 'chat'] + [h for h in hits if KIND[h] != 'chat']
-    answered, repeat = [], False
+    answered, repeat, cool = [], False, False
     for iid in list(hits):
         if iid in asked and (answered or (biz and KIND[iid] == 'chat')):
             continue  # 2 番目以降が聞き済みなら、くり返さない / don't repeat an already-answered secondary hit
@@ -387,6 +422,7 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
             st['chats'] += 1
             if iid not in asked and r.get('rapport', 1):
                 st['rapport'] += r.get('rapport', 1)
+            cool = cool or not r.get('rapport', 1)  # 雑談どころではないお客様は、その回に打ち明けない / no confiding right after a cold reply
         if not (KIND.get(iid) == 'chat' and r.get('rapport') == 0 and biz):
             lines.append(dict(speaker=r.get('speaker', who), text=t))  # 急ぐお客様は本題にだけ答える / hurried: answer the question only
         reveals += r.get('reveals', [])
@@ -403,7 +439,7 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
         notes.append(dict(intent=None, quality='tip', feedback=chat['notes']['overChat']))
         st['nudged'] += 1
         st['run'] = 0
-    elif pe.get('confide') and not st['confided'] and turn >= 2 and st['rapport'] >= pe.get('confideAt', 2):
+    elif pe.get('confide') and not st['confided'] and not cool and turn >= 2 and st['rapport'] >= pe.get('confideAt', 2):
         # 打ち解けると、自分から話してくれる / at ease, the customer volunteers something
         extra = dict(speaker=who, text=pe['confide'], kind='confide')
         reveals.append('story')
@@ -429,6 +465,10 @@ def reply(scenario_id, text, asked=(), revealed=(), turn=1, state=None):
     if extra and extra['kind'] == 'nudge': cost += c['nudge']
     if st['rapport'] >= 2: cost -= c['rapportBonus']
     spend(sc, st, cost, lines, notes)
+    if st['over'] and heard_enough(sc, list(revealed) + reveals):  # 大事なことを聞けていれば、時間切れを失敗と言わない
+        for x in notes:
+            if x['feedback'] == COMMON['patience']['notes']['over']:
+                x.update(quality='good', feedback=COMMON['patience']['notes']['overOk'])
     return dict(intents=hits, lines=lines, reveals=sorted(set(reveals)), notes=notes, state=st)
 
 
@@ -448,6 +488,9 @@ def next_ask(sc, turn, last_intents=(), done=()):
     return None
 
 
+_NEGA = re.compile(r'^.{0,10}?(とは(言|い)|とは限|とはかぎ|とまでは|わけでは|わけじゃ|保証は|約束は)')
+
+
 def judge_ask(ask, answer):
     """逆質問への店員の答えを採点する。ng に当たれば 0 点。points の当たりが need 以上で 2 点、1 つ以上で 1 点。"""
     n = normalize(answer, strip_endings=False)
@@ -456,8 +499,12 @@ def judge_ask(ask, answer):
         k = normalize(k, strip_endings=False)
         return bool(k) and k in n
 
+    def bad(k):  # 「必ずできるとは言えません」のような打ち消しは、言い切りと数えない / a negated promise is not a promise
+        k = normalize(k, strip_endings=False)
+        return bool(k) and any(not _NEGA.search(n[m.end():m.end() + 16]) for m in re.finditer(re.escape(k), n))
+
     for g in ask.get('ng', []):
-        if any(has(k) for k in g['keywords']):
+        if any(bad(k) for k in g['keywords']):
             return dict(score=0, covered=[], missing=[p['label'] for p in ask['points']], feedback=g['feedback'], model=ask['model'])
     covered = [p['label'] for p in ask['points'] if any(has(k) for k in p['keywords'])]
     missing = [p['label'] for p in ask['points'] if p['label'] not in covered]
@@ -480,7 +527,19 @@ def judge_closing(pattern, pressure, answer):
 # ---- 声かけ / the first approach ----
 APPROACH = load_json(ROOT / 'common' / 'approach.json')
 _NOTPUSH = re.compile(r'(決め|買わ|買い|契約し)なく')
-_OPENQ = re.compile(r'どんな|どういう|どういった|どのような|何に使|なにに使|何用|どうされ|どうかされ')
+_OPENQ = re.compile(r'用ですか|どんな|どういう|どういった|どのような|何に使|なにに使|何用|どうされ|どうかされ')
+
+
+_VAGUE = re.compile(r'(何か|なにか|なんか)(お手伝い|お困り|手伝)|(お伺い|伺い|お聞き)(し)?ましょう')
+_HELLO = re.compile(r'^(いらっしゃいませ|こんにちは|こんばんは|おはようございます|あ、じゃあ|あ|えっと|えーっと|あのー?|その(?=、)|ちなみに|では|ってことは|すみません)[、。!！…]*')
+_POINT = re.compile(r'^(それ|これ|その|この|そちら|こちら|あちら)(?![、,]?(あと|後|へん|辺|近|たび|度|節))(?!、)|^(それ|これ|そちら|こちら)、')
+
+
+def points_at(ap, text):
+    """目の前のものを指しているか。 / Does the line point at what the customer is looking at?"""
+    if _POINT.search(re.sub('^すみません、', '', _HELLO.sub('', text))):
+        return True
+    return is_telling(text) and any(w in ap['target'] and w in text for w in ('ノート', 'パソコン', 'ゲーミング', '展示機', 'ポップ', 'カメラ', 'レンズ', '箱', '棚', 'ズーム'))
 
 
 def approach_kind(ap, text):
@@ -492,8 +551,13 @@ def approach_kind(ap, text):
     K = APPROACH['kinds']
     if has(K['push']['keywords']):
         return 'push'
-    if has(K['touch']['keywords'] + ap['words']):
+    vague = bool(_VAGUE.search(text))  # 「何かお手伝いしましょうか」は、見ているものにふれていない / a generic offer
+    if has([k for k in K['touch']['keywords'] if not vague or not re.search('手伝|お困り', k)] + ap['words']):
         return 'touch'
+    if not vague and points_at(ap, text):
+        return 'touch'
+    if vague:
+        return 'search'
     if has(K['leave']['keywords']):
         return 'leave'
     h = match(text)

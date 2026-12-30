@@ -422,7 +422,11 @@ a.mu{text-decoration:none;color:inherit}.mu.ch{border-color:var(--brand-stroke);
  html.kb .segs,html.kb .memobar,html.kb .bnav,html.kb .scene .date{display:none}
 }
 /* 背の低い画面（スマホ横） / short screens */
-@media(max-height:480px){.side{padding-top:4px;padding-bottom:4px}.side nav,.rtl{gap:0}.rtl{padding-top:4px}.side nav a,.rtb{min-height:48px;gap:0}.scene p{font:600 16px/24px var(--font-sans)}.comp .top{min-height:0}.memobar,.persona{display:none!important}}
+@media(max-height:480px){.side{padding-top:4px;padding-bottom:4px}.side nav,.rtl{gap:0}.rtl{padding-top:4px}.side nav a,.rtb{min-height:48px;gap:0}.scene p{font:600 16px/24px var(--font-sans)}.comp .top{min-height:0}.memobar,.persona,.stick{display:none!important}.lr{padding-top:8px;padding-bottom:8px}}
+/* スマホ横は、様子とボタンを 1 行にまとめて、会話の場所を広げる / phone landscape: one row of controls, more room for the talk */
+@media(max-height:480px) and (min-width:700px){.hear form.comp:has(.acts){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px}.hear form.comp>.acts{margin:0 0 8px;padding:0}.hear form.comp>.acts:first-child,.hear form.comp>.box{grid-column:1/-1}}
+/* とても狭い画面（320 px）では、つながった言葉も折り返す / let long phrases wrap on 320 px screens */
+@media(max-width:359px){.nw,.mcs span{white-space:normal}}
 @media(prefers-reduced-motion:no-preference){.lr:last-child{animation:in var(--duration-normal) ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 /* 売り場の切り替え / department switch */
 .dbtn{display:flex;border:1px solid var(--stroke);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer;font-weight:600;white-space:nowrap}
