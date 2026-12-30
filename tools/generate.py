@@ -6,7 +6,7 @@ Generate concrete scenarios from templates × variants.
 
 型の書き方は db/README.md の「場面の型」。
 """
-import importlib, json, re, sys
+import hashlib, importlib, json, re, sys
 from pathlib import Path
 
 # 売り場ごとに、DB の場所と条件（rules_*.py）が違う / each department has its own DB folder and rules
@@ -16,13 +16,15 @@ DEPTS = {'pc': ('db', 'rules_pc'), 'camera': ('db/camera', 'rules_camera')}
 
 
 def use(dept):
-    global DB, TEMPLATES, OUT, COMMON, APPROACH, CLOSING, INTENTS, RULES
+    global DB, TEMPLATES, OUT, COMMON, APPROACH, CLOSING, INTENTS, RULES, SHELF
     db, rules = DEPTS[dept]
     DB = ROOT / db
     TEMPLATES, OUT = DB / 'templates', DB / 'scenarios'
     j = lambda n: json.loads((DB / 'common' / n).read_text(encoding='utf-8'))
     COMMON, APPROACH, CLOSING, INTENTS = j('dictionary.json'), j('approach.json'), j('closing.json'), j('intents.json')['intents']
     RULES = importlib.import_module(rules)
+    # 売り場の棚。あれば、提案は「棚から絞る → 比べる」になる / the shared shelf, if this department has one
+    SHELF = j('shelf.json')['machines'] if (DB / 'common/shelf.json').exists() else None
 
 
 def first_sentence(text):
@@ -101,6 +103,80 @@ def choose(rows, prefer=None):
     return b, near, poor
 
 
+SHELF_N = 12
+MK_ORDER = ['FMV', 'NEC', 'dynabook', 'VAIO', 'Lenovo', 'Dell', 'HP', 'ASUS', 'Acer', 'MSI', 'GIGABYTE', 'Microsoft']
+
+
+def shelf_of(base, sid, k, ctx, prefer=None):
+    """棚から、このお客様に見せる売り場の 12 台を決める。合う 1〜4 台・惜しい 3〜4 台・合わない残り。
+    いつ作っても同じ並びになるよう、くじの代わりに場面の id で順番を決める。
+    Pick the 12 machines on show for this customer: some that fit, some near misses, the rest not suitable."""
+    pool = [c for c in SHELF if (c['kind'] != 'desktop' or base in ('gaming', 'video')) and (c['kind'] != 'aio' or base in ('senior', 'photo', 'family'))
+            and (not c.get('gpu') or base in ('gaming', 'video')) and ('minBattery' not in k or c.get('battery'))]
+    rows = evaluate(pool, k, ctx)
+    lot = lambda r: hashlib.sha1((sid + r['c']['id']).encode()).hexdigest()
+    # 本命のお手本：条件をすべて満たす中で、手ごろなもの。Arm と 256 GB は、ほかに候補があれば後にする
+    cost = lambda r: r['c']['price'] + (5 if r['c'].get('arch') == 'arm' else 0) + (3 if r['c']['ssd'] < 500 else 0)
+    good = sorted([r for r in rows if r['fit'] == 2], key=lambda r: (-(r['c'].get(prefer) or 0) if prefer else 0, cost(r)))
+    if not good:
+        raise ValueError('本命になる機種（条件をすべて満たす機種）が棚にない')
+    L = []
+
+    def add(cands, n):
+        for r in cands:
+            if n <= 0 or len(L) >= SHELF_N:
+                return
+            if r in L or any(x['c']['short'] == r['c']['short'] for x in L) or sum(x['c']['mk'] == r['c']['mk'] for x in L) >= 3:
+                continue
+            L.append(r)
+            n -= 1
+    add(good[:1], 1)
+    # 大きさや GPU で選ぶお客様には、その順に上のものを並べておく / keep the strongest rivals when one trait decides
+    add(good[1:3] if prefer else [], 2)
+    add(sorted(good[1:], key=lot), 4 - len(L))
+    add(sorted([r for r in rows if r['fit'] == 1], key=lot), 4)
+    poor = sorted([r for r in rows if r['fit'] == 0], key=lambda r: (min(len(r['v']), 3), lot(r)))
+    add(poor[::2], 4)
+    add(sorted(poor, key=lot), SHELF_N)
+    add(sorted(rows, key=lambda r: (r['fit'] == 2, lot(r))), SHELF_N)
+    b = good[0]
+    # お手本の 3 台：本命と、条件に合うか惜しい 2 台（本命とちがうメーカーを先に） / the model shortlist
+    rest = sorted([r for r in L if r is not b and r['fit'] > 0], key=lambda r: (-r['fit'], -(r['c'].get(prefer) or 0) if prefer else 0, r['c']['mk'] == b['c']['mk'], abs(r['c']['price'] - b['c']['price'])))
+    model = [b] + rest[:2]
+    if len(model) < 3:
+        raise ValueError('比べる 3 台（合うか惜しい機種）がそろわない')
+    L.sort(key=lambda r: (MK_ORDER.index(r['c']['mk']), r['c']['size'] or 99, r['c']['price']))
+    return b, model, L
+
+
+def compare_note(c, b, prefer):
+    """条件をすべて満たすが、お手本の本命ではない機種に添えるひと言。 / how a second full match differs from the model pick"""
+    if prefer == 'size' and b['size'] > c['size']:
+        return f"画面は {b['short']} の方が大きいので、見やすさの違いも一緒に見てもらいましょう。"
+    if prefer == 'gpuRank' and b.get('gpuRank', 0) > c.get('gpuRank', 0):
+        return f"GPU の性能は {b['short']} の方が上なので、違いも伝えましょう。"
+    if prefer == 'ssd' and b['ssd'] > c['ssd']:
+        return f"保存容量は {b['short']} の方が多いので、違いも伝えましょう。"
+    d = round(c['price'] - b['price'])
+    if d >= 1:
+        return f"同じ条件なら {b['short']} の方が {d} 万円ほど安いので、値段の差に見合う良さを添えて伝えましょう。"
+    if c.get('arch') == 'arm':
+        return 'Snapdragon（Arm）なので、使うソフトや周辺機器が動くかを先に確かめましょう。'
+    if c['ssd'] < 500 <= b['ssd']:
+        return f"保存容量は {c['ssd']} GB なので、写真や動画をどれくらい入れるかを確かめましょう。"
+    return ''
+
+
+def points_of(row, keys, ctx):
+    """選んだ機種で話すこと。合わない条件は、良さとして言わず、先に伝えることとして出す。
+    Talking points for whichever machine was picked; an unmet condition is worded as something to disclose."""
+    out = {}
+    for key in keys:
+        v = [x for x in row['v'] if x[1] == key]
+        out[key] = '先に伝える：' + v[0][2] if v else RULES.POINT[key](row['c'], ctx)
+    return out
+
+
 def feedback(row, ctx, k):
     c = row['c']
     if not row['v']:
@@ -165,8 +241,14 @@ def build(t, var):
                 responses[iid] = d
                 break
 
-    rows = evaluate(t['candidates'], k, ctx)
-    b, near, poor = choose(rows, var.get('preferBy'))
+    shelf = None
+    if SHELF:
+        b, model, shelf = shelf_of(t['id'], f"{t['id']}-{var['id']}", k, ctx, var.get('preferBy'))
+        near = model[1]
+        poor = near
+    else:
+        rows = evaluate(t['candidates'], k, ctx)
+        b, near, poor = choose(rows, var.get('preferBy'))
     shown = sorted([b, near, poor], key=lambda r: r['c']['id'])
     keys = []
     for ck in k:
@@ -174,7 +256,7 @@ def build(t, var):
         if key and key not in keys and not (key == 'monitor' and b['c'].get('kind') == 'desktop'):
             keys.append(key)
     candidates = []
-    for r in shown:
+    for r in [] if shelf else shown:
         fb, fit = feedback(r, ctx, k), r['fit']
         if fit == 2 and r is not b:
             # 本命は 1 台だけ。同じく条件を満たす機種は「比べる候補」にして、本命との違いを書く
@@ -200,10 +282,42 @@ def build(t, var):
     for n, i in enumerate(order):
         p = dict(points[i]); p['id'] = f't{n + 1}'; talk.append(p)
 
+    proposal = dict(rules=k, conditions=RULES.conditions_of(keys, k, ctx))
+    if shelf:
+        # 名前・仕様・値段は common/shelf.json にある。ここには、このお客様への合い方だけを書く / only the fit is stored here
+        # 同じ形の文は notes に 1 回だけ書き、値の所を {v} にする（データを軽くするため。画面側で組み立て直す）
+        # Repeated sentences are interned once with {v} for the value; the app rebuilds them
+        notes = []
+
+        def intern(text, value):
+            x = text.replace(value, '{v}')
+            if x not in notes:
+                notes.append(x)
+            return notes.index(x)
+        proposal['shelf'] = []
+        for r in shelf:
+            ck = checks_of(r, keys, ctx)
+            val = {c['key']: c['value'] for c in ck}
+            x = dict(id=r['c']['id'], fit=r['fit'], checks=[[c['status'], c['value'], intern(c['note'], c['value'])] for c in ck],
+                     points={key: intern(p, val[key]) for key, p in points_of(r, keys[:4], ctx).items()})
+            more = compare_note(r['c'], b['c'], var.get('preferBy')) if r['fit'] == 2 and r is not b else ''
+            if more:
+                x['more'] = more
+            proposal['shelf'].append(x)
+        proposal['notes'] = notes
+        proposal['model'] = [r['c']['id'] for r in model]
+        # 絞り込みは、棚の何番目が当てはまるか / filters list positions on the shelf
+        pos = {r['c']['id']: i for i, r in enumerate(shelf)}
+        proposal['filters'] = [dict(g=f['g'], t=f['t'], at=[pos[i] for i in f['ids']]) for f in RULES.filters([r['c'] for r in shelf])]
+    else:
+        proposal['candidates'] = candidates
+    proposal['talkPoints'] = talk
+
     concern = render(t['concerns'][var['concern']], ctx)
     ordered = [p for p in talk if p['bestFirst']] + [p for p in talk if p['relevant'] and not p['bestFirst']]
     flow = [f"店員から声をかける。「{APPROACH['bases'][t['id']]['model']}」", render(t['flowAsk'], ctx),
-            f"{b['c']['name']} を本命に、{near['c']['name']} を比べる 1 台にする。",
+            *([f"売り場の {len(shelf)} 台から、{'・'.join(r['c']['name'] for r in model)} の {len(model)} 台に絞る。", f"{b['c']['name']} を本命にして、違いを見比べてもらう。"] if shelf else
+              [f"{b['c']['name']} を本命に、{near['c']['name']} を比べる 1 台にする。"]),
             '「' + '」→「'.join(RULES.KEY_LABEL[p['key']] for p in ordered) + '」の順に話す。',
             render(t['closing'], ctx)]
     remember = [render({x: y for x, y in r.items() if x != 'when'}, ctx) for r in t['remember'] if when_ok(r, chosen)][:3]
@@ -270,7 +384,7 @@ def build(t, var):
         approach=approach_of(t['id'], chosen, mood_id),
         opening=opening,
         needs=needs, responses=responses, customerAsks=asks,
-        proposal=dict(rules=k, conditions=RULES.conditions_of(keys, k, ctx), candidates=candidates, talkPoints=talk),
+        proposal=proposal,
         concern=concern, closing=closing_of(t['id'], var['id']), modelFlow=flow, remember=remember,
     )
 
@@ -303,7 +417,8 @@ def main(check=False, dept='pc'):
             out[f'{s["id"]}.json'] = s
             index.append(dict(id=s['id'], base=s['base'], title=s['title'], variant=s['variant'], difficulty=s['difficulty'],
                               summary=s['summary']))
-    note = '機種はすべて練習用の架空のものです。価格は練習用の目安で、実際の販売価格ではありません。'
+    note = ('機種はメーカーと形までを示した練習用のものです。主な仕様は機種 DB の実在の構成に合わせています。価格と在庫は練習用で、実際の値札ではありません。' if SHELF else
+            '機種はすべて練習用の架空のものです。価格は練習用の目安で、実際の販売価格ではありません。')
     out['index.json'] = dict(version='2026-12-01', note=note, count=len(index), scenarios=index)
     text = {n: json.dumps(v, ensure_ascii=False, indent=1) + '\n' for n, v in out.items()}
     if check:

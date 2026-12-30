@@ -22,9 +22,9 @@ const undoLabel=(t,d)=>{const nm=id=>mById(id)?.name||'';
   if(d.mfx)return '条件を外す';if(d.muse)return USES.find(u=>u[0]===d.muse)[1]+' で絞る';
   if(d.msel)return `${nm(d.msel)} を${S.msel.includes(d.msel)?'外す':'選ぶ'}`;if(d.mleft)return '並びを替える';if(d.madd)return '機種を足す';if(d.msrt)return '並べ替える';
   return{mclear:'すべて外す',mfclr:'条件をすべて外す',mqclr:'検索を消す'}[t.id]}
- if(S.view==='play'&&R){if(d.pickc)return R.pickId===d.pickc?'':'本命を選ぶ';if(d.tp)return '話す順を選ぶ';if(d.con)return '答えを選ぶ';if(d.act)return ACTL[d.act];if(d.fix)return '意味を選び直す';
+ if(S.view==='play'&&R){if(d.short)return R.short.includes(d.short)?'候補から外す':R.short.length<SHMAX?'候補に入れる':'';if(d.pickc)return R.pickId===d.pickc?'':'本命を選ぶ';if(d.tp)return '話す順を選ぶ';if(d.con)return '答えを選ぶ';if(d.act)return ACTL[d.act];if(d.fix)return '意味を選び直す';
   if(t.id==='toExplain')return R.pickId?'説明に進む':'';if(t.id==='toConcern')return R.pending||R.order.length<2?'':'この順で話す';
-  return{toCmp:'提案に進む',apWatch:'少し離れて様子を見る'}[t.id]}
+  return{toCmp:'提案に進む',sfClr:'絞り込みを外す',shGo:R.short.length<2?'':'比べる',shBack:'選び直す',apWatch:'少し離れて様子を見る'}[t.id]}
  if(t.id==='wclear')return '一覧を空にする'};
 let undoSay=null;
 document.addEventListener('click',e=>{const t=e.target.closest('button');undoSay=null;if(!t||t.disabled||t.closest('#find'))return;const d=t.dataset,l=undoLabel(t,d);
@@ -34,7 +34,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');undoSay
  // 新しい練習を始めたとき・点が決まったときは、前の会話には戻さない / a new or finished session clears the history
  if(d.start||/^(toResult|apDrill|apNext|apAgain|toDrill|cNext|anyone)$/.test(t.id))HI.play=[]},true);
 document.addEventListener('submit',()=>{const v=$('#in')?.value.trim();if(v&&S.view==='play')undoPush(`「${v.slice(0,12)}${v.length>12?'…':''}」と話す`,{say:v})},true);
-document.addEventListener('change',e=>{if(e.target.id==='msort2')undoPush('並べ替える')},true);
+document.addEventListener('change',e=>{if(e.target.id==='msort2')undoPush('並べ替える');if(e.target.dataset?.sf)undoPush('仕様で絞る')},true);
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(undoSay){toast(undoSay,true);undoSay=null}
  if(t.id==='undoBtn'||t.id==='undoT'){undo();if(t.id==='undoBtn')$('#undoBtn')?.focus({preventScroll:true})}if(t.id==='findBtn')openFind()});
 

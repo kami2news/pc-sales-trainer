@@ -158,6 +158,22 @@ def check():
             errors.append(f'{tag}/{mid}: 元モデル「{b}」のメーカーが違う')
         elif models[b][1].get('original'):
             errors.append(f'{tag}/{mid}: 元モデル「{b}」が店オリジナルになっている（通常モデルを指す）')
+    # 練習用の棚：形と主な仕様が、機種 DB に実在する構成か。価格と型番の組み合わせは持たない / shelf specs must exist in the DB
+    shelf = json.loads((ROOT.parent / 'common/shelf.json').read_text(encoding='utf-8'))['machines']
+    real = {}
+    for tag, m in models.values():
+        real.setdefault((tag, m['display'].get('inch'), m['cpu'], m['memoryGB'], m['storageGB'], m['weightKg'], m.get('gpu') or None), []).append(m)
+    for x in shelf:
+        if x['kind'] == 'desktop':
+            continue
+        hits = real.get((x['mk'].lower(), x['size'], x['cpuName'], x['mem'], x['ssd'], x['weight'], x.get('gpu')), [])
+        if not any(bool(m['opticalDrive']) == x['disc'] and bool(m['display'].get('touch')) == x['touch'] and bool(m['copilotPlus']) == x['copilot'] and
+                   x['battery'] in (None, m['batteryVideoHours']) for m in hits):
+            errors.append(f'shelf/{x["id"]}: 機種 DB に同じ構成がない（{x["name"]}・{x["cpuName"]}・{x["mem"]} GB・{x["ssd"]} GB・{x["weight"]} kg）')
+    for k in ('id', 'name'):
+        if len({x[k] for x in shelf}) != len(shelf):
+            errors.append(f'shelf: {k} が重複している')
+    report.append(f'練習用の棚 {len(shelf)} 台（{len({x["mk"] for x in shelf})} メーカー）、形と仕様は機種 DB と一致')
     report.append(f'機種 {total} 件（うち比較用の元モデル {sum(m.get('refOnly') is True for _, m in models.values())} 件・量販店オリジナル {originals} 件・元モデルと紐づけ {linked} 件、CPU {len(cpus)} 種）。未確認の項目：' +
                   '、'.join(f'{k} {v}' for k, v in unknown.items() if v))
     return errors, report

@@ -11,3 +11,4 @@ sys.path.insert(0, str(HERE))
 for name in ['student', 'senior', 'family', 'video', 'urgent', 'aipc', 'gaming', 'biz', 'photo']:
     runpy.run_path(str(HERE / f'{name}.py'), run_name='__main__')
     print(f'templates/{name}.json')
+runpy.run_path(str(HERE / 'shelf.py'), run_name='__main__')

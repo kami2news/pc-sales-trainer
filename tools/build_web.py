@@ -6,7 +6,11 @@ Build the web app: one data file and one page per department (PC, camera), shari
 """
 import hashlib
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import rules_pc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'web'
@@ -35,6 +39,7 @@ def data_of(d):
     index = load(d['db'] + '/scenarios/index.json')['scenarios']
     return dict(
         dict=load(c + 'dictionary.json'), intents=load(c + 'intents.json')['intents'], closing=load(c + 'closing.json'), approach=load(c + 'approach.json'),
+        **({'shelf': [rules_pc.card(x) for x in load('db/common/shelf.json')['machines']]} if d['id'] == 'pc' else {}),
         scenarios=[load(f"{d['db']}/scenarios/{e['id']}.json") for e in index],
         cpus=load('db/products/cpus.json')['cpus'] if d['id'] == 'pc' else [], makers=makers,
         knowledge=load(d['content'] + '/knowledge.json'), quiz=load(d['content'] + '/quiz.json'))

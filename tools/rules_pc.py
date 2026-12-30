@@ -7,13 +7,47 @@ OFFICE_NAME = {'none': 'Office なし', 'home': 'Office Home 2024', 'hb': 'Offic
 OFFICE_RANK = {'none': 0, 'home': 1, 'hb': 2}
 
 
+def gb(n):
+    return f'{n} GB' if n < 1000 else f'{round(n / 1000)} TB'
+
+
+def card(c):
+    """売り場の棚の札：いつも出す 4 行と、付いているときだけ出す札。 / the shelf card: four lines plus tags"""
+    form = {'note': f"{c['size']:g} 型・約 {c['weight']} kg", 'aio': f"{c['size']:g} 型の一体型"}.get(c['kind'], '本体のみ（モニター別）')
+    tags = [x for x, on in ((f"電池 約 {c['battery']:g} 時間" if c.get('battery') else '', True), ('タッチ対応', c['touch']), ('CD・DVD', c['disc']),
+                            ('Copilot+ PC', c['copilot']), ('Windows 11 Pro', c['pro']), ('' if c['stock'] else f"取り寄せ {c['arrive']}", True)) if x and on]
+    return dict(id=c['id'], mk=c['mk'], name=c['name'], short=c['short'], price=c['priceLabel'], tags=tags,
+                specs=[c['cpu'] + (f"・{c['gpu']}" if c.get('gpu') else ''), f"メモリ {gb(c['mem'])}・SSD {gb(c['ssd'])}", form, OFFICE_NAME[c['office']]])
+
+
+def filters(L):
+    """売り場の棚を仕様で絞るボタン。棚を分けられるものだけ残す。どのお客様でも同じ決め方なので、答えのヒントにはならない。
+    Neutral spec filters: the same rules for every customer, keeping only those that split the shelf."""
+    note = lambda c: c['kind'] == 'note'
+    F = [('画面', '14 型まで', lambda c: note(c) and c['size'] < 15), ('画面', '15 型以上', lambda c: c['size'] >= 15), ('画面', '一体型・タワー型', lambda c: not note(c)),
+         ('重さ', '1.3 kg まで', lambda c: note(c) and c['weight'] <= 1.3), ('重さ', '1.7 kg まで', lambda c: note(c) and c['weight'] <= 1.7),
+         ('メモリ', '16 GB 以上', lambda c: c['mem'] >= 16), ('メモリ', '32 GB 以上', lambda c: c['mem'] >= 32),
+         ('SSD', '512 GB 以上', lambda c: c['ssd'] >= 500), ('SSD', '1 TB 以上', lambda c: c['ssd'] >= 1000),
+         ('Office', 'あり', lambda c: c['office'] != 'none'), ('Office', 'Outlook もあり', lambda c: c['office'] == 'hb'), ('Office', 'なし', lambda c: c['office'] == 'none'),
+         *[('価格', f'{n} 万円台まで', lambda c, n=n: c['price'] < n + 1) for n in (10, 15, 20, 25, 30)],
+         ('CPU', 'Intel', lambda c: c['maker'] == 'intel'), ('CPU', 'AMD', lambda c: c['maker'] == 'amd'), ('CPU', 'Snapdragon', lambda c: c['maker'] == 'qualcomm'),
+         ('そのほか', '専用 GPU', lambda c: c.get('gpuName')), ('そのほか', 'CD・DVD', lambda c: c['disc']), ('そのほか', 'タッチ', lambda c: c['touch']),
+         ('そのほか', 'Copilot+ PC', lambda c: c['copilot']), ('そのほか', 'Windows 11 Pro', lambda c: c['pro']), ('そのほか', '今日持ち帰れる', lambda c: c['stock'])]
+    out = []
+    for g, label, f in F:
+        ids = [c['id'] for c in L if f(c)]
+        if 0 < len(ids) < len(L) and not any(x['g'] == g and x['ids'] == ids for x in out):
+            out.append(dict(g=g, t=label, ids=ids))
+    return out
+
+
 def specs(c):
     s = []
     s.append(c['cpu'])
     if c.get('gpuName'):
         s.append(c['gpuName'])
     s.append(f"メモリ {c['mem']} GB")
-    s.append(f"SSD {c['ssd']} GB" if c['ssd'] < 1000 else f"SSD {c['ssd'] // 1000} TB")
+    s.append(f"SSD {gb(c['ssd'])}")
     if c.get('kind', 'note') == 'note':
         s.append(f"{c['size']} 型・約 {c['weight']} kg")
     elif c['kind'] == 'aio':
@@ -25,7 +59,7 @@ def specs(c):
     if 'disc' in c:
         s.append('CD・DVD ドライブあり' if c['disc'] else 'CD・DVD ドライブなし')
     if c.get('touch'):
-        s.append('タッチ・ペン対応')
+        s.append('タッチ対応')
     s.append(OFFICE_NAME[c.get('office', 'none')] + ('付き' if c.get('office', 'none') != 'none' else ''))
     if c.get('copilot'):
         s.append('Copilot+ PC')
@@ -50,7 +84,7 @@ def violations(c, k, ctx):
     if 'needGpu' in k and k['needGpu'] and not c.get('gpuName'):
         v.append(('hard', 'gpu', f"専用 GPU がなく、{ctx['gpuReasonShort']}には力不足です。"))
     if 'minSsd' in k and c['ssd'] < k['minSsd']:
-        v.append(('soft', 'ssd', f"保存容量 {c['ssd']} GB では、{ctx['ssdReasonShort']}を入れると足りなくなりがちです。"))
+        v.append(('soft', 'ssd', f"保存容量 {gb(c['ssd'])} では、{ctx['ssdReasonShort']}を入れると足りなくなりがちです。"))
     if 'office' in k:
         need, have = OFFICE_RANK[k['office']], OFFICE_RANK[c.get('office', 'none')]
         if have < need:
@@ -78,7 +112,7 @@ def violations(c, k, ctx):
     if k.get('needCopilot') and not c.get('copilot'):
         v.append(('hard', 'copilot', f"Copilot+ PC ではないので、{ctx['aiShort']}の機能が使えません。"))
     if k.get('needTouch') and not c.get('touch'):
-        v.append(('soft', 'touch', f"タッチやペンに対応しておらず、{ctx['touchReasonShort']}には向きません。"))
+        v.append(('soft', 'touch', f"画面のタッチに対応しておらず、{ctx['touchReasonShort']}には向きません。"))
     if k.get('needDisc') and not c.get('disc'):
         v.append(('soft', 'disc', f"CD・DVD ドライブがなく、{ctx['discReasonShort']}には外付けのドライブを別に買うことになります。"))
     if k.get('needPro') and not c.get('pro'):
@@ -93,7 +127,7 @@ GOOD = {
     'mem': lambda c, ctx: f"メモリ {c['mem']} GB で{ctx['memReasonShort']}を満たす",
     'tier': lambda c, ctx: f"{c['cpu']} で{ctx['tierReasonShort']}も快適",
     'gpu': lambda c, ctx: f"{c['gpuName']} で{ctx['gpuGoodShort']}",
-    'ssd': lambda c, ctx: f"保存容量 {c['ssd']} GB で{ctx['ssdReasonShort']}も入る",
+    'ssd': lambda c, ctx: f"保存容量 {gb(c['ssd'])} で{ctx['ssdReasonShort']}も入る",
     'office': lambda c, ctx: (f"{OFFICE_NAME[c['office']]}付きで{ctx['officeNeedShort']}がすぐできる" if c.get('office', 'none') != 'none' else ctx['officeNoneReason']),
     'budget': lambda c, ctx: f"{c['priceLabel']}で予算内",
     'size': lambda c, ctx: f"{c['size']} 型の画面で{ctx['sizeReasonShort']}も見やすい",
@@ -103,7 +137,7 @@ GOOD = {
     'arm': lambda c, ctx: f"Intel・AMD の機種で{ctx['appsShort']}が動かない心配が少ない",
     'battery': lambda c, ctx: f"電池が約 {c.get('battery')} 時間で{ctx['batteryReasonShort']}も安心",
     'copilot': lambda c, ctx: f"Copilot+ PC で{ctx['aiShort']}の機能が使える",
-    'touch': lambda c, ctx: f"タッチとペンで{ctx['touchReasonShort']}",
+    'touch': lambda c, ctx: f"タッチ対応で{ctx['touchReasonShort']}のにも向く",
     'monitor': lambda c, ctx: 'ノートなので、モニターがなくてもすぐ使える',
     'disc': lambda c, ctx: f"CD・DVD ドライブ付きで{ctx['discReasonShort']}もそのままできる",
 }
@@ -113,7 +147,7 @@ POINT = {
     'mem': lambda c, ctx: f"メモリ {c['mem']} GB で、{ctx['memReasonShort']}を満たし、長く使える",
     'tier': lambda c, ctx: f"{c['cpu']} で、{ctx['tierReasonShort']}も快適にこなせる",
     'gpu': lambda c, ctx: f"専用 GPU（{c['gpuName']}）で、{ctx['gpuPointShort']}",
-    'ssd': lambda c, ctx: f"保存容量 {c['ssd']} GB で、{ctx['ssdReasonShort']}も入る",
+    'ssd': lambda c, ctx: f"保存容量 {gb(c['ssd'])} で、{ctx['ssdReasonShort']}も入る",
     'office': lambda c, ctx: (f"{OFFICE_NAME[c['office']]}付きで、{ctx['officeNeedShort']}がすぐ始められる" if c.get('office', 'none') != 'none' else ctx['officeNoneReason']),
     'budget': lambda c, ctx: f"{c['priceLabel']}で、ご予算の {ctx['budget']} 万円に収まる",
     'size': lambda c, ctx: f"{c['size']} 型の大きな画面で、{ctx['sizeReasonShort']}も見やすい",
@@ -122,13 +156,13 @@ POINT = {
     'arm': lambda c, ctx: f"Intel・AMD の機種なので、{ctx['appsShort']}が動かない心配が少ない",
     'battery': lambda c, ctx: f"電池が動画再生で約 {c.get('battery')} 時間あり、{ctx['batteryReasonShort']}でも安心",
     'copilot': lambda c, ctx: f"Copilot+ PC なので、{ctx['aiShort']}の機能が PC の中で動く",
-    'touch': lambda c, ctx: f"タッチとペンが使えて、{ctx['touchReasonShort']}",
+    'touch': lambda c, ctx: f"タッチ対応なので、{ctx['touchReasonShort']}のにも使いやすい",
     'monitor': lambda c, ctx: 'ノートなので、モニターを買い足さずにすぐ使える',
     'disc': lambda c, ctx: f"CD・DVD ドライブが付いていて、{ctx['discReasonShort']}が今まで通りできる",
     'pro': lambda c, ctx: f"Windows 11 Pro なので、{ctx['proReasonShort']}もそのままできる",
 }
 KEY_LABEL = {'weight': '重さ', 'mem': 'メモリ', 'tier': '性能', 'gpu': 'GPU', 'ssd': '保存容量', 'office': 'Office', 'budget': '価格',
-             'size': '画面', 'sizemax': '大きさ', 'stock': '在庫', 'arm': 'ソフトの動作', 'battery': '電池', 'copilot': 'AI 機能', 'touch': 'タッチ・ペン', 'monitor': 'モニター', 'pro': 'Windows', 'disc': 'CD・DVD'}
+             'size': '画面', 'sizemax': '大きさ', 'stock': '在庫', 'arm': 'ソフトの動作', 'battery': '電池', 'copilot': 'AI 機能', 'touch': 'タッチ', 'monitor': 'モニター', 'pro': 'Windows', 'disc': 'CD・DVD'}
 CONS_KEY = {'maxWeight': 'weight', 'minMem': 'mem', 'minTier': 'tier', 'needGpu': 'gpu', 'minSsd': 'ssd', 'office': 'office', 'budget': 'budget',
             'minSize': 'size', 'maxSize': 'sizemax', 'needStock': 'stock', 'appsCheck': 'arm', 'needIntel': 'arm', 'minBattery': 'battery',
             'needCopilot': 'copilot', 'needTouch': 'touch', 'needMonitor': 'monitor', 'needPro': 'pro', 'needDisc': 'disc'}
@@ -140,13 +174,13 @@ def value_of(key, c):
     return {
         'weight': lambda: f"約 {c['weight']} kg" if c.get('kind', 'note') == 'note' else '据え置き',
         'mem': lambda: f"{c['mem']} GB", 'tier': lambda: c['cpu'], 'gpu': lambda: c.get('gpuName') or 'なし',
-        'ssd': lambda: f"{c['ssd']} GB" if c['ssd'] < 1024 else f"{c['ssd'] // 1024} TB",
+        'ssd': lambda: gb(c['ssd']),
         'office': lambda: OFFICE_NAME.get(c.get('office', 'none'), 'なし') if c.get('office', 'none') != 'none' else 'なし',
         'budget': lambda: c['priceLabel'], 'size': lambda: f"{c['size']} 型", 'sizemax': lambda: f"{c['size']} 型",
         'stock': lambda: '在庫あり' if c.get('stock', True) else f"取り寄せ（{c.get('arrive', '3 日')}）",
         'arm': lambda: 'Snapdragon（Arm）' if c.get('arch') == 'arm' else c['cpu'],
         'battery': lambda: f"約 {c.get('battery', 0)} 時間", 'copilot': lambda: 'Copilot+ PC' if c.get('copilot') else '対応なし',
-        'touch': lambda: 'タッチ・ペン対応' if c.get('touch') else 'なし', 'monitor': lambda: 'ノート' if c.get('kind', 'note') == 'note' else 'デスクトップ',
+        'touch': lambda: 'タッチ対応' if c.get('touch') else 'なし', 'monitor': lambda: 'ノート' if c.get('kind', 'note') == 'note' else 'デスクトップ',
         'pro': lambda: 'Windows 11 Pro' if c.get('pro') else 'Windows 11 Home',
         'disc': lambda: 'あり' if c.get('disc') else 'なし',
     }[key]()
