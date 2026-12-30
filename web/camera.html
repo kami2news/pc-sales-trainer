@@ -10,8 +10,8 @@
 <title>カメラ接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap">
-<link rel="stylesheet" href="km1/tokens.css?v=c39dfb38d1">
-<link rel="stylesheet" href="km1/bundle.css?v=c39dfb38d1">
+<link rel="stylesheet" href="km1/tokens.css?v=35cb049e6a">
+<link rel="stylesheet" href="km1/bundle.css?v=35cb049e6a">
 <script>
 /* 見た目の設定は、描く前に当てる（あとから当てると、開いた瞬間に白く光る） / apply theme and size before first paint */
 window.look=s=>{const e=document.documentElement,t=s.theme;if(t==='light'||t==='dark')e.dataset.theme=t;else delete e.dataset.theme;e.classList.toggle('big',s.size==='big');
@@ -1414,6 +1414,7 @@ function mlist(){const f=mfNow(),L=mSorted(mFilter()),narrow=isPhone(),cur=S.mde
  // 未確認で外れた台数を断る / say how many were left out because the value is unknown
  const unk=FG().filter(g=>g.u&&f[g.k]?.length).map(g=>{const c=mFilter(g.k).filter(x=>g.u(x)==null&&DP.unk(x)).length;return c?`${g.un}が未確認の ${c} 台`:''}).filter(Boolean);
  const th=(k,c='')=>`<th scope="col" class="${c}" ${sk===k?`aria-sort="${sd>0?'ascending':'descending'}"`:''}><button type="button" data-msrt="${k}">${MS[k][0]}${sk===k?ic(sd>0?'sort-up':'sort-down'):''}</button></th>`;
+ S.mshownNow=n; // いま実際に出ている台数。「さらに表示」はここから足す / the next page starts from what is on screen
  const A=L.slice(0,n),na='<span class="na">—</span>';
  const nm=(x,ln=1)=>`<button type="button" class="mln" data-mdet="${x.id}" ${S.mdet===x.id?'aria-current="true"':''}><b>${esc(x.name)}</b>${ln?`<span class="mlk">${mline(x)}</span>`:''}</button>`;
  // 詳細を開いている間の細い一覧 / the narrow list beside an open detail
@@ -1478,7 +1479,7 @@ function modelsClick(t,d){
  if(d.mrow){const i=S.mrows.indexOf(d.mrow);if(i>=0){if(S.mrows.length===1){toast('項目は 1 つ以上選んでください。');return 1}S.mrows.splice(i,1)}else S.mrows=MROWS_ALL.filter(k=>k===d.mrow||S.mrows.includes(k));mrowsSave();keepSide(render);refocus(`[data-mrow="${d.mrow}"]`);return 1}
  if(d.mrp){const was=[...mrowsSel()].sort().join();S.mrows=d.mrp==='all'?[...MROWS_ALL]:[...CRB];if([...mrowsSel()].sort().join()===was)toast(d.mrp==='all'?'もう、すべての項目を出しています。':'もう、おすすめの項目になっています。');mrowsSave();keepSide(render);return 1}
  const I={mdx(){mDet(null)},mgo(){if(S.msel.length<2)toast('比べるには、あと 1 台選んでください。');else mOpen(S.msel)},mclear(){S.msel=[];keepSide(render)},mfclr(){S.mf={};S.mshowN=0;render()},mqclr(){S.mq='';render()},mfopen(){S.mfopen=true;render();$('#mfclose')?.focus()},mfclose(){S.mfopen=false;render();$('#mfopen')?.focus()},mfscrim(){S.mfopen=false;render()},mfapply(){S.mfopen=false;render();window.scrollTo(0,0)},
-  mmore(){S.mshowN=(S.mshowN||PAGE)+PAGE;keepSide(render)},mback(){location.hash='models'},mback2(){location.hash='models'},mstaff(){S.mstaff=!S.mstaff;keepSide(render)},mshowOn(){S.mshow=true;S.mrowsOpen=false;render();window.scrollTo(0,0)},mshowOff(){S.mshow=false;render()},mdiff(){if(S.msel.length<2){toast('違いを見るには、2 台以上を並べてください。');return}S.mdiff=S.mdiff===false;keepSide(render);refocus('#mdiff')},mrowsBtn(){S.mrowsOpen=!S.mrowsOpen;render();refocus('#mrowsBtn')},mrowsClose(){S.mrowsOpen=false;render();refocus('#mrowsBtn')}};
+  mmore(){S.mshowN=(S.mshownNow||PAGE)+PAGE;keepSide(render)},mback(){location.hash='models'},mback2(){location.hash='models'},mstaff(){S.mstaff=!S.mstaff;keepSide(render)},mshowOn(){S.mshow=true;S.mrowsOpen=false;render();window.scrollTo(0,0)},mshowOff(){S.mshow=false;render()},mdiff(){if(S.msel.length<2){toast('違いを見るには、2 台以上を並べてください。');return}S.mdiff=S.mdiff===false;keepSide(render);refocus('#mdiff')},mrowsBtn(){S.mrowsOpen=!S.mrowsOpen;render();refocus('#mrowsBtn')},mrowsClose(){S.mrowsOpen=false;render();refocus('#mrowsBtn')}};
  if(I[t.id]){I[t.id]();return 1}
  return 0}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||S.view!=='models')return;if(S.mfopen){S.mfopen=false;render()}else if(S.mrowsOpen){S.mrowsOpen=false;render()}else if(S.mshow){S.mshow=false;render()}else if(S.mdet&&S.mv==='list'&&!document.querySelector('#find'))mDet(null)});
@@ -1926,7 +1927,7 @@ const vSettings=()=>`<div class="lbl"><span>声で練習</span></div>
  <p class="note" style="margin:8px 0 0">話した声は、文字にするためにブラウザーの会社（Apple・Google など）へ送られることがあります。このアプリに録音は残りません。練習だけに使い、本物のお客様との会話には使わないでください。</p>`;
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='c39dfb38d1';
+const VER='35cb049e6a';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}
