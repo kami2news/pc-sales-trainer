@@ -30,11 +30,25 @@
 - **`params`：** 変える値。各選択肢は `values`（答えや説明に差し込む言葉）と `constraints`（機種に求める条件）を持つ
 - **`variants`：** 選択肢の組み合わせ 1 つが 1 パターン。`concern` で最後に出る不安を選び、`firstKeys` で「最初に話すべき材料」を決める
 - **`responses`：** 聞きたいことごとの答え。`when` で選択肢ごとに答えを変えられる。`text` を並べると、アプリが毎回どれかを選ぶ（同じ場面でも言い回しが変わる）
-- **`candidates`：** 機種の候補（練習用の架空の機種）。重さ・メモリ・性能の格（tier）・Office・価格などを持つ
+- **機種の候補：** PC は、全部の型で 1 つの棚（`common/shelf.json`）を使う（下の「売り場の棚」）。カメラは型ごとの `candidates`（架空の機種）
 - **`customerAsks`：** お客様からの逆質問。きっかけ（`afterTurn`：何回目のやりとりのあと／`afterIntent`：どの話のあと）、答えに入れたいこと（`points`）、言ってはいけないこと（`ng`）、手本（`model`）を持つ
 - **`asides`：** 話好きのお客様が、ときどき話す関係のない話
 - **`researched`：** 下調べ済みのお客様が、専門用語で聞かれたときの答え
 - パターンに `mood`（`quiet` 口数少なめ・`chatty` 話好き・`hurried` 時間がない・`researched` 下調べ済み）を付けると、同じ条件で性格だけ変えた場面になる
+
+### 売り場の棚 / The practice shelf
+
+機種の提案は「売り場の 12 台から 2〜3 台に絞る → 比べて本命を決める」の順に進む。棚の元は `templates_src/shelf.py`（12 メーカー・84 台）。
+
+- 名前はメーカー・画面の大きさ・形まで（「FMV 14 型モバイル」など）。型番は出さない
+- 形・CPU・GPU・メモリ・SSD・重さ・電池・CD/DVD・タッチ・Copilot+ PC は、機種 DB に実在する構成。合わないと検査が止める。タワー型は機種 DB にないので練習用の構成
+- **価格・在庫・Windows の種類・Office は練習用**で、実際の値札ではない。機種 DB には価格を入れない
+- `tools/generate.py` の `shelf_of` が、場面ごとに 12 台を選ぶ：条件をすべて満たす 1〜4 台、惜しい機種 4 台まで、残りは合わない機種。同じメーカーは 3 台まで。同じ場面なら、いつ作っても同じ 12 台
+- 条件をすべて満たせば、どれを本命にしても正解。`model` はお手本の 3 台（先頭が本命）
+- `filters` は仕様で絞るボタン。どのお客様でも同じ決め方なので、答えのヒントにはならない
+- 場面の JSON には、合い方だけを書く。文は `notes` に 1 回だけ置き、値の所を `{v}` にする
+
+*The proposal step narrows 12 machines to 2–3, then compares them. Names stop at maker, size and type; the main specs match real entries in the product DB, while prices, stock, Windows edition and Office are for practice only.*
 
 ### 機種の合う・合わないは計算で決まる
 
@@ -226,7 +240,7 @@
 
 ## 足し方 / How to add
 
-型の元は `templates_src/`（Python）。型ごとの .py に、パターン・答え・候補の機種を書き、`extra.py` に追加の答えと逆質問、`chat.py` に雑談・打ち明け話・しぐさ、`extra_ask.py` に設定サービスと保証の逆質問をまとめている。直したら `python3 db/templates_src/build_all.py && python3 tools/generate.py` で作り直す。
+型の元は `templates_src/`（Python）。型ごとの .py に、パターンと答えを書き、機種は `shelf.py` に、`extra.py` に追加の答えと逆質問、`chat.py` に雑談・打ち明け話・しぐさ、`extra_ask.py` に設定サービスと保証の逆質問をまとめている。直したら `python3 db/templates_src/build_all.py && python3 tools/generate.py` で作り直す。
 
 - **当たらなかった言い方を足す：** `common/intents.json` の該当する聞きたいことの `examples` に 1 行足す
 - **パターンを足す：** `templates/<型>.json` の `variants` に 1 件足す（`params` の組み合わせを書く）
@@ -245,7 +259,8 @@ python3 tools/matcher.py --ask student-a mac "大学の案内を一緒に確認�
 
 GitHub に push すると、Actions の「会話 DB の検査」が `tools/check.py` を流す。次のどれかで失敗する。
 
-- 場面が型と合っていない（作り直し忘れ）、形の誤り、本命が 1 台でない
+- 場面が型と合っていない（作り直し忘れ）、形の誤り、売り場の 12 台の内訳（合う 1〜4 台・合わない 4 台以上・5 社以上）やお手本の 3 台がおかしい
+- 棚の機種の構成が、機種 DB にない
 - 答えに差し込まれていない値や、リストの書き方（`['…']`）が残っている
 - 場面に `propose`・`summarize`・`closing`・`mac`・`payment`・`trade_in`・`stock`・`compare_other` の答えがない
 - 逆質問が 2 問未満、または逆質問の手本の答えが 2 点にならない
@@ -255,4 +270,4 @@ GitHub に push すると、Actions の「会話 DB の検査」が `tools/check
 
 GitHub の画面だけで型を直したときは、Actions が「作り直し忘れ」で失敗する。そのときは手元か XPZY で `python3 tools/generate.py` を流して push する。
 
-場面に出てくる機種と価格は練習用の架空のもの。ただし CPU の名前（Core Ultra シリーズ3・Core シリーズ3・Snapdragon X2・Ryzen AI 400 など）と価格の水準は 2026 年 12 月の相場に合わせている。予算もそれに合わせて上げた。相場が動いたら `templates/` の `candidates` と予算の `params` を直して `python3 tools/generate.py` を流す。
+場面に出てくる機種はメーカーと形までの練習用で、価格は架空のもの。ただし CPU の名前（Core Ultra シリーズ3・Core シリーズ3・Snapdragon X2・Ryzen AI 400 など）と価格の水準は 2026 年 12 月の相場に合わせている。予算もそれに合わせて上げた。相場が動いたら `templates_src/shelf.py` の価格と予算の `params` を直して、`python3 db/templates_src/build_all.py && python3 tools/generate.py` を流す。

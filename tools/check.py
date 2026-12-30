@@ -48,6 +48,7 @@ for it in m.INTENTS:
         if not h or it['id'] not in (h[:2] if it['id'] in m.SOCIAL else h[:1]): errors.append(f'intents/{it["id"]}: 手本の言い方が自分に当たらない（{h}）')
 
 index = m.load_json(ROOT / 'scenarios' / 'index.json')
+_SHELF = m.load_json(ROOT / 'common' / 'shelf.json')['machines'] if (ROOT / 'common' / 'shelf.json').exists() else []
 for e in index['scenarios']:
     sc = m.load_json(ROOT / 'scenarios' / f'{e["id"]}.json')
     need_ids = {n['id'] for n in sc['needs']}
@@ -69,7 +70,14 @@ for e in index['scenarios']:
     if pe.get('asideTurns') and not pe.get('asides'): errors.append(f'{e["id"]}: 雑談を出す回があるのに、雑談の文がない')
     for nid in need_ids - revealed:
         errors.append(f'{e["id"]}: 要望「{nid}」を聞き出せる聞きたいことがない')
-    for txt in strings(sc):
+    # 棚の文は {v} に値を入れた形にしてから調べる / rebuild the interned shelf sentences before checking them
+    pr0 = sc['proposal']
+    notes = pr0.get('notes', [])
+    built = []
+    for x in pr0.get('shelf', []):
+        val = {c['key']: ck[1] for c, ck in zip(pr0['conditions'], x['checks'])}
+        built += [notes[ck[2]].replace('{v}', ck[1]) for ck in x['checks']] + [notes[i].replace('{v}', val[key]) for key, i in x['points'].items()]
+    for txt in [*strings({**sc, 'proposal': {**pr0, 'notes': []}}), *built]:
         if "['" in txt or '["' in txt: errors.append(f'{e["id"]}: 文の中にリストの書き方が混ざっている：{txt[:30]}')
         if SLOT.search(txt): errors.append(f'{e["id"]}: 差し込まれていない値がある：{txt[:30]}')
     for key in REQUIRED:
@@ -84,7 +92,19 @@ for e in index['scenarios']:
         if j['score'] != 2: errors.append(f'{e["id"]}/{a["id"]}: 手本の答えが 2 点にならない（当たり {j["covered"]}）')
         if not ('afterTurn' in a['trigger'] or a['trigger'].get('afterIntent') in answer_keys): errors.append(f'{e["id"]}/{a["id"]}: きっかけが不正')
     if sc['persona']['mood']['id'] not in m.COMMON['moods']: errors.append(f'{e["id"]}: 性格が不正')
-    if sum(c['fit'] == 2 for c in sc['proposal']['candidates']) != 1: errors.append(f'{e["id"]}: 本命（fit 2）の機種がちょうど 1 台でない')
+    pr = sc['proposal']
+    if 'shelf' in pr:
+        sh, by = pr['shelf'], {x['id']: x for x in _SHELF}
+        n = [sum(x['fit'] == i for x in sh) for i in (0, 1, 2)]
+        if any(x['id'] not in by for x in sh): errors.append(f'{e["id"]}: 棚（shelf.json）にない機種がある')
+        elif len({by[x['id']]['short'] for x in sh}) != len(sh): errors.append(f'{e["id"]}: 売り場に同じ呼び名の機種がある')
+        elif len({by[x['id']]['mk'] for x in sh}) < 5: errors.append(f'{e["id"]}: 売り場のメーカーが 5 社未満')
+        if len(sh) != 12 or not 1 <= n[2] <= 4 or n[0] < 4: errors.append(f'{e["id"]}: 売り場の 12 台の内訳が不正（合う {n[2]}・惜しい {n[1]}・合わない {n[0]}）')
+        fit = {x['id']: x['fit'] for x in sh}
+        if len(pr['model']) != 3 or fit.get(pr['model'][0]) != 2 or any(not fit.get(i) for i in pr['model']): errors.append(f'{e["id"]}: お手本の 3 台が不正')
+        if any(len(x['checks']) != len(pr['conditions']) for x in sh): errors.append(f'{e["id"]}: 条件と合い方の数が違う')
+        if any(p['key'] != 'filler' and p['key'] not in x['points'] for x in sh for p in pr['talkPoints']): errors.append(f'{e["id"]}: 話すことの文がない機種がある')
+    elif sum(c['fit'] == 2 for c in pr['candidates']) != 1: errors.append(f'{e["id"]}: 本命（fit 2）の機種がちょうど 1 台でない')
     if not any(p['bestFirst'] for p in sc['proposal']['talkPoints']): errors.append(f'{e["id"]}: 最初に話すべき材料がない')
     if not any(o['score'] == 2 for o in sc['concern']['options']): errors.append(f'{e["id"]}: 不安への最良の返し方（score 2）がない')
 

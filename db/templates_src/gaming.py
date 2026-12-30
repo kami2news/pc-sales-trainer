@@ -79,14 +79,6 @@ t = dict(
   propose=[R('これならあのゲームも動きますか？', [], 'good')],
   summarize=[R('はい。あと、夜はリビングで使うって約束してるんです。', ['place'], 'key', 'まとめると、親子の約束のような大事なことを足してくれます。', speaker='{payer}')],
  ),
- candidates=[
-  C('a', '16 型ゲーミングノート A', 'Core Ultra 7 255HX', 3, 16, 1000, 24.8, '24 万円台', 16, 2.3, 'none', 6, gpuName='GeForce RTX 5060 Laptop GPU', gpuRank=2),
-  C('b', '15.6 型ゲーミングノート B', 'Core 7 240H', 3, 16, 512, 19.8, '19 万円台', 15.6, 2.1, 'none', 5, gpuName='GeForce RTX 5050 Laptop GPU', gpuRank=1),
-  C('c', 'タワー型ゲーミング PC C', 'Core Ultra 7 265F（デスクトップ）', 3, 32, 1000, 21.8, '21 万円台', 0, None, 'none', None, kind='desktop', gpuName='GeForce RTX 5060 Ti', gpuRank=3),
-  C('d', 'タワー型ゲーミング PC D', 'Core Ultra 7 265K（デスクトップ）', 3, 32, 2000, 33.8, '33 万円台', 0, None, 'none', None, kind='desktop', gpuName='GeForce RTX 5070 Ti', gpuRank=5),
-  C('e', '14 型スタンダード E', 'Core Ultra 7 355（シリーズ3）', 3, 16, 512, 16.8, '16 万円台', 14, 1.4, 'none', 14),
-  C('f', '16 型ゲーミングノート F', 'Core Ultra 9 275HX', 3, 32, 1000, 34.8, '34 万円台', 16, 2.5, 'none', 5, gpuName='GeForce RTX 5070 Laptop GPU', gpuRank=4),
- ],
  constraints=dict(office='none'),
  values=dict(officeExtraShort='学校の Office が使える', officeNoneReason='学校の Office を使えば、その分を GPU に回せる', carryShort='部屋とリビングの行き来'),
  variants=[

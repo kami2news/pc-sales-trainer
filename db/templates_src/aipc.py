@@ -52,14 +52,6 @@ t = dict(
   spec_jargon=[R('スナップ…？ちょっとそこは分からないです。', [], 'weak', '用途も使うソフトも聞かずに型番の話をすると、家で動かないソフトが出る恐れがあります。')],
   push_product=[R('えっと…何が違うのか、まだよく分かってなくて。', [], 'weak', '何に AI を使いたいかを聞く前にすすめると、期待とずれます。')],
  ),
- candidates=[
-  C('a','14 型 Copilot+ PC A（Intel）','Core Ultra 7 355（NPU 約 50 TOPS）',3,16,512,25.8,'25 万円台',14,1.2,'none',18, copilot=True, maker='intel'),
-  C('b','14 型 Copilot+ PC B（Snapdragon）','Snapdragon X2 Elite（NPU 80 TOPS）',3,16,1000,26.8,'26 万円台',14,1.2,'none',22, copilot=True, arch='arm', maker='qualcomm'),
-  C('c','16 型スタンダード C','Core i7-1355U（第 13 世代・NPU なし）',3,16,512,17.8,'17 万円台',16,1.9,'none',9, maker='intel'),
-  C('d','14 型 Copilot+ PC D（AMD）','Ryzen AI 7 445（NPU 最大 60 TOPS 級）',3,16,512,22.8,'22 万円台',14,1.3,'none',16, copilot=True, maker='amd'),
-  C('e','13 型 Copilot+ PC E（Snapdragon）','Snapdragon X2 Plus',2,16,512,18.8,'18 万円台',13,1.2,'none',18, copilot=True, arch='arm', maker='qualcomm'),
-  C('f','14 型 Copilot+ PC F（Intel）','Core Ultra 5 325（シリーズ3）',2,16,512,21.8,'21 万円台',14,1.25,'none',17, copilot=True, maker='intel'),
- ],
  constraints=dict(minMem=16, minTier=2),
  values=dict(memReasonShort='仕事で快適に使う量', tierReasonShort='仕事の資料作りと会議'),
  variants=[

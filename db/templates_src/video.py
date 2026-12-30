@@ -61,14 +61,6 @@ t = dict(
   battery=[R('カフェで 2〜3 時間使えれば十分です。', ['place'], 'good', when=dict(place='cafe')), R('家なので、あまり気にしないです。', ['place'], 'good')],
   push_product=[R('軽さはあんまり…家で使うので。', [], 'weak', '聞く前にすすめると、用途とずれた提案になります。', when=dict(place='home')), R('えっと、まず何が要るのか知りたくて…', [], 'weak', '聞く前にすすめると、用途とずれた提案になります。')],
  ),
- candidates=[
-  C('a','16 型ゲーミングノート A','Core Ultra 7 255HX',3,32,1000,29.8,'29 万円台',16,2.3,'none',6, gpuName='GeForce RTX 5060 Laptop GPU'),
-  C('b','14 型モバイル B','Core Ultra 7 355（シリーズ3）',3,16,512,25.8,'25 万円台',14,1.1,'none',18),
-  C('c','タワー型デスクトップ C','Core Ultra 7 265（デスクトップ）',3,32,2000,34.8,'34 万円台',0,None,'none',None, kind='desktop', gpuName='GeForce RTX 5070'),
-  C('d','14 型クリエイターノート D','Core Ultra 7 355（シリーズ3）',3,32,1000,32.8,'32 万円台',14,1.6,'none',10, gpuName='GeForce RTX 5050 Laptop GPU'),
-  C('e','15.6 型ゲーミングノート E','Core 7 240H',2,16,512,22.8,'22 万円台',15.6,2.1,'none',5, gpuName='GeForce RTX 5050 Laptop GPU'),
-  C('f','14 型スタンダード F','Core Ultra 7 355（シリーズ3）',3,16,1000,20.8,'20 万円台',14,1.4,'none',14),
- ],
  constraints=dict(office='none'),
  values=dict(officeExtraShort='仕事は会社の PC で、Office は要らない', officeNoneReason='Office を付けない分、性能に予算を回せる'),
  variants=[

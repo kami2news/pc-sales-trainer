@@ -77,14 +77,6 @@ t = dict(
   propose=[R('これなら会社で使えますか？', [], 'good')],
   summarize=[R('はい。あと、領収書は会社名でお願いしたいです。', ['receipt'], 'key', 'まとめると、言い忘れていた大事なことを足してくれます。')],
  ),
- candidates=[
-  C('a', '15.6 型ビジネスノート A', 'Core Ultra 5 325（シリーズ3）', 3, 16, 512, 16.8, '16 万円台', 15.6, 1.7, 'hb', 12, pro=True, stock=True),
-  C('b', '15.6 型スタンダード B', 'Core 5 320', 2, 16, 512, 14.8, '14 万円台', 15.6, 1.7, 'hb', 10, pro=False, stock=True),
-  C('c', '14 型ビジネスモバイル C', 'Core Ultra 5 325（シリーズ3）', 3, 16, 512, 21.8, '21 万円台', 14, 1.1, 'hb', 18, pro=True, stock=False, arrive='1 週間'),
-  C('d', '15.6 型エントリー D', 'Core 3 100U', 1, 8, 256, 9.8, '9 万円台', 15.6, 1.7, 'home', 8, pro=False, stock=True),
-  C('e', '14 型スタンダード E', 'Core Ultra 5 325（シリーズ3）', 3, 16, 512, 13.8, '13 万円台', 14, 1.3, 'none', 15, pro=False, stock=True),
-  C('f', '14 型モバイル F', 'Core Ultra 5 325（シリーズ3）', 3, 16, 512, 18.8, '18 万円台', 14, 1.1, 'hb', 18, pro=True, stock=True),
- ],
  constraints=dict(office='hb', minMem=16, minTier=2),
  values=dict(officeNeedShort='仕事で使う（商用利用）', officeHomeIssue='家庭向けの Office Home は仕事に使えず', memReasonShort='会計ソフトとメールを同時に使う量', tierReasonShort='毎日の事務作業', deadlineShort='来週月曜から使う', carryShort='現場への持ち歩き'),
  variants=[

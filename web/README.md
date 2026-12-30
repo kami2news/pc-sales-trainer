@@ -4,7 +4,7 @@ Flutter 版を作る前に、画面の流れと会話 DB の動きを確かめ�
 
 *A web prototype to check the screen flow and the conversation DB before the Flutter app. The look follows the KM1 design canvas.*
 
-- 中身：ホーム、ロールプレイ（ヒアリング → 機種の提案 → 説明の順番 → 不安への対応 → 締め → 結果 → ふりかえり）、知識、クイズ、機種
+- 中身：ホーム、ロールプレイ（ヒアリング → 機種の提案（売り場から絞る → 比べる）→ 説明の順番 → 不安への対応 → 締め → 結果 → ふりかえり）、知識、クイズ、機種
 - 売り場は PC（`index.html`）とカメラ（`camera.html`、2026-12-30）。画面のしくみは共通で、売り場だけの中身（条件・比べる項目・言葉・クイズの作り方）は `src/dept/<売り場>.js`、データは `data.json`・`data-camera.json` に分ける。記録も別（PC は `pst1`、カメラは `psc1`）。売り場を足すときは、`db/<売り場>/`・`src/dept/<売り場>.js`・`tools/rules_<売り場>.py` を作り、`tools/build_web.py` と `tools/generate.py` の `DEPTS` に足す
 - 売り場の切り替えと設定は `src/settings.js`（KM1 版だけ、2026-12-30）。切り替えは、iPad では左の列のいちばん上、スマホでは題名の右。押すと一覧が開き、移った先でも同じ画面が出る。設定（明るさ・文字の大きさ・ヒントのボタン・クイズの問題数）は localStorage `pstset` にあり、全部の売り場で共通。記録の書き出し・読み込み・消去も設定の画面にある。「大きめ」は `html.big` の `zoom` で、画面の高さと幅は `--z` で割って合わせる（`100dvh` などを直に書かない）
 - KM2 で組んだ画面もある（`km2.html`、2026-12-30）。計算と中身は `src/app.js`・`src/models.js` を KM1 版と共有し、画面だけ `src/km2/app.js` で作る。記録も共通
