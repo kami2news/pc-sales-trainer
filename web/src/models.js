@@ -65,7 +65,7 @@ function mdetail(x){const o=x.original,b=o&&mById(o.baseId),K=mKids(x.id),on=S.m
 function mDet(id){if(isPhone()||S.view!=='models'||S.mv!=='list'){location.hash=id?'model='+id:'models';return}
  const was=S.mdet;S.mdet=id;history.replaceState(null,'',id?'#model='+id:'#models');render();
  if(id){window.scrollTo(0,0);if(!was)mShowRow()}else{const r=$(`.mln[data-mdet="${was}"]`);if(r){const t=r.getBoundingClientRect().top;if(t<60||t>innerHeight-120)window.scrollBy(0,t-innerHeight/3)}}}
-const mShowRow=()=>{const l=$('.klist'),r=$('.klist .mcl .sel0');if(l&&r)l.scrollTop+=r.getBoundingClientRect().top-l.getBoundingClientRect().top-l.clientHeight/3};
+const mShowRow=()=>{const l=$('.klist'),r=$('.klist .mcl .sel0');if(l&&r)l.scrollTop+=(r.getBoundingClientRect().top-l.getBoundingClientRect().top)/zoomOf()-l.clientHeight/3};
 
 /* ---------- 一覧 / list ---------- */
 function mlist(){const f=mfNow(),L=mSorted(mFilter()),narrow=isPhone(),cur=S.mdet&&mById(S.mdet),pane=!!cur&&!narrow,wide=!pane&&matchMedia('(min-width:1100px)').matches,n=Math.max(S.mshowN||PAGE,pane?Math.ceil((L.indexOf(cur)+1)/PAGE)*PAGE:0),[sk,sd]=S.msort2||['new',-1],N=mCount();
@@ -85,7 +85,7 @@ function mlist(){const f=mfNow(),L=mSorted(mFilter()),narrow=isPhone(),cur=S.mde
  const more=L.length>n?`<button type="button" class="km1-btn mmore" id="mmore">さらに ${Math.min(PAGE,L.length-n)} 台を表示（残り ${L.length-n} 台）</button>`:'';
  const box=`<div class="search">${ic('search')}<input id="mq" type="search" value="${esc(S.mq||'')}" aria-label="機種を探す" placeholder="${DP.ph}" enterkeyhint="search" autocomplete="off" autocapitalize="off"></div>`;
  if(pane)return `<div class="page mpg${S.msel.length?' hastr':''}"><div class="kgrid mgrid"><div class="klist">${ttl('機種')}${box}<div class="mmain">${head}${list}${more}</div></div><div class="kdet">${mdetail(cur)}</div></div>${tray()}${sheet}</div>`;
- return `<div class="page mpg${S.msel.length?' hastr':''}"><div class="scroll"><div class="mtop">${deptSeg('models')}${ttl('機種','',0)}${box}</div>
+ return `<div class="page mpg${S.msel.length?' hastr':''}"><div class="scroll"><div class="mtop">${ttl('機種','',0)}${box}</div>
  <div class="muse" role="group" aria-label="使い方から選ぶ">${PLUS?'<a class="mu ch" href="#choose"><b>条件から 3 台を選ぶ</b><span>'+DP.chs+'</span></a>':''}${USES.map(u=>{const on=useOn(u);return `<button type="button" class="mu${on?' on':''}" data-muse="${u[0]}" aria-pressed="${on}"><b>${u[1]}</b><span>${u[2]}</span></button>`}).join('')}</div>
  <div class="mwrap">${!wide?'':`<aside class="mside" aria-label="条件">${fpanel(L.length)}</aside>`}<div class="mmain">${head}${list}${more}</div></div></div>${tray()}${sheet}</div>`}
 function mEmpty(){const f=mfNow(),T=FG().filter(g=>f[g.k]?.length).map(g=>[g,mFilter(g.k).length]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).slice(0,3);

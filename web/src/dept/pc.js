@@ -2,7 +2,7 @@
    画面のしくみ（app.js・models.js・plus.js・tools.js）は、どの売り場でも同じ。ここには PC だけの中身を置く。
    別の売り場（camera.js）も、同じ名前の部品をそろえる。 / Department config: everything PC-specific lives here */
 const DP={id:'pc',title:'PC 接客トレーナー',item:'パソコン',corner:'PC コーナー',store:'pst1',pre:'pst2.',data:'data.json',app:'pc-sales-trainer',file:'pc-trainer',
- foot:'　<a class="klink" style="font-size:12px" href="km2.html#home">KM2 版</a>',wq:'「メモリって何？」',ph:'機種名・型番・CPU・店名',eg:'例：C77-L3、Ryzen AI 7、メモリ、写真',
+ km2:'km2.html',wq:'「メモリって何？」',ph:'機種名・型番・CPU・店名',eg:'例：C77-L3、Ryzen AI 7、メモリ、写真',
  cft:'電池は動画再生時の目安です。',chs:'使い道・持ち運び・必要なもの',chn:'Windows の機種から選んでいます。価格と在庫は、値札で確かめてください。',
  // 練習に出す機種・条件が分からないときの扱い / which models practice uses
  pool:x=>!x.os,soft:'needDisc',quizOk:m=>m.memoryGB&&m.storageGB,ser:m=>m.series+m.mk,unk:x=>x.display.inch<20};

@@ -151,25 +151,25 @@ let R=null;
 // 記録・段ごとの練習・今日の 3 分・条件から 3 台（plus.js、KM1 版だけ） / extra views live in plus.js, KM1 build only
 const PLUS=typeof recordsPage==='function';
 const NAV=[['home','home','ホーム'],['learn','book','知識'],['play','chat','ロールプレイ'],['quiz','task-list','クイズ'],['models','product','機種']];
-function navHtml(){const cur={scenes:'play',records:'home',day:'home',choose:'models'}[S.view]||S.view;
+function navHtml(){const cur={scenes:'play',records:'home',day:'home',settings:isPhone()?'home':'settings',choose:'models'}[S.view]||S.view;
  const L=NAV.map(([id,i,l])=>`<a href="#${id}"${cur===id?' aria-current="page"':''}>${ic(i,cur===id)}${l}</a>`).join('');
- return [`<aside class="side"><nav aria-label="画面">${L}</nav>${isPhone()?'':toolBtns(1,1,'rtl')}</aside>`,`<nav class="bnav" aria-label="画面">${L}</nav>`]}
+ return [`<aside class="side">${isPhone()?'':deptBtn()}<nav aria-label="画面">${L}</nav>${isPhone()?'':toolBtns(1,1,'rtl')}</aside>`,`<nav class="bnav" aria-label="画面">${L}</nav>`]}
 /* 探す・元に戻す（動きは tools.js）。iPad は左の列の下、スマホは題名の右 / search and undo buttons; behaviour lives in tools.js */
 const toolBtns=(find,un,c='hdt')=>{if(typeof openFind!=='function')return '';const u=un&&undoShown(),n=undoTop(),lab=c==='rtl';
- return `<div class="${c}">${find?`<button type="button" class="${lab?'rtb':'iconbtn'}" id="findBtn" ${lab?'':'aria-label="まとめて探す"'}>${ic('search')}${lab?'探す':''}</button>`:''}${u?`<button type="button" class="${lab?'rtb':'iconbtn'}" id="undoBtn" aria-disabled="${!n}" aria-label="${n?`元に戻す：${esc(n.l)}`:'元に戻す'}">${ic('undo')}${lab?'元に戻す':''}</button>`:''}</div>`};
+ return `<div class="${c}">${find?`<button type="button" class="${lab?'rtb':'iconbtn'}" id="findBtn" ${lab?'':'aria-label="まとめて探す"'}>${ic('search')}${lab?'探す':''}</button>`:''}${u?`<button type="button" class="${lab?'rtb':'iconbtn'}" id="undoBtn" aria-disabled="${!n}" aria-label="${n?`元に戻す：${esc(n.l)}`:'元に戻す'}">${ic('undo')}${lab?'元に戻す':''}</button>`:''}${PLUS&&lab?`<a class="rtb" href="#settings"${S.view==='settings'?' aria-current="page"':''}>${ic('settings',S.view==='settings')}設定</a>`:''}</div>`};
 // 画面の題名。スマホでは右に、探す・元に戻す / page title row
-const ttl=(t,sub='',find=1)=>`<div class="hd1"><h1 class="h1">${t}${sub?`<span>${sub}</span>`:''}</h1>${isPhone()?toolBtns(find,1):''}</div>`;
+const ttl=(t,sub='',find=1)=>`<div class="hd1"><h1 class="h1">${t}${sub?`<span>${sub}</span>`:''}</h1>${isPhone()?deptBtn()+toolBtns(find,1).replace(/<\/div>$/,PLUS&&S.view==='home'?`<a class="iconbtn" href="#settings" aria-label="設定">${ic('settings')}</a></div>`:'</div>'):''}</div>`;
 // 最高点。輪のグラフをやめ、数字だけを右にそろえる / best score as a plain right-aligned number
-/* 売り場の切り替え：ページは分かれているが、行き先は同じ画面。記録は売り場ごとに分かれる / jump to the same screen in another department */
-const DEPTS=[['pc','PC','./'],['camera','カメラ','camera.html']];
-const deptSeg=h=>PLUS?`<nav class="dseg" aria-label="売り場">${DEPTS.map(([id,l,u])=>id===DP.id?`<span aria-current="page">${l}</span>`:`<a href="${u}#${h}">${l}</a>`).join('')}</nav>`:'';
+/* 売り場：[id, 名前, ページ, アイコン, 中身]。切り替えの動きは settings.js / departments; the menu lives in settings.js */
+const DEPTS=[['pc','PC','./','devices','ノート・一体型'],['camera','カメラ','camera.html','camera','ミラーレス・一眼・コンパクト']];
+const deptBtn=()=>{if(!PLUS)return '';const x=DEPTS.find(d=>d[0]===DP.id);return `<button type="button" class="dbtn" id="deptBtn" aria-haspopup="true" aria-expanded="false" aria-label="売り場：${x[1]}。切り替える">${ic(x[3],1)}<span>${x[1]}${ic('chevron-down')}</span></button>`};
 const score=v=>v==null?'<span class="sc0">まだ</span>':`<span class="sc0 on"><b class="num">${Math.round(v)}</b> 点</span>`;
 /* 画面の幅：スマホ／iPad 縦／iPad 横 / breakpoints shared with the CSS */
 const PHONE='(max-width:699px)',isPhone=()=>matchMedia(PHONE).matches,TOUCH=matchMedia('(pointer:coarse)').matches;
-function go(){let h=location.hash.slice(1)||'home';S.mshow=false;S.mfopen=false;
+function go(){let h=location.hash.slice(1)||'home';S.wipe=false;S.mshow=false;S.mfopen=false;
  // #compare=機種,機種 で比べる画面を開く（戻る・共有ができる） / the compared models live in the URL
  if(h.startsWith('compare=')){const I=decodeURIComponent(h.slice(8)).split(',').filter(mById).slice(0,MCMAX);S.mv=I.length?'cmp':'list';if(I.length)S.msel=I;h='models'}else if(h.startsWith('model=')){const id=decodeURIComponent(h.slice(6));S.mv='list';S.mdet=mById(id)?id:null;h='models'}else if(h==='models'){S.mv='list';S.mdet=null}else if(PLUS&&(h==='records'||h.startsWith('records='))){S.rec=+h.slice(8)||null;h='records'}
- S.view=['home','scenes','play','learn','quiz','models',...(PLUS?['records','choose',...(S.day?['day']:[])]:[])].includes(h)?h:'home';if(S.view==='play'&&!R)S.view='scenes';render()}
+ S.view=['home','scenes','play','learn','quiz','models',...(PLUS?['records','choose','settings',...(S.day?['day']:[])]:[])].includes(h)?h:'home';if(S.view==='play'&&!R)S.view='scenes';render()}
 window.addEventListener('hashchange',go);
 
 /* ===== ホーム ===== */
@@ -198,8 +198,8 @@ function home(){const now=new Date(),wd='日月火水木金土'[now.getDay()],ns
   return `<button class="rowi" data-base="${s.base}"><span class="tx"><span class="tt">${esc(s.title)}</span><span class="ss">${DIFF[s.difficulty]}・${m} 場面${n?`・${n} 回練習`:''}</span></span>${score(b)}${ic('chevron-right')}</button>`}).join('')}</div>`;
  const next=`<section class="band"><div class="tx"><small>次の練習</small><div class="ttl">${esc(ns.title)}</div><p>${bs!=null?`最高 ${bs} 点。${mi.length?`<b>${mi.map(esc).join('</b>と<b>')}</b>を聞き逃しがちです。`:''}`:esc(ns.summary)}（${esc(ns.persona.mood.label)}・約 5 分）</p></div><div class="go"><button class="km1-btn" data-start="${ns.id}">練習を始める</button>${canResume()?'<a class="km1-btn sec" href="#play">途中の練習に戻る</a>':''}</div></section>
   <div class="quick" role="group" aria-label="短い練習"><button type="button" class="d3" id="dayGo"><b>今日の 3 分</b><span>${dayDone()?`${ic('status-success',1)}おわりました`:'復習・知識・声かけ'}</span></button><button type="button" id="apDrill"><b>声かけだけ</b><span>1 分</span></button><button type="button" id="toDrill"><b>締めだけ</b><span>1 分</span></button>${due?`<button type="button" data-qs="__rev"><b>今日の復習</b><span>${due} 問</span></button>`:`<button type="button" data-qs=""><b>クイズ</b><span>${QN()} 問</span></button>`}</div>`;
- return `<div class="page"><div class="scroll">${deptSeg('home')}${ttl('今日の練習',`${now.getMonth()+1}/${now.getDate()}（${wd}）`)}${next}
-  <div class="two" style="margin-top:32px"><div>${list}</div><div>${wcard}${kcard}${qcard}${wordsCard()}<p class="note" style="margin:32px 0 0">${DP.title}　designed by KM1${DP.foot}</p></div></div></div></div>`}
+ return `<div class="page"><div class="scroll">${ttl('今日の練習',`${now.getMonth()+1}/${now.getDate()}（${wd}）`)}${next}
+  <div class="two" style="margin-top:32px"><div>${list}</div><div>${wcard}${kcard}${qcard}${wordsCard()}<p class="note" style="margin:32px 0 0">${DP.title}　designed by KM1</p></div></div></div></div>`}
 
 /* ===== 場面を選ぶ ===== */
 function scenes(){const b=S.base||bases()[0].base,L=D.scenarios.filter(s=>s.base===b),ph=isPhone(),cur=bases().find(s=>s.base===b);
@@ -253,7 +253,7 @@ function apprView(){const sc=R.sc,ap=sc.approach,a=R.appr,e=a.end,pts=apprPts();
  return `<div class="page full">${playBar(a.day?'今日の 3 分<span class="sub">3 / 3 声かけ</span>':a.drill?'声かけの練習':'売り場','',a.drill)}${a.drill?'':segsHtml()}<div class="hear"><div class="hmain">${scene}
   <div class="log" id="log" aria-live="polite">${logHtml()}${end}</div>
   ${e?`<div class="foot">${a.day?`<button class="km1-btn" id="apAgain">同じお客様で、もう一度</button><button class="km1-btn km1-btn--primary" id="dayEnd">今日の 3 分をおわる</button>`:e==='open'?`<button class="km1-btn" id="apGo">このまま接客を続ける</button><button class="km1-btn km1-btn--primary" id="apNext">もう 1 問</button>`:`<button class="km1-btn" id="${a.drill?'apNext':'anyone'}">別のお客様に声をかける</button><button class="km1-btn km1-btn--primary" id="apAgain">同じお客様で、もう一度</button>`}</div>`
-  :`<form class="comp" id="f"><div class="acts"><button class="act" type="button" id="apHint">${ic('sparkle')}ヒント</button>${a.left?'':'<button class="act" type="button" id="apWatch">少し離れて様子を見る</button>'}</div>${inputBox(a.tries?'もうひと言、声をかける':'最初のひと言','声をかける')}</form>`}</div>
+  :`<form class="comp" id="f"><div class="acts">${noHint()?'':`<button class="act" type="button" id="apHint">${ic('sparkle')}ヒント</button>`}${a.left?'':'<button class="act" type="button" id="apWatch">少し離れて様子を見る</button>'}</div>${inputBox(a.tries?'もうひと言、声をかける':'最初のひと言','声をかける')}</form>`}</div>
   <aside class="hside"><div class="memo"><h2>お客様メモ</h2><p class="date" style="margin:8px 0 0">話してもらえると、聞けたことがここにたまります。</p></div><h2 class="nxt">声をかける合図</h2><ul class="pts"><li>同じ商品をじっと見ている</li><li>商品に手がふれた</li><li>値札を調べ始めた</li><li>何かを探している、首をかしげている</li></ul><button class="rowi" data-kcard="flow-approach">${ic('book')}<span class="tx"><span class="tt">声かけ</span><span class="ss">様子を見て、店員から始める</span></span>${ic('chevron-right')}</button></aside></div></div>`}
 const inputBox=(l,go,rows=1)=>`<div class="box"><div class="field"><textarea id="in" rows="${rows}" aria-label="${l}" placeholder="${l}" enterkeyhint="send" autocomplete="off"></textarea></div><button class="say-btn" type="submit" aria-label="${go}">${ic('send',1)}<span>${go}</span></button></div>`;
 function apprHint(){const a=R.appr,ap=R.sc.approach;R.hints++;R.log.push({t:'sys',text:a.cold&&!a.left?'ヒント：「見てるだけ」と言われたら、「ごゆっくりご覧ください」と一度引いて、様子を見ましょう。':`ヒント：お客様が見ているのは「${ap.target}」です。それにひと言ふれてみましょう。たとえば「${ap.model}」`});render()}
@@ -335,7 +335,9 @@ const wordsText=()=>(ST.words||[]).map(w=>`${w.text}\t${w.got}\t${w.scene}`).joi
 function wordsCard(){const W=ST.words||[];if(!W.length)return '';return `<div class="lbl"><span>伝わらなかった言葉</span><span>${W.length} 件</span></div><div class="words" style="margin-top:0"><ul>${W.slice(-3).reverse().map(w=>`<li>「${esc(w.text)}」<span>${esc(w.got)}</span></li>`).join('')}</ul><p class="date">この端末にだけ残っています。まとめて写して開発側に渡すと、聞き取れるようになります。</p><div class="btns"><button class="km1-btn" id="wcopy">${ic('document')}まとめて写す</button><button class="km1-btn km1-btn--subtle" id="wclear">一覧を空にする</button></div></div>`}
 
 /* 見せる・触ってもらう */
-const actsHtml=()=>`<div class="acts" role="group" aria-label="ヒントと、見せる・触ってもらう"><button type="button" class="act" id="hint">${ic('sparkle')}ヒント</button>${ACTS.map(a=>`<button type="button" class="act${R.asked.has(a)?' did':''}" data-act="${a}">${ACTL[a]}</button>`).join('')}</div>`;
+// 設定で「出さない」にすると、ヒントなしの本番に近い練習になる / hints can be switched off in settings
+const noHint=()=>PLUS&&SET.hint==='off';
+const actsHtml=()=>`<div class="acts" role="group" aria-label="ヒントと、見せる・触ってもらう">${noHint()?'':`<button type="button" class="act" id="hint">${ic('sparkle')}ヒント</button>`}${ACTS.map(a=>`<button type="button" class="act${R.asked.has(a)?' did':''}" data-act="${a}">${ACTL[a]}</button>`).join('')}</div>`;
 
 /* 売り場の機種で選ぶ：機種 DB の本物の機種を、お客様の条件に当てる（価格は DB にないので値札で確かめる） */
 function realPool(){const st=ST.shop||'all';return allModels().filter(DP.pool).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
@@ -561,7 +563,8 @@ const qPrep=q=>{if(!q||q.kind)return q;const o=shuf(q.choices.length);return{...
 const qById=id=>PLUS&&id.startsWith('new-')?newMake(id):DBQ.some(x=>x.id===id)?dbMake(id):qPrep(qAll().find(q=>q.id===id));
 // 出す順：まだ解いていない問題と、復習の日が来た問題を先に / unseen and due questions first
 function qPick(pool,n){const st=qStat();return pool.map(q=>[(!st[q.id]?0:isDue(st[q.id])?.3:1.2)+Math.random()*.9,q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
-const QN=()=>[5,10,20].includes(ST.qn)?ST.qn:5;
+// 問題数は全部の売り場で共通（設定の画面にもある） / shared across departments
+const QN=()=>{const n=PLUS&&SET.qn||ST.qn;return[5,10,20].includes(n)?n:5};
 function quizStart(cat){const n=QN();let L;
  if(cat==='__rev'||cat==='__wrong')L=dueIds().slice(0,n).map(qById);
  else if(cat==='__db'){const T=some(DBQ,DBQ.length);L=Array.from({length:n},(_,i)=>dbMake(T[i%T.length].id))}
@@ -608,7 +611,7 @@ const POS={};let lastKey=null;
 const viewKey=()=>S.view==='play'?'play:'+R.stage:S.view==='learn'?(isPhone()?`learn:${S.kcat&&!S.kcard?S.kcat:''}:${S.kcard||''}`:'learn'):S.view==='quiz'?'quiz:'+(S.quiz?S.quiz.i:'')+(S.quiz?'q':''):S.view==='models'?'models:'+S.mv+(S.mshow?'s':'')+(S.mv==='list'&&S.mdet?(isPhone()?':'+S.mdet:':pane'):''):S.view==='records'?'records:'+(S.rec||''):S.view==='day'?'day'+S.day?.st:S.view;
 // 横に送る列と、別に動く列は、描き直しても位置を保つ / panes keep their own scroll across re-renders
 const PANES=['.klist','.mside','.msb','.hside','.muse','.acts','.chipscroll','.ctools.nr','.memobar .memo'];
-function bodyHtml(){return S.view==='home'?home():S.view==='scenes'?scenes():S.view==='play'?play():S.view==='learn'?learn():S.view==='quiz'?quiz():S.view==='records'?recordsPage():S.view==='choose'?choosePage():S.view==='day'?dayPage():models()}
+function bodyHtml(){return S.view==='home'?home():S.view==='scenes'?scenes():S.view==='play'?play():S.view==='learn'?learn():S.view==='quiz'?quiz():S.view==='records'?recordsPage():S.view==='choose'?choosePage():S.view==='day'?dayPage():S.view==='settings'?settingsPage():models()}
 function render(){const [side,bnav]=navHtml(),key0=lastKey,y0=window.scrollY,inp0=$('#in'),had=document.activeElement===inp0&&!!inp0,draft=inp0?inp0.value:'';
  const pane=PANES.map(q=>{const e=$(q);return e&&[q,e.scrollTop,e.scrollLeft]}).filter(Boolean);
  const body=bodyHtml(),key=viewKey(),same=key===key0,pres=S.view==='models'&&!!S.mshow;
@@ -629,7 +632,7 @@ function renderPart(...qs){const t=document.createElement('template');t.innerHTM
 /* 入力欄は文の長さに合わせて伸ばす / auto-grow */
 const grow=e=>{e.style.height='auto';if(e.value)e.style.height=Math.min(144,e.scrollHeight)+'px'};
 /* 画面キーボードの高さだけ、入力欄を持ち上げる / lift the composer above the on-screen keyboard */
-if(window.visualViewport){const vv=visualViewport,fit=()=>{const on=TOUCH&&document.activeElement?.matches?.('input,textarea')&&vv.scale<1.05,kb=on?Math.max(0,Math.round(document.documentElement.clientHeight-vv.height-vv.offsetTop)):0,de=document.documentElement;de.style.setProperty('--kb',(kb>80?kb:0)+'px');de.classList.toggle('kb',on&&document.documentElement.clientHeight-vv.height>120)};
+if(window.visualViewport){const vv=visualViewport,fit=()=>{const on=TOUCH&&document.activeElement?.matches?.('input,textarea')&&vv.scale<1.05,kb=on?Math.max(0,Math.round(document.documentElement.clientHeight-vv.height-vv.offsetTop)):0,de=document.documentElement;de.style.setProperty('--kb',(kb>80?kb/(+getComputedStyle(de).getPropertyValue('--z')||1):0)+'px');de.classList.toggle('kb',on&&document.documentElement.clientHeight-vv.height>120)};
  vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);document.addEventListener('focusout',()=>setTimeout(fit,60))}
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kcard]');if(!t)return;const d=t.dataset;
@@ -645,7 +648,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
   save();keepScroll(render);return}
  if(d.kretry){S.kchk=null;keepScroll(render);return}
  if(d.qs!==undefined){quizStart(d.qs||null);if(location.hash!=='#quiz')location.hash='quiz';else render();return}
- if(d.qn){ST.qn=+d.qn;save();render();return}
+ if(d.qn){ST.qn=+d.qn;save();if(PLUS)setSave('qn',ST.qn);render();return}
  if(d.qa!==undefined&&S.quiz&&S.quiz.ans==null){const z=S.quiz;z.ans=+d.qa;quizMark(z.ans===z.list[z.i].answer);keepScroll(render);const e=$('#qres');if(e)e.scrollIntoView({block:'nearest'});return}
  if(t.id==='qown'){quizOverride();return}
  if(t.id==='qnext'){S.quiz.i++;S.quiz.ans=null;S.quiz.own=false;render();window.scrollTo(0,0);return}

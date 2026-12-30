@@ -1,7 +1,7 @@
 /* ===== 売り場の設定：カメラ =====
    画面のしくみは PC と同じ。ここには、カメラの条件・比べる項目・クイズだけを置く。 / Department config for cameras */
 const DP={id:'camera',title:'カメラ接客トレーナー',item:'カメラ',corner:'カメラコーナー',store:'psc1',pre:'psc2.',data:'data-camera.json',app:'camera-sales-trainer',file:'camera-trainer',
- foot:'',wq:'「F 値って何？」',ph:'機種名・型番・マウント',eg:'例：R50、ZV-E10、手ブレ、運動会',
+ wq:'「F 値って何？」',ph:'機種名・型番・マウント',eg:'例：R50、ZV-E10、手ブレ、運動会',
  cft:'重さは電池とカードこみで、レンズは別です。',chs:'撮りたいもの・形・重さ',chn:'価格と在庫は、値札で確かめてください。重さは本体だけで、レンズは別です。',
  pool:()=>true,soft:'',quizOk:m=>!mono(m),ser:m=>m.id,unk:()=>true};
 
