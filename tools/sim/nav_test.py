@@ -40,8 +40,10 @@ async def main():
                     p = await page(f, '#scenes'); await p.click(f'[data-base="{sid[:-2]}"]'); await p.click(f'[data-start="{sid}"]'); await p.wait_for_selector('#in')
                     if step: await p.fill('#in', line); await p.keyboard.press('Enter'); await p.wait_for_function("__s.R.stage==='hear'")
                     if step > 1: await p.click('#toCmp')
-                    await p.reload(); await ready(p); await p.locator('[data-start]').nth(1).click(); await p.wait_for_timeout(80); n += 1
-                    if await p.evaluate("__s.S.view") != 'play': bad['練習の途中で読み込み直したあと、場面を押しても始まらない'] += 1
+                    await p.reload(); await ready(p); n += 1
+                    if await p.evaluate("__s.S.view+(__s.R?__s.R.sc.id:'')") != 'play' + sid: bad['練習の途中で読み込み直すと、続きに戻らない'] += 1
+                    await p.evaluate("location.hash='#scenes'"); await p.wait_for_selector('[data-start]'); await p.locator('[data-start]').nth(1).click(); await p.wait_for_timeout(80)
+                    if await p.evaluate("__s.S.view+__s.R.stage") != 'playapproach': bad['続きがあるとき、別の場面を押しても始まらない'] += 1
                     await p.context.close()
             # 2. でたらめに押す
             for f in PAGES:

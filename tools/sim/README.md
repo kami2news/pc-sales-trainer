@@ -24,4 +24,5 @@ python3 tools/sim/report.py /tmp/sim -v     # まとめ。-v で、直す用の�
 - `python3 tools/sim/tap_test.py [chromium webkit]`：各段階のボタンを 1 つずつ指でタップし、何も起きない・ほかの物が重なる・キーボードに隠れるボタンを見つける
 - `python3 tools/sim/walk_test.py [webkit-393 webkit-820 chromium-1640]`：全部の場面を、タップ 1 回ずつで結果まで進める
 - `python3 tools/sim/nav_test.py [回数] [乱数の種]`：どの URL で開いても・途中で読み込み直しても・戻っても進めるかと、でたらめな順に押したときの無反応、画面と URL の食い違いを見つける
+- `python3 tools/sim/resume_test.py`：練習の全部の段で読み込み直し、画面・会話・書きかけの言葉がそのまま戻るか。壊れた保存・なくなった場面・古い保存・2 つのタブも見る
 - WebKit は `python3 -m playwright install webkit` で入れる。キーボードは模したもので、本物の iPhone・iPad は確かめられない

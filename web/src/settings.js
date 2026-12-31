@@ -7,7 +7,7 @@ const zoomOf=()=>SET.size==='big'?1.125:1;
 // 移った先でも同じ画面を開く。練習や問題の途中は、買い場ごとに中身がちがうので入口へ / same screen in the other department
 const deptHash=()=>({scenes:'scenes',play:'scenes',learn:'learn',quiz:'quiz',models:'models',choose:'models',records:'records',settings:'settings'}[S.view]||'home');
 function openDept(){if($('#dept'))return;const b=$('#deptBtn');if(!b)return;const h=deptHash(),live=canResume(),e=document.createElement('div');e.id='dept';
- e.innerHTML=`<button type="button" class="scrim clear" id="deptX" tabindex="-1" aria-label="買い場の一覧を閉じる"></button><nav class="dmenu" aria-label="買い場"><h2>買い場</h2>${DEPTS.map(([id,l,u,i,s])=>`<a href="${id===DP.id?'':u}#${h}"${id===DP.id?' aria-current="page"':''}>${ic(i,id===DP.id)}<span><b>${l}</b><small>${s}</small></span>${id===DP.id?ic('check'):''}</a>`).join('')}<p>${live?'<b>途中の練習は、買い場を移ると残りません。</b>':'練習の記録は、買い場ごとに分けて残ります。'}</p></nav>`;
+ e.innerHTML=`<button type="button" class="scrim clear" id="deptX" tabindex="-1" aria-label="買い場の一覧を閉じる"></button><nav class="dmenu" aria-label="買い場"><h2>買い場</h2>${DEPTS.map(([id,l,u,i,s])=>`<a href="${id===DP.id?'':u}#${h}"${id===DP.id?' aria-current="page"':''}>${ic(i,id===DP.id)}<span><b>${l}</b><small>${s}</small></span>${id===DP.id?ic('check'):''}</a>`).join('')}<p>${live?'途中の練習は、この買い場に戻ると続きから始められます。':'練習の記録は、買い場ごとに分けて残ります。'}</p></nav>`;
  document.body.append(e);$('#app').inert=true;b.setAttribute('aria-expanded','true');const m=e.querySelector('.dmenu');
  if(isPhone()){const r=b.getBoundingClientRect(),z=zoomOf();m.style.top=(r.bottom+4)/z+'px'}
  m.querySelector('a').focus({preventScroll:true})}
@@ -37,7 +37,7 @@ function settingsPage(){const [a,q,m]=recN(),none=!a&&!q&&!m&&!(ST.drills||[]).l
  ${DP.km2?srow('KM2 版','画面の組み方がちがう見比べ用です。記録は同じものを使います。',`<a class="km1-btn" href="${DP.km2}#home">KM2 版を開く</a>`):''}
  <p class="note" style="margin:24px 0 0">${DP.title}　designed by KM1</p></div>`;
  return ph?`<div class="page full"><header class="bar"><a class="iconbtn" href="#home" aria-label="ホームに戻る">${ic('arrow-left')}</a><h1 class="one">設定</h1></header><div class="scroll">${body}</div></div>`:`<div class="page"><div class="scroll">${ttl('設定')}${body}</div></div>`}
-function wipe(){const {shop,qn}=ST;for(const k in ST)delete ST[k];Object.assign(ST,{records:[],read:{},quiz:[],mastered:{}},shop&&{shop},qn&&{qn});save();for(const k in HI)delete HI[k];R=null;S.quiz=S.day=S.rec=S.kchk=null;S.wipe=false}
+function wipe(){const {shop,qn}=ST;for(const k in ST)delete ST[k];Object.assign(ST,{records:[],read:{},quiz:[],mastered:{}},shop&&{shop},qn&&{qn});save();for(const k in HI)delete HI[k];R=null;try{localStorage.removeItem(LIVE)}catch(e){}S.quiz=S.day=S.rec=S.kchk=null;S.wipe=false}
 async function verNow(){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(v&&v!==VER)upd(v);else toast('いちばん新しい版です。')}catch(e){toast('確かめられませんでした。通信できる所で、もう一度押してください。')}}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;

@@ -11,7 +11,7 @@ SITE = Path(tempfile.mkdtemp()) / 'site'
 shutil.copytree(ROOT / 'web', SITE, ignore=shutil.ignore_patterns('src'))
 for f in ('index.html', 'camera.html', 'printer.html'):
     t = (SITE / f).read_text(encoding='utf-8'); m = '/* 版の確認：'; assert t.count(m) == 1
-    (SITE / f).write_text(t.replace(m, 'window.__s={get R(){return R},set R(v){R=v},get S(){return S},get D(){return D},cpR,render,go};\n' + m), encoding='utf-8')
+    (SITE / f).write_text(t.replace(m, 'window.__s={get R(){return R},set R(v){R=v},get S(){return S},get ST(){return ST},get D(){return D},cpR,render,go};\n' + m), encoding='utf-8')
 # iPhone・iPad のキーボードを模す：欄に入ると画面が縮み、欄を離れると戻る / a fake on-screen keyboard
 KB = r'''const vv=new EventTarget();let kbh=0;Object.defineProperties(vv,{height:{get:()=>innerHeight-kbh},width:{get:()=>innerWidth},offsetTop:{get:()=>0},offsetLeft:{get:()=>0},scale:{get:()=>1}});
 Object.defineProperty(window,'visualViewport',{value:vv,configurable:true});window.KBH=0;

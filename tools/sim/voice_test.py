@@ -55,6 +55,15 @@ async def main():
             await p.evaluate("location.hash='#scenes'"); await p.wait_for_timeout(40)
             await p.click(f'[data-base="{sid[:-2]}"]'); await p.click(f'[data-start="{sid}"]'); await p.wait_for_selector('#in')
         st = lambda p: p.evaluate('__s.V.st'); stage = lambda p: p.evaluate('__s.R.stage')
+        # 0. 練習の途中で読み込み直しても、読んだ返事を読み直さず、勝手に聞き取りも始めない / a reload stays quiet, then the talk goes on
+        for f, sid, line in (('index.html', 'senior-a', 'そちら、画面が大きくて見やすいですよね'),):
+            p = await page(setv='{"voice":"talk"}', f=f); await begin(p, sid)
+            await p.fill('#in', line); await p.keyboard.press('Enter'); await p.wait_for_function("T.say.length>0"); await p.wait_for_timeout(200)
+            n = await p.evaluate('__s.R.log.length'); await p.reload(); await p.wait_for_selector('#in'); await p.wait_for_timeout(300)
+            check('読み込み直し：会話が残る', await p.evaluate('__s.R.log.length') == n)
+            check('読み込み直し：前の返事を読み直さない・聞き取りを始めない', await p.evaluate('T.say.length+T.starts') == 0, await p.evaluate('[T.say,T.starts]'))
+            await p.evaluate("T.queue=['何に使う予定ですか？']"); await p.click('#vxMic'); await p.wait_for_function(f'__s.R.log.length>{n}', timeout=5000); await p.wait_for_function('T.say.length>0', timeout=5000)
+            check('読み込み直し：マイクを押すと、続きから話せる', True); check('読み込み直し：エラーなし', not p.errs, p.errs); await p.context.close()
         # 1. オフのときは何も変わらない
         p = await page(); await begin(p, 'senior-a')
         check('オフ：マイクも状態の行も出ない', await p.locator('#vxMic').count() == 0 and await p.locator('#vxS').count() == 0)

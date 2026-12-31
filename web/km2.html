@@ -1622,7 +1622,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-kc
  if(t.id==='toDrill'){drill();nav('play');window.scrollTo(0,0);return}
  if(!R)return;
  if(d.act){send(`（${ACTL[d.act]}）`);return}
- if(t.id==='takeBack'){typeof undo==='function'?undo():takeBack();return}
+ if(t.id==='takeBack'){typeof undo==='function'&&undoTop()?undo():takeBack();return}
  if(t.id==='fixT'){const m=R.log.filter(m=>m.t==='me').pop();m.pick=!m.pick;render();const f=$('.fix');if(f)f.scrollIntoView({block:'nearest'});return}
  if(d.fix){fixAs(d.fix);return}
  if(d.wrong){const m=R.log[+d.wrong];keepWord(m.text,'「'+(m.got.map(lab).join('・'))+'」と受け取った');m.kept=true;render();return}
@@ -1660,6 +1660,29 @@ document.addEventListener('submit',e=>{e.preventDefault();const v=$('#in').value
 document.addEventListener('keydown',e=>{if(e.target.id==='in'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
 /* 向きを変えたら組み直す。書きかけの言葉は残す / re-layout on rotation, keep the draft */
 const wkey=()=>[700,1024,1100].filter(x=>innerWidth>=x).length;let lastW=wkey();addEventListener('resize',()=>{if(wkey()!==lastW){lastW=wkey();S.keepDraft=true;render()}});
+/* ===== 途中の練習を残す =====
+   読み込み直しても、アプリを開き直しても、同じ所から続けられるようにする。この端末のブラウザーの中だけに、買い場ごとに 1 つ残す。
+   Keep the running practice in this browser so a reload or a new visit continues where it stopped. */
+const LIVE=DP.pre+'live',LIVE_DAYS=7;
+const liveOk=()=>!!R&&!R.only&&!R.appr?.drill&&!R.close?.drill&&['approach','hear','compare','explain','concern','close'].includes(R.stage)&&!R.appr?.end;
+const liveGet=()=>{try{return JSON.parse(localStorage.getItem(LIVE)||'null')}catch(e){return null}};
+function liveSave(){if(!D||!R||S.view!=='play')return;
+ try{if(!liveOk()){const o=R.lid&&liveGet();if(o&&o.lid===R.lid)localStorage.removeItem(LIVE);return} // おわった練習は残さない / a finished run is removed, another tab's is not
+  if(!R.lid)R.lid=Date.now()+Math.random();const {sc,...x}=R;
+  localStorage.setItem(LIVE,JSON.stringify({lid:R.lid,t:Date.now(),sid:sc.id,draft:$('#in')?.value||'',R:x},(k,v)=>v instanceof Set?{$set:[...v]}:v))}catch(e){}}
+function liveLoad(){const drop=()=>{R=null;try{localStorage.removeItem(LIVE)}catch(e){}};
+ try{const o=liveGet();if(!o)return;const sc=D.scenarios.find(s=>s.id===o.sid);if(!sc||Date.now()-o.t>LIVE_DAYS*864e5)return drop();
+  const x=JSON.parse(JSON.stringify(o.R),(k,v)=>v&&v.$set?new Set(v.$set):v);R={...newRun(sc),...x,sc};
+  // 更新で候補の機種や説明が変わっていたら、提案の始めに戻す / if an update changed the shelf, go back to the start of the proposal
+  const ids=new Set([...(sc.proposal.shelf||[]),...sc.proposal.candidates].map(c=>c.id)),tps=new Set(sc.proposal.talkPoints.map(t=>t.id));
+  if([...R.short,...(R.short0||[]),R.pickId,R.cmpB].some(i=>i&&!ids.has(i))||R.order.some(i=>!tps.has(i)))Object.assign(R,{stage:'compare',short:[],short0:null,pickId:null,cmpB:null,cmpOn:false,order:[],pending:null,concern:null,close:null});
+  S.base=sc.base;play();S.back=o.draft||'';S.resumed=R.lid}catch(e){drop()}}
+for(const n of['click','submit','input','change'])document.addEventListener(n,()=>setTimeout(liveSave));
+addEventListener('pagehide',liveSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)liveSave()});
+// 続きを開いたとき：書きかけの言葉を戻し、続きであることを知らせる / restore the draft and say so
+function liveShown(){if(!S.resumed||S.view!=='play'||!R)return;const mine=R.lid===S.resumed;S.resumed=null;if(!mine)return;const i=$('#in');if(i&&S.back){i.value=S.back;grow(i)}S.back='';toast('途中の練習の続きです。')}
+addEventListener('hashchange',()=>setTimeout(liveShown));
+
 
 /* ===== KM2 版の画面 =====
    採点・会話・機種の計算とイベントは app.js・models.js のものをそのまま使い、画面の組み立て（render）だけを替える。
@@ -1839,7 +1862,7 @@ document.addEventListener('keydown',e=>{const tx=/INPUT|TEXTAREA|SELECT/.test(e.
 {let w0=[k2low(),k2two()].join();addEventListener('resize',()=>{const w=[k2low(),k2two()].join();if(w!==w0){w0=w;S.keepDraft=true;render()}})}
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='34a8fd8a4f';
+const VER='8fbe1446b5';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}
@@ -1850,7 +1873,7 @@ let newV=null;function updShow(){const o=$('#upd'),busy=/^(play|quiz|day)$/.test
  const b=document.createElement('div');b.id='upd';b.className='updbar';b.setAttribute('role','status');b.innerHTML='<span>新しい版があります。練習の記録はそのまま残ります。</span><button type="button" class="km1-btn">更新する</button>';b.querySelector('button').onclick=()=>upd(newV);document.body.prepend(b)}
 addEventListener('hashchange',()=>setTimeout(updShow));
 verCheck(true);let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>3e4)verCheck()});addEventListener('pageshow',e=>{if(e.persisted)verCheck()});setInterval(()=>{if(!document.hidden)verCheck()},6e5);
-fetch(DP.data+'?v='+VER).then(r=>r.json()).then(d=>{D=d;shelfJoin();P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));go()})
+fetch(DP.data+'?v='+VER).then(r=>r.json()).then(d=>{D=d;shelfJoin();P=D.intents.map(it=>({id:it.id,ex:it.examples.map(e=>norm(e)),kw:it.keywords.map(k=>norm(k,false))}));liveLoad();go();liveShown()})
  .catch(()=>{$('#app').innerHTML='<p style="padding:32px">データを読み込めませんでした。ページを開き直してください。</p>'});
 }
 
