@@ -374,7 +374,7 @@ const noHint=()=>PLUS&&SET.hint==='off';
 const actsHtml=()=>`<div class="acts" role="group" aria-label="ヒントと、見せる・触ってもらう">${noHint()?'':`<button type="button" class="act" id="hint">${ic('sparkle')}ヒント</button>`}${VX('chip')}${ACTS.map(a=>`<button type="button" class="act${R.asked.has(a)?' did':''}" data-act="${a}">${ACTL[a]}</button>`).join('')}</div>`;
 
 /* 買い場の機種で選ぶ：機種 DB の本物の機種を、お客様の条件に当てる（価格は DB にないので値札で確かめる） */
-function realPool(){const st=ST.shop||'all';return allModels().filter(DP.pool).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
+function realPool(){const st=ST.shop||'all';return allModels().filter(DP.real||DP.pool).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
 const some=(a,n)=>shuf(a.length).slice(0,n).map(i=>a[i]);
 function realNew(){const P=realPool(),g=some(P.filter(x=>x.fit===2),2),near=some(P.filter(x=>x.fit===1),2),bad=some(P.filter(x=>x.fit===0),6-g.length-near.length),L=[...g,...near,...bad];R.real={L:shuf(L.length).map(i=>L[i]),pick:null}}
 const STL={ok:['status-success','合う'],ng:['status-error','合わない'],unk:['status-warning','要確認']};

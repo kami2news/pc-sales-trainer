@@ -4868,6 +4868,518 @@
    "depthMm": 190.01,
    "thicknessMm": 24.5,
    "os": "ChromeOS"
+  },
+  {
+   "id": "asus-tm500mh-r516g1tb3050",
+   "series": "tuf",
+   "name": "TUF Gaming TM500（RTX 3050）",
+   "partNumber": "TM500MH-R516G1TB3050",
+   "season": "2026 夏",
+   "released": "2026-06-03",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 220",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 5.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15134910/",
+    "https://www.yodobashi.com/?word=TM500MH-R516G1TB3050"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 3050",
+   "colors": [
+    "ソーラーエクリプスグレー"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 5,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 158.5,
+   "heightMm": 364.3,
+   "depthMm": 337.9,
+   "videoOut": "HDMI 1・DisplayPort 1・DVI-D 1",
+   "kbMouse": false
+  },
+  {
+   "id": "asus-tm500mh-r516g5125050",
+   "series": "tuf",
+   "name": "TUF Gaming TM500（RTX 5050）",
+   "partNumber": "TM500MH-R516G5125050",
+   "season": "2026 夏",
+   "released": "2026-07-23",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 220",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 5.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15286896/",
+    "https://www.yodobashi.com/?word=TM500MH-R516G5125050"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5050",
+   "colors": [
+    "ソーラーエクリプスグレー"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 5,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 158.5,
+   "heightMm": 364.3,
+   "depthMm": 337.9,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": false
+  },
+  {
+   "id": "asus-tm500mh-0r7260067w",
+   "series": "tuf",
+   "name": "TUF Gaming TM500（RX 9060 XT）",
+   "partNumber": "TM500MH-0R7260067W",
+   "season": "2026 夏",
+   "released": "2026-07-04",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 260",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 5.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15243170/",
+    "https://www.yodobashi.com/?word=TM500MH-0R7260067W"
+   ],
+   "form": "タワー",
+   "gpu": "Radeon RX 9060 XT",
+   "colors": [
+    "ソーラーエクリプスグレー"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 5,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 158.5,
+   "heightMm": 364.3,
+   "depthMm": 337.9,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": false
+  },
+  {
+   "id": "asus-t500mv-07240h259w",
+   "series": "tuf",
+   "name": "TUF Gaming T500（RTX 5060 Ti）",
+   "partNumber": "T500MV-07240H259W",
+   "season": "2026 夏",
+   "released": "2026-07-04",
+   "channel": "店頭",
+   "cpu": "Core 7 240H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 5.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15243169/",
+    "https://www.yodobashi.com/?word=T500MV-07240H259W"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5060 Ti",
+   "colors": [
+    "ソーラーエクリプスグレー"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 6,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 158.5,
+   "heightMm": 364.3,
+   "depthMm": 337.9,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": false
+  },
+  {
+   "id": "asus-t700mf-05225f086w",
+   "series": "tuf",
+   "name": "TUF Gaming T700 Mini（RTX 5060 Ti）",
+   "partNumber": "T700MF-05225F086W",
+   "season": "2026 夏",
+   "released": "2026-08-21",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225F",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 5.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15428774/",
+    "https://www.yodobashi.com/?word=T700MF-05225F086W"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5060 Ti",
+   "colors": [
+    "グレー"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 8,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 158.5,
+   "heightMm": 364.3,
+   "depthMm": 337.9,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "asus-t700mf-05225f089w",
+   "series": "tuf",
+   "name": "TUF Gaming T700 Mini（RTX 5060）",
+   "partNumber": "T700MF-05225F089W",
+   "season": "2026 夏",
+   "released": "2026-08-21",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225F",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 5.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15428775/",
+    "https://www.yodobashi.com/?word=T700MF-05225F089W"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5060",
+   "colors": [
+    "グレー"
+   ],
+   "ports": {
+    "usbC": 1,
+    "usbA": 8,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 158.5,
+   "heightMm": 364.3,
+   "depthMm": 337.9,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "asus-tm700tz-r8400f035w",
+   "series": "tuf",
+   "name": "TUF Gaming TM700（RTX 5060 Ti）",
+   "partNumber": "TM700TZ-R8400F035W",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Ryzen 5 8400F",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 16,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない",
+    "重さ・寸法・端子は TM700 シリーズの値。発売日は店のページで要確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=TM700TZ-R8400F035W",
+    "https://pc.watch.impress.co.jp/docs/news/2127306.html"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5060 Ti（8 GB）",
+   "colors": [
+    "ソーラーエクリプスグレー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 2,
+    "usbA": 9,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 64,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 232,
+   "heightMm": 436,
+   "depthMm": 490.3,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "asus-gm700tz-r9800x427w",
+   "series": "rog",
+   "name": "ROG G700（RX 9070 XT）",
+   "partNumber": "GM700TZ-R9800X427W",
+   "season": "2026 夏",
+   "released": "2026-07-04",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 9800X3D",
+   "memoryGB": 32,
+   "storageGB": 2048,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 16.65,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15243168/",
+    "https://www.yodobashi.com/?word=GM700TZ-R9800X427W"
+   ],
+   "form": "タワー",
+   "gpu": "Radeon RX 9070 XT",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 2,
+    "usbA": 9,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 4,
+   "memoryFreeSlots": 2,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 240,
+   "heightMm": 479.6,
+   "depthMm": 509.2,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "asus-gr1x-vg0042an",
+   "series": "proart",
+   "name": "ProArt GR1X（1 TB）",
+   "partNumber": "GR1X-VG0042AN",
+   "season": "2026 冬",
+   "released": "2026-12-18",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 64,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 1.48,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": null,
+   "notes": [
+    "Windows 11 Pro（Arm 版）。AI 開発や制作のための機種",
+    "電源は 240 W の AC アダプター"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=GR1X-VG0042AN",
+    "https://news.mynavi.jp/article/20261217-5560312/",
+    "https://akiba-pc.watch.impress.co.jp/docs/news/news/2166201.html"
+   ],
+   "form": "小型",
+   "gpu": "NVIDIA RTX Spark（CPU と一体）",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 10,
+   "ports": {
+    "usbC": 4,
+    "hdmi": true
+   },
+   "memoryType": "LPDDR5X",
+   "memoryExpandable": false,
+   "widthMm": 150,
+   "heightMm": 51,
+   "depthMm": 150,
+   "videoOut": "HDMI 1・USB-C 3"
+  },
+  {
+   "id": "asus-gr1x-vg0043an",
+   "series": "proart",
+   "name": "ProArt GR1X（2 TB）",
+   "partNumber": "GR1X-VG0043AN",
+   "season": "2026 冬",
+   "released": "2026-12-18",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 64,
+   "storageGB": 2048,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 1.48,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": null,
+   "copilotPlus": null,
+   "notes": [
+    "Windows 11 Pro（Arm 版）。AI 開発や制作のための機種",
+    "電源は 240 W の AC アダプター"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=GR1X-VG0043AN",
+    "https://news.mynavi.jp/article/20261217-5560312/",
+    "https://akiba-pc.watch.impress.co.jp/docs/news/news/2166201.html"
+   ],
+   "form": "小型",
+   "gpu": "NVIDIA RTX Spark（CPU と一体）",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 10,
+   "ports": {
+    "usbC": 4,
+    "hdmi": true
+   },
+   "memoryType": "LPDDR5X",
+   "memoryExpandable": false,
+   "widthMm": 150,
+   "heightMm": 51,
+   "depthMm": 150,
+   "videoOut": "HDMI 1・USB-C 3"
   }
  ]
 }

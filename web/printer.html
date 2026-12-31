@@ -10,8 +10,8 @@
 <title>プリンター接客トレーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap">
-<link rel="stylesheet" href="km1/tokens.css?v=39dee8fb4a">
-<link rel="stylesheet" href="km1/bundle.css?v=39dee8fb4a">
+<link rel="stylesheet" href="km1/tokens.css?v=bde98cea94">
+<link rel="stylesheet" href="km1/bundle.css?v=bde98cea94">
 <script>
 /* 見た目の設定は、描く前に当てる（あとから当てると、開いた瞬間に白く光る） / apply theme and size before first paint */
 window.look=s=>{const e=document.documentElement,t=s.theme;if(t==='light'||t==='dark')e.dataset.theme=t;else delete e.dataset.theme;e.classList.toggle('big',s.size==='big');
@@ -1027,7 +1027,7 @@ const noHint=()=>PLUS&&SET.hint==='off';
 const actsHtml=()=>`<div class="acts" role="group" aria-label="ヒントと、見せる・触ってもらう">${noHint()?'':`<button type="button" class="act" id="hint">${ic('sparkle')}ヒント</button>`}${VX('chip')}${ACTS.map(a=>`<button type="button" class="act${R.asked.has(a)?' did':''}" data-act="${a}">${ACTL[a]}</button>`).join('')}</div>`;
 
 /* 買い場の機種で選ぶ：機種 DB の本物の機種を、お客様の条件に当てる（価格は DB にないので値札で確かめる） */
-function realPool(){const st=ST.shop||'all';return allModels().filter(DP.pool).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
+function realPool(){const st=ST.shop||'all';return allModels().filter(DP.real||DP.pool).filter(x=>!x.original||(st!=='all'&&x.original.store===st)).map(m=>judgeReal(m,R.sc.proposal.rules||{}))}
 const some=(a,n)=>shuf(a.length).slice(0,n).map(i=>a[i]);
 function realNew(){const P=realPool(),g=some(P.filter(x=>x.fit===2),2),near=some(P.filter(x=>x.fit===1),2),bad=some(P.filter(x=>x.fit===0),6-g.length-near.length),L=[...g,...near,...bad];R.real={L:shuf(L.length).map(i=>L[i]),pick:null}}
 const STL={ok:['status-success','合う'],ng:['status-error','合わない'],unk:['status-warning','要確認']};
@@ -1695,7 +1695,7 @@ async function bkRead(f){try{const j=JSON.parse(await f.text());if(j?.app!==DP.a
 const chS=()=>S.ch||(S.ch={...CH0,need:[]});
 const chOn=(g,k)=>g==='need'?chS().need.includes(k):chS()[g]===k;
 const chRules=(skip)=>Object.assign({},...Object.entries(CH).flatMap(([g,[,O]])=>O.filter(o=>chOn(g,o[0])&&skip!==g+':'+o[0]).map(o=>o[3])));
-function chJudge(rules){const st=ST.shop||'all';return allModels().filter(x=>DP.pool(x)&&(!x.original||(st!=='all'&&x.original.store===st))).map(m=>judgeReal(m,rules))}
+function chJudge(rules){const st=ST.shop||'all';return allModels().filter(x=>DP.pool(x)&&(!DP.chk||DP.chk(x,rules))&&(!x.original||(st!=='all'&&x.original.store===st))).map(m=>judgeReal(m,rules))}
 function choosePage(){const {out,g,n}=chPick(),stores=[...new Set(allModels().map(m=>m.original?.store).filter(Boolean))],
   grp=Object.entries(CH).map(([gk,[t,O]])=>`<div class="lbl"><span>${t}</span>${gk==='need'?'<span>いくつでも</span>':''}</div><div class="chg" role="group" aria-label="${t}">${O.map(([k,l,s])=>{const on=chOn(gk,k);return `<button type="button" class="act${on?' sel':''}" data-ch="${gk}:${k}" aria-pressed="${on}"><span><b>${l}</b>${s?`<small>${s}</small>`:''}</span></button>`}).join('')}</div>`).join(''),
   loose=g?[]:Object.entries(CH).flatMap(([gk,[,O]])=>O.filter(o=>gk!=='use'&&chOn(gk,o[0])).map(o=>[gk+':'+o[0],o[1],chJudge(chRules(gk+':'+o[0])).filter(x=>x.fit===2).length])).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]).slice(0,2);
@@ -1947,7 +1947,7 @@ const vSettings=()=>`<div class="lbl"><span>声で練習</span></div>
  <p class="note" style="margin:8px 0 0">話した声は、文字にするためにブラウザーの会社（Apple・Google など）へ送られることがあります。このアプリに録音は残りません。練習だけに使い、本物のお客様との会話には使わないでください。</p>`;
 
 /* 版の確認：開いたときに古ければ取り直し、タブに戻ったときに新しい版があれば知らせる / update check */
-const VER='39dee8fb4a';
+const VER='bde98cea94';
 const upd=v=>{location.replace(location.pathname+'?v='+v+location.hash)};
 async function verCheck(first){try{const {v}=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!v||v===VER)return;
  if(first&&!location.search.includes(v)){upd(v);return}

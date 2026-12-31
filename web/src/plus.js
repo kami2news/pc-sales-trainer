@@ -88,7 +88,7 @@ async function bkRead(f){try{const j=JSON.parse(await f.text());if(j?.app!==DP.a
 const chS=()=>S.ch||(S.ch={...CH0,need:[]});
 const chOn=(g,k)=>g==='need'?chS().need.includes(k):chS()[g]===k;
 const chRules=(skip)=>Object.assign({},...Object.entries(CH).flatMap(([g,[,O]])=>O.filter(o=>chOn(g,o[0])&&skip!==g+':'+o[0]).map(o=>o[3])));
-function chJudge(rules){const st=ST.shop||'all';return allModels().filter(x=>DP.pool(x)&&(!x.original||(st!=='all'&&x.original.store===st))).map(m=>judgeReal(m,rules))}
+function chJudge(rules){const st=ST.shop||'all';return allModels().filter(x=>DP.pool(x)&&(!DP.chk||DP.chk(x,rules))&&(!x.original||(st!=='all'&&x.original.store===st))).map(m=>judgeReal(m,rules))}
 function choosePage(){const {out,g,n}=chPick(),stores=[...new Set(allModels().map(m=>m.original?.store).filter(Boolean))],
   grp=Object.entries(CH).map(([gk,[t,O]])=>`<div class="lbl"><span>${t}</span>${gk==='need'?'<span>いくつでも</span>':''}</div><div class="chg" role="group" aria-label="${t}">${O.map(([k,l,s])=>{const on=chOn(gk,k);return `<button type="button" class="act${on?' sel':''}" data-ch="${gk}:${k}" aria-pressed="${on}"><span><b>${l}</b>${s?`<small>${s}</small>`:''}</span></button>`}).join('')}</div>`).join(''),
   loose=g?[]:Object.entries(CH).flatMap(([gk,[,O]])=>O.filter(o=>gk!=='use'&&chOn(gk,o[0])).map(o=>[gk+':'+o[0],o[1],chJudge(chRules(gk+':'+o[0])).filter(x=>x.fit===2).length])).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]).slice(0,2);

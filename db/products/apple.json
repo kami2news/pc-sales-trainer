@@ -30,6 +30,20 @@
    "kind": "desktop",
    "summary": "一体型の Mac。24 型",
    "salesPoint": "机に置いて使う人に"
+  },
+  {
+   "id": "mac-mini",
+   "name": "Mac mini",
+   "kind": "desktop",
+   "summary": "12.7 cm 角の小さな Mac。画面は別",
+   "salesPoint": "今のモニターで Mac を使いたい人に"
+  },
+  {
+   "id": "mac-studio",
+   "name": "Mac Studio",
+   "kind": "desktop",
+   "summary": "映像制作や AI 開発のための小型 Mac",
+   "salesPoint": "重い動画編集や 3D を、据え置きで使う人に"
   }
  ],
  "models": [
@@ -1672,6 +1686,530 @@
     "MH1G4J-A",
     "MH1R4J-A"
    ]
+  },
+  {
+   "id": "appl-mhqk4j-a",
+   "series": "mac-mini",
+   "name": "Mac mini M6（16 GB・256 GB）",
+   "partNumber": "MHQK4J/A",
+   "season": "2026 秋冬",
+   "released": "2026-09-22",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.67,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MHQK4J/A",
+    "https://www.apple.com/jp/mac-mini/specs/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 5,
+    "usbA": 0,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 127,
+   "heightMm": 50,
+   "depthMm": 127,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt）3",
+   "kbMouse": false
+  },
+  {
+   "id": "appl-mhql4j-a",
+   "series": "mac-mini",
+   "name": "Mac mini M6（16 GB・512 GB）",
+   "partNumber": "MHQL4J/A",
+   "season": "2026 秋冬",
+   "released": "2026-09-22",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.67,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MHQL4J/A",
+    "https://www.apple.com/jp/mac-mini/specs/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 5,
+    "usbA": 0,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 127,
+   "heightMm": 50,
+   "depthMm": 127,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt）3",
+   "kbMouse": false
+  },
+  {
+   "id": "appl-mhqm4j-a",
+   "series": "mac-mini",
+   "name": "Mac mini M6（24 GB・512 GB）",
+   "partNumber": "MHQM4J/A",
+   "season": "2026 秋冬",
+   "released": "2026-09-22",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.67,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MHQM4J/A",
+    "https://www.apple.com/jp/mac-mini/specs/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 5,
+    "usbA": 0,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 127,
+   "heightMm": 50,
+   "depthMm": 127,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt）3",
+   "kbMouse": false
+  },
+  {
+   "id": "appl-mhqn4j-a",
+   "series": "mac-mini",
+   "name": "Mac mini M5 Pro（24 GB・512 GB）",
+   "partNumber": "MHQN4J/A",
+   "season": "2026 秋冬",
+   "released": "2026-09-22",
+   "channel": "店頭",
+   "cpu": "Apple M5 Pro",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.73,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MHQN4J/A",
+    "https://www.apple.com/jp/mac-mini/specs/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "usbC": 5,
+    "usbA": 0,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 127,
+   "heightMm": 50,
+   "depthMm": 127,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt）3",
+   "kbMouse": false
+  },
+  {
+   "id": "appl-mu9d3j-a",
+   "series": "mac-mini",
+   "name": "Mac mini M4（16 GB・256 GB・2024）",
+   "partNumber": "MU9D3J/A",
+   "season": "2024 冬",
+   "released": "2024-11-08",
+   "channel": "店頭",
+   "cpu": "Apple M4",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.67,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない",
+    "1 つ前の世代。在庫だけの店がある"
+   ],
+   "sources": [
+    "https://support.apple.com/ja-jp/121555",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0019/id=144875/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 5,
+    "usbA": 0,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 127,
+   "heightMm": 50,
+   "depthMm": 127,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt）3",
+   "kbMouse": false
+  },
+  {
+   "id": "appl-mu9e3j-a",
+   "series": "mac-mini",
+   "name": "Mac mini M4（16 GB・512 GB・2024）",
+   "partNumber": "MU9E3J/A",
+   "season": "2024 冬",
+   "released": "2024-11-08",
+   "channel": "店頭",
+   "cpu": "Apple M4",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.67,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない",
+    "1 つ前の世代。在庫だけの店がある"
+   ],
+   "sources": [
+    "https://support.apple.com/ja-jp/121555",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0019/id=144875/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 5,
+    "usbA": 0,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 127,
+   "heightMm": 50,
+   "depthMm": 127,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt）3",
+   "kbMouse": false
+  },
+  {
+   "id": "appl-mcyt4j-a",
+   "series": "mac-mini",
+   "name": "Mac mini M4（24 GB・512 GB・2024）",
+   "partNumber": "MCYT4J/A",
+   "season": "2024 冬",
+   "released": "2024-11-08",
+   "channel": "店頭",
+   "cpu": "Apple M4",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.67,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない",
+    "1 つ前の世代。在庫だけの店がある"
+   ],
+   "sources": [
+    "https://support.apple.com/ja-jp/121555",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0019/id=144875/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 5,
+    "usbA": 0,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 127,
+   "heightMm": 50,
+   "depthMm": 127,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt）3",
+   "kbMouse": false
+  },
+  {
+   "id": "appl-mcx44j-a",
+   "series": "mac-mini",
+   "name": "Mac mini M4 Pro（24 GB・512 GB・2024）",
+   "partNumber": "MCX44J/A",
+   "season": "2024 冬",
+   "released": "2024-11-08",
+   "channel": "店頭",
+   "cpu": "Apple M4 Pro",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.73,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない",
+    "1 つ前の世代。在庫だけの店がある"
+   ],
+   "sources": [
+    "https://support.apple.com/ja-jp/121555",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0019/id=144875/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "usbC": 5,
+    "usbA": 0,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 127,
+   "heightMm": 50,
+   "depthMm": 127,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt）3",
+   "kbMouse": false
+  },
+  {
+   "id": "appl-mhl64j-a",
+   "series": "mac-studio",
+   "name": "Mac Studio M5 Max",
+   "partNumber": "MHL64J/A",
+   "season": "2026 秋冬",
+   "released": "2026-09-22",
+   "channel": "店頭",
+   "cpu": "Apple M5 Max",
+   "memoryGB": 36,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 2.7,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MHL64J/A",
+    "https://www.apple.com/jp/mac-studio/specs/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 10,
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "usbC": 6,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 197,
+   "heightMm": 95,
+   "depthMm": 197,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt 5）4",
+   "kbMouse": false
+  },
+  {
+   "id": "appl-mhl74j-a",
+   "series": "mac-studio",
+   "name": "Mac Studio M5 Ultra",
+   "partNumber": "MHL74J/A",
+   "season": "2026 秋冬",
+   "released": "2026-09-22",
+   "channel": "店頭",
+   "cpu": "Apple M5 Ultra",
+   "memoryGB": 96,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 3.6,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MHL74J/A",
+    "https://www.apple.com/jp/mac-studio/specs/"
+   ],
+   "form": "小型",
+   "os": "macOS",
+   "colors": [
+    "シルバー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 10,
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "usbC": 6,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryType": "ユニファイドメモリ",
+   "memoryExpandable": false,
+   "warranty": "メーカー 1 年",
+   "widthMm": 197,
+   "heightMm": 95,
+   "depthMm": 197,
+   "videoOut": "HDMI 1・USB-C（Thunderbolt 5）4",
+   "kbMouse": false
   }
  ]
 }

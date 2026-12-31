@@ -23,6 +23,8 @@
 | `cpu` | `cpus.json` の `name` |
 | `memoryGB` `storageGB` | メモリと SSD（GB） |
 | `display` | `inch`・`resolution`・`touch` |
+| `form` | 画面のないデスクトップだけに置く形：`タワー`・`スリム`・`小型`。このとき `display` の 3 つはすべて `null`（検査が止める）。画面では「画面なし」と出し、持ち運び・画面・タッチ・電池の条件には入れない |
+| `videoOut` `kbMouse` `heightMm` | `form` のある機種だけ：モニターをつなぐ端子（例：HDMI 1・DisplayPort 3）、キーボードとマウスが付くか、高さ（mm） |
 | `weightKg` `batteryVideoHours` | 重さと、動画再生時の電池（JEITA 3.0） |
 | `opticalDrive` `office` `copilotPlus` | 光学ドライブ、Office、Copilot+ PC か |
 | `ports` | 端子：`usbC`・`usbA`（数）、`hdmi`（あり・なし）、`card`（`SD`・`microSD`・なし） |
@@ -65,7 +67,9 @@
 - 2027-01-01 の調べ（買い場での実使用の確認）：ノジマ オンラインのパソコン全件と、ヨドバシカメラのノート PC 438 件・Chromebook 13 件を型番で突き合わせた。ヨドバシのノートで引けたのは 255 件だったので、133 件と色違いなどの型番 78 件を足した（新しいメーカーはレッツノートと LG gram）。すでにあった 273 型番の値はヨドバシの仕様欄と照合し、食い違いは 14 件。多くは Office の有無や容量が違う型番を 1 件にまとめていたもので、別の機種に分けた。FMV の重さ 2.0 kg は富士通の公式と同じなので変えていない
 - Acer の Nitro V 6 件は、2026-12-30 に「量販店の扱いなし」として外したが、ヨドバシで売っているので戻した
 - **Office の有無・容量・CPU が違う型番は、色違いとしてまとめず別の機種にする。** 値札の型番を打つと、その構成が 1 台だけ出るようにするため（`tools/sim/find_test.py` が全型番を確かめる）
-- 入れていないもの：画面のないデスクトップ（Mac mini・Dell のタワーなど）、携帯ゲーム機、注文時に仕様を選ぶ機種、中古・法人向け
+- 2027-01-01 の調べ（画面のないデスクトップ）：49 件（Dell 15・ASUS 10・MSI 11・Apple 10・GIGABYTE 2・Acer 1）と CPU 16 種を足した。仕様はビックカメラの仕様欄、Dell の店頭カタログ、Apple・MSI の仕様ページ、発表記事。Dell のスリムは春モデル（GH）と秋冬モデル（GN）の構成が同じなので 1 件にまとめ、春の型番は `codes` に入れた。同時に、抜けていた Dell の一体型 EC24260・EC27260 を 6 件足した
+- 画面のないデスクトップで入れていないもの：マウスコンピューター・GALLERIA などの組立メーカー、小さなメーカーのミニ PC、GIGABYTE の HAWK・GYRFALCON（寸法も時期も確かめられなかった）、AI 開発専用機、法人向け、注文時に仕様を選ぶ Mac
+- 入れていないもの：携帯ゲーム機、注文時に仕様を選ぶ機種、中古・法人向け
 - 販売が終わった機種（2024 年以前など）の空欄は追わない
 - メーカーの仕様表に項目がない機能は「なし」にした（富士通・dynabook・NEC のキーボードのライト、顔認証・指紋）。店の仕様欄に書いていないだけのものは空のまま
 - Mac の画面は実寸（13.6 型・14.2 型など）で入れる。細かさ（ppi）を正しく計算するため
@@ -76,7 +80,7 @@
 - 下の一覧表は `python3 tools/build_products_readme.py` で作り直す
 - 検査（`python3 tools/check_products.py`、`tools/check.py` からも呼ばれる）：CPU が `cpus.json` にあるか、`id` の重複、値の範囲、Copilot+ PC の食い違い（CPU が要件を満たさない・メモリ 16 GB 未満）、価格の欄がないこと、機種の出典、`baseId` が同じメーカーの通常モデルを指しているか
 
-## いま入っている機種（738 件、2027-01-01 時点） / Current models
+## いま入っている機種（793 件、2027-01-01 時点） / Current models
 
 | メーカー | 機種 | 型番 | 店 | 元モデル | 時期 | CPU | メモリ / SSD | 画面 | 重さ | GPU | Copilot+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -596,6 +600,27 @@
 | Dell | XPS 16 DA16260 | MCX106T-GWM3C |  |  | 2026 夏 | Core Ultra X9 388H | 64 GB / 1 TB | 16.0 型 | 1.65 kg |  | ○ |
 | Dell | XPS 16 Creator Edition DX16263（64 GB） | MCXN16T-GW1C |  |  | 2026 冬 | RTX Spark N1X | 64 GB / 1 TB | 16.0 型 | 2.02 kg | RTX（N1X に内蔵・6144 コア） | ○ |
 | Dell | XPS 16 Creator Edition DX16263（128 GB） | MCXN26T-GW1C |  |  | 2026 冬 | RTX Spark N1X | 128 GB / 2 TB | 16.0 型 | 2.02 kg | RTX（N1X に内蔵・6144 コア） | ○ |
+| Dell | Dell スリム ECS1250（i3-14100・Office なし） | SD20-GN |  |  | 2026 秋冬 | Core i3-14100 | 8 GB / 512 GB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell スリム ECS1250（i3-14100） | SD20-GNM3 |  |  | 2026 秋冬 | Core i3-14100 | 8 GB / 512 GB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell スリム ECS1250（i5-14400・Office なし） | SD40-GN |  |  | 2026 秋冬 | Core i5-14400 | 16 GB / 512 GB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell スリム ECS1250（i5-14400） | SD40-GNM3 |  |  | 2026 秋冬 | Core i5-14400 | 16 GB / 512 GB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell スリム ECS1250（Ultra 5 225・Office なし） | SAD50-GN |  |  | 2026 秋冬 | Core Ultra 5 225 | 16 GB / 512 GB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell スリム ECS1250（Ultra 5 225） | SAD50-GNM3 |  |  | 2026 秋冬 | Core Ultra 5 225 | 16 GB / 512 GB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell スリム ECS1250（i7-14700・Office なし） | SD60-GN |  |  | 2026 秋冬 | Core i7-14700 | 16 GB / 512 GB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell スリム ECS1250（i7-14700） | SD60-GNM3 |  |  | 2026 秋冬 | Core i7-14700 | 16 GB / 512 GB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell スリム ECS1250（Ultra 7 265・Office なし） | SAD70-GN |  |  | 2026 秋冬 | Core Ultra 7 265 | 32 GB / 1 TB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell スリム ECS1250（Ultra 7 265） | SAD70-GNM3 |  |  | 2026 秋冬 | Core Ultra 7 265 | 32 GB / 1 TB | なし（スリム） | 4.75 kg |  | — |
+| Dell | Dell タワー ECT1250（Office なし） | DAD70-GHC |  |  | 2026 春 | Core Ultra 7 265K | 16 GB / 1 TB | なし（タワー） | 6.86 kg | GeForce RTX 5060 | — |
+| Dell | Dell タワー ECT1250 | DAD70-GHM3C |  |  | 2026 春 | Core Ultra 7 265K | 16 GB / 1 TB | なし（タワー） | 6.86 kg | GeForce RTX 5060 | — |
+| Dell | Dell タワー Plus EBT2250 | DAL80-GHC |  |  | 2026 春 | Core Ultra 7 265K | 32 GB / 1 TB | なし（タワー） | 12.94 kg | GeForce RTX 5060 Ti | — |
+| Dell | Alienware Aurora ACT1250（RTX 5070） | DAA8K0-FNC |  |  | 2025 夏 | Core Ultra 7 265KF | 32 GB / 1 TB | なし（タワー） | 15.37 kg | GeForce RTX 5070 | — |
+| Dell | Alienware Aurora ACT1250（RTX 5080） | DAA8X0-FNC |  |  | 2025 夏 | Core Ultra 7 265KF | 32 GB / 1 TB | なし（タワー） | 15.37 kg | GeForce RTX 5080 | — |
+| Dell | Dell 24 オールインワン EC24260（Ultra 7 355・Office なし） | ACD87-GNWC |  |  | 2026 春 | Core Ultra 7 355 | 16 GB / 512 GB | 23.8 型 | 7.46 kg |  | ○ |
+| Dell | Dell 24 オールインワン EC24260（Ultra 7 355） | ACD87-GNWM3C |  |  | 2026 春 | Core Ultra 7 355 | 16 GB / 512 GB | 23.8 型 | 7.46 kg |  | ○ |
+| Dell | Dell 27 オールインワン EC27260（Ultra 5 325・Office なし） | ACD59-GNWC |  |  | 2026 春 | Core Ultra 5 325 | 16 GB / 512 GB | 27.0 型 | 9.19 kg |  | ○ |
+| Dell | Dell 27 オールインワン EC27260（Ultra 5 325） | ACD59-GNWM3C |  |  | 2026 春 | Core Ultra 5 325 | 16 GB / 512 GB | 27.0 型 | 9.19 kg |  | ○ |
+| Dell | Dell 27 オールインワン EC27260（Ultra 7 355・Office なし） | ACD89-GNWCT |  |  | 2026 春 | Core Ultra 7 355 | 16 GB / 1 TB | 27.0 型 | 9.19 kg |  | ○ |
+| Dell | Dell 27 オールインワン EC27260（Ultra 7 355） | ACD89-GNWM3DT |  |  | 2026 春 | Core Ultra 7 355 | 16 GB / 1 TB | 27.0 型 | 9.19 kg |  | ○ |
 | ASUS | Vivobook 16 M1607GA（Ryzen AI 7） | M1607GA-AI7165BU |  |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
 | ASUS | Vivobook 16 M1607GA（Ryzen AI 7）（Office 付き） | M1607GA-AI7165BUS |  |  | 2026 春 | Ryzen AI 7 445 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
 | ASUS | Vivobook 16 X1607AA（Core Ultra 5） | X1607AA-U5165BUS |  |  | 2026 夏 | Core Ultra 5 325 | 16 GB / 512 GB | 16.0 型 | 1.88 kg |  | ○ |
@@ -684,6 +709,16 @@
 | ASUS | ASUS Chromebook Plus CX34 | CX3402CVA-MW1032 |  |  | 2025 冬 | Core 3 100U | 8 GB / 128 GB | 14.0 型 | 1.43 kg |  | — |
 | ASUS | ASUS Chromebook CM32 Detachable（8 GB） | CM3206DM4A-TR0023 |  |  | 2026 夏 | MediaTek Kompanio 540 | 8 GB / 128 GB | 12.1 型 | 1.096 kg |  | — |
 | ASUS | ASUS Chromebook CM32 Detachable（4 GB） | CM3206DM4A-TR0052 |  |  | 2026 夏 | MediaTek Kompanio 540 | 4 GB / 64 GB | 12.1 型 | 1.096 kg |  | — |
+| ASUS | TUF Gaming TM500（RTX 3050） | TM500MH-R516G1TB3050 |  |  | 2026 夏 | Ryzen 5 220 | 16 GB / 1 TB | なし（タワー） | 5.9 kg | GeForce RTX 3050 | — |
+| ASUS | TUF Gaming TM500（RTX 5050） | TM500MH-R516G5125050 |  |  | 2026 夏 | Ryzen 5 220 | 16 GB / 512 GB | なし（タワー） | 5.9 kg | GeForce RTX 5050 | — |
+| ASUS | TUF Gaming TM500（RX 9060 XT） | TM500MH-0R7260067W |  |  | 2026 夏 | Ryzen 7 260 | 16 GB / 512 GB | なし（タワー） | 5.9 kg | Radeon RX 9060 XT | — |
+| ASUS | TUF Gaming T500（RTX 5060 Ti） | T500MV-07240H259W |  |  | 2026 夏 | Core 7 240H | 16 GB / 512 GB | なし（タワー） | 5.9 kg | GeForce RTX 5060 Ti | — |
+| ASUS | TUF Gaming T700 Mini（RTX 5060 Ti） | T700MF-05225F086W |  |  | 2026 夏 | Core Ultra 5 225F | 16 GB / 1 TB | なし（タワー） | 5.9 kg | GeForce RTX 5060 Ti | — |
+| ASUS | TUF Gaming T700 Mini（RTX 5060） | T700MF-05225F089W |  |  | 2026 夏 | Core Ultra 5 225F | 16 GB / 1 TB | なし（タワー） | 5.9 kg | GeForce RTX 5060 | — |
+| ASUS | TUF Gaming TM700（RTX 5060 Ti） | TM700TZ-R8400F035W |  |  | 2026 夏 | Ryzen 5 8400F | 32 GB / 1 TB | なし（タワー） | 16 kg | GeForce RTX 5060 Ti（8 GB） | — |
+| ASUS | ROG G700（RX 9070 XT） | GM700TZ-R9800X427W |  |  | 2026 夏 | Ryzen 7 9800X3D | 32 GB / 2 TB | なし（タワー） | 16.65 kg | Radeon RX 9070 XT | — |
+| ASUS | ProArt GR1X（1 TB） | GR1X-VG0042AN |  |  | 2026 冬 | RTX Spark N1X | 64 GB / 1 TB | なし（小型） | 1.48 kg | NVIDIA RTX Spark（CPU と一体） | ? |
+| ASUS | ProArt GR1X（2 TB） | GR1X-VG0043AN |  |  | 2026 冬 | RTX Spark N1X | 64 GB / 2 TB | なし（小型） | 1.48 kg | NVIDIA RTX Spark（CPU と一体） | ? |
 | HP | HP OmniBook 3 14 G1（Core 5） | DQ7M1PA-AAAB |  |  | 2026 冬 | Core 5 320 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | — |
 | HP | HP OmniBook 3 14 G1（Core 7） | DQ8X4PA-AAAB |  |  | 2026 冬 | Core 7 350 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | — |
 | HP | HP OmniBook 3 14 G1（Core Ultra 5） | D80NNPA-AAAD |  |  | 2026 冬 | Core Ultra 5 322 | 16 GB / 512 GB | 14.0 型 | 1.4 kg |  | ○ |
@@ -725,6 +760,16 @@
 | Apple | iMac 24 インチ M6（12 コア・256 GB） | MH1D4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 256 GB | 23.5 型 | 4.44 kg |  | — |
 | Apple | iMac 24 インチ M6（12 コア・512 GB） | MH1F4J/A |  |  | 2026 冬 | Apple M6 | 16 GB / 512 GB | 23.5 型 | 4.44 kg |  | — |
 | Apple | iMac 24 インチ M6（24 GB） | MH1N4J/A |  |  | 2026 冬 | Apple M6 | 24 GB / 512 GB | 23.5 型 | 4.44 kg |  | — |
+| Apple | Mac mini M6（16 GB・256 GB） | MHQK4J/A |  |  | 2026 秋冬 | Apple M6 | 16 GB / 256 GB | なし（小型） | 0.67 kg |  | — |
+| Apple | Mac mini M6（16 GB・512 GB） | MHQL4J/A |  |  | 2026 秋冬 | Apple M6 | 16 GB / 512 GB | なし（小型） | 0.67 kg |  | — |
+| Apple | Mac mini M6（24 GB・512 GB） | MHQM4J/A |  |  | 2026 秋冬 | Apple M6 | 24 GB / 512 GB | なし（小型） | 0.67 kg |  | — |
+| Apple | Mac mini M5 Pro（24 GB・512 GB） | MHQN4J/A |  |  | 2026 秋冬 | Apple M5 Pro | 24 GB / 512 GB | なし（小型） | 0.73 kg |  | — |
+| Apple | Mac mini M4（16 GB・256 GB・2024） | MU9D3J/A |  |  | 2024 冬 | Apple M4 | 16 GB / 256 GB | なし（小型） | 0.67 kg |  | — |
+| Apple | Mac mini M4（16 GB・512 GB・2024） | MU9E3J/A |  |  | 2024 冬 | Apple M4 | 16 GB / 512 GB | なし（小型） | 0.67 kg |  | — |
+| Apple | Mac mini M4（24 GB・512 GB・2024） | MCYT4J/A |  |  | 2024 冬 | Apple M4 | 24 GB / 512 GB | なし（小型） | 0.67 kg |  | — |
+| Apple | Mac mini M4 Pro（24 GB・512 GB・2024） | MCX44J/A |  |  | 2024 冬 | Apple M4 Pro | 24 GB / 512 GB | なし（小型） | 0.73 kg |  | — |
+| Apple | Mac Studio M5 Max | MHL64J/A |  |  | 2026 秋冬 | Apple M5 Max | 36 GB / 512 GB | なし（小型） | 2.7 kg |  | — |
+| Apple | Mac Studio M5 Ultra | MHL74J/A |  |  | 2026 秋冬 | Apple M5 Ultra | 96 GB / 1 TB | なし（小型） | 3.6 kg |  | — |
 | Microsoft | Surface Laptop 13 型（8 GB） | EP2-82092 |  |  | 2026 夏 | Snapdragon X Plus | 8 GB / 256 GB | 13.0 型 | 1.22 kg |  | — |
 | Microsoft | Surface Laptop 13 型（16 GB） | EP2-36993 |  |  | 2025 夏 | Snapdragon X Plus | 16 GB / 256 GB | 13.0 型 | 1.22 kg |  | ○ |
 | Microsoft | Surface Laptop 13 型（12 GB） | EP2-82093 |  |  | 2026 秋冬 | Snapdragon X Plus | 12 GB / 256 GB | 13.0 型 | 1.22 kg |  | — |
@@ -777,6 +822,17 @@
 | MSI | Prestige N16 Flip AI+ C1XM（64 GB） | PRESTIGEN16C1XMT3200JP |  |  | 2026 秋冬 | RTX Spark N1X | 64 GB / 2 TB | 16.0 型 | 1.9 kg | RTX（N1X に内蔵・6144 コア） | ○ |
 | MSI | Prestige N16 Flip AI+ C1XM（128 GB） | PRESTIGEN16C1XMT3100JP |  |  | 2026 秋冬 | RTX Spark N1X | 128 GB / 2 TB | 16.0 型 | 1.9 kg | RTX（N1X に内蔵・6144 コア） | ○ |
 | MSI | Modern 15 F1M | Modern-15-F1MXG-5609JP |  |  | 2026 春 | Core 7 150U | 16 GB / 512 GB | 15.6 型 | ? |  | — |
+| MSI | MAG Infinite E1 14NVP7-271JP | MAG Infinite E1 14NVP7-271JP |  |  | 2026 春 | Core i7-14700F | 16 GB / 1 TB | なし（タワー） | 7.6 kg | GeForce RTX 5070 | — |
+| MSI | MAG Infinite E1 14NVM7-282JP | MAG Infinite E1 14NVM7-282JP |  |  | 2026 春 | Core i7-14700F | 16 GB / 512 GB | なし（タワー） | ? | GeForce RTX 5060 Ti（8 GB） | — |
+| MSI | MAG Infinite E1 14NVL5-281JP | MAG Infinite E1 14NVL5-281JP |  |  | 2026 春 | Core i5-14400F | 16 GB / 512 GB | なし（タワー） | ? | GeForce RTX 5060 | — |
+| MSI | MAG Infinite E1 14NTA5-283JP | MAG Infinite E1 14NTA5-283JP |  |  | 2026 春 | Core i5-14400F | 16 GB / 512 GB | なし（タワー） | ? | GeForce RTX 3050（6 GB） | — |
+| MSI | MPG Infinite X3 AI 2NVR7-091JP | MPG Infinite X3 AI 2NVR7-091JP |  |  | 2025 夏 | Core Ultra 7 265K | 32 GB / 1 TB | なし（タワー） | 13.88 kg | GeForce RTX 5070 Ti | — |
+| MSI | MEG Vision X AI 2NVV7-281JP | MEG Vision X AI 2NVV7-281JP |  |  | 2026 春 | Core Ultra 7 265K | 64 GB / 1 TB | なし（タワー） | 18.3 kg | GeForce RTX 5080 | — |
+| MSI | MEG Vision X AI 2NVR7-282JP | MEG Vision X AI 2NVR7-282JP |  |  | 2026 春 | Core Ultra 7 265K | 64 GB / 1 TB | なし（タワー） | 18.3 kg | GeForce RTX 5070 Ti | — |
+| MSI | Cubi 5 1MA-656JP | Cubi 5 1MA-656JP |  |  | 2026 夏 | Core 5 120U | 16 GB / 512 GB | なし（小型） | 0.6 kg |  | — |
+| MSI | Cubi NUC AI+ 3MG-026JP（16 GB） | Cubi NUC AI+ 3MG-026JP |  |  | 2026 夏 | Core Ultra 5 322 | 16 GB / 512 GB | なし（小型） | 0.5 kg |  | ? |
+| MSI | Cubi NUC AI+ 3MG-033JP（32 GB） | Cubi NUC AI+ 3MG-033JP |  |  | 2026 秋冬 | Core Ultra 5 322 | 32 GB / 512 GB | なし（小型） | 0.5 kg |  | ○ |
+| MSI | PRO DP80 AI A2G-405JP | PRO DP80 AI A2G-405JP |  |  | 2026 秋冬 | Core Ultra 5 225 | 16 GB / 512 GB | なし（スリム） | 4 kg |  | — |
 | Acer | Nitro V 15 ANV15-52 | ANV15-52-F76Z45 |  |  | 2026 春 | Core 7 240H | 16 GB / 1 TB | 15.6 型 | 2.16 kg | GeForce RTX 4050 | — |
 | Acer | Nitro V 16 ANV16-I31（RTX 5060・1 TB） | ANV16-I31-N73Z56 |  |  | 2026 夏 | Core 7 240H | 32 GB / 1 TB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
 | Acer | Nitro V 16S AI ANV16S-41（春） | ANV16S-41-A76Y56 |  |  | 2026 春 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | — |
@@ -792,6 +848,7 @@
 | Acer | Nitro V 16 AI ANV16-A71（RTX 5060・512 GB） | ANV16-A71-N73Y56 |  |  | 2026 冬 | Ryzen AI 7 450 | 32 GB / 512 GB | 16.0 型 | 2.1 kg | GeForce RTX 5060 | ○ |
 | Acer | Nitro V 16 AI ANV16-A71（RTX 5070） | ANV16-A71-N73Z57 |  |  | 2026 冬 | Ryzen AI 7 450 | 32 GB / 1 TB | 16.0 型 | 2.1 kg | GeForce RTX 5070 | ○ |
 | Acer | Nitro V 16 AI ANV16-I51 | ANV16-I51-N73Y57 |  |  | 2026 冬 | Core Ultra 7 355 | 32 GB / 512 GB | 16.0 型 | 2.15 kg | GeForce RTX 5070 | ○ |
+| Acer | Aspire TC TC-102 | TC-102-N76Y/F |  |  | 2026 冬 | Core i7-14700 | 16 GB / 512 GB | なし（タワー） | 4.24 kg |  | — |
 | GIGABYTE | GAMING A16（RTX 5050） | 3THK3JP893SP |  |  | 2026 夏 | Ryzen 7 260 | 16 GB / 512 GB | 16.0 型 | 2.2 kg | GeForce RTX 5050 | — |
 | GIGABYTE | GAMING A16（RTX 5060） | EVHS3JP894SP |  |  | 2026 秋冬 | Core Ultra 9 185H | 16 GB / 1 TB | 16.0 型 | 2.2 kg | GeForce RTX 5060 | — |
 | GIGABYTE | GAMING A16（RTX 5070） | EWHS3JP894SP |  |  | 2026 秋冬 | Core Ultra 9 185H | 16 GB / 1 TB | 16.0 型 | 2.2 kg | GeForce RTX 5070 | — |
@@ -803,6 +860,8 @@
 | GIGABYTE | AORUS MASTER 16（RTX 5090） | 6ZJM6JPE64SP |  |  | 2026 夏 | Ryzen 9 9955HX3D | 32 GB / 1 TB | 16.0 型 | 2.3 kg | GeForce RTX 5090 | — |
 | GIGABYTE | AERO X16（RTX 5060・Ryzen AI 7） | 1VH93JPC64AH |  |  | 2025 夏 | Ryzen AI 7 350 | 32 GB / 1 TB | 16.0 型 | 1.9 kg | GeForce RTX 5060 | ○ |
 | GIGABYTE | AERO X16（RTX 5070・Ryzen AI 7） | 1WH93JPC64DP |  |  | 2025 春 | Ryzen AI 7 350 | 32 GB / 1 TB | 16.0 型 | 1.9 kg | GeForce RTX 5070 | ○ |
+| GIGABYTE | AORUS PRIME 5 | AP5A7N8-5103 |  |  | 2026 秋冬 | Ryzen 7 9800X3D | 32 GB / 2 TB | なし（タワー） | 13.82 kg | GeForce RTX 5080 | — |
+| GIGABYTE | AORUS PRIME 3 | AP3A5N6T-5103P |  |  | 2026 秋冬 | Ryzen 5 9500F | 32 GB / 1 TB | なし（タワー） | 12.5 kg | GeForce RTX 5060 Ti（16 GB） | — |
 | Panasonic | Let's note SC7（Core Ultra 5） | CF-SC7ADMCR |  |  | 2026 春 | Core Ultra 5 325 | 16 GB / 512 GB | 12.4 型 | 0.919 kg |  | ○ |
 | Panasonic | Let's note SC7（Core Ultra 5・Office なし） | CF-SC7ADTCR |  |  | 2026 春 | Core Ultra 5 325 | 16 GB / 512 GB | 12.4 型 | 0.919 kg |  | ○ |
 | Panasonic | Let's note SC7（Core Ultra 7・32 GB・1 TB） | CF-SC7BDPCR |  |  | 2026 春 | Core Ultra 7 356H | 32 GB / 1 TB | 12.4 型 | 0.919 kg |  | ○ |

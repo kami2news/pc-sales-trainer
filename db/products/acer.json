@@ -23,6 +23,13 @@
    "kind": "mobile",
    "summary": "普段使いの定番",
    "salesPoint": "仕事や勉強に使う人に"
+  },
+  {
+   "id": "aspire-tc",
+   "name": "Aspire TC",
+   "kind": "desktop",
+   "summary": "家庭用のタワー型。画面は別",
+   "salesPoint": "今のモニターを使い、本体だけ買い替えたい人に"
   }
  ],
  "models": [
@@ -858,6 +865,58 @@
    "colors": [
     "オブシディアンブラック"
    ]
+  },
+  {
+   "id": "acer-tc-102-n76y-f",
+   "series": "aspire-tc",
+   "name": "Aspire TC TC-102",
+   "partNumber": "TC-102-N76Y/F",
+   "season": "2026 冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-14700",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.24,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "発売の時期は店のページに書かれていないので要確認",
+    "古いモニターのアナログ端子（VGA）にもつなげる"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15890517/",
+    "https://nttxstore.jp/shop/g/gEI232464/"
+   ],
+   "codes": [
+    "TC-102-N76Y-F"
+   ],
+   "form": "タワー",
+   "colors": [
+    "ホワイト"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 0,
+    "usbA": 8,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryType": "DDR4",
+   "warranty": "メーカー 1 年",
+   "widthMm": 160,
+   "heightMm": 348,
+   "depthMm": 306,
+   "videoOut": "HDMI 1・DisplayPort 1・アナログ VGA 1",
+   "kbMouse": true
   }
  ]
 }

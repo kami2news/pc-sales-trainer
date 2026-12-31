@@ -71,6 +71,13 @@
    "kind": "mobile",
    "summary": "仕事向けの系列。頑丈な本体と有線 LAN・USB-A などの端子",
    "salesPoint": "仕事で毎日持ち運び、壊れにくさと端子の多さがほしい人に"
+  },
+  {
+   "id": "dell-desk",
+   "name": "Dell スリム / タワー",
+   "kind": "desktop",
+   "summary": "画面のないデスクトップ。スリムは幅 9.5 cm",
+   "salesPoint": "今のモニターを使い、本体だけ買い替えたい人に"
   }
  ],
  "updated": "2027-01-01",
@@ -5301,6 +5308,1144 @@
    "widthMm": 352.58,
    "tenkey": false,
    "wiredLanGbps": 0
+  },
+  {
+   "id": "dell-sd20-gn",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（i3-14100・Office なし）",
+   "partNumber": "SD20-GN",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core i3-14100",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547568/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-sd20-gnm3",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（i3-14100）",
+   "partNumber": "SD20-GNM3",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core i3-14100",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている",
+    "春モデル（型番の途中が GH。ノジマの値札は SD20GHM3D など）も同じ構成"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547569/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "codes": [
+    "SD20-GHM3D"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-sd40-gn",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（i5-14400・Office なし）",
+   "partNumber": "SD40-GN",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core i5-14400",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547570/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-sd40-gnm3",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（i5-14400）",
+   "partNumber": "SD40-GNM3",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core i5-14400",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている",
+    "春モデル（型番の途中が GH。ノジマの値札は SD40GHM3D など）も同じ構成"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547571/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "codes": [
+    "SD40-GHM3D"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-sad50-gn",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（Ultra 5 225・Office なし）",
+   "partNumber": "SAD50-GN",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547572/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-sad50-gnm3",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（Ultra 5 225）",
+   "partNumber": "SAD50-GNM3",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている",
+    "春モデル（型番の途中が GH。ノジマの値札は SAD50GHM3D など）も同じ構成"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547573/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "codes": [
+    "SAD50-GHM3D",
+    "SAD50-GHM3",
+    "SAD50-GHM3J"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-sd60-gn",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（i7-14700・Office なし）",
+   "partNumber": "SD60-GN",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core i7-14700",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547574/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-sd60-gnm3",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（i7-14700）",
+   "partNumber": "SD60-GNM3",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core i7-14700",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている",
+    "春モデル（型番の途中が GH。ノジマの値札は SD60GHM3D など）も同じ構成"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547575/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "codes": [
+    "SD60-GHM3D",
+    "SD60-GHM3J"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-sad70-gn",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（Ultra 7 265・Office なし）",
+   "partNumber": "SAD70-GN",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている",
+    "春モデルの SAD70-GHJ も同じ構成"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547576/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "codes": [
+    "SAD70-GHJ"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-sad70-gnm3",
+   "series": "dell-desk",
+   "name": "Dell スリム ECS1250（Ultra 7 265）",
+   "partNumber": "SAD70-GNM3",
+   "season": "2026 秋冬",
+   "released": "2026-09-05",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4.75,
+   "batteryVideoHours": null,
+   "opticalDrive": true,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "DVD ドライブは外付けで、箱に付いている",
+    "春モデル（型番の途中が GH。ノジマの値札は SAD70GHM3D など）も同じ構成"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15547577/",
+    "https://www.delltechnologies.com/asset/ja-jp/services/support/technical-support/dell-slim-dis-1pager.pdf"
+   ],
+   "codes": [
+    "SAD70-GHM3D",
+    "SAD70-GHM3J"
+   ],
+   "form": "スリム",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 95,
+   "heightMm": 303.5,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 1",
+   "kbMouse": true,
+   "opticalType": "DVD"
+  },
+  {
+   "id": "dell-dad70-ghc",
+   "series": "dell-desk",
+   "name": "Dell タワー ECT1250（Office なし）",
+   "partNumber": "DAD70-GHC",
+   "season": "2026 春",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265K",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 6.86,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "ノジマの値札は DAD70GHD"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15097277/",
+    "https://www.yodobashi.com/?word=DAD70-GHC"
+   ],
+   "codes": [
+    "DAD70-GHD",
+    "DAD70-GHJ"
+   ],
+   "form": "タワー",
+   "colors": [
+    "ブラック"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 154,
+   "heightMm": 324.3,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": true
+  },
+  {
+   "id": "dell-dad70-ghm3c",
+   "series": "dell-desk",
+   "name": "Dell タワー ECT1250",
+   "partNumber": "DAD70-GHM3C",
+   "season": "2026 春",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265K",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 6.86,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15097278/"
+   ],
+   "form": "タワー",
+   "colors": [
+    "ブラック"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 154,
+   "heightMm": 324.3,
+   "depthMm": 293,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": true
+  },
+  {
+   "id": "dell-dal80-ghc",
+   "series": "dell-desk",
+   "name": "Dell タワー Plus EBT2250",
+   "partNumber": "DAL80-GHC",
+   "season": "2026 春",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265K",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 12.94,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "ノジマの値札は DAL80GHD"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15097279/",
+    "https://online.nojima.co.jp/commodity/1/4573661277396/"
+   ],
+   "codes": [
+    "DAL80-GHD"
+   ],
+   "form": "タワー",
+   "colors": [
+    "プラチナシルバー"
+   ],
+   "gpu": "GeForce RTX 5060 Ti",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 9,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年（Dell Care Plus）",
+   "widthMm": 173,
+   "heightMm": 372.9,
+   "depthMm": 426.9,
+   "videoOut": "HDMI 1・DisplayPort 3・USB-C（Thunderbolt 4）1",
+   "kbMouse": true
+  },
+  {
+   "id": "dell-daa8k0-fnc",
+   "series": "alienware",
+   "name": "Alienware Aurora ACT1250（RTX 5070）",
+   "partNumber": "DAA8K0-FNC",
+   "season": "2025 夏",
+   "released": "2025-06-28",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265KF",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 15.37,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.biccamera.com/bc/item/14205100/",
+    "https://www.dell.com/ja-jp/shop/cty/pdp/spd/alienware-aurora-act1250-gaming-desktop"
+   ],
+   "form": "タワー",
+   "colors": [
+    "バサルトブラック"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 2.5,
+   "usb4": "USB4",
+   "ports": {
+    "usbC": 3,
+    "usbA": 7,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 197,
+   "heightMm": 418,
+   "depthMm": 458.4,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "dell-daa8x0-fnc",
+   "series": "alienware",
+   "name": "Alienware Aurora ACT1250（RTX 5080）",
+   "partNumber": "DAA8X0-FNC",
+   "season": "2025 夏",
+   "released": "2025-06-28",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265KF",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 15.37,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.biccamera.com/bc/item/14206716/",
+    "https://www.dell.com/ja-jp/shop/cty/pdp/spd/alienware-aurora-act1250-gaming-desktop"
+   ],
+   "form": "タワー",
+   "colors": [
+    "バサルトブラック"
+   ],
+   "gpu": "GeForce RTX 5080",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 2.5,
+   "usb4": "USB4",
+   "ports": {
+    "usbC": 3,
+    "usbA": 7,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 64,
+   "memoryExpandable": true,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 1 年",
+   "widthMm": 197,
+   "heightMm": 418,
+   "depthMm": 458.4,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "dell-acd87-gnwc",
+   "series": "dell-aio",
+   "name": "Dell 24 オールインワン EC24260（Ultra 7 355・Office なし）",
+   "partNumber": "ACD87-GNWC",
+   "season": "2026 春",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 7.46,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "HDMI の入力があり、ゲーム機などの画面としても使える"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15097284/"
+   ],
+   "colors": [
+    "ライトアッシュ"
+   ],
+   "surface": "非光沢",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 4,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "camera": "フル HD（シャッター付き）",
+   "widthMm": 540,
+   "depthMm": 188,
+   "warranty": "メーカー 1 年（Dell Care Plus）"
+  },
+  {
+   "id": "dell-acd87-gnwm3c",
+   "series": "dell-aio",
+   "name": "Dell 24 オールインワン EC24260（Ultra 7 355）",
+   "partNumber": "ACD87-GNWM3C",
+   "season": "2026 春",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 23.8,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 7.46,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "HDMI の入力があり、ゲーム機などの画面としても使える"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15097284/",
+    "https://online.nojima.co.jp/commodity/1/4573661278485/"
+   ],
+   "codes": [
+    "ACD87-GNWM3D"
+   ],
+   "colors": [
+    "ライトアッシュ"
+   ],
+   "surface": "非光沢",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 4,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "camera": "フル HD（シャッター付き）",
+   "widthMm": 540,
+   "depthMm": 188,
+   "warranty": "メーカー 1 年（Dell Care Plus）"
+  },
+  {
+   "id": "dell-acd59-gnwc",
+   "series": "dell-aio",
+   "name": "Dell 27 オールインワン EC27260（Ultra 5 325・Office なし）",
+   "partNumber": "ACD59-GNWC",
+   "season": "2026 春",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 27.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 9.19,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "HDMI の入力があり、ゲーム機などの画面としても使える"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15097285/"
+   ],
+   "colors": [
+    "ライトアッシュ"
+   ],
+   "surface": "非光沢",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 4,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "camera": "フル HD（シャッター付き）",
+   "widthMm": 614.2,
+   "depthMm": 210,
+   "warranty": "メーカー 1 年（Dell Care Plus）"
+  },
+  {
+   "id": "dell-acd59-gnwm3c",
+   "series": "dell-aio",
+   "name": "Dell 27 オールインワン EC27260（Ultra 5 325）",
+   "partNumber": "ACD59-GNWM3C",
+   "season": "2026 春",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 27.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 9.19,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "HDMI の入力があり、ゲーム機などの画面としても使える"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15097268/",
+    "https://online.nojima.co.jp/commodity/1/4573661278492/"
+   ],
+   "codes": [
+    "ACD59-GNWM3D"
+   ],
+   "colors": [
+    "ライトアッシュ"
+   ],
+   "surface": "非光沢",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 4,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "camera": "フル HD（シャッター付き）",
+   "widthMm": 614.2,
+   "depthMm": 210,
+   "warranty": "メーカー 1 年（Dell Care Plus）"
+  },
+  {
+   "id": "dell-acd89-gnwct",
+   "series": "dell-aio",
+   "name": "Dell 27 オールインワン EC27260（Ultra 7 355・Office なし）",
+   "partNumber": "ACD89-GNWCT",
+   "season": "2026 春",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 27.0,
+    "resolution": "フル HD",
+    "touch": true
+   },
+   "weightKg": 9.19,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "HDMI の入力があり、ゲーム機などの画面としても使える"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15097286/"
+   ],
+   "colors": [
+    "ライトアッシュ"
+   ],
+   "surface": "光沢",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 4,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "camera": "約 800 万画素（シャッター付き）",
+   "widthMm": 614.2,
+   "depthMm": 210,
+   "warranty": "メーカー 1 年（Dell Care Plus）"
+  },
+  {
+   "id": "dell-acd89-gnwm3dt",
+   "series": "dell-aio",
+   "name": "Dell 27 オールインワン EC27260（Ultra 7 355）",
+   "partNumber": "ACD89-GNWM3DT",
+   "season": "2026 春",
+   "released": "2026-05-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 27.0,
+    "resolution": "フル HD",
+    "touch": true
+   },
+   "weightKg": 9.19,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "HDMI の入力があり、ゲーム機などの画面としても使える"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15097286/",
+    "https://online.nojima.co.jp/commodity/1/4573661278508/"
+   ],
+   "codes": [
+    "ACD89-GNWM3T"
+   ],
+   "colors": [
+    "ライトアッシュ"
+   ],
+   "surface": "光沢",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 4,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 32,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "biometrics": "顔認証",
+   "camera": "約 800 万画素（シャッター付き）",
+   "widthMm": 614.2,
+   "depthMm": 210,
+   "warranty": "メーカー 1 年（Dell Care Plus）"
   }
  ]
 }

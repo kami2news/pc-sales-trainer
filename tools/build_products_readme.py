@@ -25,7 +25,7 @@ def main():
         shop = f"{'オリジナル' if o.get('confirmed', True) else '専用型番'}（{o['store']}）" if o else ''
         out.append('| ' + ' | '.join([
             maker, x['name'], x['partNumber'], shop, by[o['baseId']]['partNumber'] if o else '', x['season'], x['cpu'],
-            f"{size(x['memoryGB'])} / {size(x['storageGB'])}", f"{x['display']['inch']} 型", f"{x['weightKg']} kg" if x['weightKg'] else '?',
+            f"{size(x['memoryGB'])} / {size(x['storageGB'])}", f"なし（{x['form']}）" if x.get('form') else f"{x['display']['inch']} 型", f"{x['weightKg']} kg" if x['weightKg'] else '?',
             x.get('gpu', ''), {True: '○', False: '—'}.get(x['copilotPlus'], '?')]) + ' |')
     path = ROOT / 'db/products/README.md'
     s = path.read_text(encoding='utf-8')

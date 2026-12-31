@@ -62,10 +62,17 @@ def check():
             if ssd is not None and not 64 <= ssd <= 8192:
                 errors.append(f'{where}: SSD {ssd} GB が不自然')
             inch = (m.get('display') or {}).get('inch')
-            if not inch or not 10 <= inch <= 34:
+            form = m.get('form')  # 画面のないデスクトップだけに置く / desktops without a built-in screen
+            if form not in (None, 'タワー', 'スリム', '小型'):
+                errors.append(f'{where}: form は タワー・スリム・小型 のどれか')
+            if form and any((m.get('display') or {}).get(k) is not None for k in ('inch', 'resolution', 'touch')):
+                errors.append(f'{where}: 画面のない機種（form あり）は display を null にする')
+            if not form and (not inch or not 10 <= inch <= 34):
                 errors.append(f'{where}: 画面サイズが不自然')
+            if not form and any(k in m for k in ('videoOut', 'kbMouse', 'heightMm')):
+                errors.append(f'{where}: videoOut・kbMouse・heightMm は画面のない機種（form あり）だけに置く')
             w = m.get('weightKg')
-            if w is not None and not 0.3 <= w <= 15:
+            if w is not None and not 0.3 <= w <= (30 if form else 15):
                 errors.append(f'{where}: 重さ {w} kg が不自然')
             b = m.get('batteryVideoHours')
             if b is not None and not 1 <= b <= 40:
@@ -81,7 +88,7 @@ def check():
                 errors.append(f'{where}: 価格は入れない（price の欄を消す）')
             pr = m.get('ports') or {}
             for k in ('usbC', 'usbA'):
-                if k in pr and pr[k] is not None and not (isinstance(pr[k], int) and 0 <= pr[k] <= 6):
+                if k in pr and pr[k] is not None and not (isinstance(pr[k], int) and 0 <= pr[k] <= (14 if form else 6)):
                     errors.append(f'{where}: 端子 {k} の数が不自然')
             if pr.get('card') not in (None, 'SD', 'microSD'):
                 errors.append(f'{where}: カードスロットは SD か microSD')
@@ -91,7 +98,7 @@ def check():
             if m.get('surface') not in (None, '光沢', '非光沢'):
                 errors.append(f'{where}: 画面の表面は 光沢 か 非光沢')
             # 比べる表で使う項目の範囲 / ranges for the comparison fields
-            for k, lo, hi in (('refreshHz', 50, 600), ('memorySlots', 1, 4), ('memoryFreeSlots', 0, 4), ('batteryIdleHours', 2, 80), ('widthMm', 200, 700), ('depthMm', 130, 420), ('wiredLanGbps', 0, 10)):
+            for k, lo, hi in (('refreshHz', 50, 600), ('memorySlots', 1, 4), ('memoryFreeSlots', 0, 4), ('batteryIdleHours', 2, 80), ('widthMm', 80 if form else 200, 700), ('depthMm', 100 if form else 130, 600 if form else 420), ('heightMm', 30, 600), ('wiredLanGbps', 0, 10)):
                 v = m.get(k)
                 if v is not None and not lo <= v <= hi:
                     errors.append(f'{where}: {k} {v} が不自然')

@@ -44,6 +44,34 @@
    "kind": "mobile",
    "summary": "薄くて軽い上位シリーズ。画面が回る Flip もある",
    "salesPoint": "持ち歩いて仕事や制作をする人に"
+  },
+  {
+   "id": "infinite",
+   "name": "MAG / MPG Infinite",
+   "kind": "desktop",
+   "summary": "ゲーム用のタワー型。画面は別",
+   "salesPoint": "今のモニターでゲームを始めたい人に"
+  },
+  {
+   "id": "vision",
+   "name": "MEG Vision X",
+   "kind": "desktop",
+   "summary": "前面に操作用のタッチ画面があるタワー型の最上位",
+   "salesPoint": "4K の重いゲームや配信をする人に"
+  },
+  {
+   "id": "cubi",
+   "name": "Cubi",
+   "kind": "desktop",
+   "summary": "手のひらに載るミニ PC",
+   "salesPoint": "机を広く使いたい人、モニターの裏に付けたい人に"
+  },
+  {
+   "id": "pro-dp",
+   "name": "PRO DP",
+   "kind": "desktop",
+   "summary": "仕事向けのスリム型",
+   "salesPoint": "端子の多い据え置き機がほしい人に"
   }
  ],
  "models": [
@@ -1237,6 +1265,596 @@
    "memoryFreeSlots": 1,
    "memoryExpandable": true,
    "memoryType": "DDR5"
+  },
+  {
+   "id": "msi-e1-14nvp7-271jp",
+   "series": "infinite",
+   "name": "MAG Infinite E1 14NVP7-271JP",
+   "partNumber": "MAG Infinite E1 14NVP7-271JP",
+   "season": "2026 春",
+   "released": "2026-03",
+   "channel": "店頭",
+   "cpu": "Core i7-14700F",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 7.6,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/14968418/",
+    "https://storage-asset.msi.com/specSheet/jp/desktop/MAG%20Infinite%20E1%2014NVP7-271JP.pdf"
+   ],
+   "codes": [
+    "14NVP7-271JP"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5070",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 168,
+   "heightMm": 369,
+   "depthMm": 323,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "msi-e1-14nvm7-282jp",
+   "series": "infinite",
+   "name": "MAG Infinite E1 14NVM7-282JP",
+   "partNumber": "MAG Infinite E1 14NVM7-282JP",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i7-14700F",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない",
+    "発売の時期と重さは店のページで要確認"
+   ],
+   "sources": [
+    "https://storage-asset.msi.com/datasheet/desktop/jp/MAG-Infinite-E1-14NVM7-282JP.pdf"
+   ],
+   "codes": [
+    "14NVM7-282JP"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5060 Ti（8 GB）",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 168,
+   "heightMm": 369,
+   "depthMm": 323,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "msi-e1-14nvl5-281jp",
+   "series": "infinite",
+   "name": "MAG Infinite E1 14NVL5-281JP",
+   "partNumber": "MAG Infinite E1 14NVL5-281JP",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-14400F",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない",
+    "発売の時期と重さは店のページで要確認"
+   ],
+   "sources": [
+    "https://storage-asset.msi.com/datasheet/desktop/jp/MAG-Infinite-E1-14NVL5-281JP.pdf"
+   ],
+   "codes": [
+    "14NVL5-281JP"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5060",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 168,
+   "heightMm": 369,
+   "depthMm": 323,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "msi-e1-14nta5-283jp",
+   "series": "infinite",
+   "name": "MAG Infinite E1 14NTA5-283JP",
+   "partNumber": "MAG Infinite E1 14NTA5-283JP",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core i5-14400F",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "キーボードとマウスは付いていない",
+    "発売の時期と重さは店のページで要確認"
+   ],
+   "sources": [
+    "https://storage-asset.msi.com/datasheet/desktop/jp/MAG-Infinite-E1-14NTA5-283JP.pdf"
+   ],
+   "codes": [
+    "14NTA5-283JP"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 3050（6 GB）",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 1,
+   "ports": {
+    "usbC": 1,
+    "usbA": 7,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 168,
+   "heightMm": 369,
+   "depthMm": 323,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "msi-x3-2nvr7-091jp",
+   "series": "infinite",
+   "name": "MPG Infinite X3 AI 2NVR7-091JP",
+   "partNumber": "MPG Infinite X3 AI 2NVR7-091JP",
+   "season": "2025 夏",
+   "released": "2025-08-28",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265K",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 13.88,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro",
+    "キーボードとマウスは付いていない"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/14351542/"
+   ],
+   "codes": [
+    "2NVR7-091JP"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5070 Ti",
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 5,
+   "ports": {
+    "usbC": 2,
+    "usbA": 8,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 128,
+   "memoryExpandable": true,
+   "memorySlots": 4,
+   "memoryFreeSlots": 2,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 235.1,
+   "heightMm": 485,
+   "depthMm": 481.3,
+   "videoOut": "HDMI 1・DisplayPort 3",
+   "kbMouse": false
+  },
+  {
+   "id": "msi-vx-2nvv7-281jp",
+   "series": "vision",
+   "name": "MEG Vision X AI 2NVV7-281JP",
+   "partNumber": "MEG Vision X AI 2NVV7-281JP",
+   "season": "2026 春",
+   "released": "2026-03-05",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265K",
+   "memoryGB": 64,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 18.3,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro",
+    "前面の 13.3 型タッチ画面は操作やサブ画面用。メインのモニターは別に要る"
+   ],
+   "sources": [
+    "https://jp.msi.com/Desktop/MEG-Vision-X-AI-2NVV7-281JP/Specification",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0010/id=154915/"
+   ],
+   "codes": [
+    "2NVV7-281JP"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5080",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 5,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 4,
+    "usbA": 9,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 128,
+   "memoryExpandable": true,
+   "memorySlots": 4,
+   "memoryFreeSlots": 2,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 299.3,
+   "heightMm": 423.4,
+   "depthMm": 502.7,
+   "videoOut": "HDMI 1・DisplayPort 3・USB-C（Thunderbolt 4）2"
+  },
+  {
+   "id": "msi-vx-2nvr7-282jp",
+   "series": "vision",
+   "name": "MEG Vision X AI 2NVR7-282JP",
+   "partNumber": "MEG Vision X AI 2NVR7-282JP",
+   "season": "2026 春",
+   "released": "2026-03-05",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 265K",
+   "memoryGB": 64,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 18.3,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro",
+    "前面の 13.3 型タッチ画面は操作やサブ画面用。メインのモニターは別に要る"
+   ],
+   "sources": [
+    "https://jp.msi.com/Desktop/MEG-Vision-X-AI-2NVV7-281JP/Specification",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0010/id=154915/"
+   ],
+   "codes": [
+    "2NVR7-282JP"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5070 Ti",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 5,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 4,
+    "usbA": 9,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 128,
+   "memoryExpandable": true,
+   "memorySlots": 4,
+   "memoryFreeSlots": 2,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 299.3,
+   "heightMm": 423.4,
+   "depthMm": 502.7,
+   "videoOut": "HDMI 1・DisplayPort 3・USB-C（Thunderbolt 4）2"
+  },
+  {
+   "id": "msi-cubi5-1ma-656jp",
+   "series": "cubi",
+   "name": "Cubi 5 1MA-656JP",
+   "partNumber": "Cubi 5 1MA-656JP",
+   "season": "2026 夏",
+   "released": "2026-06-18",
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.6,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "モニターの裏に付ける金具（VESA）が付いている"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15176245/"
+   ],
+   "codes": [
+    "1MA-656JP"
+   ],
+   "form": "小型",
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 1,
+    "usbA": 4,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 124,
+   "heightMm": 53.7,
+   "depthMm": 124,
+   "videoOut": "HDMI 1・DisplayPort 1・USB-C（Thunderbolt 4）1",
+   "kbMouse": true
+  },
+  {
+   "id": "msi-cubi-3mg-026jp",
+   "series": "cubi",
+   "name": "Cubi NUC AI+ 3MG-026JP（16 GB）",
+   "partNumber": "Cubi NUC AI+ 3MG-026JP",
+   "season": "2026 夏",
+   "released": "2026-07-24",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.5,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": null,
+   "notes": [
+    "Windows 11 Pro",
+    "モニターの裏に付ける金具（VESA）が付いている"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15298285/"
+   ],
+   "codes": [
+    "3MG-026JP"
+   ],
+   "form": "小型",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "biometrics": "指紋認証",
+   "ports": {
+    "usbC": 3,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 128,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "memoryExpandable": true,
+   "widthMm": 119.6,
+   "heightMm": 37.5,
+   "depthMm": 115.2,
+   "videoOut": "HDMI 2・USB-C（Thunderbolt 4）2",
+   "kbMouse": true
+  },
+  {
+   "id": "msi-cubi-3mg-033jp",
+   "series": "cubi",
+   "name": "Cubi NUC AI+ 3MG-033JP（32 GB）",
+   "partNumber": "Cubi NUC AI+ 3MG-033JP",
+   "season": "2026 秋冬",
+   "released": "2026-10-01",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 0.5,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "モニターの裏に付ける金具（VESA）が付いている"
+   ],
+   "sources": [
+    "https://www.biccamera.com/bc/item/15620734/"
+   ],
+   "codes": [
+    "3MG-033JP"
+   ],
+   "form": "小型",
+   "wifi": "Wi-Fi 6",
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "biometrics": "指紋認証",
+   "ports": {
+    "usbC": 3,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "memoryMaxGB": 128,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 119.6,
+   "heightMm": 37.5,
+   "depthMm": 115.2,
+   "videoOut": "HDMI 2・USB-C（Thunderbolt 4）2",
+   "kbMouse": true
+  },
+  {
+   "id": "msi-dp80-a2g-405jp",
+   "series": "pro-dp",
+   "name": "PRO DP80 AI A2G-405JP",
+   "partNumber": "PRO DP80 AI A2G-405JP",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 4,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://jp.msi.com/Business-Productivity-PC/PRO-DP80-AI-A2G-405JP/Specification",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0010/id=159917/"
+   ],
+   "codes": [
+    "A2G-405JP"
+   ],
+   "form": "スリム",
+   "wifi": "Wi-Fi 6E",
+   "wiredLanGbps": 2.5,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "hdmi": true,
+    "card": "SD"
+   },
+   "memoryMaxGB": 128,
+   "memoryExpandable": true,
+   "memorySlots": 4,
+   "memoryFreeSlots": 3,
+   "memoryType": "DDR5",
+   "warranty": "メーカー 2 年",
+   "widthMm": 95,
+   "heightMm": 330,
+   "depthMm": 296,
+   "videoOut": "HDMI 2・DisplayPort 1・USB-C（Thunderbolt 4）1",
+   "kbMouse": true
   }
  ]
 }

@@ -23,6 +23,13 @@
    "kind": "standard",
    "summary": "ゲーミングの最上位",
    "salesPoint": "重いゲームをする人に"
+  },
+  {
+   "id": "prime",
+   "name": "AORUS PRIME",
+   "kind": "desktop",
+   "summary": "ゲーム用のタワー型。画面は別",
+   "salesPoint": "画質のよい設定でゲームをしたい人に"
   }
  ],
  "models": [
@@ -637,6 +644,83 @@
    "warranty": "メーカー 2 年（AC アダプターと電池は 1 年）",
    "widthMm": 355,
    "depthMm": 250.7
+  },
+  {
+   "id": "giga-ap5a7n8-5103",
+   "series": "prime",
+   "name": "AORUS PRIME 5",
+   "partNumber": "AP5A7N8-5103",
+   "season": "2026 秋冬",
+   "released": "2026-09-12",
+   "channel": "店頭",
+   "cpu": "Ryzen 7 9800X3D",
+   "memoryGB": 32,
+   "storageGB": 2048,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 13.82,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=AP5A7N8-5103",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0010/id=158796/"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5080",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 2.5,
+   "memoryType": "DDR5",
+   "widthMm": 211,
+   "heightMm": 469,
+   "depthMm": 458
+  },
+  {
+   "id": "giga-ap3a5n6t-5103p",
+   "series": "prime",
+   "name": "AORUS PRIME 3",
+   "partNumber": "AP3A5N6T-5103P",
+   "season": "2026 秋冬",
+   "released": "2026-11-20",
+   "channel": "店頭",
+   "cpu": "Ryzen 5 9500F",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": null,
+    "resolution": null,
+    "touch": null
+   },
+   "weightKg": 12.5,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=AP3A5N6T-5103P",
+    "https://news.kakaku.com/prdnews/cd=pc/ctcd=0010/id=160501/"
+   ],
+   "form": "タワー",
+   "gpu": "GeForce RTX 5060 Ti（16 GB）",
+   "colors": [
+    "ブラック"
+   ],
+   "wifi": "Wi-Fi 7",
+   "memoryType": "DDR5",
+   "widthMm": 205,
+   "heightMm": 400,
+   "depthMm": 410
   }
  ]
 }
