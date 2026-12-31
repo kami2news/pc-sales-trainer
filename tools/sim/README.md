@@ -26,3 +26,7 @@ python3 tools/sim/report.py /tmp/sim -v     # まとめ。-v で、直す用の�
 - `python3 tools/sim/nav_test.py [回数] [乱数の種]`：どの URL で開いても・途中で読み込み直しても・戻っても進めるかと、でたらめな順に押したときの無反応、画面と URL の食い違いを見つける
 - `python3 tools/sim/resume_test.py`：練習の全部の段で読み込み直し、画面・会話・書きかけの言葉がそのまま戻るか。壊れた保存・なくなった場面・古い保存・2 つのタブも見る
 - WebKit は `python3 -m playwright install webkit` で入れる。キーボードは模したもので、本物の iPhone・iPad は確かめられない
+
+## find_test.py
+
+機種 DB を買い場で使う場面の検査。値札の型番すべてが 1 台に決まるか、話し言葉（「富士通」「14型 16GB」など）が値で当たるか、「条件から 3 台」が日付によらず新しい機種を出すかを確かめる（1 分ほど）。

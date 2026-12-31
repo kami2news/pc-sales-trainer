@@ -1,7 +1,7 @@
 {
  "maker": "gigabyte",
  "makerName": "GIGABYTE（ギガバイト）",
- "updated": "2026-12-29",
+ "updated": "2027-01-01",
  "series": [
   {
    "id": "gaming",
@@ -530,6 +530,113 @@
    "colors": [
     "ブラックグレー"
    ]
+  },
+  {
+   "id": "giga-1vh93jpc64ah",
+   "series": "aero",
+   "name": "AERO X16（RTX 5060・Ryzen AI 7）",
+   "partNumber": "1VH93JPC64AH",
+   "season": "2025 夏",
+   "released": "2025-06-07",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 350",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=1VH93JPC64AH"
+   ],
+   "gpu": "GeForce RTX 5060",
+   "colors": [
+    "スペースグレイ"
+   ],
+   "panel": "IPS 液晶",
+   "surface": "非光沢",
+   "refreshHz": 165,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "USB4",
+   "usbPd": true,
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "memoryMaxGB": 64,
+   "memoryType": "DDR5",
+   "batteryOther": {
+    "hours": 12,
+    "how": "測定方法の記載なし"
+   },
+   "warranty": "メーカー 2 年（AC アダプターと電池は 1 年）",
+   "widthMm": 355,
+   "depthMm": 250.7,
+   "wifi": "Wi-Fi 6E"
+  },
+  {
+   "id": "giga-1wh93jpc64dp",
+   "series": "aero",
+   "name": "AERO X16（RTX 5070・Ryzen AI 7）",
+   "partNumber": "1WH93JPC64DP",
+   "season": "2025 春",
+   "released": "2025-05-24",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 350",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=1WH93JPC64DP"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "colors": [
+    "ルーナーホワイト"
+   ],
+   "panel": "IPS 液晶",
+   "surface": "非光沢",
+   "refreshHz": 165,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "USB4",
+   "usbPd": true,
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "memoryMaxGB": 64,
+   "memoryType": "DDR5",
+   "batteryOther": {
+    "hours": 12,
+    "how": "測定方法の記載なし"
+   },
+   "warranty": "メーカー 2 年（AC アダプターと電池は 1 年）",
+   "widthMm": 355,
+   "depthMm": 250.7
   }
  ]
 }

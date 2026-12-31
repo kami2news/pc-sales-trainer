@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAKERS = ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio', 'dell', 'asus', 'hp', 'apple', 'microsoft', 'msi', 'acer', 'gigabyte']
+MAKERS = ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio', 'dell', 'asus', 'hp', 'apple', 'microsoft', 'msi', 'acer', 'gigabyte', 'panasonic', 'lg']
 
 
 def size(v):

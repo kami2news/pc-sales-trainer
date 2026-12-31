@@ -1,7 +1,7 @@
 {
  "maker": "nec",
  "makerName": "NEC（NEC パーソナルコンピュータ）",
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "series": [
   {
    "id": "x14",
@@ -243,6 +243,62 @@
    "depthMm": 209.5,
    "tenkey": false,
    "wiredLanGbps": 0
+  },
+  {
+   "id": "nec-n135e",
+   "series": "n13",
+   "name": "LAVIE N13 N135E/NAS（Office なし）",
+   "partNumber": "PC-N135ENAS",
+   "season": "2026 秋冬",
+   "released": "2026-10-29",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.177,
+   "batteryVideoHours": 15.9,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 Personal の 5 日試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "N1355/NAS から Office を外した構成"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=PC-N135ENAS"
+   ],
+   "memoryNote": "シングルチャネル",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "surface": "非光沢",
+   "thicknessMm": 15.0,
+   "colors": [
+    "ライトシルバー"
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21.9,
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "widthMm": 295.6,
+   "depthMm": 209.5,
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "codes": [
+    "PCN135ENAS"
+   ]
   },
   {
    "id": "nec-n1575-nas",
@@ -848,7 +904,11 @@
    "biometrics": "顔認証",
    "widthMm": 299.9,
    "depthMm": 210,
-   "thicknessMm": 12.9
+   "thicknessMm": 12.9,
+   "codes": [
+    "PC-S1355NAB-YC",
+    "PC-S1355NAP-YC"
+   ]
   },
   {
    "id": "nec-s1375-yodobashi",
@@ -912,7 +972,11 @@
    "biometrics": "顔認証",
    "widthMm": 299.9,
    "depthMm": 210,
-   "thicknessMm": 12.9
+   "thicknessMm": 12.9,
+   "codes": [
+    "PC-S1375NAB-YC",
+    "PC-S1375NAP-YC"
+   ]
   },
   {
    "id": "nec-n1355-yodobashi",
@@ -1096,7 +1160,11 @@
    "biometrics": "顔認証",
    "widthMm": 358.7,
    "depthMm": 254,
-   "thicknessMm": 23
+   "thicknessMm": 23,
+   "codes": [
+    "PC-N1665MAS-YC",
+    "PC-N1665MAG-YC"
+   ]
   },
   {
    "id": "nec-n1655-yodobashi",
@@ -2717,6 +2785,53 @@
    "depthMm": 210
   },
   {
+   "id": "nec-sol-s1360-la2",
+   "series": "sol",
+   "name": "LAVIE SOL S1360/LA2（Office なし）",
+   "partNumber": "PC-S1360LAS2",
+   "season": "2026 夏",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.197,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "S1365/LA2 の SSD を 256 GB にして、Office を外した構成"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=PC-S1360LAS2"
+   ],
+   "colors": [
+    "プラチナシルバー"
+   ],
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 14.3,
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 34.3,
+   "usbPd": true,
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "約 200 万画素",
+   "widthMm": 301.6,
+   "depthMm": 210
+  },
+  {
    "id": "nec-n1655-la",
    "series": "n16",
    "name": "LAVIE N16 N1655/LA",
@@ -3199,6 +3314,72 @@
    "depthMm": 210
   },
   {
+   "id": "nec-sol-s1365-la-nojima",
+   "series": "sol",
+   "name": "LAVIE SOL S1365/LA PC-S1365LASN",
+   "partNumber": "PC-S1365LASN",
+   "season": "2025 秋冬",
+   "released": "2025-10-30",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 226V",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.197,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "thicknessMm": 14.3,
+   "surface": "非光沢",
+   "camera": "約 200 万画素",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "colors": [
+    "プラチナシルバー",
+    "ムーンブラック",
+    "フェアリーパープル"
+   ],
+   "notes": [
+    "型番の末尾 N から判断。店のページに「限定」の表記はない"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/2009141487099/"
+   ],
+   "panel": "IPS 液晶",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 34.3,
+   "usbPd": true,
+   "widthMm": 301.6,
+   "depthMm": 210,
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ 専用型番",
+    "confirmed": false,
+    "baseModel": "PC-S1365LAS",
+    "diff": "仕様表の範囲では元モデルと同じ",
+    "points": [],
+    "baseId": "nec-sol-s1365-la",
+    "baseExact": true,
+    "baseWhy": "型番 PC-S1365LAS の末尾にノジマの N を付けたもので、CPU・メモリ・SSD・重さが同じ"
+   },
+   "codes": [
+    "PC-S1365LABN",
+    "PC-S1365LAPN"
+   ]
+  },
+  {
    "id": "nec-sol-s1355-la",
    "series": "sol",
    "name": "LAVIE SOL S1355/LA",
@@ -3406,7 +3587,8 @@
     "https://www.yodobashi.com/product/100000001009979182/"
    ],
    "codes": [
-    "PCN135DLAM"
+    "PCN135DLAM",
+    "PC-N135DLAS"
    ],
    "panel": "IPS 液晶",
    "memoryExpandable": false,

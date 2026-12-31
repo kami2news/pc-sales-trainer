@@ -29,9 +29,16 @@
    "kind": "standard",
    "summary": "ゲーミングノート。専用 GPU 付き",
    "salesPoint": "ゲームをしっかり遊びたい人に"
+  },
+  {
+   "id": "omnibook-7",
+   "name": "HP OmniBook 7",
+   "kind": "mobile",
+   "summary": "13.3 型・約 970 g",
+   "salesPoint": "毎日持ち歩き、端子も必要な人に"
   }
  ],
- "updated": "2026-12-29",
+ "updated": "2027-01-01",
  "models": [
   {
    "id": "hp-ob3-14-c5",
@@ -426,6 +433,56 @@
    "thicknessMm": 12.6
   },
   {
+   "id": "hp-obx-14-no",
+   "series": "omnibook-x",
+   "name": "HP OmniBook X 14 G1（Office なし）",
+   "partNumber": "D9VP1PA-AAAA",
+   "season": "2026 夏",
+   "released": "2026-07-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.3,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=D9VP1PA-AAAA"
+   ],
+   "colors": [
+    "ミッドナイトブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "batteryOther": {
+    "hours": 29,
+    "how": "測定方法の記載なし"
+   },
+   "panel": "有機 EL",
+   "refreshHz": 60,
+   "memoryExpandable": false,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "hdmi": true,
+    "card": null,
+    "usbC": 2
+   },
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 314,
+   "depthMm": 225,
+   "thicknessMm": 12.6
+  },
+  {
    "id": "hp-omen15",
    "series": "omen",
    "name": "HyperX OMEN 15 G1",
@@ -476,6 +533,160 @@
    "widthMm": 343,
    "depthMm": 253,
    "thicknessMm": 25.99
+  },
+  {
+   "id": "hp-ob3-14-225u",
+   "series": "omnibook-3",
+   "name": "HP OmniBook 3 14 G1（Core Ultra 5 225U）",
+   "partNumber": "DD1V1PA-AAAB",
+   "season": "2026 夏",
+   "released": "2026-07-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.4,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "NPU は 12 TOPS で Copilot+ PC ではない"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=DD1V1PA-AAAB"
+   ],
+   "codes": [
+    "EN5A6PA-AAAB"
+   ],
+   "colors": [
+    "グレイシャーシルバー"
+   ],
+   "panel": "IPS 液晶",
+   "refreshHz": 60,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usbPd": true,
+   "wifi": "Wi-Fi 6",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "batteryOther": {
+    "hours": 11.75,
+    "how": "測定方法の記載なし"
+   },
+   "widthMm": 315,
+   "depthMm": 226
+  },
+  {
+   "id": "hp-ob7-aero13",
+   "series": "omnibook-7",
+   "name": "HP OmniBook 7 Aero 13-bg",
+   "partNumber": "BF8H3PA-AALV",
+   "season": "2026 冬",
+   "released": "2026-12-04",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 340",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.97,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "Office H&B 2024 付き",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=BF8H3PA-AALV",
+    "https://jp.ext.hp.com/notebooks/personal/pavilion_aero_13_bg",
+    "https://weekly.ascii.jp/elem/000/004/357/4357131/4/"
+   ],
+   "codes": [
+    "BF8H4PA-ABMW"
+   ],
+   "colors": [
+    "グレイシャーシルバー",
+    "セラミックホワイト"
+   ],
+   "panel": "IPS 液晶",
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usbPd": true,
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "顔認証",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "batteryOther": {
+    "hours": 15.5,
+    "how": "メーカー測定の最大値"
+   },
+   "widthMm": 297,
+   "depthMm": 211,
+   "thicknessMm": 17.4
+  },
+  {
+   "id": "hp-obx-flip14",
+   "series": "omnibook-x",
+   "name": "HP OmniBook X Flip 14-fk",
+   "partNumber": "B9EE2PA-AAAA",
+   "season": "2026 冬",
+   "released": "2026-12-04",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 340",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "画面が 360 度回る 2-in-1"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=B9EE2PA-AAAA"
+   ],
+   "colors": [
+    "メテオシルバー"
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "convertible": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "USB4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "batteryOther": {
+    "hours": 14.5,
+    "how": "メーカー測定の最大値"
+   }
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "maker": "vaio",
  "makerName": "VAIO",
- "updated": "2026-12-29",
+ "updated": "2027-01-01",
  "series": [
   {
    "id": "s13",
@@ -30,6 +30,20 @@
    "kind": "mobile",
    "summary": "13.3 型。画面を裏返してタブレット・ビュー（対面）でも使える",
    "salesPoint": "画面を相手に見せたり、タッチで使ったりする人に"
+  },
+  {
+   "id": "f14",
+   "name": "VAIO F14",
+   "kind": "mobile",
+   "summary": "14 型の定番。HDMI・有線 LAN つき",
+   "salesPoint": "変換なしで会社や学校につなぎたい人に"
+  },
+  {
+   "id": "sx14",
+   "name": "VAIO SX14",
+   "kind": "mobile",
+   "summary": "14 型・約 1.05 kg",
+   "salesPoint": "画面の大きさと軽さを両方ほしい人に"
   }
  ],
  "models": [
@@ -52,7 +66,7 @@
    "weightKg": 0.976,
    "batteryVideoHours": 14.5,
    "opticalDrive": false,
-   "office": null,
+   "office": "M365 Personal（24 か月）",
    "copilotPlus": false,
    "notes": [
     "落下・画面割れ・水濡れも 1 年間無償修理のメーカー保証",
@@ -67,7 +81,8 @@
    "warranty": "メーカー 1 年（落下・水濡れも対象）",
    "colors": [
     "ブロンズ",
-    "ブラック"
+    "ブラック",
+    "アーバンブロンズ"
    ],
    "surface": "非光沢",
    "memoryExpandable": false,
@@ -87,7 +102,10 @@
    "wiredLanGbps": 1,
    "widthMm": 299.3,
    "depthMm": 221.1,
-   "thicknessMm": 19.6
+   "thicknessMm": 19.6,
+   "codes": [
+    "VJS13795101T"
+   ]
   },
   {
    "id": "vaio-f16-2026-c5",
@@ -103,12 +121,12 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.57,
    "batteryVideoHours": 9.5,
-   "opticalDrive": null,
-   "office": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）",
    "copilotPlus": false,
    "notes": [
     "落下・画面割れ・水濡れも 1 年間無償修理のメーカー保証",
@@ -128,7 +146,7 @@
     "card": "SD"
    },
    "wifi": "Wi-Fi 7",
-   "biometrics": "顔認証",
+   "biometrics": "指紋・顔認証",
    "warranty": "メーカー 1 年（落下・水濡れも対象）",
    "colors": [
     "ネイビーブルー",
@@ -146,12 +164,15 @@
    "wiredLanGbps": 1,
    "widthMm": 358.3,
    "depthMm": 255.6,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "codes": [
+    "VJF16395103N"
+   ]
   },
   {
    "id": "vaio-f16-2026-c7",
    "series": "f16",
-   "name": "VAIO F16（2026 年 11 月・Core 7）",
+   "name": "VAIO F16（2026 年 11 月・Core 7・32 GB）",
    "partNumber": "VJF16397301L",
    "season": "2026 秋冬",
    "released": "2026-11-27",
@@ -162,16 +183,14 @@
    "display": {
     "inch": 16.0,
     "resolution": "WUXGA",
-    "touch": null
+    "touch": false
    },
    "weightKg": 1.57,
    "batteryVideoHours": 9.5,
-   "opticalDrive": null,
-   "office": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）",
    "copilotPlus": false,
-   "notes": [
-    "VJF16397301N（サテンゴールド）もある。メモリ 16 GB は VJF16397102L"
-   ],
+   "notes": [],
    "sources": [
     "https://getnavi.jp/gadgets/1121461/",
     "https://kunkoku.jp/?p=185093",
@@ -184,7 +203,7 @@
     "card": "SD"
    },
    "wifi": "Wi-Fi 7",
-   "biometrics": "顔認証",
+   "biometrics": "指紋・顔認証",
    "warranty": "メーカー 1 年（落下・水濡れも対象）",
    "colors": [
     "ネイビーブルー",
@@ -202,7 +221,64 @@
    "wiredLanGbps": 1,
    "widthMm": 358.3,
    "depthMm": 255.6,
-   "thicknessMm": 19.9
+   "thicknessMm": 19.9,
+   "codes": [
+    "VJF16397301N"
+   ]
+  },
+  {
+   "id": "vaio-f16-2026-c7-16",
+   "series": "f16",
+   "name": "VAIO F16（2026 年 11 月・Core 7・16 GB）",
+   "partNumber": "VJF16397102L",
+   "season": "2026 秋冬",
+   "released": "2026-11-27",
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.57,
+   "batteryVideoHours": 9.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4589914525039/"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋・顔認証",
+   "warranty": "メーカー 1 年（落下・水濡れも対象）",
+   "colors": [
+    "ネイビーブルー",
+    "サテンゴールド"
+   ],
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 13,
+   "usb4": "USB4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 358.3,
+   "depthMm": 255.6,
+   "thicknessMm": 19.9,
+   "codes": [
+    "VJF16397102N"
+   ]
   },
   {
    "id": "vaio-sx14r-2026",
@@ -223,12 +299,10 @@
    "weightKg": 0.967,
    "batteryVideoHours": 15.0,
    "opticalDrive": false,
-   "office": null,
+   "office": "M365 Personal（24 か月）",
    "copilotPlus": true,
    "notes": [
-    "1 kg を切る",
-    "標準仕様モデルの CPU・メモリの内訳は要確認",
-    "VJS4R295104G（ディープエメラルド）もある。メモリ 32 GB は VJS4R295101B"
+    "1 kg を切る"
    ],
    "sources": [
     "https://www.bcnretail.com/news/detail/20260430_623216.html",
@@ -260,7 +334,64 @@
    "wiredLanGbps": 1,
    "widthMm": 312,
    "depthMm": 226.4,
-   "thicknessMm": 18.9
+   "thicknessMm": 18.9,
+   "codes": [
+    "VJS4R295104G"
+   ]
+  },
+  {
+   "id": "vaio-sx14r-2026-32",
+   "series": "sx14r",
+   "name": "VAIO SX14-R（2026 年 5 月・32 GB）",
+   "partNumber": "VJS4R295101B",
+   "season": "2026 夏",
+   "released": "2026-05-22",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）",
+   "copilotPlus": true,
+   "notes": [
+    "重さと電池は 16 GB の構成と別に書かれていないので未確認"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4589914522007/"
+   ],
+   "colors": [
+    "ファインブラック",
+    "ディープエメラルド"
+   ],
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "指紋・顔認証",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 312,
+   "depthMm": 226.4,
+   "thicknessMm": 18.9,
+   "codes": [
+    "VJS4R295102G"
+   ],
+   "batteryVideoHours": null,
+   "weightKg": null
   },
   {
    "id": "vaio-t-2026",
@@ -280,9 +411,9 @@
    },
    "weightKg": 1.262,
    "batteryVideoHours": 12.0,
-   "opticalDrive": null,
-   "office": null,
-   "copilotPlus": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）",
+   "copilotPlus": true,
    "original": {
     "store": "ノジマ",
     "label": "ノジマ専用モデル（店頭）",
@@ -296,9 +427,7 @@
    },
    "notes": [
     "画面を裏返す「マルチフリップ」で、ノート・タブレット・ビューの 3 つの形",
-    "MIL-STD-810H 準拠",
-    "32 GB の構成もある",
-    "VCTNN195104R（ファインレッド）もある。メモリ 32 GB は VCTNN195101B"
+    "MIL-STD-810H 準拠"
    ],
    "sources": [
     "https://www.nojima.co.jp/news/category/press/700883/",
@@ -331,7 +460,78 @@
    "wiredLanGbps": 1,
    "widthMm": 312,
    "depthMm": 224.6,
-   "thicknessMm": 19.6
+   "thicknessMm": 19.6,
+   "codes": [
+    "VCTNN195104R"
+   ]
+  },
+  {
+   "id": "vaio-t-2026-32",
+   "series": "t",
+   "name": "VAIO T（2026 年 9 月・32 GB）",
+   "partNumber": "VCTNN195101B",
+   "season": "2026 秋冬",
+   "released": "2026-09-22",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.3,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.262,
+   "batteryVideoHours": 12.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）",
+   "copilotPlus": true,
+   "original": {
+    "store": "ノジマ",
+    "label": "ノジマ専用モデル（店頭）",
+    "confirmed": true,
+    "baseModel": "VCTNN18",
+    "diff": "量販店の店頭はノジマで販売。VAIO の直販サイトでも同じ機種を売る",
+    "points": [],
+    "baseId": "vaio-t-direct",
+    "baseExact": true,
+    "baseWhy": "量販店ではノジマが扱う店頭向け型番。中身は直販モデルと同じ"
+   },
+   "notes": [
+    "画面を裏返す「マルチフリップ」で、ノート・タブレット・ビューの 3 つの形",
+    "MIL-STD-810H 準拠"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4589914522939/"
+   ],
+   "colors": [
+    "ファインレッド",
+    "ファインブラック"
+   ],
+   "surface": "光沢",
+   "convertible": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 21,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "wiredLanGbps": 1,
+   "widthMm": 312,
+   "depthMm": 224.6,
+   "thicknessMm": 19.6,
+   "codes": [
+    "VCTNN195102R"
+   ]
   },
   {
    "id": "vaio-t-direct",
@@ -386,6 +586,115 @@
    "wiredLanGbps": 1,
    "widthMm": 312,
    "depthMm": 224.6
+  },
+  {
+   "id": "vaio-f14-2025",
+   "series": "f14",
+   "name": "VAIO F14（2025 年 11 月・Core 7）",
+   "partNumber": "VJF14297107L",
+   "season": "2025 秋冬",
+   "released": "2025-11-07",
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.23,
+   "batteryVideoHours": 7.7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=VJF14297107L",
+    "https://online.nojima.co.jp/commodity/1/4589914520980/"
+   ],
+   "codes": [
+    "VJF14297108N",
+    "VJF14297109S"
+   ],
+   "colors": [
+    "ネイビーブルー",
+    "サテンゴールド",
+    "サテンシルバー"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usbPd": true,
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "指紋・顔認証",
+   "camera": "約 92 万画素",
+   "surface": "非光沢",
+   "keyboardBacklight": false,
+   "tenkey": false,
+   "wiredLanGbps": 1,
+   "batteryIdleHours": 12.5,
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "widthMm": 322.9,
+   "depthMm": 221.5,
+   "thicknessMm": 19.7
+  },
+  {
+   "id": "vaio-sx14-2025",
+   "series": "sx14",
+   "name": "VAIO SX14（2025 年 11 月・Core 5）",
+   "partNumber": "VJS14795106S",
+   "season": "2025 秋冬",
+   "released": "2025-11-07",
+   "channel": "店頭",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.046,
+   "batteryVideoHours": 9.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=VJS14795106S"
+   ],
+   "codes": [
+    "VJS14795108T"
+   ],
+   "colors": [
+    "ブライトシルバー",
+    "アーバンブロンズ"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "wifi": "Wi-Fi 6E",
+   "biometrics": "指紋・顔認証",
+   "camera": "約 207 万画素",
+   "surface": "非光沢",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "batteryIdleHours": 22.5,
+   "memoryMaxGB": 16,
+   "memoryType": "LPDDR4X",
+   "widthMm": 320.4,
+   "depthMm": 222.9
   }
  ]
 }

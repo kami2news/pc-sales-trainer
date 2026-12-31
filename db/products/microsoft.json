@@ -1,7 +1,7 @@
 {
  "maker": "microsoft",
  "makerName": "Microsoft（Surface）",
- "updated": "2026-12-29",
+ "updated": "2027-01-01",
  "series": [
   {
    "id": "surface-laptop",
@@ -74,9 +74,281 @@
    "wiredLanGbps": 0
   },
   {
+   "id": "micr-ep2-36993",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 13 型（16 GB）",
+   "partNumber": "EP2-36993",
+   "season": "2025 夏",
+   "released": "2025-06-10",
+   "channel": "店頭",
+   "cpu": "Snapdragon X Plus",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.0,
+    "resolution": "1920×1280",
+    "touch": true
+   },
+   "weightKg": 1.22,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "保存は UFS。ヨドバシでは「2027 年度 新生活応援モデル」として扱う"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-36993"
+   ],
+   "batteryOther": {
+    "hours": 23,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "memoryMaxGB": 16,
+   "biometrics": "指紋",
+   "refreshHz": 60,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 285.65,
+   "depthMm": 214.14,
+   "thicknessMm": 15.6,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0
+  },
+  {
+   "id": "micr-ep2-82093",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 13 型（12 GB）",
+   "partNumber": "EP2-82093",
+   "season": "2026 秋冬",
+   "released": "2026-10-01",
+   "channel": "店頭",
+   "cpu": "Snapdragon X Plus",
+   "memoryGB": 12,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.0,
+    "resolution": "1920×1280",
+    "touch": true
+   },
+   "weightKg": 1.22,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "メモリが 12 GB なので Copilot+ PC ではない。保存は UFS"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-82093"
+   ],
+   "batteryOther": {
+    "hours": 23,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "memoryMaxGB": 12,
+   "biometrics": "指紋",
+   "refreshHz": 60,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 285.65,
+   "depthMm": 214.14,
+   "thicknessMm": 15.6,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0
+  },
+  {
+   "id": "micr-ep2-77839",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 13 インチ 第 2 世代（24 GB・512 GB）",
+   "partNumber": "EP2-77839",
+   "season": "2026 秋冬",
+   "released": "2026-10-13",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.0,
+    "resolution": "1920×1280",
+    "touch": true
+   },
+   "weightKg": 1.23,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "保存は UFS（SSD ではない）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-77839"
+   ],
+   "batteryOther": {
+    "hours": 22.5,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "refreshHz": 60,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 285.65,
+   "depthMm": 214.14,
+   "thicknessMm": 15.6,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0,
+   "storageType": "UFS"
+  },
+  {
+   "id": "micr-ep2-77803",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 13 インチ 第 2 世代（512 GB）",
+   "partNumber": "EP2-77803",
+   "season": "2026 秋冬",
+   "released": "2026-10-13",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.0,
+    "resolution": "1920×1280",
+    "touch": true
+   },
+   "weightKg": 1.23,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "保存は UFS（SSD ではない）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-77803"
+   ],
+   "batteryOther": {
+    "hours": 22.5,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "refreshHz": 60,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 285.65,
+   "depthMm": 214.14,
+   "thicknessMm": 15.6,
+   "colors": [
+    "プラチナ",
+    "ブラック",
+    "バイオレット"
+   ],
+   "wiredLanGbps": 0,
+   "storageType": "UFS",
+   "codes": [
+    "EP2-77815",
+    "EP2-77827"
+   ]
+  },
+  {
+   "id": "micr-ep2-77791",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 13 インチ 第 2 世代（256 GB）",
+   "partNumber": "EP2-77791",
+   "season": "2026 秋冬",
+   "released": "2026-10-13",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.0,
+    "resolution": "1920×1280",
+    "touch": true
+   },
+   "weightKg": 1.23,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "保存は UFS（SSD ではない）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-77791"
+   ],
+   "batteryOther": {
+    "hours": 22.5,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋",
+   "refreshHz": 60,
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 285.65,
+   "depthMm": 214.14,
+   "thicknessMm": 15.6,
+   "colors": [
+    "プラチナ",
+    "ブラック",
+    "バイオレット"
+   ],
+   "wiredLanGbps": 0,
+   "storageType": "UFS",
+   "codes": [
+    "EP2-85666",
+    "EP2-85688"
+   ]
+  },
+  {
    "id": "micr-ep2-59027",
    "series": "surface-laptop",
-   "name": "Surface Laptop 第 8 世代 13.8 型",
+   "name": "Surface Laptop 第 8 世代 13.8 型（X2 Plus・512 GB）",
    "partNumber": "EP2-59027",
    "season": "2026 夏",
    "released": "2026-06-16",
@@ -94,12 +366,346 @@
    "opticalDrive": false,
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": true,
-   "notes": [
-    "色違いはブラック・デューン・ジェイド（型番は色ごとに違う）"
-   ],
+   "notes": [],
    "sources": [
     "https://www.yodobashi.com/product/100000001009923259/",
     "https://www.microsoft.com/ja-jp/surface/devices/surface-laptop"
+   ],
+   "batteryOther": {
+    "hours": 20,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 301,
+   "depthMm": 220,
+   "thicknessMm": 17.5,
+   "colors": [
+    "プラチナ",
+    "ブラック",
+    "デューン",
+    "ジェイド"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-59038",
+    "EP2-59049",
+    "EP2-59057"
+   ]
+  },
+  {
+   "id": "micr-ep2-18282",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 7 世代 13.8 型（X Plus）",
+   "partNumber": "EP2-18282",
+   "season": "2024 冬",
+   "released": "2024-12-10",
+   "channel": "店頭",
+   "cpu": "Snapdragon X Plus",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.8,
+    "resolution": "2304×1536",
+    "touch": true
+   },
+   "weightKg": 1.34,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "ひとつ前の世代"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-18282"
+   ],
+   "batteryOther": {
+    "hours": 20,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 301,
+   "depthMm": 220,
+   "thicknessMm": 17.5,
+   "colors": [
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0
+  },
+  {
+   "id": "micr-ep2-59608",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 13.8 型（X2 Elite・32 GB・1 TB）",
+   "partNumber": "EP2-59608",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Elite",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 13.8,
+    "resolution": "2304×1536",
+    "touch": true
+   },
+   "weightKg": 1.36,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-59608"
+   ],
+   "batteryOther": {
+    "hours": 20,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 301,
+   "depthMm": 220,
+   "thicknessMm": 17.5,
+   "colors": [
+    "ブラック"
+   ],
+   "wiredLanGbps": 0
+  },
+  {
+   "id": "micr-ep2-59278",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 13.8 型（X2 Elite・1 TB）",
+   "partNumber": "EP2-59278",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Elite",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 13.8,
+    "resolution": "2304×1536",
+    "touch": true
+   },
+   "weightKg": 1.36,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-59278"
+   ],
+   "batteryOther": {
+    "hours": 20,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 301,
+   "depthMm": 220,
+   "thicknessMm": 17.5,
+   "colors": [
+    "プラチナ",
+    "ブラック",
+    "デューン",
+    "ジェイド"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-59289",
+    "EP2-59299",
+    "EP2-59307"
+   ]
+  },
+  {
+   "id": "micr-ep2-59481",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 13.8 型（X2 Elite・512 GB）",
+   "partNumber": "EP2-59481",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Elite",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.8,
+    "resolution": "2304×1536",
+    "touch": true
+   },
+   "weightKg": 1.36,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-59481"
+   ],
+   "batteryOther": {
+    "hours": 20,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 301,
+   "depthMm": 220,
+   "thicknessMm": 17.5,
+   "colors": [
+    "プラチナ",
+    "ブラック",
+    "デューン",
+    "ジェイド"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-59492",
+    "EP2-59502",
+    "EP2-59510"
+   ]
+  },
+  {
+   "id": "micr-ep2-60083",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 13.8 型（X2 Plus・24 GB）",
+   "partNumber": "EP2-60083",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.8,
+    "resolution": "2304×1536",
+    "touch": true
+   },
+   "weightKg": 1.36,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "受注生産品。すぐには持ち帰れない"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-60083"
+   ],
+   "batteryOther": {
+    "hours": 20,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 301,
+   "depthMm": 220,
+   "thicknessMm": 17.5,
+   "colors": [
+    "プラチナ",
+    "ブラック",
+    "デューン",
+    "ジェイド"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-60094",
+    "EP2-60104",
+    "EP2-60112"
+   ]
+  },
+  {
+   "id": "micr-ep2-68055",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 13.8 型（X2 Plus・256 GB）",
+   "partNumber": "EP2-68055",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Plus",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 13.8,
+    "resolution": "2304×1536",
+    "touch": true
+   },
+   "weightKg": 1.36,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-68055"
    ],
    "batteryOther": {
     "hours": 20,
@@ -180,6 +786,228 @@
    "wiredLanGbps": 0
   },
   {
+   "id": "micr-ep2-60266",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 15 型（X2 Elite・32 GB・1 TB）",
+   "partNumber": "EP2-60266",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Elite",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-60266"
+   ],
+   "batteryOther": {
+    "hours": 19,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": "microSD"
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 329,
+   "depthMm": 239,
+   "thicknessMm": 18.3,
+   "camera": "フル HD",
+   "colors": [
+    "プラチナ",
+    "ブラック"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-60277"
+   ]
+  },
+  {
+   "id": "micr-ep2-60121",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 15 型（X2 Elite・1 TB）",
+   "partNumber": "EP2-60121",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Elite",
+   "memoryGB": 16,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-60121"
+   ],
+   "batteryOther": {
+    "hours": 19,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": "microSD"
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 329,
+   "depthMm": 239,
+   "thicknessMm": 18.3,
+   "camera": "フル HD",
+   "colors": [
+    "プラチナ",
+    "ブラック"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-60132"
+   ]
+  },
+  {
+   "id": "micr-ep2-60903",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 15 型（X2 Elite・24 GB）",
+   "partNumber": "EP2-60903",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Elite",
+   "memoryGB": 24,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "受注生産品。すぐには持ち帰れない"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-60903"
+   ],
+   "batteryOther": {
+    "hours": 19,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": "microSD"
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 329,
+   "depthMm": 239,
+   "thicknessMm": 18.3,
+   "camera": "フル HD",
+   "colors": [
+    "プラチナ",
+    "ブラック"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-60885"
+   ]
+  },
+  {
+   "id": "micr-ep2-60193",
+   "series": "surface-laptop",
+   "name": "Surface Laptop 第 8 世代 15 型（X2 Elite・512 GB）",
+   "partNumber": "EP2-60193",
+   "season": "2026 夏",
+   "released": "2026-06-16",
+   "channel": "店頭",
+   "cpu": "Snapdragon X2 Elite",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-60193"
+   ],
+   "batteryOther": {
+    "hours": 19,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": "microSD"
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 329,
+   "depthMm": 239,
+   "thicknessMm": 18.3,
+   "camera": "フル HD",
+   "colors": [
+    "プラチナ",
+    "ブラック"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-60204"
+   ]
+  },
+  {
    "id": "micr-ep2-58086",
    "series": "surface-laptop",
    "name": "Surface Laptop Ultra（24 GB）",
@@ -237,7 +1065,7 @@
   {
    "id": "micr-ep2-58026",
    "series": "surface-laptop",
-   "name": "Surface Laptop Ultra（32 GB）",
+   "name": "Surface Laptop Ultra（32 GB・18 コア）",
    "partNumber": "EP2-58026",
    "season": "2026 秋冬",
    "released": "2026-10-16",
@@ -284,9 +1112,177 @@
    "depthMm": 238.7,
    "thicknessMm": 17.99,
    "colors": [
+    "ナイトフォール",
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-58098"
+   ]
+  },
+  {
+   "id": "micr-ep2-80729",
+   "series": "surface-laptop",
+   "name": "Surface Laptop Ultra（48 GB・20 コア）",
+   "partNumber": "EP2-80729",
+   "season": "2026 秋冬",
+   "released": "2026-10-16",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 48,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-80729"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "batteryOther": {
+    "hours": 15,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "card": "SD",
+    "hdmi": true,
+    "usbC": 3,
+    "usbA": 1
+   },
+   "refreshHz": 120,
+   "usb4": "USB4",
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 328.8,
+   "depthMm": 238.7,
+   "thicknessMm": 17.99,
+   "colors": [
     "ナイトフォール"
    ],
    "wiredLanGbps": 0
+  },
+  {
+   "id": "micr-ep2-80721",
+   "series": "surface-laptop",
+   "name": "Surface Laptop Ultra（32 GB・20 コア・英字キーボード）",
+   "partNumber": "EP2-80721",
+   "season": "2026 秋冬",
+   "released": "2026-10-16",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる",
+    "英字キーボード"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-80721"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "batteryOther": {
+    "hours": 15,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "card": "SD",
+    "hdmi": true,
+    "usbC": 3,
+    "usbA": 1
+   },
+   "refreshHz": 120,
+   "usb4": "USB4",
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 328.8,
+   "depthMm": 238.7,
+   "thicknessMm": 17.99,
+   "colors": [
+    "ナイトフォール"
+   ],
+   "wiredLanGbps": 0
+  },
+  {
+   "id": "micr-ep2-58050",
+   "series": "surface-laptop",
+   "name": "Surface Laptop Ultra（32 GB・20 コア）",
+   "partNumber": "EP2-58050",
+   "season": "2026 秋冬",
+   "released": "2026-10-16",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.0,
+    "resolution": "3270×2180",
+    "touch": true
+   },
+   "weightKg": 2.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "Arm の Windows。ゲームや編集ソフトが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=EP2-58050"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "batteryOther": {
+    "hours": 15,
+    "how": "端末内の動画再生"
+   },
+   "wifi": "Wi-Fi 7",
+   "ports": {
+    "card": "SD",
+    "hdmi": true,
+    "usbC": 3,
+    "usbA": 1
+   },
+   "refreshHz": 120,
+   "usb4": "USB4",
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 328.8,
+   "depthMm": 238.7,
+   "thicknessMm": 17.99,
+   "colors": [
+    "ナイトフォール",
+    "プラチナ"
+   ],
+   "wiredLanGbps": 0,
+   "codes": [
+    "EP2-58122"
+   ]
   },
   {
    "id": "micr-ep2-81991",

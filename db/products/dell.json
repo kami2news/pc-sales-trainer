@@ -73,7 +73,7 @@
    "salesPoint": "仕事で毎日持ち運び、壊れにくさと端子の多さがほしい人に"
   }
  ],
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "models": [
   {
    "id": "dell-15-dc15250",
@@ -105,6 +105,56 @@
    ],
    "colors": [
     "プラチナシルバー",
+    "カーボンブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "ports": {
+    "card": "SD",
+    "usbA": 1,
+    "hdmi": true
+   },
+   "tenkey": true,
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryType": "DDR5",
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "codes": [
+    "ND55-GWM3BC"
+   ]
+  },
+  {
+   "id": "dell-15-dc15250-no",
+   "series": "dell-15",
+   "name": "Dell 15 DC15250（Core i5・Office なし）",
+   "partNumber": "ND55-GWBC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Core i5-1334U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.62,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=ND55-GWBC"
+   ],
+   "colors": [
     "カーボンブラック"
    ],
    "wifi": "Wi-Fi 6",
@@ -229,6 +279,56 @@
    "thicknessMm": 18.99,
    "wiredLanGbps": 0,
    "keyboardBacklight": false,
+   "biometrics": "なし",
+   "codes": [
+    "ND65-GWM3BC"
+   ]
+  },
+  {
+   "id": "dell-15-d15260-u5-no",
+   "series": "dell-15",
+   "name": "Dell 15 D15260（Core Ultra 5・Office なし）",
+   "partNumber": "ND65-GWBC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 225H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=ND65-GWBC"
+   ],
+   "colors": [
+    "カーボンブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
    "biometrics": "なし"
   },
   {
@@ -282,7 +382,61 @@
    "thicknessMm": 18.99,
    "wiredLanGbps": 0,
    "keyboardBacklight": false,
-   "biometrics": "なし"
+   "biometrics": "なし",
+   "codes": [
+    "ND85-GWM3BC"
+   ]
+  },
+  {
+   "id": "dell-15-d15260-u7-no",
+   "series": "dell-15",
+   "name": "Dell 15 D15260（Core Ultra 7・Office なし）",
+   "partNumber": "ND85-GWSC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 255H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=ND85-GWSC"
+   ],
+   "colors": [
+    "プラチナシルバー",
+    "カーボンブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "codes": [
+    "ND85-GWBC"
+   ]
   },
   {
    "id": "dell-14s-ai5",
@@ -324,6 +478,58 @@
    "codes": [
     "MCS54TGWM3D"
    ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 313.7,
+   "depthMm": 224,
+   "thicknessMm": 15.3,
+   "memoryExpandable": false,
+   "camera": "フル HD"
+  },
+  {
+   "id": "dell-14s-ai5-no",
+   "series": "dell-14s",
+   "name": "Dell 14S DS14265（Ryzen AI 5・Office なし）",
+   "partNumber": "MCS54T-GWC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.51,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCS54T-GWC"
+   ],
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "batteryOther": {
+    "hours": 29,
+    "how": "測定方法の記載なし"
+   },
    "panel": "有機 EL",
    "memoryType": "LPDDR5X",
    "usb4": "USB4",
@@ -402,6 +608,58 @@
    "camera": "フル HD"
   },
   {
+   "id": "dell-14s-ai7-no",
+   "series": "dell-14s",
+   "name": "Dell 14S DS14265（Ryzen AI 7・Office なし）",
+   "partNumber": "MCS84T-GWC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.51,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCS84T-GWC"
+   ],
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "batteryOther": {
+    "hours": 34,
+    "how": "測定方法の記載なし"
+   },
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 313.7,
+   "depthMm": 224,
+   "thicknessMm": 15.3,
+   "memoryExpandable": false,
+   "camera": "フル HD"
+  },
+  {
    "id": "dell-16s-ai5",
    "series": "dell-16s",
    "name": "Dell 16S DS16265（Ryzen AI 5）",
@@ -442,6 +700,60 @@
    "codes": [
     "NCS56TGWM3D"
    ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 356.8,
+   "depthMm": 251.4,
+   "thicknessMm": 15.3,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "フル HD"
+  },
+  {
+   "id": "dell-16s-ai5-no",
+   "series": "dell-16s",
+   "name": "Dell 16S DS16265（Ryzen AI 5・Office なし）",
+   "partNumber": "NCS56T-GWC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 430",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.81,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=NCS56T-GWC"
+   ],
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "tenkey": true,
+   "batteryOther": {
+    "hours": 24,
+    "how": "測定方法の記載なし"
+   },
    "panel": "有機 EL",
    "memoryType": "LPDDR5X",
    "usb4": "USB4",
@@ -522,6 +834,60 @@
    "camera": "フル HD"
   },
   {
+   "id": "dell-16s-ai7-no",
+   "series": "dell-16s",
+   "name": "Dell 16S DS16265（Ryzen AI 7・Office なし）",
+   "partNumber": "NCS86T-GWC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.81,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=NCS86T-GWC"
+   ],
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "tenkey": true,
+   "batteryOther": {
+    "hours": 28,
+    "how": "測定方法の記載なし"
+   },
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 356.8,
+   "depthMm": 251.4,
+   "thicknessMm": 15.3,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "フル HD"
+  },
+  {
    "id": "dell-14s-ds14270",
    "series": "dell-14s",
    "name": "Dell 14S DS14270（Core 5）",
@@ -548,7 +914,10 @@
     "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell14sds14270"
    ],
    "colors": [
-    "リネン"
+    "リネン",
+    "ベルベットグリーン",
+    "ウォッシュドデニム",
+    "ダスティーローズ"
    ],
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
@@ -567,7 +936,67 @@
    "depthMm": 217,
    "thicknessMm": 13.5,
    "tenkey": false,
-   "wiredLanGbps": 0
+   "wiredLanGbps": 0,
+   "codes": [
+    "MAS54-GW1M3VGC",
+    "MAS54-GW1M3WDC",
+    "MAS54-GW1M3DRC"
+   ]
+  },
+  {
+   "id": "dell-14s-ds14270-no",
+   "series": "dell-14s",
+   "name": "Dell 14S DS14270（Core 5・Office なし）",
+   "partNumber": "MAS54-GW1LIC",
+   "season": "2026 冬",
+   "released": "2026-11-21",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.15,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=MAS54-GW1LIC"
+   ],
+   "colors": [
+    "リネン",
+    "ベルベットグリーン",
+    "ウォッシュドデニム",
+    "ダスティーローズ"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "hdmi": true,
+    "usbA": 0,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "widthMm": 313,
+   "depthMm": 217,
+   "thicknessMm": 13.5,
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "codes": [
+    "MAS54-GW1VGC",
+    "MAS54-GW1WDC",
+    "MAS54-GW1DRC"
+   ]
   },
   {
    "id": "dell-xps14",
@@ -1085,7 +1514,11 @@
    "depthMm": 226.15,
    "thicknessMm": 18.9,
    "colors": [
-    "プラチナシルバー"
+    "プラチナシルバー",
+    "ミッドナイトブルー"
+   ],
+   "codes": [
+    "MCD44-GNM3MCYD"
    ]
   },
   {
@@ -1571,6 +2004,98 @@
    "camera": "HD"
   },
   {
+   "id": "dell-16-dc16250-c7",
+   "series": "dell-16",
+   "name": "Dell 16 DC16250（Core 7・32 GB・1 TB）",
+   "partNumber": "ND86-FWM3MD",
+   "season": "2026 春",
+   "channel": "直販",
+   "cpu": "Core 7 150U",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4573661273534/"
+   ],
+   "colors": [
+    "ミッドナイトブルー"
+   ],
+   "wifi": "Wi-Fi 6E",
+   "thicknessMm": 19.05,
+   "released": null,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "tenkey": true,
+   "widthMm": 356.78,
+   "depthMm": 249.52,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "camera": "HD"
+  },
+  {
+   "id": "dell-16-dc16250-fw",
+   "series": "dell-16",
+   "name": "Dell 16 DC16250（Core 5）",
+   "partNumber": "ND56-FWM3SD",
+   "season": "2026 春",
+   "channel": "直販",
+   "cpu": "Core 5 120U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.98,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "CPU の番号は店のページに「Core 5」とだけある。同じ ND56 の型番から 120U とした（要確認）"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4573661273442/"
+   ],
+   "colors": [
+    "プラチナシルバー"
+   ],
+   "wifi": "Wi-Fi 6",
+   "thicknessMm": 19.99,
+   "released": null,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "tenkey": true,
+   "widthMm": 357.3,
+   "depthMm": 250.6,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "camera": "HD"
+  },
+  {
    "id": "dell-14-dc14255",
    "series": "dell-14",
    "name": "Dell 14 DC14255",
@@ -1681,6 +2206,110 @@
    "tenkey": false
   },
   {
+   "id": "dell-xps13-16-no",
+   "series": "xps",
+   "name": "XPS 13 DX13260（Core 5・16 GB・Office なし）",
+   "partNumber": "MAX53T-GWSD",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4580887773236/"
+   ],
+   "colors": [
+    "スカイ"
+   ],
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "thicknessMm": 12.7,
+   "wiredLanGbps": 0,
+   "tenkey": false
+  },
+  {
+   "id": "dell-xps13-16-no-yd",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MAX53T-GWSCYD",
+   "partNumber": "MAX53T-GWSCYD",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MAX53T-GWSCYD"
+   ],
+   "colors": [
+    "スカイ"
+   ],
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "thicknessMm": 12.7,
+   "wiredLanGbps": 0,
+   "tenkey": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "MAX53T-GWSD",
+    "diff": null,
+    "points": [],
+    "baseId": "dell-xps13-16-no",
+    "baseExact": true,
+    "baseWhy": "型番 MAX53T-GWSD の末尾にヨドバシの YD を付けたもの"
+   }
+  },
+  {
    "id": "dell-xps13-8",
    "series": "xps",
    "name": "XPS 13 DX13260 MAX43T-GWM3SC",
@@ -1729,6 +2358,110 @@
    "thicknessMm": 12.7,
    "wiredLanGbps": 0,
    "tenkey": false
+  },
+  {
+   "id": "dell-xps13-8-no",
+   "series": "xps",
+   "name": "XPS 13 DX13260（Core 5・8 GB・Office なし）",
+   "partNumber": "MAX43T-GWSD",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4580887773212/"
+   ],
+   "colors": [
+    "スカイ"
+   ],
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "thicknessMm": 12.7,
+   "wiredLanGbps": 0,
+   "tenkey": false
+  },
+  {
+   "id": "dell-xps13-8-no-yd",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MAX43T-GWSCYD",
+   "partNumber": "MAX43T-GWSCYD",
+   "season": "2026 秋冬",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 8,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MAX43T-GWSCYD"
+   ],
+   "colors": [
+    "スカイ"
+   ],
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wifi": "Wi-Fi 7",
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "thicknessMm": 12.7,
+   "wiredLanGbps": 0,
+   "tenkey": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "MAX43T-GWSD",
+    "diff": null,
+    "points": [],
+    "baseId": "dell-xps13-8-no",
+    "baseExact": true,
+    "baseWhy": "型番 MAX43T-GWSD の末尾にヨドバシの YD を付けたもの"
+   }
   },
   {
    "id": "dell-naa65-gnc",
@@ -2025,6 +2758,58 @@
    "camera": "フル HD"
   },
   {
+   "id": "dell-14s-ai7-32-no",
+   "series": "dell-14s",
+   "name": "Dell 14S DS14265（32 GB・1 TB・Office なし）",
+   "partNumber": "MCS94T-GWC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.51,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "batteryOther": {
+    "hours": 34,
+    "how": "測定方法の記載なし"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCS94T-GWC"
+   ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 313.7,
+   "depthMm": 224,
+   "thicknessMm": 15.3,
+   "memoryExpandable": false,
+   "camera": "フル HD"
+  },
+  {
    "id": "dell-16s-ai7-32",
    "series": "dell-16s",
    "name": "Dell 16S DS16265（32 GB・1 TB）",
@@ -2065,6 +2850,60 @@
    ],
    "codes": [
     "NCS96TGWM3D"
+   ],
+   "panel": "有機 EL",
+   "memoryType": "LPDDR5X",
+   "usb4": "USB4",
+   "usbPd": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 356.8,
+   "depthMm": 251.4,
+   "thicknessMm": 15.3,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "フル HD"
+  },
+  {
+   "id": "dell-16s-ai7-32-no",
+   "series": "dell-16s",
+   "name": "Dell 16S DS16265（32 GB・1 TB・Office なし）",
+   "partNumber": "NCS96T-GWC",
+   "season": "2026 夏",
+   "released": "2026-08-08",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 7 445",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.81,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "colors": [
+    "セレスティアルブルー"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "tenkey": true,
+   "batteryOther": {
+    "hours": 28,
+    "how": "測定方法の記載なし"
+   },
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=NCS96T-GWC"
    ],
    "panel": "有機 EL",
    "memoryType": "LPDDR5X",
@@ -2781,7 +3620,8 @@
    "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
    "copilotPlus": false,
    "colors": [
-    "プラチナシルバー"
+    "プラチナシルバー",
+    "カーボンブラック"
    ],
    "wifi": "Wi-Fi 6",
    "surface": "非光沢",
@@ -2795,7 +3635,9 @@
     "https://www.yodobashi.com/product/100000001010020053/",
     "https://www.dell.com/ja-jp/shop/laptop-computers/spd/dell15d15260"
    ],
-   "codes": [],
+   "codes": [
+    "ND95-GWM3BC"
+   ],
    "refreshHz": 120,
    "memoryMaxGB": 32,
    "memoryType": "DDR5",
@@ -2811,6 +3653,57 @@
    "wiredLanGbps": 0,
    "keyboardBacklight": false,
    "biometrics": "なし"
+  },
+  {
+   "id": "dell-15-d15260-u7-32-no",
+   "series": "dell-15",
+   "name": "Dell 15 D15260（Core Ultra 7・32 GB・1 TB・Office なし）",
+   "partNumber": "ND95-GWSC",
+   "season": "2026 夏",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 255H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": 1.66,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "colors": [
+    "プラチナシルバー",
+    "カーボンブラック"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=ND95-GWSC"
+   ],
+   "refreshHz": 120,
+   "memoryMaxGB": 32,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "ports": {
+    "usbA": 1,
+    "hdmi": true
+   },
+   "camera": "HD",
+   "widthMm": 358.5,
+   "depthMm": 235.56,
+   "thicknessMm": 18.99,
+   "wiredLanGbps": 0,
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "codes": [
+    "ND95-GWBC"
+   ]
   },
   {
    "id": "dell-15-d15260-u7-gn",
@@ -2925,6 +3818,70 @@
    "tenkey": false
   },
   {
+   "id": "dell-xps13-u7-83-m3-yd",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MCX83T-GW1M3SCYD",
+   "partNumber": "MCX83T-GW1M3SCYD",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "colors": [
+    "スカイ"
+   ],
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCX83T-GW1M3SCYD"
+   ],
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "surface": "非光沢",
+   "thicknessMm": 12.7,
+   "camera": "フル HD",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "tenkey": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "MCX83T-GW1M3SC",
+    "diff": null,
+    "points": [],
+    "baseId": "dell-xps13-u7-83-m3",
+    "baseExact": true,
+    "baseWhy": "型番 MCX83T-GW1M3SC の末尾にヨドバシの YD を付けたもの"
+   }
+  },
+  {
    "id": "dell-xps13-u7-83-no",
    "series": "xps",
    "name": "XPS 13 DX13260（Core Ultra 7・32 GB・1 TB・Office なし）",
@@ -2981,6 +3938,70 @@
    "widthMm": 296.9,
    "depthMm": 200.66,
    "tenkey": false
+  },
+  {
+   "id": "dell-xps13-u7-83-no-yd",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MCX83T-GW1SCYD",
+   "partNumber": "MCX83T-GW1SCYD",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "colors": [
+    "スカイ"
+   ],
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCX83T-GW1SCYD"
+   ],
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "surface": "非光沢",
+   "thicknessMm": 12.7,
+   "camera": "フル HD",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "tenkey": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "MCX83T-GW1SC",
+    "diff": null,
+    "points": [],
+    "baseId": "dell-xps13-u7-83-no",
+    "baseExact": true,
+    "baseWhy": "型番 MCX83T-GW1SC の末尾にヨドバシの YD を付けたもの"
+   }
   },
   {
    "id": "dell-xps13-u7-73-m3",
@@ -3041,6 +4062,70 @@
    "tenkey": false
   },
   {
+   "id": "dell-xps13-u7-73-m3-yd",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MCX73T-GW1M3SCYD",
+   "partNumber": "MCX73T-GW1M3SCYD",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "colors": [
+    "スカイ"
+   ],
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCX73T-GW1M3SCYD"
+   ],
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "surface": "非光沢",
+   "thicknessMm": 12.7,
+   "camera": "フル HD",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "tenkey": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "MCX73T-GW1M3SC",
+    "diff": null,
+    "points": [],
+    "baseId": "dell-xps13-u7-73-m3",
+    "baseExact": true,
+    "baseWhy": "型番 MCX73T-GW1M3SC の末尾にヨドバシの YD を付けたもの"
+   }
+  },
+  {
    "id": "dell-xps13-u7-73-no",
    "series": "xps",
    "name": "XPS 13 DX13260（Core Ultra 7・16 GB・512 GB・Office なし）",
@@ -3097,6 +4182,70 @@
    "widthMm": 296.9,
    "depthMm": 200.66,
    "tenkey": false
+  },
+  {
+   "id": "dell-xps13-u7-73-no-yd",
+   "series": "xps",
+   "name": "XPS 13 DX13260 MCX73T-GW1SCYD",
+   "partNumber": "MCX73T-GW1SCYD",
+   "season": "2026 秋冬",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 13.4,
+    "resolution": "WQXGA",
+    "touch": true
+   },
+   "weightKg": 1.0,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "colors": [
+    "スカイ"
+   ],
+   "notes": [
+    "型番の末尾「YD」はヨドバシカメラ向け。商品名に「限定」の表記はない",
+    "通常モデルとの違いは出典で未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCX73T-GW1SCYD"
+   ],
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "surface": "非光沢",
+   "thicknessMm": 12.7,
+   "camera": "フル HD",
+   "ports": {
+    "usbC": 2,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "keyboardBacklight": true,
+   "wiredLanGbps": 0,
+   "widthMm": 296.9,
+   "depthMm": 200.66,
+   "tenkey": false,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "MCX73T-GW1SC",
+    "diff": null,
+    "points": [],
+    "baseId": "dell-xps13-u7-73-no",
+    "baseExact": true,
+    "baseWhy": "型番 MCX73T-GW1SC の末尾にヨドバシの YD を付けたもの"
+   }
   },
   {
    "id": "dell-15-d15260-u7-32-nojima",
@@ -3991,6 +5140,167 @@
    "refreshHz": 120,
    "wiredLanGbps": 0,
    "tenkey": false
+  },
+  {
+   "id": "dell-xps16",
+   "series": "xps",
+   "name": "XPS 16 DA16260",
+   "partNumber": "MCX106T-GWM3C",
+   "season": "2026 夏",
+   "released": "2026-08-22",
+   "channel": "店頭",
+   "cpu": "Core Ultra X9 388H",
+   "memoryGB": 64,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "3200×2000",
+    "touch": true
+   },
+   "weightKg": 1.65,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCX106T-GWM3C"
+   ],
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "usb4": "Thunderbolt 4",
+   "camera": "4K",
+   "depthMm": 237.47,
+   "thicknessMm": 14.62,
+   "colors": [
+    "グラファイト"
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "usbPd": true,
+   "wifi": "Wi-Fi 7",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "widthMm": 352.58,
+   "tenkey": false,
+   "wiredLanGbps": 0
+  },
+  {
+   "id": "dell-xps16-creator-64",
+   "series": "xps",
+   "name": "XPS 16 Creator Edition DX16263（64 GB）",
+   "partNumber": "MCXN16T-GW1C",
+   "season": "2026 冬",
+   "released": "2026-12-12",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 64,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "3200×2000",
+    "touch": true
+   },
+   "weightKg": 2.02,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "Arm の Windows。編集ソフトやゲームが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCXN16T-GW1C"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "usb4": "USB4",
+   "camera": "4K",
+   "depthMm": 237.97,
+   "thicknessMm": 17.81,
+   "colors": [
+    "グラファイト"
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "usbPd": true,
+   "wifi": "Wi-Fi 7",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "widthMm": 352.58,
+   "tenkey": false,
+   "wiredLanGbps": 0
+  },
+  {
+   "id": "dell-xps16-creator-128",
+   "series": "xps",
+   "name": "XPS 16 Creator Edition DX16263（128 GB）",
+   "partNumber": "MCXN26T-GW1C",
+   "season": "2026 冬",
+   "released": "2026-12-12",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 128,
+   "storageGB": 2048,
+   "display": {
+    "inch": 16.0,
+    "resolution": "3200×2000",
+    "touch": true
+   },
+   "weightKg": 2.02,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "Arm の Windows。編集ソフトやゲームが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MCXN26T-GW1C"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "usb4": "USB4",
+   "camera": "4K",
+   "depthMm": 237.97,
+   "thicknessMm": 17.81,
+   "colors": [
+    "グラファイト"
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "surface": "非光沢",
+   "usbPd": true,
+   "wifi": "Wi-Fi 7",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "widthMm": 352.58,
+   "tenkey": false,
+   "wiredLanGbps": 0
   }
  ]
 }

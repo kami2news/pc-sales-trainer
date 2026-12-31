@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "note": "CPU の一覧。tier は 1 入門・2 標準・3 上位。npuTops と copilotCapable は出典で確かめたもの、分からないものは null",
  "cpus": [
   {
@@ -1112,6 +1112,83 @@
    "copilotCapable": false,
    "note": "前の世代の設計。NPU なし",
    "passmark": 17054
+  },
+  {
+   "name": "Core Ultra X9 378H",
+   "vendor": "Intel",
+   "family": "Core Ultra シリーズ3",
+   "codename": "Panther Lake",
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": null,
+   "copilotCapable": true,
+   "passmark": null
+  },
+  {
+   "name": "Ryzen AI 5 435",
+   "vendor": "AMD",
+   "family": "Ryzen AI 400 シリーズ",
+   "codename": "Gorgon Point",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 50,
+   "copilotCapable": true,
+   "passmark": null
+  },
+  {
+   "name": "Ryzen AI Max+ 395",
+   "vendor": "AMD",
+   "family": "Ryzen AI Max",
+   "codename": null,
+   "arch": "x86",
+   "tier": 3,
+   "npuTops": 50,
+   "copilotCapable": true,
+   "passmark": null
+  },
+  {
+   "name": "Snapdragon X2 Elite Extreme",
+   "vendor": "Qualcomm",
+   "family": "Snapdragon X2",
+   "codename": null,
+   "arch": "Arm",
+   "tier": 3,
+   "npuTops": 80,
+   "copilotCapable": true,
+   "passmark": null
+  },
+  {
+   "name": "Intel N50",
+   "vendor": "Intel",
+   "family": "Intel プロセッサー N シリーズ",
+   "codename": null,
+   "arch": "x86",
+   "tier": 1,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "passmark": null
+  },
+  {
+   "name": "MediaTek Kompanio Ultra 910",
+   "vendor": "MediaTek",
+   "family": "Kompanio 500 番台",
+   "codename": null,
+   "arch": "Arm",
+   "tier": 2,
+   "npuTops": null,
+   "copilotCapable": false,
+   "passmark": null
+  },
+  {
+   "name": "Ryzen 7 155",
+   "vendor": "AMD",
+   "family": "Ryzen 100 シリーズ",
+   "codename": "Rembrandt-R",
+   "arch": "x86",
+   "tier": 2,
+   "npuTops": 0,
+   "copilotCapable": false,
+   "passmark": null
   }
  ],
  "scoreNote": "passmark は PassMark の CPU スコア。価格.com の仕様表に載っている値（2026-12-30 確認）"

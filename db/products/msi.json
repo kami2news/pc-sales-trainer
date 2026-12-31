@@ -1,7 +1,7 @@
 {
  "maker": "msi",
  "makerName": "MSI（エムエスアイ）",
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "series": [
   {
    "id": "cyborg",
@@ -37,6 +37,13 @@
    "kind": "standard",
    "summary": "普段使いの薄型ノート",
    "salesPoint": "仕事や勉強に使う人に"
+  },
+  {
+   "id": "prestige",
+   "name": "Prestige",
+   "kind": "mobile",
+   "summary": "薄くて軽い上位シリーズ。画面が回る Flip もある",
+   "salesPoint": "持ち歩いて仕事や制作をする人に"
   }
  ],
  "models": [
@@ -353,6 +360,55 @@
     "https://kakaku.com/item/K0001806025/spec/"
    ],
    "gpu": "GeForce RTX 5070",
+   "wifi": "Wi-Fi 6E",
+   "surface": "非光沢",
+   "ports": {
+    "hdmi": true,
+    "card": null,
+    "usbC": 2,
+    "usbA": 3
+   },
+   "refreshHz": 240,
+   "memoryMaxGB": 96,
+   "memorySlots": 2,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "usbPd": true,
+   "camera": "約 92 万画素",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "widthMm": 363,
+   "depthMm": 269.7,
+   "thicknessMm": 23.85
+  },
+  {
+   "id": "msi-crosshair-a16-hx-mlg-e8wfk-2900jp",
+   "series": "crosshair",
+   "name": "Crosshair A16 HX MLG Edition E8W（RTX 5060）",
+   "partNumber": "Crosshair-A16-HX-MLG-Edition-E8WFK-2900JP",
+   "season": "2026 秋冬",
+   "released": "2026-10-14",
+   "channel": "店頭",
+   "cpu": "Ryzen 9 8940HX",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": null
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": null,
+   "opticalDrive": null,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=Crosshair-A16-HX-MLG-Edition-E8WFK-2900JP"
+   ],
+   "gpu": "GeForce RTX 5060",
    "wifi": "Wi-Fi 6E",
    "surface": "非光沢",
    "ports": {
@@ -924,6 +980,263 @@
    "widthMm": 359.3,
    "depthMm": 245.25,
    "thicknessMm": 23.15
+  },
+  {
+   "id": "msi-crosshair-16-max-hx-e2wgk-2740jp",
+   "series": "crosshair",
+   "name": "Crosshair 16 Max HX E2W",
+   "partNumber": "Crosshair-16-Max-HX-E2WGK-2740JP",
+   "season": "2026 秋冬",
+   "released": "2026-10-14",
+   "channel": "店頭",
+   "cpu": "Core Ultra 9 290HX Plus",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": false
+   },
+   "weightKg": 2.3,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=Crosshair-16-Max-HX-E2WGK-2740JP"
+   ],
+   "gpu": "GeForce RTX 5070",
+   "panel": "有機 EL",
+   "surface": "光沢",
+   "refreshHz": 165,
+   "ports": {
+    "usbC": 2,
+    "usbA": 3,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "wifi": "Wi-Fi 6E",
+   "camera": "約 92 万画素（シャッター付き）",
+   "keyboardBacklight": true,
+   "wiredLanGbps": 2.5,
+   "widthMm": 363,
+   "depthMm": 269.7,
+   "thicknessMm": 23.85
+  },
+  {
+   "id": "msi-prestige-14-flip-2710jp",
+   "series": "prestige",
+   "name": "Prestige 14 Flip AI+（ゴッホの絵の特別版）",
+   "partNumber": "Prestige-14-Flip-AI+Starry-Night-Over-the-Rhone-2710JP",
+   "season": "2026 秋",
+   "released": "2026-09-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra X9 378H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.37,
+   "batteryVideoHours": 19,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "電池はヨドバシの仕様欄の「動画再生時」の値"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=Prestige-14-Flip-AI%2BStarry-Night-Over-the-Rhone-2710JP"
+   ],
+   "colors": [
+    "ローヌ川の星月夜"
+   ],
+   "panel": "有機 EL",
+   "surface": "光沢",
+   "refreshHz": 60,
+   "convertible": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "camera": "約 207 万画素（シャッター付き）",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryType": "LPDDR5",
+   "widthMm": 315.6,
+   "depthMm": 221.9,
+   "thicknessMm": 13.9
+  },
+  {
+   "id": "msi-prestige-n16-64",
+   "series": "prestige",
+   "name": "Prestige N16 Flip AI+ C1XM（64 GB）",
+   "partNumber": "PRESTIGEN16C1XMT3200JP",
+   "season": "2026 秋冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 64,
+   "storageGB": 2048,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "Arm の Windows。編集ソフトやゲームが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=PRESTIGEN16C1XMT3200JP",
+    "https://online.nojima.co.jp/category/10001920/"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "convertible": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "usb4": "USB4",
+   "usbPd": true,
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "camera": "約 207 万画素（シャッター付き）",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 2 年（AC アダプターと電池は 1 年）",
+   "widthMm": 357.7,
+   "depthMm": 254.3,
+   "thicknessMm": 16.9
+  },
+  {
+   "id": "msi-prestige-n16-128",
+   "series": "prestige",
+   "name": "Prestige N16 Flip AI+ C1XM（128 GB）",
+   "partNumber": "PRESTIGEN16C1XMT3100JP",
+   "season": "2026 秋冬",
+   "released": "2026-10-23",
+   "channel": "店頭",
+   "cpu": "RTX Spark N1X",
+   "memoryGB": 128,
+   "storageGB": 2048,
+   "display": {
+    "inch": 16.0,
+    "resolution": "3840×2400",
+    "touch": true
+   },
+   "weightKg": 1.9,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro",
+    "Arm の Windows。編集ソフトやゲームが動くか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=PRESTIGEN16C1XMT3100JP",
+    "https://online.nojima.co.jp/category/10001920/"
+   ],
+   "gpu": "RTX（N1X に内蔵・6144 コア）",
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "convertible": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "usb4": "USB4",
+   "usbPd": true,
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "camera": "約 207 万画素（シャッター付き）",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 2 年（AC アダプターと電池は 1 年）",
+   "widthMm": 357.7,
+   "depthMm": 254.3,
+   "thicknessMm": 16.9
+  },
+  {
+   "id": "msi-modern-15-f1mxg-5609jp",
+   "series": "modern",
+   "name": "Modern 15 F1M",
+   "partNumber": "Modern-15-F1MXG-5609JP",
+   "season": "2026 春",
+   "released": null,
+   "channel": "店頭",
+   "cpu": "Core 7 150U",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 15.6,
+    "resolution": "フル HD",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": 5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）",
+   "copilotPlus": false,
+   "notes": [
+    "発売の時期は店のページに書かれていないので要確認"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/commodity/1/4711377425582/"
+   ],
+   "colors": [
+    "プラチナグレイ"
+   ],
+   "surface": "非光沢",
+   "refreshHz": 60,
+   "ports": {
+    "usbC": 1,
+    "usbA": 3,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "usbPd": true,
+   "wifi": "Wi-Fi 6E",
+   "camera": "約 92 万画素（シャッター付き）",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "wiredLanGbps": 1,
+   "memoryMaxGB": 64,
+   "memorySlots": 2,
+   "memoryFreeSlots": 1,
+   "memoryExpandable": true,
+   "memoryType": "DDR5"
   }
  ]
 }

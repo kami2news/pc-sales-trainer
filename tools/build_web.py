@@ -21,7 +21,7 @@ def load(p):
     return json.loads((ROOT / p).read_text(encoding='utf-8'))
 
 
-PC_MAKERS = ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio', 'dell', 'asus', 'hp', 'apple', 'microsoft', 'msi', 'acer', 'gigabyte']
+PC_MAKERS = ['fmv', 'nec', 'dynabook', 'lenovo', 'vaio', 'dell', 'asus', 'hp', 'apple', 'microsoft', 'msi', 'acer', 'gigabyte', 'panasonic', 'lg']
 CAMERA_MAKERS = ['canon', 'nikon', 'sony', 'fujifilm', 'panasonic', 'omsystem', 'sigma', 'ricoh', 'kodak', 'leica', 'hasselblad', 'dji', 'insta360', 'gopro']
 PRINTER_MAKERS = ['epson', 'canon', 'brother', 'oki', 'ricoh', 'pantum']
 # 棚のある買い場は、棚の札を作る決まりも要る / departments with a practice shelf

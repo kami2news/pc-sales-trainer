@@ -1,7 +1,7 @@
 {
  "maker": "dynabook",
  "makerName": "dynabook（Dynabook）",
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "series": [
   {
    "id": "xp",
@@ -79,6 +79,13 @@
    "kind": "standard",
    "summary": "15.6 型の量販店向けノート。光学ドライブなし",
    "salesPoint": "大画面を手ごろに使いたい人に"
+  },
+  {
+   "id": "xd",
+   "name": "dynabook XD",
+   "kind": "mobile",
+   "summary": "14 型。Snapdragon で動画再生 18.5 時間",
+   "salesPoint": "電池の持ちを優先し、使うソフトが Arm で動く人に"
   }
  ],
  "models": [
@@ -541,7 +548,10 @@
    "keyboardBacklight": false,
    "wiredLanGbps": 1,
    "widthMm": 360,
-   "depthMm": 251.5
+   "depthMm": 251.5,
+   "codes": [
+    "P1C7A3PG"
+   ]
   },
   {
    "id": "dyn-t9-spring",
@@ -2986,7 +2996,10 @@
    "widthMm": 298.8,
    "depthMm": 212,
    "keyboardBacklight": false,
-   "tenkey": false
+   "tenkey": false,
+   "codes": [
+    "P1G6APEL"
+   ]
   },
   {
    "id": "dyn-g8-a",
@@ -3039,7 +3052,10 @@
    "widthMm": 298.8,
    "depthMm": 212,
    "keyboardBacklight": false,
-   "tenkey": false
+   "tenkey": false,
+   "codes": [
+    "P1G8APEL"
+   ]
   },
   {
    "id": "dyn-g7-a",
@@ -8540,6 +8556,56 @@
     "baseExact": true,
     "baseWhy": "16 型・DVD ドライブ付きの筐体が T5/Y と同じ。CPU を Core i5 にしたもの"
    }
+  },
+  {
+   "id": "dyn-xd5",
+   "series": "xd",
+   "name": "dynabook XD5",
+   "partNumber": "P1D5ARBL",
+   "season": "2026 夏",
+   "released": "2026-08-21",
+   "channel": "店頭",
+   "cpu": "Snapdragon X Plus",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 0.974,
+   "batteryVideoHours": 18.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "CPU は Snapdragon X Plus X1P-42-100（Arm）。使うソフトと周辺機器が動くか先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=P1D5ARBL"
+   ],
+   "colors": [
+    "ダークテックブルー"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "microSD"
+   },
+   "wifi": "Wi-Fi 7",
+   "biometrics": "顔認証",
+   "camera": "約 200 万画素（シャッター付き）",
+   "surface": "非光沢",
+   "usb4": "USB4",
+   "usbPd": true,
+   "wiredLanGbps": 1,
+   "batteryIdleHours": 33.5,
+   "memoryMaxGB": 16,
+   "widthMm": 312.4,
+   "depthMm": 222.5,
+   "thicknessMm": 18.7,
+   "warranty": "メーカー 1 年"
   }
  ]
 }

@@ -5,7 +5,7 @@
    まとまり:     使い方・条件・一覧 / 基本の性能・画面・持ち運び・つなぐ・使い勝手・買うとき
    使う部品:     FilterPanel・CompareTray・CompareTable の決まり、km1-chip・km1-btn・km1-input */
 // 型番の検索は、ハイフン・空白・スラッシュ・+ のあるなしを気にしない / model codes match with or without hyphens, spaces and slashes
-const codeKey=s=>s.normalize('NFKC').toLowerCase().replace(/[-\s\/+]/g,''),mcodes=x=>x._k||(x._k=codeKey([x.name,x.partNumber||'',...(x.codes||[]),...(x.notes||[])].join('|')));
+const codeKey=s=>s.normalize('NFKC').toLowerCase().replace(/[-\s\/+]/g,''),mcodes=x=>x._k||(x._k=codeKey([x.name,x.partNumber||'',...(x.codes||[])].join('|'))),mnotes=x=>x._n||(x._n=codeKey((x.notes||[]).join('|')));
 // refOnly は量販店で売っていない元モデル。一覧・検索・練習には出さず、店オリジナルとの比較にだけ使う / base models not sold in stores, kept for comparison only
 let AEV=null;const everyModel=()=>AEV||(AEV=D.makers.flatMap(m=>m.models.map(x=>({...x,maker:m.maker,mk:m.makerName.split('（')[0]}))));
 let AMC=null;const allModels=()=>AMC||(AMC=everyModel().filter(x=>!x.refOnly));
@@ -18,8 +18,15 @@ const lt=(g,n)=>x=>g(x)!=null&&g(x)<n,ge=(g,n)=>x=>g(x)!=null&&g(x)>=n;
 const mfNow=()=>S.mf||(S.mf={});
 const mfOn=(k,v)=>(mfNow()[k]||[]).includes(v);
 const grpOk=(g,x,sel)=>{const O=g.o.filter(o=>sel.includes(o[0]));return !O.length||(g.m==='and'?O.every(o=>o[2](x)):O.some(o=>o[2](x)))};
-function mSearch(L){const q=(S.mq||'').trim().toLowerCase();if(!q)return L;const c=codeKey(q),code=/^(?=.*\d)[a-z0-9]{3,}$/.test(c),ws=q.split(/\s+/);
- return L.filter(x=>{const t=mText(x).toLowerCase();return ws.every(w=>t.includes(w))||(code&&mcodes(x).includes(c))})}
+// 全角・半角、大文字・小文字、カタカナ・ひらがなのちがいを気にしない / fold width, case and kana
+const mfold=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)),mtx=x=>x._t||(x._t=mfold(mText(x)));
+// 「14型 16GB」「Core Ultra 5」のような仕様の言葉は、買い場ごとの DP.qx が値で当てる。残りの言葉は名前か型番で当てる / spec words match values (DP.qx); the rest match names or codes
+function mSearch(L){const q=(S.mq||'').trim();if(!q)return L;const c=codeKey(q),isC=c=>/^(?=.*\d)[a-z0-9]{3,}$/.test(c);
+ const {P,rest}=DP.qx?DP.qx(mfold(q)):{P:[],rest:mfold(q)},ws=rest.split(/\s+/).filter(Boolean).map(w=>{const k=codeKey(w),re=/^[a-z0-9]{1,2}$/.test(w)&&new RegExp(`(?<![a-z0-9])${w}(?![a-z0-9])`);return x=>(re?re.test(mtx(x)):mtx(x).includes(w))||(isC(k)&&mcodes(x).includes(k))});
+ // 値札の型番をそのまま打ったときは、その 1 台だけを出す。続きのある別の型番（末尾が店の文字など）は出さない / an exact shelf code returns just that machine
+ const exact=isC(c)&&c.length>5?L.filter(x=>[x.partNumber,...(x.codes||[])].some(k=>k&&codeKey(k)===c)):[];if(exact.length)return exact;
+ // 空白やハイフン入りの型番は、つなげた形でも当てる。メモの中の型番は、ほかに見つからないときだけ使う / joined codes match too; codes inside notes are a fallback
+ const R=L.filter(x=>P.every(f=>f(x))&&ws.every(f=>f(x))||(!P.length&&isC(c)&&mcodes(x).includes(c)));return R.length||!isC(c)||c.length<5?R:L.filter(x=>mnotes(x).includes(c))}
 function mFilter(skip){const f=mfNow();return mSearch(allModels()).filter(x=>FG().every(g=>g.k===skip||!f[g.k]?.length||grpOk(g,x,f[g.k])))}
 const mCount=()=>Object.values(mfNow()).reduce((a,v)=>a+v.length,0);
 const useOn=u=>{const f=mfNow(),K=Object.keys(f).filter(k=>f[k].length);return K.length===Object.keys(u[3]).length&&K.every(k=>u[3][k]&&u[3][k].join()===f[k].join())};
@@ -73,6 +80,7 @@ function mlist(){const f=mfNow(),L=mSorted(mFilter()),narrow=isPhone(),cur=S.mde
  const act=FG().flatMap(g=>(f[g.k]||[]).map(v=>[g,g.o.find(o=>o[0]===v)])).filter(a=>a[1]);
  // 未確認で外れた台数を断る / say how many were left out because the value is unknown
  const unk=FG().filter(g=>g.u&&f[g.k]?.length).map(g=>{const c=mFilter(g.k).filter(x=>g.u(x)==null&&DP.unk(x)).length;return c?`${g.un}が未確認の ${c} 台`:''}).filter(Boolean);
+ const nts=FG().filter(g=>g.nt&&f[g.k]?.length).map(g=>g.nt(L)).filter(Boolean);
  const th=(k,c='')=>`<th scope="col" class="${c}" ${sk===k?`aria-sort="${sd>0?'ascending':'descending'}"`:''}><button type="button" data-msrt="${k}">${MS[k][0]}${sk===k?ic(sd>0?'sort-up':'sort-down'):''}</button></th>`;
  S.mshownNow=n; // いま実際に出ている台数。「さらに表示」はここから足す / the next page starts from what is on screen
  const A=L.slice(0,n),na='<span class="na">—</span>';
@@ -81,7 +89,7 @@ function mlist(){const f=mfNow(),L=mSorted(mFilter()),narrow=isPhone(),cur=S.mde
  const thin=x=>`<li class="${S.msel.includes(x.id)?'sel':''}${S.mdet===x.id?' sel0':''}">${cbox(S.msel.includes(x.id),x.name+' を比べる',`data-msel="${x.id}"`)}<button type="button" class="mln" data-mdet="${x.id}" ${S.mdet===x.id?'aria-current="true"':''}><b>${esc(x.name)}</b><span class="mcs">${mThin(x).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('・')}</span><span class="mlk">${mline(x)}</span></button></li>`;
  const list=!L.length?mEmpty():pane?`<ul class="mcl thin" role="list">${A.map(thin).join('')}</ul>`:narrow?`<ul class="mcl" role="list">${A.map(x=>`<li class="${S.msel.includes(x.id)?'sel':''}">${cbox(S.msel.includes(x.id),x.name+' を比べる',`data-msel="${x.id}"`)}<div class="mcb">${nm(x)}${mNarrow(x)}<p class="mft">${ftxt(x)}</p></div></li>`).join('')}</ul>`
   :`<table class="mlt"><thead><tr><th class="c0"><span class="vh">比べる</span></th>${th('name')}${MCOLS.map(c=>th(c[0],c[1])).join('')}</tr></thead><tbody>${A.map(x=>{const on=S.msel.includes(x.id);return `<tr class="${on?'sel':''}"><td class="c0">${cbox(on,x.name+' を比べる',`data-msel="${x.id}"`)}</td><td class="nm">${nm(x,0)}</td>${MCOLS.map(c=>c[2](x,na,sk)).join('')}</tr><tr class="ft${on?' sel':''}"><td></td><td colspan="${MCOLS.length+1}"><span class="mlk">${mline(x)}</span>${ftxt(x)}</td></tr>`}).join('')}</tbody></table>`;
- const head=`<div class="mres"><h2 aria-live="polite"><b>${L.length}</b> 台</h2>${act.map(([g,o])=>`<button type="button" class="km1-chip km1-chip--selected" data-mfk="${g.k}" data-v="${esc(o[0])}" aria-label="${esc(o[1])} を外す">${esc(o[1])}${ic('dismiss')}</button>`).join('')}${N?`<button type="button" class="km1-btn km1-btn--subtle" id="mfclr">条件をすべて外す</button>`:''}<span class="mrs">${!wide?`<button type="button" class="km1-btn" id="mfopen">${ic('filter')}条件${N?`（${N}）`:''}</button>`:''}<select class="km1-input" id="msort2" aria-label="並べ順">${Object.entries(MS).map(([k,a])=>`<option value="${k}"${sk===k?' selected':''}>${sk===k&&sd!==a[2]?a[3]+'の逆':a[3]}</option>`).join('')}</select></span></div>${unk.length?`<p class="note" style="margin:0 0 8px">${unk.join('、')}は出していません。</p>`:''}`;
+ const head=`<div class="mres"><h2 aria-live="polite"><b>${L.length}</b> 台</h2>${act.map(([g,o])=>`<button type="button" class="km1-chip km1-chip--selected" data-mfk="${g.k}" data-v="${esc(o[0])}" aria-label="${esc(o[1])} を外す">${esc(o[1])}${ic('dismiss')}</button>`).join('')}${N?`<button type="button" class="km1-btn km1-btn--subtle" id="mfclr">条件をすべて外す</button>`:''}<span class="mrs">${!wide?`<button type="button" class="km1-btn" id="mfopen">${ic('filter')}条件${N?`（${N}）`:''}</button>`:''}<select class="km1-input" id="msort2" aria-label="並べ順">${Object.entries(MS).map(([k,a])=>`<option value="${k}"${sk===k?' selected':''}>${sk===k&&sd!==a[2]?a[3]+'の逆':a[3]}</option>`).join('')}</select></span></div>${unk.length?`<p class="note" style="margin:0 0 8px">${unk.join('、')}は出していません。</p>`:''}${nts.map(t=>`<p class="note" style="margin:0 0 8px">${t}</p>`).join('')}`;
  const sheet=!wide&&S.mfopen?`<button type="button" class="scrim" id="mfscrim" tabindex="-1" aria-label="条件を閉じる"></button><div class="msheet" role="dialog" aria-modal="true" aria-label="条件で絞る"><header class="bar"><h1 class="one">条件で絞る</h1><button type="button" class="iconbtn" id="mfclose" aria-label="閉じる">${ic('dismiss')}</button></header><div class="msb">${fpanel(L.length,1)}</div><footer class="foot"><button type="button" class="km1-btn" id="mfclr">すべて外す</button><button type="button" class="km1-btn km1-btn--primary" id="mfapply">${L.length?`${L.length} 台を表示`:'当てはまる機種がない'}</button></footer></div>`:'';
  const more=L.length>n?`<button type="button" class="km1-btn mmore" id="mmore">さらに ${Math.min(PAGE,L.length-n)} 台を表示（残り ${L.length-n} 台）</button>`:'';
  const box=`<div class="search">${ic('search')}<input id="mq" type="search" value="${esc(S.mq||'')}" aria-label="機種を探す" placeholder="${DP.ph}" enterkeyhint="search" autocomplete="off" autocapitalize="off"></div>`;

@@ -1,7 +1,7 @@
 {
  "maker": "lenovo",
  "makerName": "Lenovo（レノボ・ジャパン）",
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "series": [
   {
    "id": "ideapad-slim3",
@@ -58,6 +58,13 @@
    "kind": "mobile",
    "summary": "ChromeOS のノートと 2-in-1。Windows ではない",
    "salesPoint": "ネットと動画、Google のサービスが中心の人に。Windows のソフトを使うかを先に確かめる"
+  },
+  {
+   "id": "thinkpad",
+   "name": "ThinkPad",
+   "kind": "mobile",
+   "summary": "仕事用の定番。丈夫な作りと打ちやすいキーボード",
+   "salesPoint": "仕事で毎日持ち歩き、長い保証がほしい人に"
   }
  ],
  "models": [
@@ -625,6 +632,66 @@
    "batteryIdleHours": 18.7
   },
   {
+   "id": "leno-83rs003ejp",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83RS003EJP（Office なし）",
+   "partNumber": "83RS003EJP",
+   "season": "2026 夏",
+   "released": "2026-06-26",
+   "channel": "店頭",
+   "cpu": "Core 3 304",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "83RS003DJP から Office を外した構成"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=83RS003EJP"
+   ],
+   "batteryOther": {
+    "hours": 18.7,
+    "how": "アイドル時（何もしない状態）"
+   },
+   "wifi": "Wi-Fi 6",
+   "panel": "IPS 液晶",
+   "usbPd": true,
+   "ports": {
+    "usbC": 1,
+    "usbA": 2,
+    "hdmi": true,
+    "card": "SD"
+   },
+   "tenkey": true,
+   "widthMm": 360,
+   "depthMm": 251,
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "surface": "非光沢",
+   "memoryMaxGB": 32,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "camera": "HD",
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "wiredLanGbps": 0,
+   "colors": [
+    "ルナグレー"
+   ],
+   "batteryIdleHours": 18.7
+  },
+  {
    "id": "leno-83rs0014jp",
    "series": "ideapad-slim3",
    "name": "IdeaPad Slim 3i Gen 11 83RS0014JP",
@@ -679,6 +746,73 @@
     "ルナグレー"
    ],
    "batteryIdleHours": 17.8
+  },
+  {
+   "id": "leno-83wc0005yc-yodobashi",
+   "series": "ideapad-slim3",
+   "name": "IdeaPad Slim 3i Gen 11 83WC0005YC",
+   "partNumber": "83WC0005YC",
+   "season": "2026 秋冬",
+   "released": "2026-11-20",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.68,
+   "batteryVideoHours": 8.5,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "店の「限定」表記はなく、型番の末尾（YC）から判断"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=83WC0005YC"
+   ],
+   "wifi": "Wi-Fi 6",
+   "surface": "非光沢",
+   "tenkey": true,
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 1,
+    "usbA": 2
+   },
+   "panel": "IPS 液晶",
+   "usbPd": true,
+   "widthMm": 360,
+   "depthMm": 251,
+   "thicknessMm": 16.9,
+   "refreshHz": 60,
+   "memoryMaxGB": 16,
+   "memorySlots": 1,
+   "memoryFreeSlots": 0,
+   "memoryExpandable": true,
+   "memoryType": "DDR5",
+   "camera": "HD",
+   "keyboardBacklight": false,
+   "biometrics": "なし",
+   "wiredLanGbps": 0,
+   "colors": [
+    "ルナグレー"
+   ],
+   "batteryIdleHours": 17.8,
+   "original": {
+    "store": "ヨドバシカメラ",
+    "label": "ヨドバシカメラ 専用型番",
+    "confirmed": false,
+    "baseModel": "83RS0014JP",
+    "diff": "最大メモリは 16 GB。CPU・メモリ・SSD・画面・重さは元モデルと同じ",
+    "points": [],
+    "baseId": "leno-83rs0014jp",
+    "baseExact": true,
+    "baseWhy": "同じ IdeaPad Slim 3i Gen 11 の 16 型で、CPU・メモリ・SSD・重さが同じ"
+   }
   },
   {
    "id": "leno-83rs0018jp",
@@ -955,6 +1089,58 @@
    "tenkey": false
   },
   {
+   "id": "leno-83yv00amjp",
+   "series": "ideapad-slim5",
+   "name": "IdeaPad Slim 5i Ultra Gen 11（Core 5・有機 EL）",
+   "partNumber": "83YV00AMJP",
+   "season": "2026 冬",
+   "released": "2026-12-04",
+   "channel": "店頭",
+   "cpu": "Core 5 320",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.06,
+   "batteryVideoHours": 17.8,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "同じ名前で画面が IPS 液晶の 83YV00CFJP（タッチ対応・約 1.14 kg）もある"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=83YV00AMJP"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 311,
+   "depthMm": 217,
+   "thicknessMm": 11.9,
+   "colors": [
+    "ローキーグレー"
+   ],
+   "batteryIdleHours": 25.9,
+   "tenkey": false
+  },
+  {
    "id": "leno-83yv00cgjp",
    "series": "ideapad-slim5",
    "name": "IdeaPad Slim 5i Ultra Gen 11（Core 7）",
@@ -1004,6 +1190,58 @@
     "ローキーグレー"
    ],
    "batteryIdleHours": 28.7,
+   "tenkey": false
+  },
+  {
+   "id": "leno-83yv00aljp",
+   "series": "ideapad-slim5",
+   "name": "IdeaPad Slim 5i Ultra Gen 11（Core 7・有機 EL）",
+   "partNumber": "83YV00ALJP",
+   "season": "2026 冬",
+   "released": "2026-12-04",
+   "channel": "店頭",
+   "cpu": "Core 7 350",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": null
+   },
+   "weightKg": 1.06,
+   "batteryVideoHours": 17.8,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "同じ名前で画面が IPS 液晶の 83YV00CGJP（タッチ対応・約 1.14 kg）もある"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=83YV00ALJP"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "panel": "有機 EL",
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "usbPd": true,
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "camera": "フル HD",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "wiredLanGbps": 0,
+   "widthMm": 311,
+   "depthMm": 217,
+   "thicknessMm": 11.9,
+   "colors": [
+    "ローキーグレー"
+   ],
+   "batteryIdleHours": 25.9,
    "tenkey": false
   },
   {
@@ -1345,6 +1583,59 @@
    "tenkey": false
   },
   {
+   "id": "leno-83qm007vjp",
+   "series": "yoga",
+   "name": "Yoga Slim 7i Gen 11 Aura Edition（Core Ultra 5・Office なし）",
+   "partNumber": "83QM007VJP",
+   "season": "2026 夏",
+   "released": "2026-06-26",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 322",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.14,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=83QM007VJP"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "colors": [
+    "ルナグレー"
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 18.8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 312,
+   "depthMm": 221,
+   "thicknessMm": 13.9,
+   "wiredLanGbps": 0,
+   "tenkey": false
+  },
+  {
    "id": "leno-83qm006gjp",
    "series": "yoga",
    "name": "Yoga Slim 7i Gen 11 Aura Edition（Core Ultra 7）",
@@ -1388,6 +1679,59 @@
    "colors": [
     "ルナグレー",
     "シーシェル"
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "batteryIdleHours": 18.8,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 500 万画素",
+   "keyboardBacklight": true,
+   "biometrics": "顔認証",
+   "widthMm": 312,
+   "depthMm": 221,
+   "thicknessMm": 13.9,
+   "wiredLanGbps": 0,
+   "tenkey": false
+  },
+  {
+   "id": "leno-83qm0051jp",
+   "series": "yoga",
+   "name": "Yoga Slim 7i Gen 11 Aura Edition（Core Ultra 7・Office なし）",
+   "partNumber": "83QM0051JP",
+   "season": "2026 夏",
+   "released": "2026-06-26",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.14,
+   "batteryVideoHours": 14.5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=83QM0051JP"
+   ],
+   "wifi": "Wi-Fi 7",
+   "surface": "光沢",
+   "ports": {
+    "usbC": 3,
+    "usbA": 0,
+    "hdmi": false,
+    "card": null
+   },
+   "colors": [
+    "ルナグレー"
    ],
    "panel": "有機 EL",
    "refreshHz": 120,
@@ -2417,6 +2761,120 @@
     "baseExact": true,
     "baseWhy": "型番の末尾 JP を店の記号 E6 にしたもの"
    }
+  },
+  {
+   "id": "leno-21v9007sjp",
+   "series": "thinkpad",
+   "name": "ThinkPad X1 2-in-1 Gen 11 Aura Edition",
+   "partNumber": "21V9007SJP",
+   "season": "2026 冬",
+   "released": "2026-12-11",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "2880×1800",
+    "touch": true
+   },
+   "weightKg": 1.16,
+   "batteryVideoHours": 12.0,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "画面が 360 度回る 2-in-1",
+    "MIL-STD-810H 準拠"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=21V9007SJP",
+    "https://online.nojima.co.jp/commodity/1/4570241938975/"
+   ],
+   "colors": [
+    "グレー"
+   ],
+   "panel": "有機 EL",
+   "refreshHz": 120,
+   "convertible": true,
+   "ports": {
+    "usbC": 3,
+    "usbA": 1,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "wifi": "Wi-Fi 7",
+   "biometrics": "指紋・顔認証",
+   "camera": "約 1000 万画素（シャッター付き）",
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "batteryIdleHours": 16.5,
+   "memoryMaxGB": 32,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "widthMm": 313.5,
+   "depthMm": 219.25,
+   "thicknessMm": 9.24,
+   "wiredLanGbps": 0,
+   "warranty": "メーカー 5 年"
+  },
+  {
+   "id": "leno-83my000cjp",
+   "series": "chromebook",
+   "name": "Lenovo Chromebook Plus Gen 10（14 型・有機 EL）",
+   "partNumber": "83MY000CJP",
+   "season": "2025 夏",
+   "released": "2025-07-25",
+   "channel": "店頭",
+   "cpu": "MediaTek Kompanio Ultra 910",
+   "memoryGB": 16,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.26,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし（ChromeOS）",
+   "copilotPlus": false,
+   "notes": [
+    "ChromeOS。Windows のソフト（デスクトップ版の Office・年賀状ソフトなど）は動かない",
+    "保存は UFS（SSD ではない）"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=83MY000CJP"
+   ],
+   "os": "ChromeOS",
+   "storageType": "UFS",
+   "colors": [
+    "シーシェル"
+   ],
+   "panel": "有機 EL",
+   "surface": "光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false,
+    "card": null
+   },
+   "usbPd": true,
+   "camera": "約 500 万画素（シャッター付き）",
+   "keyboardBacklight": true,
+   "batteryOther": {
+    "hours": 17,
+    "how": "測定方法の記載なし"
+   },
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "widthMm": 314.2,
+   "depthMm": 219.1,
+   "thicknessMm": 15.79,
+   "wiredLanGbps": 0,
+   "tenkey": false
   }
  ]
 }

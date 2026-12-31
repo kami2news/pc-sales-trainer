@@ -3,9 +3,10 @@
    別の買い場（camera.js）も、同じ名前の部品をそろえる。 / Department config: everything PC-specific lives here */
 const DP={id:'pc',title:'PC 接客トレーナー',item:'パソコン',corner:'PC コーナー',store:'pst1',pre:'pst2.',data:'data.json',app:'pc-sales-trainer',file:'pc-trainer',
  km2:'km2.html',wq:'「メモリって何？」',ph:'機種名・型番・CPU・店名',eg:'例：C77-L3、Ryzen AI 7、メモリ、写真',
- cft:'電池は動画再生時の目安です。',chs:'使い道・持ち運び・必要なもの',chn:'Windows の機種から選んでいます。価格と在庫は、値札で確かめてください。',
+ cft:'電池は動画再生時の目安です。※ は測り方が違う時間です。',chs:'使い道・持ち運び・必要なもの',chn:'Windows の機種から選んでいます。価格と在庫は、値札で確かめてください。',
  // 練習に出す機種・条件が分からないときの扱い / which models practice uses
- pool:x=>!x.os,soft:'needDisc',quizOk:m=>m.memoryGB&&m.storageGB,ser:m=>m.series+m.mk,unk:x=>x.display.inch<20};
+ qx:pcQuery,
+ pool:x=>!x.os&&x.memoryGB!=null&&x.storageGB!=null,soft:'needDisc',quizOk:m=>m.memoryGB&&m.storageGB,ser:m=>m.series+m.mk,unk:x=>x.display.inch<20};
 
 /* ---------- お客様の型と、聞くこと / personas and needs ---------- */
 const ORDER=['student','senior','video','family','aipc','urgent','gaming','biz','photo'];
@@ -37,6 +38,8 @@ const AUTO=[['cpu',x=>x.cpu,v=>v],['mem',x=>x.memoryGB,v=>v+' GB'],['ssd',x=>x.s
 const autoDiff=x=>{const o=x.original,b=o?.baseExact&&mById(o.baseId);if(!b)return [];return AUTO.filter(([,f])=>f(x)!=null&&f(b)!=null&&f(x)!==f(b)).map(([k,f,fmt])=>[k,fmt(f(b)),fmt(f(x))])};
 
 const W=x=>x.weightKg,BT=x=>x.batteryVideoHours,P0=x=>x.ports||{};
+// Mac・Surface などは JEITA の動画再生時間を出していない。絞り込みから黙って消えないよう、別の測り方の値も使い「※」を付ける / models without the JEITA figure stay in the filter, marked with ※
+const BX=x=>x.batteryVideoHours??x.batteryOther?.hours??null,btT=x=>x.batteryVideoHours?x.batteryVideoHours+' 時間':x.batteryOther?x.batteryOther.hours+' 時間※':null;
 
 /* ---------- 絞る・並べる / filters and sorting ---------- */
 let FGC=null;
@@ -47,14 +50,14 @@ function FG(){return FGC||(FGC=[
  {k:'mem',t:'メモリ',m:'or',o:[['8','8 GB まで',x=>x.memoryGB&&x.memoryGB<=8],['16','12〜16 GB',x=>x.memoryGB>8&&x.memoryGB<=16],['32','24〜32 GB',x=>x.memoryGB>16&&x.memoryGB<=32],['64','48 GB 以上',x=>x.memoryGB>32]]},
  {k:'ssd',t:'ストレージ',m:'or',o:[['256','256 GB まで',x=>x.storageGB&&x.storageGB<=256],['512','512 GB',x=>x.storageGB>256&&x.storageGB<=512],['1t','1 TB 以上',x=>x.storageGB>512]]},
  {k:'wt',t:'重さ',m:'one',u:W,un:'重さ',o:[['1','1 kg 未満',lt(W,1)],['1.3','1.3 kg 未満',lt(W,1.3)],['1.5','1.5 kg 未満',lt(W,1.5)]]},
- {k:'bt',t:'電池（動画再生）',m:'one',u:BT,un:'電池の時間',o:[['10','10 時間以上',ge(BT,10)],['15','15 時間以上',ge(BT,15)],['20','20 時間以上',ge(BT,20)]]},
+ {k:'bt',t:'電池（動画再生）',m:'one',u:BX,un:'電池の時間',nt:L=>L.some(x=>!BT(x)&&x.batteryOther)?'※ の電池は、動画配信の視聴など測り方が違う時間です。ほかの機種とそのまま比べられません。':'',o:[['10','10 時間以上',ge(BX,10)],['15','15 時間以上',ge(BX,15)],['20','20 時間以上',ge(BX,20)]]},
  {k:'tier',t:'CPU の性能の目安',m:'or',c:1,o:[3,2,1].map(n=>[String(n),TIER[n],x=>mcpu(x.cpu).tier===n])},
  {k:'cv',t:'CPU のメーカー',m:'or',c:1,o:[...new Set(D.cpus.map(c=>c.vendor))].map(v=>[v,v,x=>mcpu(x.cpu).vendor===v])},
  {k:'use',t:'使い勝手',m:'and',c:1,o:[['odd','光学ドライブ（DVD）',x=>x.opticalDrive===true],['bd','ブルーレイ',x=>x.opticalType==='ブルーレイ'],['ten','テンキー',x=>x.tenkey===true],['kl','キーボードのライト',x=>x.keyboardBacklight===true],['face','顔認証',x=>/顔/.test(x.biometrics||'')],['fin','指紋認証',x=>/指紋/.test(x.biometrics||'')],['gpu','専用 GPU',x=>!!x.gpu],['cp','Copilot+ PC',x=>x.copilotPlus===true],['mup','メモリを増やせる',x=>x.memoryExpandable===true],['rb','電池を自分で交換できる',x=>x.replaceableBattery===true]]},
  {k:'scr',t:'画面の種類',m:'and',c:1,o:[['touch','タッチ対応',x=>x.display.touch===true],['conv','2-in-1（回る・外れる）',x=>x.convertible===true],['oled','有機 EL',x=>x.panel==='有機 EL'],['hz','120 Hz 以上',ge(x=>x.refreshHz,120)],['fine','細かい（200 ppi 以上）',ge(ppi,200)],['ng','非光沢',x=>x.surface==='非光沢']]},
  {k:'port',t:'端子・通信',m:'and',c:1,o:[['hdmi','HDMI',x=>P0(x).hdmi===true],['lan','有線 LAN',x=>!!x.wiredLanGbps],['sd','SD カード（大きいまま）',x=>P0(x).card==='SD'],['msd','microSD',x=>P0(x).card==='microSD'],['tb','USB4・Thunderbolt',x=>!!x.usb4],['a2','USB-A が 2 個以上',ge(x=>P0(x).usbA,2)],['w7','Wi-Fi 7',x=>/7/.test(x.wifi||'')]]},
  {k:'off',t:'Office',m:'or',c:1,o:[['選べる','選べる',x=>offK(x)==='選べる'],['付き','付き',x=>offK(x)==='付き'],['なし','なし',x=>offK(x)==='なし']]},
- {k:'yr',t:'発売の時期',m:'or',c:1,o:['2026','2025','2024'].map(y=>[y,y==='2024'?'2024 年以前':`${y} 年`,x=>y==='2024'?x.season.slice(0,4)<='2024':x.season.startsWith(y)])}])}
+ {k:'yr',t:'発売の時期',m:'or',c:1,o:(Y=>Y.slice(0,3).map((y,i)=>[y,i===2?`${y} 年以前`:`${y} 年`,x=>i===2?x.season.slice(0,4)<=y:x.season.startsWith(y)]))([...new Set(allModels().map(x=>x.season.slice(0,4)))].sort().reverse())}])}
 /* 使い方から選ぶ。条件の組み合わせを一度に入れる / presets fill in several conditions at once */
 const USES=[['move','毎日持ち歩く','1.3 kg 未満・10 時間以上',{wt:['1.3'],bt:['10']}],['home','家で CD・DVD も使う','15 型以上・光学ドライブ',{size:['s15','s16','desk'],use:['odd']}],['work','仕事・書類づくり','テンキー・16 GB 以上',{mem:['16','32','64'],use:['ten']}],['big','大きい画面で見る','16 型以上',{size:['s16','desk']}],['edit','動画編集・ゲーム','専用 GPU・16 GB 以上',{mem:['16','32','64'],use:['gpu']}],['long','長く使う','32 GB・性能は標準以上',{mem:['32','64'],tier:['2','3']}]];
 const scoreOfCpu=x=>mcpu(x.cpu).passmark??null;
@@ -139,29 +142,50 @@ function feats(x){const P=P0(x),o=[],p=px(x);
  if(x.opticalDrive)o.push(x.opticalType||'光学ドライブ');if(x.tenkey)o.push('テンキー');if(x.biometrics&&x.biometrics!=='なし')o.push(x.biometrics);
  const t=[P.usbC?`USB-C ${P.usbC}`:'',P.usbA?`USB-A ${P.usbA}`:'',P.hdmi?'HDMI':'',P.card||'',x.wiredLanGbps?'有線 LAN':''].filter(Boolean);o.push(...t);if(x.wifi)o.push(x.wifi);
  if(x.memoryExpandable)o.push(x.memoryMaxGB>x.memoryGB?`メモリ最大 ${x.memoryMaxGB} GB`:'メモリ増設');if(x.replaceableBattery)o.push('電池交換');if(x.copilotPlus)o.push('Copilot+ PC');const f=offK(x);if(f)o.push(f==='なし'?'Office なし':f==='付き'?'Office 付き':'Office 選べる');const w=warrY(x);if(w>1)o.push(`保証 ${w} 年`);return o}
-const mkey=x=>[['CPU',x.cpu+(x.gpu?`・${x.gpu.replace('GeForce ','').replace(/（.*/,'')}`:'')],['メモリ',x.memoryGB?x.memoryGB+' GB':null],['ストレージ',x.storageGB?gb(x.storageGB):null],['画面',x.display.inch+' 型'],['重さ',x.weightKg?x.weightKg+' kg':null],['電池',x.batteryVideoHours?x.batteryVideoHours+' 時間':kindOf(x)==='desk'?'据え置き':null]];
+const mkey=x=>[['CPU',x.cpu+(x.gpu?`・${x.gpu.replace('GeForce ','').replace(/（.*/,'')}`:'')],['メモリ',x.memoryGB?x.memoryGB+' GB':null],['ストレージ',x.storageGB?gb(x.storageGB):null],['画面',x.display.inch+' 型'],['重さ',x.weightKg?x.weightKg+' kg':null],['電池',btT(x)||(kindOf(x)==='desk'?'据え置き':null)]];
 /* ---------- 一覧と札に出す中身 / what lists and tags show ---------- */
-const mWhen=x=>x.season,mText=x=>x.name+' '+x.cpu+' '+x.mk+' '+(x.gpu||'')+(x.original?'オリジナル'+x.original.store+x.original.label:'');
+// メーカーの別の呼び方。値札や会話ではカタカナや会社名で呼ぶ / other names people use for the makers
+const ALIAS={fmv:'富士通 fujitsu ライフブック',nec:'ラビー ラヴィ ラビエ 日本電気',dynabook:'ダイナブック 東芝 toshiba',lenovo:'レノボ',dell:'デル',asus:'エイスース アスース',apple:'アップル mac マック マックブック アイマック',microsoft:'マイクロソフト サーフェス',hp:'エイチピー ヒューレットパッカード',vaio:'バイオ ソニー',msi:'エムエスアイ',acer:'エイサー',gigabyte:'ギガバイト',panasonic:"パナソニック レッツノート let's note letsnote",lg:'エルジー グラム'};
+const mWhen=x=>x.season,mText=x=>[x.name.replace(/モデル/g,''),x.cpu,x.mk,ALIAS[x.maker]||'',x.gpu||'',x.os==='ChromeOS'?'クロームブック chromebook':'',(x.colors||[]).join(' ').replace(/バイオレット/g,'紫'),x.original?'オリジナル'+x.original.store+x.original.label.replace(/モデル/g,''):''].join(' ');
+/* 検索の言葉を仕様の値に直す。「5」が型番やほかの数字に当たらないよう、CPU・容量・大きさは値で比べる / turn spec words into value checks */
+function pcQuery(q){const P=[],eat=(re,f)=>{q=q.replace(re,(...a)=>{const p=f(...a);if(!p)return a[0];P.push(p);return' '})},cp=re=>x=>re.test(mfold(x.cpu));
+ q=q.replace(/うるとら/g,'ultra').replace(/らいぜん/g,'ryzen').replace(/すなどら(ごん)?|すなっぷどらごん/g,'snapdragon').replace(/いんち|inch/g,'型').replace(/こあ(?=\s*(ultra|i?\d))/g,'core');
+ eat(/(?:core\s*)?ultra\s*(x?\d)(?:\s*(\d{3}\w*))?(?!\w)/g,(m,a,b)=>cp(new RegExp(`^core ultra ${a}(?!\\d)`+(b?`.*${b}`:''))));
+ eat(/ryzen\s*ai\s*(\d)(?!\d)(?:\s*(\d{3}))?(?!\w)/g,(m,a,b)=>cp(new RegExp(`^ryzen ai ${a}(?!\\d)`+(b?`.*${b}`:''))));
+ eat(/ryzen\s*(\d)(?!\d)(?:\s*(\d{2,4}\w*))?(?!\w)/g,(m,a,b)=>cp(new RegExp(`^ryzen (ai )?${a}(?!\\d)`+(b?`.*${b}`:''))));
+ eat(/(?:core\s*)?(?<![a-z0-9])i([3579])(?:[\s-]*(\d{4,5}\w*))?(?!\w)/g,(m,a,b)=>cp(new RegExp(`^core i${a}`+(b?`-${b}`:''))));
+ eat(/core\s*([3579])(?!\d)(?:\s*(\d{3}\w*))?(?!\w)/g,(m,a,b)=>cp(new RegExp(`^core ${a}(?!\\d)`+(b?`.*${b}`:''))));
+ eat(/(?:rtx\s*)(\d{4})(?:\s*(ti))?/g,(m,a,b)=>x=>mfold(x.gpu).includes('rtx '+a+(b?' ti':'')));
+ eat(/(?<![\d.a-z])(\d+)\s*tb?(?!\w)/g,(m,n)=>x=>x.storageGB>=n*1000&&x.storageGB<=n*1024);
+ eat(/(?<![\d.a-z])(\d+)\s*(?:gb?|ぎが)(?!\w)/g,(m,n)=>+n===5?null:+n>=128?x=>x.storageGB===+n||x.memoryGB===+n:x=>x.memoryGB===+n);
+ // 「1 kg 以下」「14 型」 / weight limits and screen sizes
+ eat(/(?<![\d.a-z])(\d(?:\.\d+)?)\s*(?:kg|きろ)\s*(以下|未満|まで|より軽い|切り|ぎり)?/g,(m,n)=>x=>x.weightKg!=null&&x.weightKg<=+n);
+ eat(/(?<![\d.a-z])(\d\d(?:\.\d+)?)\s*型/g,(m,n)=>n.includes('.')?x=>x.display.inch===+n:x=>Math.floor(x.display.inch+.05)===+n||x.display.inch>=20&&Math.round(x.display.inch)===+n);
+ for(const [re,f] of PCWORD)eat(re,()=>f);
+ return{P,rest:q.replace(/(?<=^|\s)(の|で|と|が|付き|つき|あり|対応|搭載|めもり|ssd|ぱそこん|pc|画面|型)(?=\s|$)/g,' ')}}
+const PCWORD=[[/紫(色|い)?|ぱーぷる|ばいおれっと/g,x=>/紫|パープル|バイオレット/.test((x.colors||[]).join())],[/2\s*in\s*1|つーいんわん|こんばーちぶる/g,x=>x.convertible===true||/2.?in.?1/i.test(x.name)],[/たっち(ぱねる)?/g,x=>x.display.touch===true],[/ぶるーれい|blu-?ray/g,x=>x.opticalType==='ブルーレイ'],[/(?<![a-z])(?:dvd|cd)(?![a-z])|光学(どらいぶ)?|でぃすくどらいぶ/g,x=>x.opticalDrive===true],
+ [/有機\s*el|oled/g,x=>x.panel==='有機 EL'],[/てんきー/g,x=>x.tenkey===true],[/一体型|おーるいんわん|ですくとっぷ/g,x=>x.display.inch>=20],[/げーみんぐ|ぐらぼ|専用\s*gpu/g,x=>!!x.gpu],[/copilot\s*\+?|こぱいろっと(ぷらす)?|(?<![a-z])ai\s*pc/g,x=>x.copilotPlus===true],[/顔認証/g,x=>/顔/.test(x.biometrics||'')],[/指紋(認証)?/g,x=>/指紋/.test(x.biometrics||'')],
+ [/軽い|軽量/g,x=>x.weightKg!=null&&x.weightKg<1.1],[/もばいる/g,x=>x.display.inch<15],[/有線\s*lan/g,x=>!!x.wiredLanGbps],[/(?:office|おふぃす)\s*(?:なし|無し|無)/g,x=>/^なし/.test(x.office||'')],[/(?<![a-z])office(?![a-z])|おふぃす/g,x=>x.office!=null&&!/^なし/.test(x.office)],[/黒(色|い)?|ぶらっく/g,x=>/黒|ブラック|ダーク/.test((x.colors||[]).join())],[/白(色|い)?|ほわいと/g,x=>/白|ホワイト|パール/.test((x.colors||[]).join())],[/赤(色|い)?|れっど/g,x=>/赤|レッド/.test((x.colors||[]).join())],[/ぴんく|ろーず/g,x=>/ピンク|ローズ|コーラル/.test((x.colors||[]).join())],[/青(色|い)?|ぶるー(?!れい)/g,x=>/青|ブルー|ネイビー/.test((x.colors||[]).join())],[/しるばー|銀色?/g,x=>/シルバー|プラチナ/.test((x.colors||[]).join())],[/ごーるど|金色/g,x=>/ゴールド/.test((x.colors||[]).join())]];
 const mThin=x=>[x.cpu+(x.gpu?' + '+x.gpu.replace('GeForce ','').replace(/（.*/,''):''),x.memoryGB?x.memoryGB+' GB':'',x.storageGB?gb(x.storageGB):'',x.display.inch+' 型',x.weightKg?x.weightKg+' kg':''];
 const mPick=m=>[m.cpu,m.memoryGB?m.memoryGB+' GB':'',stx(m),m.display.inch+' 型',m.weightKg?m.weightKg+' kg':'',m.batteryVideoHours?`電池 ${m.batteryVideoHours} 時間`:''];
 const mOne=x=>`${esc(x.mk)}・${esc(x.cpu)}・${x.display.inch} 型・${esc(x.partNumber)}`;
-const mNarrow=x=>`<div class="mcs"><span>${esc(x.cpu)}${x.gpu?`・${esc(x.gpu.replace(/（.*/,''))}`:''}</span></div><div class="mcg"><span><small>メモリ</small>${x.memoryGB?x.memoryGB+' GB':'—'}</span><span><small>SSD</small>${x.storageGB?gb(x.storageGB):'—'}</span><span><small>画面</small>${x.display.inch} 型</span><span><small>重さ</small>${x.weightKg?x.weightKg+' kg':'—'}</span><span><small>電池</small>${x.batteryVideoHours?x.batteryVideoHours+' 時間':'—'}</span></div>`;
-const mKeyCell=x=>`<b>${esc(x.cpu)}</b>${x.gpu?`<span>${esc(x.gpu)}</span>`:''}<span>${[x.memoryGB?x.memoryGB+' GB':'—',x.storageGB?stx(x):'—'].map(t=>`<i>${esc(t)}</i>`).join('・')}</span><span>${[x.display.inch+' 型',x.weightKg?(x.weightKg<1?Math.round(x.weightKg*1000)+' g':x.weightKg+' kg'):'重さ —',x.batteryVideoHours?'電池 '+x.batteryVideoHours+' 時間':kindOf(x)==='desk'?'据え置き':'電池 —'].map(t=>`<i>${t}</i>`).join('・')}</span>`;
+const mNarrow=x=>`<div class="mcs"><span>${esc(x.cpu)}${x.gpu?`・${esc(x.gpu.replace(/（.*/,''))}`:''}</span></div><div class="mcg"><span><small>メモリ</small>${x.memoryGB?x.memoryGB+' GB':'—'}</span><span><small>SSD</small>${x.storageGB?gb(x.storageGB):'—'}</span><span><small>画面</small>${x.display.inch} 型</span><span><small>重さ</small>${x.weightKg?x.weightKg+' kg':'—'}</span><span><small>電池</small>${btT(x)||'—'}</span></div>`;
+const mKeyCell=x=>`<b>${esc(x.cpu)}</b>${x.gpu?`<span>${esc(x.gpu)}</span>`:''}<span>${[x.memoryGB?x.memoryGB+' GB':'—',x.storageGB?stx(x):'—'].map(t=>`<i>${esc(t)}</i>`).join('・')}</span><span>${[x.display.inch+' 型',x.weightKg?(x.weightKg<1?Math.round(x.weightKg*1000)+' g':x.weightKg+' kg'):'重さ —',btT(x)?'電池 '+btT(x):kindOf(x)==='desk'?'据え置き':'電池 —'].map(t=>`<i>${t}</i>`).join('・')}</span>`;
 const cpuPts=(x,sk)=>{const s=sk==='cpu'&&scoreOfCpu(x);return s?`<span class="msc num">${s.toLocaleString()} 点</span>`:''};
 const MCOLS=[['cpu','',(x,na,sk)=>`<td class="cp">${esc(x.cpu)}${cpuPts(x,sk)}${x.gpu?`<span class="mlg">${esc(x.gpu.replace('GeForce ','').replace(/（.*/,''))}</span>`:''}</td>`],
  ['mem','r',(x,na,sk)=>`<td class="r">${x.memoryGB?x.memoryGB+' GB':na}</td>`],
  ['ssd','r',(x,na,sk)=>`<td class="r">${x.storageGB?gb(x.storageGB):na}</td>`],
  ['inch','r',(x,na,sk)=>`<td class="r">${x.display.inch} 型</td>`],
  ['wt','r',(x,na,sk)=>`<td class="r">${x.weightKg?x.weightKg+' kg':na}</td>`],
- ['bt','r',(x,na,sk)=>`<td class="r">${x.batteryVideoHours?x.batteryVideoHours+' 時間':na}</td>`]];
+ ['bt','r',(x,na,sk)=>`<td class="r">${btT(x)||na}</td>`]];
 /* ---------- 買い場の機種で選ぶ：条件に当てる / judge real products against the customer's rules ---------- */
-const HARD=new Set(['minMem','minTier','needGpu','office','needIntel','needCopilot','needPro']);
+const HARD=new Set(['minMem','minTier','needGpu','office','needIntel','needCopilot','needPro','portable']);
 function judgeReal(m,k){const c=mcpu(m.cpu),o=[],add=(key,l,st,t)=>o.push({key,l,st,t}),num=(key,l,v,ok,t)=>add(key,l,v==null?'unk':ok?'ok':'ng',v==null?'未確認（店頭で確かめる）':t);
  for(const [key,v] of Object.entries(k)){
   if(key==='minMem')num(key,'メモリ',m.memoryGB,m.memoryGB>=v,`${m.memoryGB} GB（${v} GB 以上）`);
   else if(key==='minTier')num(key,'性能',c.tier,c.tier>=v,m.cpu);
   else if(key==='minSsd')num(key,'保存容量',m.storageGB,m.storageGB>=v,`${gb(m.storageGB)}（${gb(v>=1000?1024:v)} 以上）`);
-  else if(key==='maxWeight')kindOf(m)==='desk'?add(key,'重さ','ng','持ち運べない形'):num(key,'重さ',m.weightKg,m.weightKg<=v,`約 ${m.weightKg} kg（${v} kg まで）`);
+  else if(key==='maxWeight')kindOf(m)==='desk'?add('portable','重さ','ng','持ち運べない形'):num(key,'重さ',m.weightKg,m.weightKg<=v,`約 ${m.weightKg} kg（${v} kg まで）`);
   else if(key==='minSize')num(key,'画面',m.display.inch,m.display.inch>=v,`${m.display.inch} 型（${v} 型以上）`);
   else if(key==='maxSize')num(key,'大きさ',m.display.inch,m.display.inch<=v,`${m.display.inch} 型（${v} 型まで）`);
   else if(key==='needGpu'&&v)m.gpu&&c.arch==='Arm'?add(key,'GPU','unk',m.gpu+'。Arm なので、使うソフトが動くか確かめる'):add(key,'GPU',m.gpu?'ok':'ng',m.gpu||'専用 GPU なし');
@@ -204,11 +228,12 @@ const relOf=m=>(m.released||seasonDate(m)).slice(0,7);
 function chPick(){const k=chRules(),A=chJudge(k),G=A.filter(x=>x.fit===2),N=A.filter(x=>x.fit===1),out=[],used=new Set,key=x=>x.m.mk+x.m.series,
   ex=x=>(x.m.memoryGB-(k.minMem||8))/8+((mcpu(x.m.cpu).tier||1)-(k.minTier||1))+(x.m.gpu&&!k.needGpu?3:0)+Math.max(0,(x.m.storageGB||0)-(k.minSsd||512))/512+x.unk*1.5,
   take=(L,why,f)=>{const x=L.filter(x=>!used.has(key(x))).sort(f)[0];if(x&&out.length<3){used.add(key(x));out.push({...x,why})}},nw=(a,b)=>relOf(b.m).localeCompare(relOf(a.m)),big=v=>v??-1;
- // 新しい機種から選び、足りなければ前の年の機種も使う / prefer this year's machines
- const y=String(new Date().getFullYear()),fr=L=>{const n=L.filter(x=>relOf(x.m)>=y);return n.length>=3?n:L},g0=fr(G),g=g0.filter(x=>!x.unk).length>=3?g0.filter(x=>!x.unk):g0;
+ // この 1 年に出た機種から選び、足りなければ前の機種も使う。暦の年で区切ると、1 月に「今年の機種」がなくなる / prefer the last 12 months, not the calendar year
+ const y=(d=>`${d.getFullYear()-1}-${String(d.getMonth()+1).padStart(2,'0')}`)(new Date()),fr=L=>{const n=L.filter(x=>relOf(x.m)>=y);return n.length>=3?n:L},g0=fr(G),g=g0.filter(x=>!x.unk).length>=3?g0.filter(x=>!x.unk):g0;
  take(g,'条件にちょうどよい',(a,b)=>ex(a)-ex(b)||nw(a,b));
  if(chS().carry||chS().size==='s'){take(g.filter(x=>x.m.weightKg),'軽さで選ぶなら',(a,b)=>a.m.weightKg-b.m.weightKg);take(g.filter(x=>x.m.batteryVideoHours),'電池の長さで選ぶなら',(a,b)=>b.m.batteryVideoHours-a.m.batteryVideoHours)}
- take(g,'性能の余裕で選ぶなら',(a,b)=>big(mcpu(b.m.cpu).passmark)-big(mcpu(a.m.cpu).passmark)||nw(a,b));take(g,'新しさで選ぶなら',nw);
+ // 条件を大きく超える機種（2 画面・クリエイター向けなど）は、余裕ではなく過剰 / headroom, not overkill
+ const rm=g.filter(x=>ex(x)<=3.2);take(rm.some(x=>!used.has(key(x)))?rm:g,'性能の余裕で選ぶなら',(a,b)=>big(mcpu(b.m.cpu).passmark)-big(mcpu(a.m.cpu).passmark)||nw(a,b));take(g,'新しさで選ぶなら',nw);
  while(out.length<3&&N.some(x=>!used.has(key(x))))take(fr(N).some(x=>!used.has(key(x)))?fr(N):N,'ひとつ惜しい',(a,b)=>ex(a)-ex(b)||nw(a,b));
  return{out,g:G.length,n:N.length}}
 

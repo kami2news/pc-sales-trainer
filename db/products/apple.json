@@ -1,7 +1,7 @@
 {
  "maker": "apple",
  "makerName": "Apple（Mac）",
- "updated": "2026-12-29",
+ "updated": "2027-01-01",
  "series": [
   {
    "id": "macbook-neo",
@@ -72,7 +72,10 @@
    "depthMm": 206.4,
    "thicknessMm": 12.7,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "シトラス",
+    "インディゴ",
+    "ブラッシュ"
    ],
    "memoryExpandable": false,
    "camera": "フル HD",
@@ -86,7 +89,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MHFD4J-A",
+    "MHFF4J-A",
+    "MHFH4J-A"
+   ]
   },
   {
    "id": "appl-mhfe4j-a",
@@ -128,7 +136,10 @@
    "depthMm": 206.4,
    "thicknessMm": 12.7,
    "colors": [
-    "シトラス"
+    "シトラス",
+    "シルバー",
+    "インディゴ",
+    "ブラッシュ"
    ],
    "memoryExpandable": false,
    "camera": "フル HD",
@@ -141,7 +152,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MHFC4J-A",
+    "MHFG4J-A",
+    "MHFJ4J-A"
+   ]
   },
   {
    "id": "appl-mdh74j-a",
@@ -183,7 +199,10 @@
    "depthMm": 215,
    "thicknessMm": 11.3,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "スターライト",
+    "ミッドナイト",
+    "スカイブルー"
    ],
    "biometrics": "指紋",
    "tenkey": false,
@@ -196,7 +215,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MDHA4J-A",
+    "MDHE4J-A",
+    "MDHH4J-A"
+   ]
   },
   {
    "id": "appl-mdh84j-a",
@@ -238,7 +262,10 @@
    "depthMm": 215,
    "thicknessMm": 11.3,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "スターライト",
+    "ミッドナイト",
+    "スカイブルー"
    ],
    "biometrics": "指紋",
    "tenkey": false,
@@ -251,7 +278,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MDHC4J-A",
+    "MDHF4J-A",
+    "MDHJ4J-A"
+   ]
   },
   {
    "id": "appl-mdhg4j-a",
@@ -293,7 +325,10 @@
    "depthMm": 215,
    "thicknessMm": 11.3,
    "colors": [
-    "ミッドナイト"
+    "ミッドナイト",
+    "シルバー",
+    "スターライト",
+    "スカイブルー"
    ],
    "biometrics": "指紋",
    "tenkey": false,
@@ -306,7 +341,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MDH94J-A",
+    "MDHD4J-A",
+    "MDHK4J-A"
+   ]
   },
   {
    "id": "appl-mdv94j-a",
@@ -348,7 +388,10 @@
    "depthMm": 237.6,
    "thicknessMm": 11.5,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "スターライト",
+    "ミッドナイト",
+    "スカイブルー"
    ],
    "biometrics": "指紋",
    "tenkey": false,
@@ -361,7 +404,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MDVD4J-A",
+    "MDVH4J-A",
+    "MDVQ4J-A"
+   ]
   },
   {
    "id": "appl-mdva4j-a",
@@ -403,7 +451,10 @@
    "depthMm": 237.6,
    "thicknessMm": 11.5,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "スターライト",
+    "ミッドナイト",
+    "スカイブルー"
    ],
    "biometrics": "指紋",
    "tenkey": false,
@@ -416,7 +467,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MDVE4J-A",
+    "MDVK4J-A",
+    "MDVT4J-A"
+   ]
   },
   {
    "id": "appl-mdvu4j-a",
@@ -458,7 +514,10 @@
    "depthMm": 237.6,
    "thicknessMm": 11.5,
    "colors": [
-    "スカイブルー"
+    "スカイブルー",
+    "シルバー",
+    "スターライト",
+    "ミッドナイト"
    ],
    "biometrics": "指紋",
    "tenkey": false,
@@ -471,7 +530,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MDVC4J-A",
+    "MDVF4J-A",
+    "MDVN4J-A"
+   ]
   },
   {
    "id": "appl-mhwt4j-a",
@@ -520,14 +584,18 @@
    "depthMm": 221.2,
    "thicknessMm": 15.5,
    "colors": [
-    "スペースブラック"
+    "スペースブラック",
+    "シルバー"
    ],
    "tenkey": false,
    "wiredLanGbps": 0,
    "refreshHz": 120,
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
-   "usbPd": true
+   "usbPd": true,
+   "codes": [
+    "MHWW4J-A"
+   ]
   },
   {
    "id": "appl-mhwu4j-a",
@@ -576,14 +644,78 @@
    "depthMm": 221.2,
    "thicknessMm": 15.5,
    "colors": [
-    "スペースブラック"
+    "スペースブラック",
+    "シルバー"
    ],
    "tenkey": false,
    "wiredLanGbps": 0,
    "refreshHz": 120,
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
-   "usbPd": true
+   "usbPd": true,
+   "codes": [
+    "MHWX4J-A"
+   ]
+  },
+  {
+   "id": "appl-mhwv4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M6（32 GB）",
+   "partNumber": "MHWV4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M6",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.2,
+    "resolution": "3024×1964",
+    "touch": false
+   },
+   "weightKg": 1.55,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://online.nojima.co.jp/category/20000006/"
+   ],
+   "batteryOther": {
+    "hours": 24,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS",
+   "usb4": "Thunderbolt 4",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 312.6,
+   "depthMm": 221.2,
+   "thicknessMm": 15.5,
+   "colors": [
+    "スペースブラック",
+    "シルバー"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "memoryMaxGB": 32,
+   "codes": [
+    "MHWY4J-A"
+   ]
   },
   {
    "id": "appl-mj2g4j-a",
@@ -633,14 +765,171 @@
    "depthMm": 216.3,
    "thicknessMm": 15,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "スペースブラック"
    ],
    "tenkey": false,
    "wiredLanGbps": 0,
    "refreshHz": 120,
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
-   "usbPd": true
+   "usbPd": true,
+   "codes": [
+    "MJ2K4J-A"
+   ]
+  },
+  {
+   "id": "appl-mgdp4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M5 Pro（2026 年 3 月・2 TB・18 コア）",
+   "partNumber": "MGDP4J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5 Pro",
+   "memoryGB": 24,
+   "storageGB": 2048,
+   "display": {
+    "inch": 14.2,
+    "resolution": "3024×1986",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "2026 年 3 月の前の世代（液晶画面）。11 月の有機 EL 世代と名前が同じなので、型番で見分ける。重さと電池は未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MGDP4J/A"
+   ],
+   "os": "macOS",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "colors": [
+    "シルバー",
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "codes": [
+    "MGDT4J-A"
+   ]
+  },
+  {
+   "id": "appl-mjlv4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M5 Pro（2026 年 3 月・2 TB・15 コア）",
+   "partNumber": "MJLV4J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5 Pro",
+   "memoryGB": 24,
+   "storageGB": 2048,
+   "display": {
+    "inch": 14.2,
+    "resolution": "3024×1986",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "2026 年 3 月の前の世代（液晶画面）。11 月の有機 EL 世代と名前が同じなので、型番で見分ける。重さと電池は未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MJLV4J/A"
+   ],
+   "os": "macOS",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "colors": [
+    "シルバー",
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "codes": [
+    "MJLW4J-A"
+   ]
+  },
+  {
+   "id": "appl-mgdn4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M5 Pro（2026 年 3 月・1 TB）",
+   "partNumber": "MGDN4J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5 Pro",
+   "memoryGB": 24,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.2,
+    "resolution": "3024×1986",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "2026 年 3 月の前の世代（液晶画面）。11 月の有機 EL 世代と名前が同じなので、型番で見分ける。重さと電池は未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MGDN4J/A"
+   ],
+   "os": "macOS",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "colors": [
+    "シルバー",
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "codes": [
+    "MGDR4J-A"
+   ]
   },
   {
    "id": "appl-mmf64j-a",
@@ -690,14 +979,18 @@
    "depthMm": 216.3,
    "thicknessMm": 15,
    "colors": [
-    "スペースブラック"
+    "スペースブラック",
+    "シルバー"
    ],
    "tenkey": false,
    "wiredLanGbps": 0,
    "refreshHz": 120,
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
-   "usbPd": true
+   "usbPd": true,
+   "codes": [
+    "MMF54J-A"
+   ]
   },
   {
    "id": "appl-mj2j4j-a",
@@ -757,6 +1050,57 @@
    "usbPd": true
   },
   {
+   "id": "appl-mgdq4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 14 インチ M5 Max（2026 年 3 月）",
+   "partNumber": "MGDQ4J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5 Max",
+   "memoryGB": 36,
+   "storageGB": 2048,
+   "display": {
+    "inch": 14.2,
+    "resolution": "3024×1986",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "2026 年 3 月の前の世代（液晶画面）。11 月の有機 EL 世代と名前が同じなので、型番で見分ける。重さと電池は未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MGDQ4J/A"
+   ],
+   "os": "macOS",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "colors": [
+    "シルバー",
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "codes": [
+    "MGDU4J-A"
+   ]
+  },
+  {
    "id": "appl-mj2w4j-a",
    "series": "macbook-pro",
    "name": "MacBook Pro 16 インチ M5 Pro（24 GB）",
@@ -804,14 +1148,69 @@
    "depthMm": 244.2,
    "thicknessMm": 16,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "スペースブラック"
    ],
    "tenkey": false,
    "wiredLanGbps": 0,
    "refreshHz": 120,
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
-   "usbPd": true
+   "usbPd": true,
+   "codes": [
+    "MJ304J-A"
+   ]
+  },
+  {
+   "id": "appl-mge44j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 16 インチ M5 Pro（2026 年 3 月）",
+   "partNumber": "MGE44J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5 Pro",
+   "memoryGB": 24,
+   "storageGB": 1024,
+   "display": {
+    "inch": 16.2,
+    "resolution": "3472×2266",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "2026 年 3 月の前の世代（液晶画面）。11 月の有機 EL 世代と名前が同じなので、型番で見分ける。重さと電池は未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MGE44J/A"
+   ],
+   "os": "macOS",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "colors": [
+    "シルバー",
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "codes": [
+    "MGEA4J-A"
+   ]
   },
   {
    "id": "appl-mmf94j-a",
@@ -861,14 +1260,18 @@
    "depthMm": 244.2,
    "thicknessMm": 16,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "スペースブラック"
    ],
    "tenkey": false,
    "wiredLanGbps": 0,
    "refreshHz": 120,
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
-   "usbPd": true
+   "usbPd": true,
+   "codes": [
+    "MMFA4J-A"
+   ]
   },
   {
    "id": "appl-mj2x4j-a",
@@ -918,14 +1321,130 @@
    "depthMm": 244.2,
    "thicknessMm": 16,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "スペースブラック"
    ],
    "tenkey": false,
    "wiredLanGbps": 0,
    "refreshHz": 120,
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
-   "usbPd": true
+   "usbPd": true,
+   "codes": [
+    "MJ314J-A"
+   ]
+  },
+  {
+   "id": "appl-mge74j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 16 インチ M5 Max（2026 年 3 月）",
+   "partNumber": "MGE74J/A",
+   "season": "2026 春",
+   "released": "2026-03-11",
+   "channel": "店頭",
+   "cpu": "Apple M5 Max",
+   "memoryGB": 36,
+   "storageGB": 2048,
+   "display": {
+    "inch": 16.2,
+    "resolution": "3472×2266",
+    "touch": false
+   },
+   "weightKg": null,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる",
+    "2026 年 3 月の前の世代（液晶画面）。11 月の有機 EL 世代と名前が同じなので、型番で見分ける。重さと電池は未確認"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MGE74J/A"
+   ],
+   "os": "macOS",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "colors": [
+    "シルバー",
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "codes": [
+    "MGED4J-A"
+   ]
+  },
+  {
+   "id": "appl-mj2y4j-a",
+   "series": "macbook-pro",
+   "name": "MacBook Pro 16 インチ M5 Max（48 GB・40 コア GPU）",
+   "partNumber": "MJ2Y4J/A",
+   "season": "2026 冬",
+   "released": "2026-11-06",
+   "channel": "店頭",
+   "cpu": "Apple M5 Max",
+   "memoryGB": 48,
+   "storageGB": 2048,
+   "display": {
+    "inch": 16.2,
+    "resolution": "3472×2266",
+    "touch": true
+   },
+   "weightKg": 1.84,
+   "batteryVideoHours": null,
+   "opticalDrive": false,
+   "office": "なし",
+   "copilotPlus": false,
+   "notes": [
+    "Mac。今使っている Windows のソフトや周辺機器が使えるか、先に確かめる"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=MJ2Y4J/A"
+   ],
+   "batteryOther": {
+    "hours": 22,
+    "how": "動画配信の視聴、最大"
+   },
+   "wifi": "Wi-Fi 7",
+   "os": "macOS",
+   "panel": "有機 EL",
+   "usb4": "Thunderbolt 5",
+   "ports": {
+    "hdmi": true,
+    "card": "SD",
+    "usbC": 3,
+    "usbA": 0
+   },
+   "keyboardBacklight": true,
+   "biometrics": "指紋",
+   "widthMm": 355.5,
+   "depthMm": 244.2,
+   "thicknessMm": 16,
+   "colors": [
+    "シルバー",
+    "スペースブラック"
+   ],
+   "tenkey": false,
+   "wiredLanGbps": 0,
+   "refreshHz": 120,
+   "memoryExpandable": false,
+   "camera": "約 1200 万画素",
+   "usbPd": true,
+   "memoryMaxGB": 48,
+   "codes": [
+    "MJ334J-A"
+   ]
   },
   {
    "id": "appl-mh064j-a",
@@ -964,7 +1483,10 @@
    "widthMm": 547,
    "depthMm": 147,
    "colors": [
-    "シルバー"
+    "シルバー",
+    "グリーン",
+    "ブルー",
+    "ピンク"
    ],
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
@@ -973,7 +1495,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MH084J-A",
+    "MH094J-A",
+    "MH0A4J-A"
+   ]
   },
   {
    "id": "appl-mh1d4j-a",
@@ -1013,7 +1540,10 @@
    "widthMm": 547,
    "depthMm": 147,
    "colors": [
-    "グリーン"
+    "グリーン",
+    "シルバー",
+    "ブルー",
+    "ピンク"
    ],
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
@@ -1022,7 +1552,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MH114J-A",
+    "MH1H4J-A",
+    "MH1P4J-A"
+   ]
   },
   {
    "id": "appl-mh1f4j-a",
@@ -1062,7 +1597,10 @@
    "widthMm": 547,
    "depthMm": 147,
    "colors": [
-    "グリーン"
+    "グリーン",
+    "シルバー",
+    "ブルー",
+    "ピンク"
    ],
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
@@ -1071,7 +1609,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MH154J-A",
+    "MH1J4J-A",
+    "MH1Q4J-A"
+   ]
   },
   {
    "id": "appl-mh1n4j-a",
@@ -1111,7 +1654,10 @@
    "widthMm": 547,
    "depthMm": 147,
    "colors": [
-    "ブルー"
+    "ブルー",
+    "シルバー",
+    "グリーン",
+    "ピンク"
    ],
    "memoryExpandable": false,
    "camera": "約 1200 万画素",
@@ -1120,7 +1666,12 @@
     "usbA": 0,
     "hdmi": false,
     "card": null
-   }
+   },
+   "codes": [
+    "MH164J-A",
+    "MH1G4J-A",
+    "MH1R4J-A"
+   ]
   }
  ]
 }

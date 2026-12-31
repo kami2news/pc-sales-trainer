@@ -1,0 +1,460 @@
+{
+ "maker": "lg",
+ "makerName": "LG（LG gram）",
+ "updated": "2027-01-01",
+ "series": [
+  {
+   "id": "gram-14",
+   "name": "LG gram 14",
+   "kind": "mobile",
+   "summary": "14 型。動画再生 18.5 時間",
+   "salesPoint": "電池と軽さを手ごろにほしい人に"
+  },
+  {
+   "id": "gram-pro",
+   "name": "LG gram Pro 16 / 17",
+   "kind": "standard",
+   "summary": "16・17 型で約 1.2〜1.4 kg",
+   "salesPoint": "大きい画面をそのまま持ち歩きたい人に"
+  },
+  {
+   "id": "gram-2in1",
+   "name": "LG gram 2in1",
+   "kind": "mobile",
+   "summary": "14 型の 2-in-1。ペン付き",
+   "salesPoint": "手書きもしたい人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "lg-14u40v-gr52j",
+   "series": "gram-14",
+   "name": "LG gram 14 14U40V（8 GB）",
+   "partNumber": "14U40V-GR52J",
+   "season": "2026 秋冬",
+   "released": "2026-11-14",
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 8,
+   "storageGB": 256,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.29,
+   "batteryVideoHours": 18.5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=14U40V-GR52J",
+    "https://www.lg.com/jp/mobile-pc/gram/14u40v-gr52j/"
+   ],
+   "memoryMaxGB": 8,
+   "usbPd": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 1 年（電池は 6 か月）",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "colors": [
+    "チタンブラック"
+   ],
+   "panel": "IPS 液晶",
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 6E",
+   "batteryIdleHours": 24,
+   "wiredLanGbps": 1,
+   "tenkey": false,
+   "widthMm": 312.5,
+   "depthMm": 221,
+   "thicknessMm": 14.9
+  },
+  {
+   "id": "lg-14u40v-gp65j",
+   "series": "gram-14",
+   "name": "LG gram 14 14U40V（16 GB）",
+   "partNumber": "14U40V-GP65J",
+   "season": "2026 秋冬",
+   "released": "2026-11-14",
+   "channel": "店頭",
+   "cpu": "Core 5 315",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.29,
+   "batteryVideoHours": 18.5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=14U40V-GP65J",
+    "https://www.lg.com/jp/mobile-pc/gram/14u40v-gp65j/"
+   ],
+   "memoryMaxGB": 16,
+   "usbPd": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 1 年（電池は 6 か月）",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "colors": [
+    "チタンブラック"
+   ],
+   "panel": "IPS 液晶",
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 6E",
+   "batteryIdleHours": 24,
+   "wiredLanGbps": 1,
+   "tenkey": false,
+   "widthMm": 312.5,
+   "depthMm": 221,
+   "thicknessMm": 14.9
+  },
+  {
+   "id": "lg-14z95u-vp55j",
+   "series": "gram-14",
+   "name": "LG gram 14 14Z95U（Ryzen AI 5）",
+   "partNumber": "14Z95U-VP55J",
+   "season": "2026 春",
+   "released": "2026-04-10",
+   "channel": "店頭",
+   "cpu": "Ryzen AI 5 435",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.12,
+   "batteryVideoHours": 18.5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=14Z95U-VP55J",
+    "https://www.lg.com/jp/mobile-pc/gram/14z95u-vp55j/"
+   ],
+   "memoryMaxGB": 16,
+   "usbPd": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 1 年（電池は 6 か月）",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "colors": [
+    "オブシディアンブラック"
+   ],
+   "panel": "IPS 液晶",
+   "surface": "非光沢",
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "wifi": "Wi-Fi 6E",
+   "batteryIdleHours": 30,
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "widthMm": 312,
+   "depthMm": 214.3,
+   "thicknessMm": 15.7
+  },
+  {
+   "id": "lg-16z90u-gu85j",
+   "series": "gram-pro",
+   "name": "LG gram Pro 16 16Z90U（Core Ultra 7）",
+   "partNumber": "16Z90U-GU85J",
+   "season": "2026 春",
+   "released": "2026-04-30",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "WQXGA",
+    "touch": false
+   },
+   "weightKg": 1.239,
+   "batteryVideoHours": 18.5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=16Z90U-GU85J",
+    "https://www.lg.com/jp/mobile-pc/gram/16z90u-gu85j/"
+   ],
+   "memoryMaxGB": 32,
+   "usbPd": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 1 年（電池は 6 か月）",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "colors": [
+    "オブシディアンブラック"
+   ],
+   "panel": "IPS 液晶",
+   "batteryIdleHours": 26.5,
+   "widthMm": 357.7,
+   "depthMm": 251.6,
+   "thicknessMm": 13.1,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "Thunderbolt 4",
+   "wifi": "Wi-Fi 7",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "surface": "非光沢"
+  },
+  {
+   "id": "lg-16z90u-kub4j",
+   "series": "gram-pro",
+   "name": "LG gram Pro 16 16Z90U（Core Ultra X7・有機 EL）",
+   "partNumber": "16Z90U-KUB4J",
+   "season": "2026 秋冬",
+   "released": "2026-10-15",
+   "channel": "店頭",
+   "cpu": "Core Ultra X7 358H",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 16.0,
+    "resolution": "2880×1800",
+    "touch": false
+   },
+   "weightKg": 1.199,
+   "batteryVideoHours": 16,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=16Z90U-KUB4J",
+    "https://www.lg.com/jp/mobile-pc/gram/16z90u-kub4j/"
+   ],
+   "memoryMaxGB": 32,
+   "usbPd": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 1 年（電池は 6 か月）",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "colors": [
+    "エアロミニウムブラック"
+   ],
+   "panel": "有機 EL",
+   "batteryIdleHours": 19,
+   "widthMm": 357.7,
+   "depthMm": 251.6,
+   "thicknessMm": 12.4,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "Thunderbolt 4",
+   "wifi": "Wi-Fi 7",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "surface": "非光沢"
+  },
+  {
+   "id": "lg-17z90u-gu85j",
+   "series": "gram-pro",
+   "name": "LG gram Pro 17 17Z90U（Core Ultra 7）",
+   "partNumber": "17Z90U-GU85J",
+   "season": "2026 春",
+   "released": "2026-04-30",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 355",
+   "memoryGB": 32,
+   "storageGB": 512,
+   "display": {
+    "inch": 17.0,
+    "resolution": "WQXGA",
+    "touch": false
+   },
+   "weightKg": 1.379,
+   "batteryVideoHours": 17.5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [],
+   "sources": [
+    "https://www.yodobashi.com/?word=17Z90U-GU85J",
+    "https://www.lg.com/jp/mobile-pc/gram/17z90u-gu85j/"
+   ],
+   "memoryMaxGB": 32,
+   "usbPd": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 1 年（電池は 6 か月）",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "colors": [
+    "オブシディアンブラック"
+   ],
+   "panel": "IPS 液晶",
+   "batteryIdleHours": 24,
+   "widthMm": 379.4,
+   "depthMm": 265.4,
+   "thicknessMm": 15.98,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "Thunderbolt 4",
+   "wifi": "Wi-Fi 7",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "surface": "非光沢"
+  },
+  {
+   "id": "lg-17z90u-vp55j",
+   "series": "gram-pro",
+   "name": "LG gram Pro 17 17Z90U（Core Ultra 5）",
+   "partNumber": "17Z90U-VP55J",
+   "season": "2026 春",
+   "released": "2026-04-30",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 17.0,
+    "resolution": "WQXGA",
+    "touch": false
+   },
+   "weightKg": 1.379,
+   "batteryVideoHours": 17.5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=17Z90U-VP55J",
+    "https://www.lg.com/jp/mobile-pc/gram/17z90u-vp55j/"
+   ],
+   "memoryMaxGB": 16,
+   "usbPd": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 1 年（電池は 6 か月）",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "colors": [
+    "オブシディアンブラック"
+   ],
+   "panel": "IPS 液晶",
+   "batteryIdleHours": 24,
+   "widthMm": 379.4,
+   "depthMm": 265.4,
+   "thicknessMm": 15.98,
+   "ports": {
+    "usbC": 2,
+    "usbA": 2,
+    "hdmi": true,
+    "card": null
+   },
+   "usb4": "Thunderbolt 4",
+   "wifi": "Wi-Fi 7",
+   "keyboardBacklight": true,
+   "tenkey": true,
+   "surface": "非光沢"
+  },
+  {
+   "id": "lg-14t90s-ma55j",
+   "series": "gram-2in1",
+   "name": "LG gram 2in1 14 14T90S",
+   "partNumber": "14T90S-MA55J",
+   "season": "2024 春",
+   "released": "2024-03-25",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 125H",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": true
+   },
+   "weightKg": 1.25,
+   "batteryVideoHours": 13.5,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": false,
+   "notes": [
+    "ペン（LG Stylus Pen）と HDMI の変換コネクタが付属",
+    "英語配列のキーボード"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=14T90S-MA55J",
+    "https://www.lg.com/jp/mobile-pc/gram/14t90s-ma55j/"
+   ],
+   "memoryMaxGB": 16,
+   "usbPd": true,
+   "memoryExpandable": false,
+   "memoryType": "LPDDR5X",
+   "warranty": "メーカー 1 年（電池は 6 か月）",
+   "biometrics": "顔認証",
+   "camera": "フル HD",
+   "colors": [
+    "オブシディアンブラック"
+   ],
+   "panel": "IPS 液晶",
+   "surface": "光沢",
+   "convertible": true,
+   "ports": {
+    "usbC": 2,
+    "usbA": 1,
+    "hdmi": false
+   },
+   "usb4": "Thunderbolt 4",
+   "wifi": "Wi-Fi 6E",
+   "batteryIdleHours": 30.5,
+   "keyboardBacklight": true,
+   "tenkey": false,
+   "widthMm": 314,
+   "depthMm": 219.5,
+   "thicknessMm": 16.75
+  }
+ ]
+}

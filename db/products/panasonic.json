@@ -1,0 +1,358 @@
+{
+ "maker": "panasonic",
+ "makerName": "Panasonic（レッツノート）",
+ "updated": "2027-01-01",
+ "series": [
+  {
+   "id": "sc",
+   "name": "Let's note SC",
+   "kind": "mobile",
+   "summary": "12.4 型・約 919 g。動画再生 17.7 時間",
+   "salesPoint": "小さくて丈夫な 1 台を毎日持ち歩く仕事の人に"
+  },
+  {
+   "id": "fc",
+   "name": "Let's note FC",
+   "kind": "mobile",
+   "summary": "14 型・約 1.04 kg",
+   "salesPoint": "画面の広さと軽さを両方ほしい仕事の人に"
+  },
+  {
+   "id": "qr",
+   "name": "Let's note QR",
+   "kind": "mobile",
+   "summary": "12.4 型の 2-in-1。画面が回る",
+   "salesPoint": "手書きや対面の説明にも使う人に"
+  }
+ ],
+ "models": [
+  {
+   "id": "pana-sc7admcr",
+   "series": "sc",
+   "name": "Let's note SC7（Core Ultra 5）",
+   "partNumber": "CF-SC7ADMCR",
+   "season": "2026 春",
+   "released": "2026-04-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 12.4,
+    "resolution": "1920×1280",
+    "touch": false
+   },
+   "weightKg": 0.919,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=CF-SC7ADMCR",
+    "https://panasonic.jp/cns/pc/products/sc7a/spec.html"
+   ],
+   "batteryIdleHours": 32.4,
+   "colors": [
+    "カームグレイ"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2
+   },
+   "wifi": "Wi-Fi 7",
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "thicknessMm": 19.9,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "biometrics": "指紋・顔認証",
+   "surface": "非光沢",
+   "tenkey": false
+  },
+  {
+   "id": "pana-sc7adtcr",
+   "series": "sc",
+   "name": "Let's note SC7（Core Ultra 5・Office なし）",
+   "partNumber": "CF-SC7ADTCR",
+   "season": "2026 春",
+   "released": "2026-04-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 12.4,
+    "resolution": "1920×1280",
+    "touch": false
+   },
+   "weightKg": 0.919,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=CF-SC7ADTCR",
+    "https://panasonic.jp/cns/pc/products/sc7a/spec.html"
+   ],
+   "batteryIdleHours": 32.4,
+   "colors": [
+    "カームグレイ"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2
+   },
+   "wifi": "Wi-Fi 7",
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "thicknessMm": 19.9,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "biometrics": "指紋・顔認証",
+   "surface": "非光沢",
+   "tenkey": false
+  },
+  {
+   "id": "pana-sc7bdpcr",
+   "series": "sc",
+   "name": "Let's note SC7（Core Ultra 7・32 GB・1 TB）",
+   "partNumber": "CF-SC7BDPCR",
+   "season": "2026 春",
+   "released": "2026-04-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 356H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 12.4,
+    "resolution": "1920×1280",
+    "touch": false
+   },
+   "weightKg": 0.919,
+   "batteryVideoHours": 17.7,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=CF-SC7BDPCR",
+    "https://panasonic.jp/cns/pc/products/sc7a/spec.html"
+   ],
+   "batteryIdleHours": 32.4,
+   "colors": [
+    "ブラック"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2
+   },
+   "wifi": "Wi-Fi 7",
+   "memoryMaxGB": 32,
+   "memoryExpandable": false,
+   "thicknessMm": 19.9,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "biometrics": "指紋・顔認証",
+   "surface": "非光沢",
+   "tenkey": false
+  },
+  {
+   "id": "pana-fc7admcr",
+   "series": "fc",
+   "name": "Let's note FC7（Core Ultra 5）",
+   "partNumber": "CF-FC7ADMCR",
+   "season": "2026 春",
+   "released": "2026-04-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.039,
+   "batteryVideoHours": 14.8,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=CF-FC7ADMCR",
+    "https://panasonic.jp/cns/pc/products/fc7a/spec.html"
+   ],
+   "batteryIdleHours": 25.1,
+   "colors": [
+    "カームグレイ"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2
+   },
+   "wifi": "Wi-Fi 7",
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "thicknessMm": 19.9,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "biometrics": "指紋・顔認証",
+   "surface": "非光沢",
+   "tenkey": false
+  },
+  {
+   "id": "pana-fc7adtcr",
+   "series": "fc",
+   "name": "Let's note FC7（Core Ultra 5・Office なし）",
+   "partNumber": "CF-FC7ADTCR",
+   "season": "2026 春",
+   "released": "2026-04-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 5 325",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.039,
+   "batteryVideoHours": 14.8,
+   "opticalDrive": false,
+   "office": "なし（Microsoft 365 の試用版のみ）",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=CF-FC7ADTCR",
+    "https://panasonic.jp/cns/pc/products/fc7a/spec.html"
+   ],
+   "batteryIdleHours": 25.1,
+   "colors": [
+    "カームグレイ"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2
+   },
+   "wifi": "Wi-Fi 7",
+   "memoryMaxGB": 16,
+   "memoryExpandable": false,
+   "thicknessMm": 19.9,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "biometrics": "指紋・顔認証",
+   "surface": "非光沢",
+   "tenkey": false
+  },
+  {
+   "id": "pana-fc7bdpcr",
+   "series": "fc",
+   "name": "Let's note FC7（Core Ultra 7・32 GB・1 TB）",
+   "partNumber": "CF-FC7BDPCR",
+   "season": "2026 春",
+   "released": "2026-04-17",
+   "channel": "店頭",
+   "cpu": "Core Ultra 7 356H",
+   "memoryGB": 32,
+   "storageGB": 1024,
+   "display": {
+    "inch": 14.0,
+    "resolution": "WUXGA",
+    "touch": false
+   },
+   "weightKg": 1.039,
+   "batteryVideoHours": 14.8,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": true,
+   "notes": [
+    "Windows 11 Pro"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=CF-FC7BDPCR",
+    "https://panasonic.jp/cns/pc/products/fc7a/spec.html"
+   ],
+   "batteryIdleHours": 25.1,
+   "colors": [
+    "ブラック"
+   ],
+   "ports": {
+    "usbC": 2,
+    "usbA": 2
+   },
+   "wifi": "Wi-Fi 7",
+   "memoryMaxGB": 32,
+   "memoryExpandable": false,
+   "thicknessMm": 19.9,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "biometrics": "指紋・顔認証",
+   "surface": "非光沢",
+   "tenkey": false
+  },
+  {
+   "id": "pana-qr4mdncr",
+   "series": "qr",
+   "name": "Let's note QR4（Core i7）",
+   "partNumber": "CF-QR4MDNCR",
+   "season": "2026 春",
+   "released": "2026-04-17",
+   "channel": "店頭",
+   "cpu": "Core i7-1360P",
+   "memoryGB": 16,
+   "storageGB": 512,
+   "display": {
+    "inch": 12.4,
+    "resolution": "1920×1280",
+    "touch": true
+   },
+   "weightKg": 1.029,
+   "batteryVideoHours": 7.6,
+   "opticalDrive": false,
+   "office": "M365 Personal（24 か月）か Office H&B 2024 を選べる",
+   "copilotPlus": false,
+   "notes": [
+    "Windows 11 Pro",
+    "画面が 360 度回る 2-in-1"
+   ],
+   "sources": [
+    "https://www.yodobashi.com/?word=CF-QR4MDNCR"
+   ],
+   "batteryIdleHours": 19.8,
+   "colors": [
+    "ブラック"
+   ],
+   "ports": {
+    "usbC": 2
+   },
+   "wifi": "Wi-Fi 6E",
+   "memoryMaxGB": 16,
+   "convertible": true,
+   "thicknessMm": 19.9,
+   "usb4": "Thunderbolt 4",
+   "usbPd": true,
+   "camera": "約 207 万画素",
+   "biometrics": "指紋・顔認証",
+   "surface": "非光沢",
+   "tenkey": false
+  }
+ ]
+}
